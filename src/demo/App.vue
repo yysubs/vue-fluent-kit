@@ -10,11 +10,14 @@ import BadgePage from './pages/BadgePage.vue'
 import ButtonPage from './pages/ButtonPage.vue'
 import CheckboxPage from './pages/CheckboxPage.vue'
 import ComboboxPage from './pages/ComboboxPage.vue'
+import CounterBadgePage from './pages/CounterBadgePage.vue'
 import DialogPage from './pages/DialogPage.vue'
 import DrawerPage from './pages/DrawerPage.vue'
 import FieldPage from './pages/FieldPage.vue'
 import InputPage from './pages/InputPage.vue'
 import MenuPage from './pages/MenuPage.vue'
+import MessageBarPage from './pages/MessageBarPage.vue'
+import ProgressBarPage from './pages/ProgressBarPage.vue'
 import OverviewPage, { type DemoPageId } from './pages/OverviewPage.vue'
 import RadioPage from './pages/RadioPage.vue'
 import SearchBoxPage from './pages/SearchBoxPage.vue'
@@ -71,6 +74,8 @@ const navItems = computed<NavItem[]>(() => [
     id: 'badge',
     title: 'Badge',
     sub: messages.value.shell.navBadgeSub,
+    folderKey: 'badge',
+    folderTitle: 'Badge',
     groupKey: 'components',
     groupLabel: messages.value.shell.groupComponents,
     icon: 'badge',
@@ -115,6 +120,17 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupComponents,
     icon: 'select',
     keywords: 'combobox vfkcombobox fluent-dropdown autocomplete filter freeform 可输入下拉框 可輸入下拉框 自动完成 自動完成 筛选 篩選',
+  },
+  {
+    id: 'counter-badge',
+    title: 'CounterBadge',
+    sub: messages.value.shell.navCounterBadgeSub,
+    folderKey: 'badge',
+    folderTitle: 'Badge',
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'counter-badge',
+    keywords: 'counter badge counterbadge vfkcounterbadge fluent-counter-badge count overflow dot 计数 計數 徽标 徽章 角标 角標',
   },
   {
     id: 'dialog',
@@ -162,6 +178,24 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupComponents,
     icon: 'menu',
     keywords: 'menu menulist menuitem menubutton popover submenu context vfkmenu fluent-menu 菜单 選單 浮层 浮層 右键 右鍵',
+  },
+  {
+    id: 'message-bar',
+    title: 'MessageBar',
+    sub: messages.value.shell.navMessageBarSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'message-bar',
+    keywords: 'message bar messagebar vfkmessagebar fluent-message-bar banner intent dismiss 横幅 橫幅 提示条 提示條 通知',
+  },
+  {
+    id: 'progress-bar',
+    title: 'ProgressBar',
+    sub: messages.value.shell.navProgressBarSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'progress-bar',
+    keywords: 'progress progressbar vfkprogressbar fluent-progress-bar loading indeterminate 进度条 進度條 加载 載入 进度 進度',
   },
   {
     id: 'radio',
@@ -262,11 +296,14 @@ const validPageIds = new Set<DemoPageId>([
   'button',
   'checkbox',
   'combobox',
+  'counter-badge',
   'dialog',
   'drawer',
   'field',
   'input',
   'menu',
+  'message-bar',
+  'progress-bar',
   'radio',
   'search-box',
   'select',
@@ -651,11 +688,14 @@ onUnmounted(() => {
         <ButtonPage v-else-if="currentPage === 'button'" />
         <CheckboxPage v-else-if="currentPage === 'checkbox'" />
         <ComboboxPage v-else-if="currentPage === 'combobox'" />
+        <CounterBadgePage v-else-if="currentPage === 'counter-badge'" />
         <DialogPage v-else-if="currentPage === 'dialog'" />
         <DrawerPage v-else-if="currentPage === 'drawer'" />
         <FieldPage v-else-if="currentPage === 'field'" />
         <InputPage v-else-if="currentPage === 'input'" />
         <MenuPage v-else-if="currentPage === 'menu'" />
+        <MessageBarPage v-else-if="currentPage === 'message-bar'" />
+        <ProgressBarPage v-else-if="currentPage === 'progress-bar'" />
         <RadioPage v-else-if="currentPage === 'radio'" />
         <SearchBoxPage v-else-if="currentPage === 'search-box'" />
         <SelectPage v-else-if="currentPage === 'select'" />

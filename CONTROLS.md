@@ -25,12 +25,15 @@
 | `VfkBadge` | `<fluent-badge>` | `@yysubs/vue-fluent-kit/badge` | [src/components/badge/README.md](src/components/badge/README.md) |
 | `VfkButton` | `<fluent-button>` | `@yysubs/vue-fluent-kit/button` | [src/components/button/README.md](src/components/button/README.md) |
 | `VfkCheckbox` | `<fluent-checkbox>` | `@yysubs/vue-fluent-kit/checkbox` | [src/components/checkbox/README.md](src/components/checkbox/README.md) |
+| `VfkCounterBadge` | `<fluent-counter-badge>` | `@yysubs/vue-fluent-kit/counter-badge` | [src/components/counter-badge/README.md](src/components/counter-badge/README.md) |
 | `VfkCombobox` / `VfkOption` | `<fluent-dropdown type="combobox">` / `<fluent-listbox>` / `<fluent-option>` | `@yysubs/vue-fluent-kit/combobox` | [src/components/combobox/README.md](src/components/combobox/README.md) |
 | `VfkDialog` / `VfkDialogBody` | `<fluent-dialog>` / `<fluent-dialog-body>` | `@yysubs/vue-fluent-kit/dialog` | [src/components/dialog/README.md](src/components/dialog/README.md) |
 | `VfkDrawer` / `VfkDrawerBody` | `<fluent-drawer>` / `<fluent-drawer-body>` | `@yysubs/vue-fluent-kit/drawer` | [src/components/drawer/README.md](src/components/drawer/README.md) |
 | `VfkField` | `<fluent-field>` | `@yysubs/vue-fluent-kit/field` | [src/components/field/README.md](src/components/field/README.md) |
 | `VfkInput` | `<fluent-text-input>` | `@yysubs/vue-fluent-kit/input` | [src/components/input/README.md](src/components/input/README.md) |
+| `VfkMessageBar` | `<fluent-message-bar>` | `@yysubs/vue-fluent-kit/message-bar` | [src/components/message-bar/README.md](src/components/message-bar/README.md) |
 | `VfkMenu` / `VfkMenuList` / `VfkMenuItem` / `VfkMenuButton` / `VfkMenuDivider` | `<fluent-menu>` / `<fluent-menu-list>` / `<fluent-menu-item>` / `<fluent-menu-button>` | `@yysubs/vue-fluent-kit/menu` | [src/components/menu/README.md](src/components/menu/README.md) |
+| `VfkProgressBar` | `<fluent-progress-bar>` | `@yysubs/vue-fluent-kit/progress-bar` | [src/components/progress-bar/README.md](src/components/progress-bar/README.md) |
 | `VfkRadioGroup` / `VfkRadio` | `<fluent-radio-group>` / `<fluent-radio>` | `@yysubs/vue-fluent-kit/radio` | [src/components/radio/README.md](src/components/radio/README.md) |
 | `VfkSearchBox` | `<fluent-text-input>`（基于 `VfkInput`） | `@yysubs/vue-fluent-kit/search-box` | [src/components/search-box/README.md](src/components/search-box/README.md) |
 | `VfkSelect` / `VfkOption` | `<fluent-dropdown>` / `<fluent-listbox>` / `<fluent-option>` | `@yysubs/vue-fluent-kit/select` | [src/components/select/README.md](src/components/select/README.md) |
@@ -48,7 +51,7 @@
 
 以下为待按需薄封装的控件参考规格；每完成一个控件后，将其详细规格迁入对应 `src/components/<name>/README.md` 并更新上方「已实现控件」索引表。
 
-`@fluentui/web-components` v3 已提供官方元素、可直接薄封装的控件：`MessageBar`、`ProgressBar`、`CounterBadge`、`Accordion`、`Divider`、`Spinner`、`Avatar`、`Slider`、`RatingDisplay`、`Link`、`AnchorButton`、`CompoundButton`、`Label`、`Image`。`Toast`、`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在官方 v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker` 的 Light DOM 写法）。
+`@fluentui/web-components` v3 已提供官方元素、可直接薄封装的控件：`Accordion`、`Divider`、`Spinner`、`Avatar`、`Slider`、`RatingDisplay`、`Link`、`AnchorButton`、`CompoundButton`、`Label`、`Image`。`Toast`、`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在官方 v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker` 的 Light DOM 写法）。
 
 ### Popover（气泡卡片）
 
@@ -56,32 +59,6 @@
 
 - **外观（`appearance`）**：`normal`（默认，`colorNeutralBackground1`）、`inverted`、`brand`（`colorBrandBackground`）。
 - **尺寸（`size`）**：`small`（内边距 `12px`）、`medium`（默认，内边距 `16px`）、`large`（内边距 `20px`），圆角 `borderRadiusMedium`，阴影 `shadow16`，层级 `zIndexPopup`，可选 `withArrow`。
-
-### Toast 与 MessageBar（通知与横幅）
-
-参照 `@fluentui/react-toast` 与 `@fluentui/react-message-bar`。
-
-- **Toast（浮动通知）**：
-  - 由 `Toaster` 统一挂载在视口角落（默认右下），单条 `Toast` 内边距 `12px`，圆角 `borderRadiusMedium`，底色 `colorNeutralBackground1`，阴影 `shadow8`，层级 `zIndexMessages`。
-  - `intent` 支持 `info`、`success`、`warning`、`error`，匹配对应状态色图标；默认 `3000ms` 自动收起，支持悬停暂停（`pauseOnHover`）。
-- **MessageBar（页面内横幅）**：
-  - 最小高 `36px`，圆角 `borderRadiusMedium`，左内边距 `spacingHorizontalM`。
-  - `intent="info"`（默认）：底色 `colorNeutralBackground3`，边框 `colorNeutralStroke1`，图标 `colorNeutralForeground3`。
-  - `intent="success" | "warning" | "error"`：分别采用 `colorStatusSuccess*`、`colorStatusWarning*`、`colorStatusDanger*` 的 `Background1`、`Border1`、`Foreground1/3`。
-
-### ProgressBar（进度条）
-
-参照 `@fluentui/react-progress`。
-
-- **厚度（`thickness`）**：`medium`（默认，高 `2px`）、`large`（高 `4px`）。
-- **形状（`shape`）**：`rounded`（默认，`borderRadiusMedium`）、`square`（`borderRadiusNone`）。
-- **配色（`color`）**：
-  - 轨道底色统一为 `colorNeutralBackground6`。
-  - `brand`（默认）：填充 `colorCompoundBrandBackground`。
-  - `success`：填充 `colorPaletteGreenBackground3`。
-  - `warning`：填充 `colorPaletteDarkOrangeBackground3`。
-  - `error`：填充 `colorPaletteRedBackground3`。
-- **模式**：传入 `value`（`0` 到 `max`）为确定进度；不传 `value` 为不确定进度（`indeterminate`），条带做循环横向扫光动画。
 
 ### Skeleton（骨架屏）
 
@@ -152,7 +129,7 @@
 
 ## 其它官方组件与项目边界
 
-- **按需补充的官方组件**：`Divider`（`<fluent-divider>`）、`Spinner`（`<fluent-spinner>`）、`Accordion`（`<fluent-accordion>` / `<fluent-accordion-item>`）、`Avatar`（`<fluent-avatar>`）、`Slider`（`<fluent-slider>`）、`RatingDisplay`（`<fluent-rating-display>`）、`CounterBadge`（`<fluent-counter-badge>`）、`Label`（`<fluent-label>`）、`Link`（`<fluent-link>`）、`AnchorButton`（`<fluent-anchor-button>`）、`CompoundButton`（`<fluent-compound-button>`）、`Image`（`<fluent-image>`）在 `@fluentui/web-components` v3 中均有自定义元素，后续需要时直接按官方规格排入开发。
+- **按需补充的官方组件**：`Divider`（`<fluent-divider>`）、`Spinner`（`<fluent-spinner>`）、`Accordion`（`<fluent-accordion>` / `<fluent-accordion-item>`）、`Avatar`（`<fluent-avatar>`）、`Slider`（`<fluent-slider>`）、`RatingDisplay`（`<fluent-rating-display>`）、`Label`（`<fluent-label>`）、`Link`（`<fluent-link>`）、`AnchorButton`（`<fluent-anchor-button>`）、`CompoundButton`（`<fluent-compound-button>`）、`Image`（`<fluent-image>`）在 `@fluentui/web-components` v3 中均有自定义元素，后续需要时直接按官方规格排入开发。
 - **官方 v3 未提供的组件**：`Breadcrumb`（面包屑）、`Toolbar`（工具栏）、`Table` / `DataGrid`（表格）在 web-components 包中没有对应元素，只有 React 实现，需要时按 Fluent 2 视觉自行实现。
 - **图表**：折线图等数据可视化在官方仓库独立于 `@fluentui/react-components`，位于 `@fluentui/react-charts`，配色取自 `colorPalette*` 与 `colorBrand*`，不混入基础控件包。
 - **不进控件库的应用层逻辑**：

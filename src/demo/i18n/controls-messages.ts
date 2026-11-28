@@ -536,6 +536,56 @@ export interface DemoControlsMessages {
     apiDelay: string
     apiSlots: string
   }
+  counterBadge: {
+    desc: string
+    catalogDesc: string
+    secOverflow: string
+    secAppearances: string
+    apiCount: string
+    apiOverflowCount: string
+    apiShowZero: string
+    apiDot: string
+    apiAppearance: string
+    apiColor: string
+    apiSize: string
+    apiShape: string
+    apiSlots: string
+  }
+  messageBar: {
+    desc: string
+    catalogDesc: string
+    secIntents: string
+    secLayouts: string
+    secDismiss: string
+    sampleInfo: string
+    sampleSuccess: string
+    sampleWarning: string
+    sampleError: string
+    actionRetry: string
+    actionUndo: string
+    dismissLabel: string
+    apiIntent: string
+    apiLayout: string
+    apiShape: string
+    apiIcon: string
+    apiDismissible: string
+    apiDismiss: string
+    apiSlots: string
+  }
+  progressBar: {
+    desc: string
+    catalogDesc: string
+    secDeterminate: string
+    secIndeterminate: string
+    labelUpload: string
+    labelInstall: string
+    apiValue: string
+    apiMinMax: string
+    apiThickness: string
+    apiShape: string
+    apiValidation: string
+    apiAria: string
+  }
   menu: {
     desc: string
     secCheckRadio: string
@@ -1111,6 +1161,56 @@ export const controlsZhCN: DemoControlsMessages = {
     apiPositioning: '方位（above / below / before / after 及 start / end / top / bottom 变体）',
     apiDelay: '悬停显示延迟（毫秒），聚焦时立即显示',
     apiSlots: '默认插槽为触发元素，#content 放富文本提示',
+  },
+  counterBadge: {
+    desc: '薄封装官方 <fluent-counter-badge>，在 VfkBadge 的外观体系上加了计数截断、超量显示与圆点模式，适合未读角标。',
+    catalogDesc: '计数截断、超量显示与圆点模式',
+    secOverflow: '计数与超量截断',
+    secAppearances: '外观、颜色与尺寸',
+    apiCount: '计数，为 0 且未开 showZero 时不显示',
+    apiOverflowCount: '超过该值时显示为「99+」形式',
+    apiShowZero: '计数为 0 时是否显示',
+    apiDot: '只显示圆点，不显示数字',
+    apiAppearance: '外观（filled / tint / outline / ghost）',
+    apiColor: '语义颜色（brand / danger / success / warning 等八种）',
+    apiSize: '尺寸（tiny / extra-small / small / medium / large / extra-large）',
+    apiShape: '形状（circular / rounded / square）',
+    apiSlots: 'start / end 插槽放前置图标与后置内容',
+  },
+  messageBar: {
+    desc: '薄封装官方 <fluent-message-bar>，提供 info / success / warning / error 四种语义、单行与多行排版、内置状态图标与可关闭按钮。',
+    catalogDesc: '四种语义、单行/多行排版与内置关闭按钮',
+    secIntents: '四种语义',
+    secLayouts: '排版与操作区',
+    secDismiss: '内置图标与关闭按钮',
+    sampleInfo: '同步任务会在后台继续执行，可以关闭此页面。',
+    sampleSuccess: '配置已保存，新的主题变量会在下次构建时生效。',
+    sampleWarning: '当前使用的是离线数据，部分统计可能滞后。',
+    sampleError: '保存失败：无法连接到远端仓库，请检查网络后重试。',
+    actionRetry: '重试',
+    actionUndo: '撤销',
+    dismissLabel: '关闭提示',
+    apiIntent: '语义类型（info / success / warning / error）',
+    apiLayout: '排版（singleline / multiline）',
+    apiShape: '圆角形状（rounded / square）',
+    apiIcon: '是否按 intent 渲染内置状态图标',
+    apiDismissible: '是否渲染内置关闭按钮',
+    apiDismiss: '内置关闭按钮或 el.dismissMessageBar() 触发时派发',
+    apiSlots: 'default 放正文，icon / actions / dismiss 可覆盖内置内容',
+  },
+  progressBar: {
+    desc: '薄封装官方 <fluent-progress-bar>，支持确定与不确定进度、自定义数值区间、两档厚度、两种形状与三种状态配色。',
+    catalogDesc: '确定/不确定进度、两档厚度与状态配色',
+    secDeterminate: '确定进度',
+    secIndeterminate: '不确定进度与状态配色',
+    labelUpload: '上传中',
+    labelInstall: '安装依赖',
+    apiValue: '当前进度，不传为不确定进度',
+    apiMinMax: '数值区间，默认 min 为 0、max 为 100',
+    apiThickness: '厚度（medium 2px / large 4px）',
+    apiShape: '形状（rounded / square）',
+    apiValidation: '状态配色（success / warning / error），不传使用品牌色',
+    apiAria: '无障碍名称通过宿主上的 aria-label / aria-labelledby 传入',
   },
   menu: {
     desc: '薄封装官方 <fluent-menu>、<fluent-menu-button>、<fluent-menu-list> 与 <fluent-menu-item>，支持原生 Popover 浮层、拆分按钮、多选/单选菜单项、多级子菜单与右键菜单。',
@@ -1688,6 +1788,56 @@ export const controlsZhTW: DemoControlsMessages = {
     apiDelay: '懸停顯示延遲（毫秒），聚焦時立即顯示',
     apiSlots: '預設插槽為觸發元素，#content 放富文字提示',
   },
+  counterBadge: {
+    desc: '薄封裝官方 <fluent-counter-badge>，在 VfkBadge 的外觀體系上加入計數截斷、超量顯示與圓點模式，適合未讀角標。',
+    catalogDesc: '計數截斷、超量顯示與圓點模式',
+    secOverflow: '計數與超量截斷',
+    secAppearances: '外觀、顏色與尺寸',
+    apiCount: '計數，為 0 且未開 showZero 時不顯示',
+    apiOverflowCount: '超過該值時顯示為「99+」形式',
+    apiShowZero: '計數為 0 時是否顯示',
+    apiDot: '只顯示圓點，不顯示數字',
+    apiAppearance: '外觀（filled / tint / outline / ghost）',
+    apiColor: '語意顏色（brand / danger / success / warning 等八種）',
+    apiSize: '尺寸（tiny / extra-small / small / medium / large / extra-large）',
+    apiShape: '形狀（circular / rounded / square）',
+    apiSlots: 'start / end 插槽放前置圖示與後置內容',
+  },
+  messageBar: {
+    desc: '薄封裝官方 <fluent-message-bar>，提供 info / success / warning / error 四種語意、單列與多列排版、內建狀態圖示與可關閉按鈕。',
+    catalogDesc: '四種語意、單列/多列排版與內建關閉按鈕',
+    secIntents: '四種語意',
+    secLayouts: '排版與操作區',
+    secDismiss: '內建圖示與關閉按鈕',
+    sampleInfo: '同步工作會在背景繼續執行，可以關閉此頁面。',
+    sampleSuccess: '設定已儲存，新的主題變數會在下次建置時生效。',
+    sampleWarning: '目前使用離線資料，部分統計可能延遲。',
+    sampleError: '儲存失敗：無法連線到遠端儲存庫，請檢查網路後重試。',
+    actionRetry: '重試',
+    actionUndo: '復原',
+    dismissLabel: '關閉提示',
+    apiIntent: '語意類型（info / success / warning / error）',
+    apiLayout: '排版（singleline / multiline）',
+    apiShape: '圓角形狀（rounded / square）',
+    apiIcon: '是否依 intent 渲染內建狀態圖示',
+    apiDismissible: '是否渲染內建關閉按鈕',
+    apiDismiss: '內建關閉按鈕或 el.dismissMessageBar() 觸發時派發',
+    apiSlots: 'default 放正文，icon / actions / dismiss 可覆寫內建內容',
+  },
+  progressBar: {
+    desc: '薄封裝官方 <fluent-progress-bar>，支援確定與不確定進度、自訂數值區間、兩段厚度、兩種形狀與三種狀態配色。',
+    catalogDesc: '確定/不確定進度、兩段厚度與狀態配色',
+    secDeterminate: '確定進度',
+    secIndeterminate: '不確定進度與狀態配色',
+    labelUpload: '上傳中',
+    labelInstall: '安裝相依套件',
+    apiValue: '目前進度，未傳為不確定進度',
+    apiMinMax: '數值區間，預設 min 為 0、max 為 100',
+    apiThickness: '厚度（medium 2px / large 4px）',
+    apiShape: '形狀（rounded / square）',
+    apiValidation: '狀態配色（success / warning / error），未傳使用品牌色',
+    apiAria: '無障礙名稱透過宿主上的 aria-label / aria-labelledby 傳入',
+  },
   menu: {
     desc: '薄封裝官方 <fluent-menu>、<fluent-menu-button>、<fluent-menu-list> 與 <fluent-menu-item>，支援原生 Popover 浮層、拆分按鈕、多選/單選選單項、多層子選單與右鍵選單。',
     secCheckRadio: '核取與單選選單項',
@@ -2263,6 +2413,56 @@ export const controlsEnUS: DemoControlsMessages = {
     apiPositioning: 'Direction (above / below / before / after plus start / end / top / bottom variants)',
     apiDelay: 'Hover delay in milliseconds; focus shows the tooltip immediately',
     apiSlots: 'Default slot is the trigger; #content holds rich tooltip markup',
+  },
+  counterBadge: {
+    desc: 'Thin Vue wrapper over official <fluent-counter-badge> adding count truncation, overflow display, and dot mode on top of the VfkBadge appearance system.',
+    catalogDesc: 'Count truncation, overflow display, and dot mode',
+    secOverflow: 'Counts & Overflow',
+    secAppearances: 'Appearance, Color & Size',
+    apiCount: 'Count; hidden when zero unless showZero is on',
+    apiOverflowCount: 'Renders as "99+" once the count exceeds this value',
+    apiShowZero: 'Whether a zero count is displayed',
+    apiDot: 'Shows a plain dot instead of the number',
+    apiAppearance: 'Appearance (filled / tint / outline / ghost)',
+    apiColor: 'Semantic color (brand / danger / success / warning and four more)',
+    apiSize: 'Size (tiny / extra-small / small / medium / large / extra-large)',
+    apiShape: 'Shape (circular / rounded / square)',
+    apiSlots: 'start / end slots for leading icons and trailing content',
+  },
+  messageBar: {
+    desc: 'Thin Vue wrapper over official <fluent-message-bar> with info / success / warning / error intents, single- and multi-line layouts, built-in status icons, and a dismiss button.',
+    catalogDesc: 'Four intents, single/multi-line layouts, built-in dismiss',
+    secIntents: 'Four Intents',
+    secLayouts: 'Layout & Actions',
+    secDismiss: 'Built-in Icon & Dismiss',
+    sampleInfo: 'The sync keeps running in the background — you can close this page.',
+    sampleSuccess: 'Configuration saved; new theme tokens apply on the next build.',
+    sampleWarning: 'Running on offline data, so some statistics may lag behind.',
+    sampleError: 'Save failed: cannot reach the remote repository. Check the network and retry.',
+    actionRetry: 'Retry',
+    actionUndo: 'Undo',
+    dismissLabel: 'Dismiss message',
+    apiIntent: 'Intent (info / success / warning / error)',
+    apiLayout: 'Layout (singleline / multiline)',
+    apiShape: 'Shape (rounded / square)',
+    apiIcon: 'Render the built-in status icon for the intent',
+    apiDismissible: 'Render the built-in dismiss button',
+    apiDismiss: 'Emitted by the built-in dismiss button or el.dismissMessageBar()',
+    apiSlots: 'default holds the body; icon / actions / dismiss override built-ins',
+  },
+  progressBar: {
+    desc: 'Thin Vue wrapper over official <fluent-progress-bar> with determinate and indeterminate states, custom ranges, two thicknesses, two shapes, and three validation colors.',
+    catalogDesc: 'Determinate/indeterminate, two thicknesses, validation colors',
+    secDeterminate: 'Determinate Progress',
+    secIndeterminate: 'Indeterminate & Validation Colors',
+    labelUpload: 'Uploading',
+    labelInstall: 'Installing dependencies',
+    apiValue: 'Current value; omit for indeterminate',
+    apiMinMax: 'Range, defaults to min 0 and max 100',
+    apiThickness: 'Thickness (medium 2px / large 4px)',
+    apiShape: 'Shape (rounded / square)',
+    apiValidation: 'Validation color (success / warning / error); brand color when unset',
+    apiAria: 'Accessible name comes from aria-label / aria-labelledby on the host',
   },
   menu: {
     desc: 'Thin Vue wrapper over official <fluent-menu>, <fluent-menu-button>, <fluent-menu-list>, and <fluent-menu-item> supporting native Popover menus, split buttons, checkbox/radio items, submenus, and context menus.',

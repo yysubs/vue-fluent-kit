@@ -62,6 +62,10 @@
       "types": "./dist/components/combobox/index.d.ts",
       "import": "./dist/combobox.js"
     },
+    "./counter-badge": {
+      "types": "./dist/components/counter-badge/index.d.ts",
+      "import": "./dist/counter-badge.js"
+    },
     "./dialog": {
       "types": "./dist/components/dialog/index.d.ts",
       "import": "./dist/dialog.js"
@@ -81,6 +85,14 @@
     "./menu": {
       "types": "./dist/components/menu/index.d.ts",
       "import": "./dist/menu.js"
+    },
+    "./message-bar": {
+      "types": "./dist/components/message-bar/index.d.ts",
+      "import": "./dist/message-bar.js"
+    },
+    "./progress-bar": {
+      "types": "./dist/components/progress-bar/index.d.ts",
+      "import": "./dist/progress-bar.js"
     },
     "./radio": {
       "types": "./dist/components/radio/index.d.ts",
@@ -132,12 +144,15 @@
     "./dist/button*.js",
     "./dist/checkbox*.js",
     "./dist/combobox*.js",
+    "./dist/counter-badge*.js",
     "./dist/dialog*.js",
     "./dist/drawer*.js",
     "./dist/field*.js",
     "./dist/input*.js",
     "./dist/VfkInput*.js",
     "./dist/menu*.js",
+    "./dist/message-bar*.js",
+    "./dist/progress-bar*.js",
     "./dist/radio*.js",
     "./dist/search-box*.js",
     "./dist/select*.js",

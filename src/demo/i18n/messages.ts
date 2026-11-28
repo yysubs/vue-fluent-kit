@@ -69,12 +69,15 @@ export interface DemoMessages {
     navSwatchPickerSub: string
     navCheckboxSub: string
     navComboboxSub: string
+    navCounterBadgeSub: string
     navDialogSub: string
     navDrawerSub: string
     navSwitchSub: string
     navRadioSub: string
     navFieldSub: string
     navMenuSub: string
+    navMessageBarSub: string
+    navProgressBarSub: string
     navTabsSub: string
     navTextareaSub: string
     navTooltipSub: string
@@ -145,11 +148,14 @@ export interface DemoMessages {
         | 'button'
         | 'checkbox'
         | 'combobox'
+        | 'counter-badge'
         | 'dialog'
         | 'drawer'
         | 'field'
         | 'input'
         | 'menu'
+        | 'message-bar'
+        | 'progress-bar'
         | 'radio'
         | 'search-box'
         | 'select'
@@ -247,12 +253,15 @@ const zhCN: DemoMessages = {
     navSwatchPickerSub: '色板单选',
     navCheckboxSub: '复选框',
     navComboboxSub: '可输入下拉框',
+    navCounterBadgeSub: '计数徽标',
     navDialogSub: '对话框',
     navDrawerSub: '抽屉',
     navSwitchSub: '开关',
     navRadioSub: '单选组',
     navFieldSub: '表单字段',
     navMenuSub: '浮层菜单',
+    navMessageBarSub: '页面横幅',
+    navProgressBarSub: '进度条',
     navTabsSub: '标签页',
     navTextareaSub: '多行文本',
     navTooltipSub: '文字提示',
@@ -330,7 +339,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框与文字提示（19 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅与进度条（22 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -433,9 +442,30 @@ const zhCN: DemoMessages = {
         page: 'tooltip',
       },
       {
+        name: 'VfkCounterBadge',
+        tag: '<fluent-counter-badge>',
+        desc: '计数徽标，支持超量截断、showZero 与圆点模式，外观体系复用 VfkBadge',
+        status: 'done',
+        page: 'counter-badge',
+      },
+      {
+        name: 'VfkMessageBar',
+        tag: '<fluent-message-bar>',
+        desc: '页面内横幅，支持四种语义、单行/多行排版、内置状态图标与关闭按钮',
+        status: 'done',
+        page: 'message-bar',
+      },
+      {
+        name: 'VfkProgressBar',
+        tag: '<fluent-progress-bar>',
+        desc: '进度条，支持确定/不确定进度、自定义区间、两档厚度与三种状态配色',
+        status: 'done',
+        page: 'progress-bar',
+      },
+      {
         name: '浮层与反馈控件',
-        tag: '<fluent-*>',
-        desc: 'MessageBar、ProgressBar 按需逐步扩充',
+        tag: '自研',
+        desc: 'Popover、Toast、Skeleton、Tag 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
         status: 'planned',
       },
     ],
@@ -573,12 +603,15 @@ const zhTW: DemoMessages = {
     navSwatchPickerSub: '色板單選',
     navCheckboxSub: '核取方塊',
     navComboboxSub: '可輸入下拉框',
+    navCounterBadgeSub: '計數徽章',
     navDialogSub: '對話方塊',
     navDrawerSub: '抽屜',
     navSwitchSub: '開關',
     navRadioSub: '單選組',
     navFieldSub: '表單欄位',
     navMenuSub: '浮層選單',
+    navMessageBarSub: '頁面橫幅',
+    navProgressBarSub: '進度條',
     navTabsSub: '分頁列',
     navTextareaSub: '多行文字',
     navTooltipSub: '文字提示',
@@ -656,7 +689,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框與文字提示（19 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅與進度條（22 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -759,9 +792,30 @@ const zhTW: DemoMessages = {
         page: 'tooltip',
       },
       {
+        name: 'VfkCounterBadge',
+        tag: '<fluent-counter-badge>',
+        desc: '計數徽章，支援超量截斷、showZero 與圓點模式，外觀體系沿用 VfkBadge',
+        status: 'done',
+        page: 'counter-badge',
+      },
+      {
+        name: 'VfkMessageBar',
+        tag: '<fluent-message-bar>',
+        desc: '頁面內橫幅，支援四種語意、單列/多列排版、內建狀態圖示與關閉按鈕',
+        status: 'done',
+        page: 'message-bar',
+      },
+      {
+        name: 'VfkProgressBar',
+        tag: '<fluent-progress-bar>',
+        desc: '進度條，支援確定/不確定進度、自訂區間、兩段厚度與三種狀態配色',
+        status: 'done',
+        page: 'progress-bar',
+      },
+      {
         name: '浮層與回饋元件',
-        tag: '<fluent-*>',
-        desc: 'MessageBar、ProgressBar 按需逐步擴充',
+        tag: '自研',
+        desc: 'Popover、Toast、Skeleton、Tag 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
         status: 'planned',
       },
     ],
@@ -899,12 +953,15 @@ const enUS: DemoMessages = {
     navSwatchPickerSub: 'Color Swatch',
     navCheckboxSub: 'Tri-state',
     navComboboxSub: 'Autocomplete',
+    navCounterBadgeSub: 'Count',
     navDialogSub: 'Modal',
     navDrawerSub: 'Side Panel',
     navSwitchSub: 'Toggle',
     navRadioSub: 'Single Choice',
     navFieldSub: 'Form Wrapper',
     navMenuSub: 'Popover Menu',
+    navMessageBarSub: 'Banner',
+    navProgressBarSub: 'Progress',
     navTabsSub: 'TabList',
     navTextareaSub: 'Multiline',
     navTooltipSub: 'Hint',
@@ -982,7 +1039,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, and Tooltip (19 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, and ProgressBar (22 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1078,9 +1135,30 @@ const enUS: DemoMessages = {
         page: 'tooltip',
       },
       {
+        name: 'VfkCounterBadge',
+        tag: '<fluent-counter-badge>',
+        desc: 'Counter badge with overflow truncation, showZero, and dot mode on the VfkBadge appearance system',
+        status: 'done',
+        page: 'counter-badge',
+      },
+      {
+        name: 'VfkMessageBar',
+        tag: '<fluent-message-bar>',
+        desc: 'Inline banner with four intents, single/multi-line layouts, built-in status icon, and dismiss button',
+        status: 'done',
+        page: 'message-bar',
+      },
+      {
+        name: 'VfkProgressBar',
+        tag: '<fluent-progress-bar>',
+        desc: 'Progress bar with determinate/indeterminate states, custom ranges, two thicknesses, and validation colors',
+        status: 'done',
+        page: 'progress-bar',
+      },
+      {
         name: 'Overlays & Feedback',
-        tag: '<fluent-*>',
-        desc: 'MessageBar, ProgressBar added incrementally on demand',
+        tag: 'Custom',
+        desc: 'Popover, Toast, Skeleton, and Tag have no v3 custom elements and must be built to the Fluent 2 spec',
         status: 'planned',
       },
     ],

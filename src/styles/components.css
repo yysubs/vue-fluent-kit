@@ -403,6 +403,17 @@ fluent-dialog[type='non-modal']::part(dialog) {
   margin: auto;
 }
 
+.vfk-message-bar__icon,
+.vfk-message-bar__dismiss {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 让插槽内容直接参与官方 .actions 的弹性布局，避免多包一层影响间距 */
+.vfk-message-bar__actions {
+  display: contents;
+}
+
 /* 多行文本框的高度由官方内部 --block-size 固定在外框上，最小高度必须给 ::part(root) 才能带动边框与焦点高亮条 */
 fluent-textarea::part(root) {
   min-height: var(--vfk-textarea-min-height, auto);

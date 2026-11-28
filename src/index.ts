@@ -50,6 +50,15 @@ export {
 } from './components/combobox'
 
 export {
+  VfkCounterBadge,
+  type CounterBadgeAppearance,
+  type CounterBadgeColor,
+  type CounterBadgeShape,
+  type CounterBadgeSize,
+  type VfkCounterBadgeProps,
+} from './components/counter-badge'
+
+export {
   VfkDialog,
   VfkDialogBody,
   type DialogType,
@@ -94,6 +103,22 @@ export {
   type VfkMenuItemProps,
   type VfkMenuProps,
 } from './components/menu'
+
+export {
+  VfkMessageBar,
+  type MessageBarIntent,
+  type MessageBarLayout,
+  type MessageBarShape,
+  type VfkMessageBarProps,
+} from './components/message-bar'
+
+export {
+  VfkProgressBar,
+  type ProgressBarShape,
+  type ProgressBarThickness,
+  type ProgressBarValidationState,
+  type VfkProgressBarProps,
+} from './components/progress-bar'
 
 export {
   VfkRadio,

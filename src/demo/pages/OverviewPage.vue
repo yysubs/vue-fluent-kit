@@ -6,6 +6,7 @@ import {
   VfkCheckbox,
   VfkColorSwatch,
   VfkCombobox,
+  VfkCounterBadge,
   VfkDialog,
   VfkDialogBody,
   VfkDrawer,
@@ -16,7 +17,9 @@ import {
   VfkMenuButton,
   VfkMenuItem,
   VfkMenuList,
+  VfkMessageBar,
   VfkOption,
+  VfkProgressBar,
   VfkRadio,
   VfkRadioGroup,
   VfkSearchBox,
@@ -46,11 +49,14 @@ export type DemoPageId =
   | 'button'
   | 'checkbox'
   | 'combobox'
+  | 'counter-badge'
   | 'dialog'
   | 'drawer'
   | 'field'
   | 'input'
   | 'menu'
+  | 'message-bar'
+  | 'progress-bar'
   | 'radio'
   | 'search-box'
   | 'select'
@@ -296,6 +302,26 @@ function scrollToSection(id: string) {
           <article class="demo-catalog-card">
             <div class="demo-catalog-card__preview">
               <div class="demo-row">
+                <VfkCounterBadge :count="7" />
+                <VfkCounterBadge :count="150" :overflow-count="99" color="danger" />
+                <VfkCounterBadge :count="3" dot color="success" />
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkCounterBadge</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.counterBadge.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'counter-badge')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-row">
                 <VfkButton appearance="secondary" @click="cardDialogOpen = true">
                   {{ messages.controls.dialog.btnModal }}
                 </VfkButton>
@@ -409,6 +435,42 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.menu.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'menu')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <VfkMessageBar intent="success" :icon="true">
+                {{ messages.controls.messageBar.sampleSuccess }}
+              </VfkMessageBar>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkMessageBar</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.messageBar.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'message-bar')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div style="width: 100%; max-width: 220px">
+                <VfkProgressBar :value="64" thickness="large" aria-label="64%" />
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkProgressBar</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.progressBar.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'progress-bar')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

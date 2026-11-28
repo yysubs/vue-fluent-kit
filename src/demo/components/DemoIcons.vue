@@ -33,6 +33,9 @@ export type DemoIconName =
   | 'dialog'
   | 'drawer'
   | 'badge'
+  | 'counter-badge'
+  | 'message-bar'
+  | 'progress-bar'
   | 'textarea'
   | 'tooltip'
 
@@ -239,6 +242,19 @@ withDefaults(
     <template v-else-if="name === 'badge'">
       <rect x="2.75" y="5" width="10" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5" />
       <circle cx="15.25" cy="5.75" r="2.75" fill="currentColor" />
+    </template>
+    <template v-else-if="name === 'counter-badge'">
+      <rect x="2.75" y="6" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="15" cy="6.5" r="2.75" fill="currentColor" />
+    </template>
+    <template v-else-if="name === 'message-bar'">
+      <rect x="2.5" y="5" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <path d="M5.5 10h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      <path d="m13.5 8.5 2 1.5-2 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </template>
+    <template v-else-if="name === 'progress-bar'">
+      <rect x="2.5" y="8.5" width="15" height="3" rx="1.5" stroke="currentColor" stroke-width="1.2" />
+      <rect x="2.5" y="8.5" width="8" height="3" rx="1.5" fill="currentColor" />
     </template>
     <template v-else-if="name === 'textarea'">
       <rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
