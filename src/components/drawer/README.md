@@ -43,5 +43,5 @@
 
 ## 可访问性与手动验证
 
-- **可访问性**：`modal` 类型由原生 `<dialog>` 提供焦点陷阱与 `Escape` 关闭，并自动带 `role="dialog"`；标题通过 `aria-labelledby` 自动关联，避免出现无名称对话框。关闭按钮走官方 `close` 插槽，点击后由 `fluent-drawer-body` 关闭父级抽屉。
+- **可访问性**：`modal` 类型由原生 `<dialog>` 提供焦点陷阱与 `Escape` 关闭，并自动带 `role="dialog"`；标题通过 `aria-labelledby` 自动关联，避免出现无名称对话框。关闭按钮放在官方 `close` 插槽中，点击后由 `fluent-drawer-body` 关闭父级抽屉。
 - **手动验证**：预览页覆盖三种 `type`、左右两侧 `position`、四档 `size` 与自定义 `width`、`footer` 区按钮、`v-model` 受控开关、遮罩点击与 `Escape` 关闭，以及浅色/深色主题与品牌色切换。

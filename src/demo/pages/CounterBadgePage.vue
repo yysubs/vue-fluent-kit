@@ -51,12 +51,21 @@ const playgroundCode = computed(() => {
 const overflowCode = `<VfkCounterBadge :count="0" show-zero />
 <VfkCounterBadge :count="5" />
 <VfkCounterBadge :count="150" :overflow-count="99" />
-<VfkCounterBadge :count="3" dot />`
+<VfkCounterBadge :count="3" dot />
+<VfkCounterBadge :count="0" />`
 
-const appearancesCode = `<VfkCounterBadge :count="12" appearance="filled" color="brand" />
-<VfkCounterBadge :count="12" appearance="tint" color="success" />
-<VfkCounterBadge :count="12" appearance="outline" color="danger" />
-<VfkCounterBadge :count="12" appearance="ghost" color="informative" />`
+const appearancesCode = computed(
+  () => `<VfkCounterBadge v-for="a in ['filled', 'tint', 'outline', 'ghost']" :key="a" :count="12" :appearance="a" />
+
+<VfkCounterBadge v-for="c in ['brand', 'danger', 'important', 'informative', 'success', 'warning']" :key="c" :count="12" :color="c" />
+
+<VfkCounterBadge v-for="s in ['small', 'medium', 'large', 'extra-large']" :key="s" :count="12" :size="s" />
+
+<VfkBadge>
+  通知
+  <template #end><VfkCounterBadge :count="unread" /></template>
+</VfkBadge>`,
+)
 
 const unread = ref(7)
 
@@ -169,8 +178,8 @@ const slotRows = computed<ApiRow[]>(() => [
             </div>
 
             <div class="demo-control-field">
-              <label class="demo-control-field__label" for="counter-overflow">overflowCount</label>
-              <select id="counter-overflow" v-model.number="overflowCount" class="demo-native-select">
+              <label class="demo-control-field__label" for="counter-overflow-control">overflowCount</label>
+              <select id="counter-overflow-control" v-model.number="overflowCount" class="demo-native-select">
                 <option :value="9">9</option>
                 <option :value="99">99</option>
                 <option :value="999">999</option>

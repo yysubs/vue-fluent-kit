@@ -22,6 +22,7 @@
 
 | 控件 | 底层自定义元素 | 子路径导出 | 规格文档 |
 | --- | --- | --- | --- |
+| `VfkAvatar` | `<fluent-avatar>` | `@yysubs/vue-fluent-kit/avatar` | [src/components/avatar/README.md](src/components/avatar/README.md) |
 | `VfkBadge` | `<fluent-badge>` | `@yysubs/vue-fluent-kit/badge` | [src/components/badge/README.md](src/components/badge/README.md) |
 | `VfkButton` | `<fluent-button>` | `@yysubs/vue-fluent-kit/button` | [src/components/button/README.md](src/components/button/README.md) |
 | `VfkCheckbox` | `<fluent-checkbox>` | `@yysubs/vue-fluent-kit/checkbox` | [src/components/checkbox/README.md](src/components/checkbox/README.md) |
@@ -30,6 +31,8 @@
 | `VfkDialog` / `VfkDialogBody` | `<fluent-dialog>` / `<fluent-dialog-body>` | `@yysubs/vue-fluent-kit/dialog` | [src/components/dialog/README.md](src/components/dialog/README.md) |
 | `VfkDrawer` / `VfkDrawerBody` | `<fluent-drawer>` / `<fluent-drawer-body>` | `@yysubs/vue-fluent-kit/drawer` | [src/components/drawer/README.md](src/components/drawer/README.md) |
 | `VfkField` | `<fluent-field>` | `@yysubs/vue-fluent-kit/field` | [src/components/field/README.md](src/components/field/README.md) |
+| `VfkLabel` | `<fluent-label>` | `@yysubs/vue-fluent-kit/label` | [src/components/label/README.md](src/components/label/README.md) |
+| `VfkLink` | `<fluent-link>` | `@yysubs/vue-fluent-kit/link` | [src/components/link/README.md](src/components/link/README.md) |
 | `VfkInput` | `<fluent-text-input>` | `@yysubs/vue-fluent-kit/input` | [src/components/input/README.md](src/components/input/README.md) |
 | `VfkMessageBar` | `<fluent-message-bar>` | `@yysubs/vue-fluent-kit/message-bar` | [src/components/message-bar/README.md](src/components/message-bar/README.md) |
 | `VfkMenu` / `VfkMenuList` / `VfkMenuItem` / `VfkMenuButton` / `VfkMenuDivider` | `<fluent-menu>` / `<fluent-menu-list>` / `<fluent-menu-item>` / `<fluent-menu-button>` | `@yysubs/vue-fluent-kit/menu` | [src/components/menu/README.md](src/components/menu/README.md) |
@@ -51,7 +54,7 @@
 
 以下为待按需薄封装的控件参考规格；每完成一个控件后，将其详细规格迁入对应 `src/components/<name>/README.md` 并更新上方「已实现控件」索引表。
 
-`@fluentui/web-components` v3 已提供官方元素、可直接薄封装的控件：`Accordion`、`Divider`、`Spinner`、`Avatar`、`Slider`、`RatingDisplay`、`Link`、`AnchorButton`、`CompoundButton`、`Label`、`Image`。`Toast`、`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在官方 v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker` 的 Light DOM 写法）。
+`@fluentui/web-components` v3 已提供官方元素、可直接薄封装的控件：`Accordion`、`Divider`、`Spinner`、`Slider`、`RatingDisplay`、`AnchorButton`、`CompoundButton`、`Image`。`Toast`、`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在官方 v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker` 的 Light DOM 写法）。
 
 ### Popover（气泡卡片）
 

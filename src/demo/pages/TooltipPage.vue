@@ -41,10 +41,12 @@ const playgroundCode = computed(
 </VfkTooltip>`,
 )
 
-const directionsCode = `<VfkTooltip text="Above" positioning="above">...</VfkTooltip>
-<VfkTooltip text="Below" positioning="below">...</VfkTooltip>
-<VfkTooltip text="Before" positioning="before">...</VfkTooltip>
-<VfkTooltip text="After" positioning="after">...</VfkTooltip>`
+const directionsCode = computed(
+  () =>
+    `<VfkTooltip v-for="position in ['above', 'below', 'before', 'after', 'above-start', 'below-end']" :key="position" :text="position" :positioning="position">
+  <VfkButton appearance="subtle">{{ position }}</VfkButton>
+</VfkTooltip>`,
+)
 
 const contentCode = `<VfkTooltip>
   <VfkButton appearance="outline">发布说明</VfkButton>
@@ -54,8 +56,15 @@ const contentCode = `<VfkTooltip>
   </template>
 </VfkTooltip>`
 
-const anchorCode = `<VfkButton id="save-button">保存</VfkButton>
-<VfkTooltip anchor="save-button" text="快捷键 Ctrl + S" />`
+const anchorCode = computed(
+  () => `<VfkButton id="tooltip-anchor-edit">${anchors[0].label}</VfkButton>
+<VfkButton id="tooltip-anchor-share">${anchors[1].label}</VfkButton>
+<VfkButton id="tooltip-anchor-delete">${anchors[2].label}</VfkButton>
+
+<VfkTooltip anchor="tooltip-anchor-edit" text="${messages.value.controls.tooltip.triggerLabel}" />
+<VfkTooltip anchor="tooltip-anchor-share" text="${messages.value.controls.tooltip.shareText}" />
+<VfkTooltip anchor="tooltip-anchor-delete" text="${messages.value.controls.tooltip.deleteText}" positioning="below" />`,
+)
 
 const propRows = computed<ApiRow[]>(() => [
   {
@@ -210,8 +219,8 @@ const slotRows = computed<ApiRow[]>(() => [
               {{ item.label }}
             </VfkButton>
             <VfkTooltip anchor="tooltip-anchor-edit" :text="messages.controls.tooltip.triggerLabel" />
-            <VfkTooltip anchor="tooltip-anchor-share" text="分享到聊天" />
-            <VfkTooltip anchor="tooltip-anchor-delete" text="删除后不可恢复" positioning="below" />
+            <VfkTooltip anchor="tooltip-anchor-share" :text="messages.controls.tooltip.shareText" />
+            <VfkTooltip anchor="tooltip-anchor-delete" :text="messages.controls.tooltip.deleteText" positioning="below" />
           </div>
         </DemoCard>
       </section>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import {
+  VfkAvatar,
   VfkBadge,
   VfkButton,
   VfkCheckbox,
@@ -13,6 +14,8 @@ import {
   VfkDrawerBody,
   VfkField,
   VfkInput,
+  VfkLabel,
+  VfkLink,
   VfkMenu,
   VfkMenuButton,
   VfkMenuItem,
@@ -45,6 +48,7 @@ import { useDemoI18n } from '../i18n'
 
 export type DemoPageId =
   | 'overview'
+  | 'avatar'
   | 'badge'
   | 'button'
   | 'checkbox'
@@ -54,6 +58,8 @@ export type DemoPageId =
   | 'drawer'
   | 'field'
   | 'input'
+  | 'label'
+  | 'link'
   | 'menu'
   | 'message-bar'
   | 'progress-bar'
@@ -216,6 +222,28 @@ function scrollToSection(id: string) {
         </div>
 
         <div class="demo-catalog-grid">
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-row">
+                <VfkAvatar initials="AL" color="brand" :size="40" />
+                <VfkAvatar name="Ada Lovelace" color="colorful" :size="40" />
+                <VfkAvatar name="Ada Lovelace" color="colorful" color-id="purple" :size="40" active="active" appearance="ring">
+                  <template #badge><VfkBadge color="success"></VfkBadge></template>
+                </VfkAvatar>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkAvatar</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.avatar.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'avatar')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
           <article class="demo-catalog-card">
             <div class="demo-catalog-card__preview">
               <div class="demo-row">
@@ -408,6 +436,47 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.input.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'input')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-stack">
+                <VfkLabel required>{{ messages.controls.label.fieldLabel }}</VfkLabel>
+                <VfkLabel size="small" weight="semibold">Small & semibold</VfkLabel>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkLabel</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.label.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'label')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-stack">
+                <VfkLink href="https://example.com">{{ messages.controls.link.sampleText }}</VfkLink>
+                <VfkLink href="https://example.com" appearance="subtle">
+                  {{ messages.controls.link.sampleText }}
+                  <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+                </VfkLink>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkLink</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.link.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'link')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

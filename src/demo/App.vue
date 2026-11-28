@@ -6,6 +6,7 @@ import './styles.css'
 import DemoIcons, { type DemoIconName } from './components/DemoIcons.vue'
 import DemoLogo from './components/DemoLogo.vue'
 import { useDemoI18n } from './i18n'
+import AvatarPage from './pages/AvatarPage.vue'
 import BadgePage from './pages/BadgePage.vue'
 import ButtonPage from './pages/ButtonPage.vue'
 import CheckboxPage from './pages/CheckboxPage.vue'
@@ -13,6 +14,8 @@ import ComboboxPage from './pages/ComboboxPage.vue'
 import CounterBadgePage from './pages/CounterBadgePage.vue'
 import DialogPage from './pages/DialogPage.vue'
 import DrawerPage from './pages/DrawerPage.vue'
+import LabelPage from './pages/LabelPage.vue'
+import LinkPage from './pages/LinkPage.vue'
 import FieldPage from './pages/FieldPage.vue'
 import InputPage from './pages/InputPage.vue'
 import MenuPage from './pages/MenuPage.vue'
@@ -69,6 +72,15 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupOverview,
     icon: 'grid',
     keywords: 'overview introduction home 概览 概覽 首页 首頁 架构 架構 主题 主題 品牌 材质 材質 logo',
+  },
+  {
+    id: 'avatar',
+    title: 'Avatar',
+    sub: messages.value.shell.navAvatarSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'avatar',
+    keywords: 'avatar vfkavatar fluent-avatar initials presence 头像 頭像 首字母 在线 線上 角标 角標',
   },
   {
     id: 'badge',
@@ -169,6 +181,24 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupComponents,
     icon: 'input',
     keywords: 'input vfkinput fluent-text-input text field 输入框 輸入框 文本 文字 v-model',
+  },
+  {
+    id: 'label',
+    title: 'Label',
+    sub: messages.value.shell.navLabelSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'label',
+    keywords: 'label vfklabel fluent-label form required asterisk 标签 標籤 表单标签 表單標籤 必填',
+  },
+  {
+    id: 'link',
+    title: 'Link',
+    sub: messages.value.shell.navLinkSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'link',
+    keywords: 'link vfklink fluent-link anchor href inline subtle 链接 連結 超链接 超連結 行内 行內',
   },
   {
     id: 'menu',
@@ -292,6 +322,7 @@ const navItems = computed<NavItem[]>(() => [
 
 const validPageIds = new Set<DemoPageId>([
   'overview',
+  'avatar',
   'badge',
   'button',
   'checkbox',
@@ -301,6 +332,8 @@ const validPageIds = new Set<DemoPageId>([
   'drawer',
   'field',
   'input',
+  'label',
+  'link',
   'menu',
   'message-bar',
   'progress-bar',
@@ -684,6 +717,7 @@ onUnmounted(() => {
 
       <main class="demo-content">
         <OverviewPage v-if="currentPage === 'overview'" @navigate="navigate" />
+        <AvatarPage v-else-if="currentPage === 'avatar'" />
         <BadgePage v-else-if="currentPage === 'badge'" />
         <ButtonPage v-else-if="currentPage === 'button'" />
         <CheckboxPage v-else-if="currentPage === 'checkbox'" />
@@ -693,6 +727,8 @@ onUnmounted(() => {
         <DrawerPage v-else-if="currentPage === 'drawer'" />
         <FieldPage v-else-if="currentPage === 'field'" />
         <InputPage v-else-if="currentPage === 'input'" />
+        <LabelPage v-else-if="currentPage === 'label'" />
+        <LinkPage v-else-if="currentPage === 'link'" />
         <MenuPage v-else-if="currentPage === 'menu'" />
         <MessageBarPage v-else-if="currentPage === 'message-bar'" />
         <ProgressBarPage v-else-if="currentPage === 'progress-bar'" />

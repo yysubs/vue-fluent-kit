@@ -1132,6 +1132,10 @@ body {
   gap: var(--spacingVerticalXS);
 }
 
+.demo-field--center {
+  align-items: center;
+}
+
 .demo-field__label {
   font-size: var(--fontSizeBase200);
   font-weight: var(--fontWeightMedium);

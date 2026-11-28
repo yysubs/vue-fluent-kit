@@ -46,18 +46,26 @@ const playgroundCode = computed(() => {
   return `<VfkTextarea ${attrs.join(' ')} placeholder="${messages.value.controls.textarea.placeholder}" />`
 })
 
-const appearancesCode = `<VfkTextarea v-model="a" appearance="outline" />
-<VfkTextarea v-model="b" appearance="filled-lighter" />
-<VfkTextarea v-model="c" appearance="filled-darker" />`
+const appearancesCode = computed(
+  () => `<VfkTextarea v-model="outlineText" appearance="outline" block />
+<VfkTextarea v-model="filledLighterText" appearance="filled-lighter" block />
+<VfkTextarea v-model="filledDarkerText" appearance="filled-darker" block />
 
-const resizeCode = `<VfkTextarea v-model="d" resize="vertical" min-height="120px" />
-<VfkTextarea v-model="e" auto-resize />`
+<VfkTextarea v-model="outlineText" size="small" style="width: 220px" />
+<VfkTextarea v-model="outlineText" size="medium" style="width: 220px" />
+<VfkTextarea v-model="outlineText" size="large" style="width: 220px" />`,
+)
 
-const statesCode = `<VfkTextarea v-model="f" disabled />
-<VfkTextarea v-model="g" readonly />
-<VfkTextarea v-model="h" required>
-  <template #label>备注</template>
-</VfkTextarea>`
+const resizeCode = `<VfkTextarea v-model="fixedText" resize="vertical" min-height="120px" block />
+<VfkTextarea v-model="autoText" auto-resize block />`
+
+const statesCode = computed(
+  () => `<VfkTextarea v-model="disabledText" disabled block />
+<VfkTextarea v-model="readonlyText" readonly block />
+<VfkTextarea v-model="fixedText" required min-height="96px" block>
+  <template #label>${messages.value.controls.textarea.sampleLabel}</template>
+</VfkTextarea>`,
+)
 
 const propRows = computed<ApiRow[]>(() => [
   {

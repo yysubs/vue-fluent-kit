@@ -60,10 +60,13 @@ export interface DemoMessages {
     groupDesignSystem: string
     navOverviewTitle: string
     navOverviewSub: string
+    navAvatarSub: string
     navBadgeSub: string
     navButtonSub: string
     navToggleButtonSub: string
     navInputSub: string
+    navLabelSub: string
+    navLinkSub: string
     navSearchBoxSub: string
     navSelectSub: string
     navSwatchPickerSub: string
@@ -144,6 +147,7 @@ export interface DemoMessages {
       desc: string
       status: 'done' | 'planned'
       page?:
+        | 'avatar'
         | 'badge'
         | 'button'
         | 'checkbox'
@@ -153,6 +157,8 @@ export interface DemoMessages {
         | 'drawer'
         | 'field'
         | 'input'
+        | 'label'
+        | 'link'
         | 'menu'
         | 'message-bar'
         | 'progress-bar'
@@ -244,10 +250,13 @@ const zhCN: DemoMessages = {
     groupDesignSystem: '设计系统',
     navOverviewTitle: 'Introduction',
     navOverviewSub: '概览',
+    navAvatarSub: '头像',
     navBadgeSub: '徽标',
     navButtonSub: '按钮',
     navToggleButtonSub: '切换按钮',
     navInputSub: '输入框',
+    navLabelSub: '标签',
+    navLinkSub: '文字链接',
     navSearchBoxSub: '搜索框',
     navSelectSub: '下拉选择',
     navSwatchPickerSub: '色板单选',
@@ -339,7 +348,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅与进度条（22 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像（25 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -461,6 +470,20 @@ const zhCN: DemoMessages = {
         desc: '进度条，支持确定/不确定进度、自定义区间、两档厚度与三种状态配色',
         status: 'done',
         page: 'progress-bar',
+      },
+      {
+        name: 'VfkLabel / VfkLink',
+        tag: '<fluent-label>',
+        desc: '表单标签与文字链接：三档尺寸、两种字重、必填星号，以及 subtle 外观、行内模式与起止图标',
+        status: 'done',
+        page: 'label',
+      },
+      {
+        name: 'VfkAvatar',
+        tag: '<fluent-avatar>',
+        desc: '头像：图片、自动/自定义首字母、14 档尺寸、colorful 哈希配色、在线状态与角标插槽',
+        status: 'done',
+        page: 'avatar',
       },
       {
         name: '浮层与反馈控件',
@@ -594,10 +617,13 @@ const zhTW: DemoMessages = {
     groupDesignSystem: '設計系統',
     navOverviewTitle: 'Introduction',
     navOverviewSub: '概覽',
+    navAvatarSub: '頭像',
     navBadgeSub: '徽章',
     navButtonSub: '按鈕',
     navToggleButtonSub: '切換按鈕',
     navInputSub: '輸入框',
+    navLabelSub: '標籤',
+    navLinkSub: '文字連結',
     navSearchBoxSub: '搜尋框',
     navSelectSub: '下拉選擇',
     navSwatchPickerSub: '色板單選',
@@ -689,7 +715,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅與進度條（22 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像（25 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -811,6 +837,20 @@ const zhTW: DemoMessages = {
         desc: '進度條，支援確定/不確定進度、自訂區間、兩段厚度與三種狀態配色',
         status: 'done',
         page: 'progress-bar',
+      },
+      {
+        name: 'VfkLabel / VfkLink',
+        tag: '<fluent-label>',
+        desc: '表單標籤與文字連結：三段尺寸、兩種字重、必填星號，以及 subtle 外觀、行內模式與前後圖示',
+        status: 'done',
+        page: 'label',
+      },
+      {
+        name: 'VfkAvatar',
+        tag: '<fluent-avatar>',
+        desc: '頭像：圖片、自動/自訂首字母、14 段尺寸、colorful 雜湊配色、線上狀態與角標插槽',
+        status: 'done',
+        page: 'avatar',
       },
       {
         name: '浮層與回饋元件',
@@ -944,10 +984,13 @@ const enUS: DemoMessages = {
     groupDesignSystem: 'Design System',
     navOverviewTitle: 'Introduction',
     navOverviewSub: 'Start',
+    navAvatarSub: 'Portrait',
     navBadgeSub: 'Label',
     navButtonSub: 'Action',
     navToggleButtonSub: 'Toggle',
     navInputSub: 'Text Field',
+    navLabelSub: 'Form Label',
+    navLinkSub: 'Hyperlink',
     navSearchBoxSub: 'Search',
     navSelectSub: 'Dropdown',
     navSwatchPickerSub: 'Color Swatch',
@@ -1039,7 +1082,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, and ProgressBar (22 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, and Avatar (25 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1154,6 +1197,20 @@ const enUS: DemoMessages = {
         desc: 'Progress bar with determinate/indeterminate states, custom ranges, two thicknesses, and validation colors',
         status: 'done',
         page: 'progress-bar',
+      },
+      {
+        name: 'VfkLabel / VfkLink',
+        tag: '<fluent-label>',
+        desc: 'Form label and hyperlink: three sizes, two weights, required asterisk, subtle appearance, inline mode, and start/end icons',
+        status: 'done',
+        page: 'label',
+      },
+      {
+        name: 'VfkAvatar',
+        tag: '<fluent-avatar>',
+        desc: 'Avatar with images, generated or custom initials, 14 sizes, colorful hashed colors, presence state, and a badge slot',
+        status: 'done',
+        page: 'avatar',
       },
       {
         name: 'Overlays & Feedback',

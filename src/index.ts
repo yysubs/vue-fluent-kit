@@ -16,6 +16,17 @@ export {
 } from './theme'
 
 export {
+  VfkAvatar,
+  type AvatarActive,
+  type AvatarAppearance,
+  type AvatarColor,
+  type AvatarNamedColor,
+  type AvatarShape,
+  type AvatarSize,
+  type VfkAvatarProps,
+} from './components/avatar'
+
+export {
   VfkBadge,
   type BadgeAppearance,
   type BadgeColor,
@@ -91,6 +102,21 @@ export {
   type InputType,
   type VfkInputProps,
 } from './components/input'
+
+export {
+  VfkLabel,
+  type LabelSize,
+  type LabelWeight,
+  type VfkLabelProps,
+} from './components/label'
+
+export {
+  VfkLink,
+  type LinkAppearance,
+  type LinkReferrerPolicy,
+  type LinkTarget,
+  type VfkLinkProps,
+} from './components/link'
 
 export {
   VfkMenu,

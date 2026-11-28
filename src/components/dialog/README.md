@@ -43,5 +43,5 @@
 
 ## 可访问性与手动验证
 
-- **可访问性**：模态与警报对话框由原生 `<dialog>` 提供焦点陷阱、`Escape` 关闭与遮罩语义；`alert` 类型自动带 `role="alertdialog"`；打开后自动聚焦首个 `autofocus` 元素。关闭按钮走官方 `close` 插槽，点击后由 `fluent-dialog-body` 关闭父级对话框。
+- **可访问性**：模态与警报对话框由原生 `<dialog>` 提供焦点陷阱、`Escape` 关闭与遮罩语义；`alert` 类型自动带 `role="alertdialog"`；打开后自动聚焦首个 `autofocus` 元素。关闭按钮放在官方 `close` 插槽中，点击后由 `fluent-dialog-body` 关闭父级对话框。
 - **手动验证**：预览页覆盖三种 `type`、内置与自定义关闭按钮、`action` 区按钮、自定义 `maxWidth`、`v-model` 受控开关、遮罩点击与 `Escape` 关闭，以及浅色/深色主题与品牌色切换。

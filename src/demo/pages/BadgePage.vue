@@ -44,19 +44,25 @@ const playgroundCode = computed(
 </VfkBadge>`,
 )
 
-const appearancesCode = `<VfkBadge appearance="filled" color="brand">Badge</VfkBadge>
-<VfkBadge appearance="tint" color="success">Badge</VfkBadge>
-<VfkBadge appearance="outline" color="danger">Badge</VfkBadge>
-<VfkBadge appearance="ghost" color="informative">Badge</VfkBadge>`
+const appearancesCode = computed(
+  () => `<VfkBadge v-for="a in ['filled', 'tint', 'outline', 'ghost']" :key="a" :appearance="a" color="brand">${messages.value.controls.badge.sampleText}</VfkBadge>
+<VfkBadge v-for="a in ['filled', 'tint', 'outline', 'ghost']" :key="a" :appearance="a" color="success">Success</VfkBadge>
+<VfkBadge v-for="a in ['filled', 'tint', 'outline', 'ghost']" :key="a" :appearance="a" color="warning">Warning</VfkBadge>
+<VfkBadge v-for="a in ['filled', 'tint', 'outline', 'ghost']" :key="a" :appearance="a" color="danger">Danger</VfkBadge>
+<VfkBadge v-for="a in ['filled', 'tint', 'outline', 'ghost']" :key="a" :appearance="a" color="severe">Severe</VfkBadge>`,
+)
 
-const sizesCode = `<VfkBadge size="tiny" />
-<VfkBadge size="small" shape="rounded" color="success">12</VfkBadge>
-<VfkBadge size="large" shape="square">Beta</VfkBadge>
-<VfkBadge size="extra-large" shape="rounded" appearance="outline">9+</VfkBadge>`
+const sizesCode = `<VfkBadge v-for="size in ['tiny', 'extra-small', 'small', 'medium', 'large', 'extra-large']" :key="size" :size="size" shape="rounded" color="success">12</VfkBadge>
 
-const slotsCode = `<VfkBadge color="success">
+<VfkBadge v-for="shape in ['circular', 'rounded', 'square']" :key="shape" :shape="shape" size="large">{{ shape }}</VfkBadge>
+
+<VfkBadge color="success">
   <template #start><DemoIcons name="check" :size="12" /></template>
   已同步
+</VfkBadge>
+<VfkBadge appearance="outline" color="informative">
+  <template #end><DemoIcons name="arrow-right" :size="12" /></template>
+  v0.2.0
 </VfkBadge>`
 
 const propRows = computed<ApiRow[]>(() => [

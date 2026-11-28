@@ -42,13 +42,21 @@ const playgroundCode = computed(() => {
   return `<VfkProgressBar ${attrs.join(' ')} aria-label="Uploading" />`
 })
 
-const determinateCode = `<VfkProgressBar :value="0" aria-label="0%" />
-<VfkProgressBar :value="25" aria-label="25%" />
-<VfkProgressBar :value="50" aria-label="50%" />
-<VfkProgressBar :value="100" aria-label="100%" />`
+const determinateCode = computed(() =>
+  valueOptions
+    .map((item) => `<VfkProgressBar :value="${item}" aria-label="${item}%" />`)
+    .join('\n') +
+  `
 
-const indeterminateCode = `<VfkProgressBar aria-label="Loading" />
-<VfkProgressBar :value="65" validation-state="warning" aria-label="Warning" />`
+<VfkProgressBar :value="7" :min="0" :max="10" thickness="large" aria-label="${messages.value.controls.progressBar.labelInstall}" />`,
+)
+
+const indeterminateCode = computed(
+  () => `<VfkProgressBar aria-label="${messages.value.controls.progressBar.labelUpload}" />
+<VfkProgressBar :value="100" validation-state="success" aria-label="success" />
+<VfkProgressBar :value="65" validation-state="warning" aria-label="warning" />
+<VfkProgressBar :value="30" validation-state="error" aria-label="error" />`,
+)
 
 const propRows = computed<ApiRow[]>(() => [
   {

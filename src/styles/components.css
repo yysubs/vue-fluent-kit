@@ -403,6 +403,40 @@ fluent-dialog[type='non-modal']::part(dialog) {
   margin: auto;
 }
 
+/* 承载链接内容的原生 <a>：覆写官方 ::slotted(a) 的 absolute 定位，继承宿主的字号、颜色与下划线，
+   同时把中键点击、右键菜单、状态栏地址预览和跨行行内热区交给浏览器原生处理 */
+.vfk-link__anchor {
+  position: static;
+  inset: auto;
+  color: inherit;
+  font: inherit;
+  text-decoration: inherit;
+  border-radius: inherit;
+}
+
+/* 头像右下角角标包装层：贴合角标圆角以配合官方 ::slotted([slot='badge']) 的外圈描边 */
+.vfk-avatar__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--borderRadiusCircular);
+}
+
+/* 链接的行内图标：官方链接只提供默认插槽，图标随文字一起按行内排版 */
+.vfk-link__icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.125em;
+}
+
+.vfk-link__icon--start {
+  margin-inline-end: var(--spacingHorizontalXS);
+}
+
+.vfk-link__icon--end {
+  margin-inline-start: var(--spacingHorizontalXS);
+}
+
 .vfk-message-bar__icon,
 .vfk-message-bar__dismiss {
   display: inline-flex;

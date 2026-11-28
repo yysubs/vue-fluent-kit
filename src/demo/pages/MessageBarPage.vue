@@ -53,20 +53,34 @@ const playgroundCode = computed(() => {
 </VfkMessageBar>`
 })
 
-const intentsCode = `<VfkMessageBar intent="info">...</VfkMessageBar>
-<VfkMessageBar intent="success">...</VfkMessageBar>
-<VfkMessageBar intent="warning">...</VfkMessageBar>
-<VfkMessageBar intent="error">...</VfkMessageBar>`
+const intentsCode = computed(
+  () =>
+    intents
+      .map((item) => `<VfkMessageBar intent="${item}">${sampleByIntent.value[item]}</VfkMessageBar>`)
+      .join('\n'),
+)
 
-const layoutsCode = `<VfkMessageBar layout="multiline" intent="warning" dismissible>
-  正文
+const layoutsCode = computed(
+  () => `<VfkMessageBar layout="multiline" intent="warning" dismissible>
+  ${messages.value.controls.messageBar.sampleWarning}
   <template #actions>
-    <VfkButton size="small">重试</VfkButton>
-    <VfkButton size="small" appearance="subtle">忽略</VfkButton>
+    <VfkButton size="small">${messages.value.controls.messageBar.actionRetry}</VfkButton>
+    <VfkButton size="small" appearance="subtle">${messages.value.controls.messageBar.actionUndo}</VfkButton>
   </template>
-</VfkMessageBar>`
+</VfkMessageBar>
+<VfkMessageBar layout="multiline" intent="error">
+  ${messages.value.controls.messageBar.sampleError}
+  <template #actions>
+    <VfkButton size="small" appearance="primary">${messages.value.controls.messageBar.actionRetry}</VfkButton>
+  </template>
+</VfkMessageBar>`,
+)
 
-const dismissCode = `<VfkMessageBar v-if="visible" dismissible @dismiss="visible = false">...</VfkMessageBar>`
+const dismissCode = computed(
+  () => `<VfkMessageBar v-if="visible" intent="success" dismissible @dismiss="visible = false">
+  ${messages.value.controls.messageBar.sampleSuccess}
+</VfkMessageBar>`,
+)
 
 function handlePlaygroundDismiss() {
   playgroundDismissCount.value += 1

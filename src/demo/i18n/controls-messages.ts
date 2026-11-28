@@ -524,6 +524,8 @@ export interface DemoControlsMessages {
     secDirections: string
     secContent: string
     triggerLabel: string
+    shareText: string
+    deleteText: string
     richTextTitle: string
     richTextBody: string
     cardDirectionsTitle: string
@@ -585,6 +587,61 @@ export interface DemoControlsMessages {
     apiShape: string
     apiValidation: string
     apiAria: string
+  }
+  label: {
+    desc: string
+    catalogDesc: string
+    secSizes: string
+    secStates: string
+    sampleText: string
+    fieldLabel: string
+    apiSize: string
+    apiWeight: string
+    apiRequired: string
+    apiDisabled: string
+    apiSlotDefault: string
+  }
+  link: {
+    desc: string
+    catalogDesc: string
+    secAppearance: string
+    secInline: string
+    sampleText: string
+    externalText: string
+    inlinePrefix: string
+    inlineLinkText: string
+    inlineMiddle: string
+    inlineSubtleText: string
+    inlineSuffix: string
+    apiHref: string
+    apiTarget: string
+    apiAppearance: string
+    apiInline: string
+    apiNativeType: string
+    apiNativeDesc: string
+    apiSlots: string
+  }
+  avatar: {
+    desc: string
+    catalogDesc: string
+    secContent: string
+    cardContentDesc: string
+    secColors: string
+    secSizes: string
+    secActive: string
+    sampleName: string
+    sampleInitials: string
+    labelNamedColors: string
+    labelColorfulHash: string
+    badgeOnline: string
+    apiName: string
+    apiInitials: string
+    apiSrc: string
+    apiSize: string
+    apiColor: string
+    apiActive: string
+    apiShape: string
+    apiSlots: string
   }
   menu: {
     desc: string
@@ -1150,6 +1207,8 @@ export const controlsZhCN: DemoControlsMessages = {
     secDirections: '方位与对齐',
     secContent: '富文本内容与自定义锚点',
     triggerLabel: '悬停查看提示',
+    shareText: '分享到聊天',
+    deleteText: '删除后不可恢复',
     richTextTitle: '发布说明',
     richTextBody: '包含破坏性变更，升级前请阅读迁移指引。',
     cardDirectionsTitle: '四个方向与对齐变体',
@@ -1211,6 +1270,61 @@ export const controlsZhCN: DemoControlsMessages = {
     apiShape: '形状（rounded / square）',
     apiValidation: '状态配色（success / warning / error），不传使用品牌色',
     apiAria: '无障碍名称通过宿主上的 aria-label / aria-labelledby 传入',
+  },
+  label: {
+    desc: '薄封装官方 <fluent-label>，提供三档尺寸、两种字重、必填星号与禁用置灰，可独立使用也可放进 VfkField 或控件标签插槽。',
+    catalogDesc: '三档尺寸、两种字重与必填星号',
+    secSizes: '尺寸与字重',
+    secStates: '必填与禁用',
+    sampleText: '显示名称',
+    fieldLabel: '主题变量',
+    apiSize: '排版尺寸（small / medium / large）',
+    apiWeight: '字重（regular / semibold）',
+    apiRequired: '是否在行尾追加必填星号',
+    apiDisabled: '关联控件被禁用时的置灰样式',
+    apiSlotDefault: '默认插槽放标签文字',
+  },
+  link: {
+    desc: '薄封装官方 <fluent-link>，提供默认与 subtle 两种外观、行内模式、起止图标插槽以及原生 <a> 属性透传。',
+    catalogDesc: '两种外观、行内模式与原生 <a> 属性透传',
+    secAppearance: '外观与图标',
+    secInline: '行内模式与外链',
+    sampleText: '查看文档',
+    externalText: '在新标签页打开示例',
+    inlinePrefix: '这里是一段正文，',
+    inlineLinkText: '行内链接',
+    inlineMiddle: '会跟随文字排版；',
+    inlineSubtleText: 'subtle 行内链接',
+    inlineSuffix: '也支持。',
+    apiHref: '链接地址',
+    apiTarget: '打开位置（_self / _blank / _parent / _top）',
+    apiAppearance: '视觉外观（默认品牌色或 subtle）',
+    apiInline: '行内链接模式，跟随正文排版',
+    apiNativeType: '原生属性',
+    apiNativeDesc: '原生 <a> 属性原样透传',
+    apiSlots: 'default 放文字，start / end 放与文字同行的前后图标',
+  },
+  avatar: {
+    desc: '薄封装官方 <fluent-avatar>，支持图片、自动首字母与自定义首字母三种内容，以及配色、尺寸、在线状态与角标插槽。',
+    catalogDesc: '图片/首字母、配色与在线状态角标',
+    secContent: '三种内容来源',
+    cardContentDesc: 'name 自动取首字母：拉丁字母姓名由官方截取，中文等中日韩姓名取名称里第一个中日韩字符；initials 可覆盖自动结果。',
+    secColors: '配色与尺寸',
+    secSizes: '尺寸档位',
+    secActive: '在线状态与角标',
+    sampleName: '张伟',
+    sampleInitials: 'ZW',
+    labelNamedColors: '命名色',
+    labelColorfulHash: 'colorful 哈希 / colorId 固定',
+    badgeOnline: '在线',
+    apiName: '姓名，自动生成首字母（拉丁字母由官方截取，中日韩取第一个中日韩字符）',
+    apiInitials: '自定义首字母，优先于 name 的自动生成',
+    apiSrc: '图片地址，传入默认插槽内容时以插槽为准',
+    apiSize: '尺寸档位（16 到 128 共 14 档）',
+    apiColor: '配色（neutral / brand / colorful 或具体命名色）',
+    apiActive: '在线状态（active / inactive）与描边外观',
+    apiShape: '形状（circular / square）',
+    apiSlots: 'default 放自定义内容，badge 放右下角角标',
   },
   menu: {
     desc: '薄封装官方 <fluent-menu>、<fluent-menu-button>、<fluent-menu-list> 与 <fluent-menu-item>，支持原生 Popover 浮层、拆分按钮、多选/单选菜单项、多级子菜单与右键菜单。',
@@ -1776,6 +1890,8 @@ export const controlsZhTW: DemoControlsMessages = {
     secDirections: '方位與對齊',
     secContent: '富文字內容與自訂錨點',
     triggerLabel: '懸停查看提示',
+    shareText: '分享到聊天',
+    deleteText: '刪除後無法復原',
     richTextTitle: '發佈說明',
     richTextBody: '包含破壞性變更，升級前請閱讀遷移指引。',
     cardDirectionsTitle: '四個方向與對齊變體',
@@ -1837,6 +1953,61 @@ export const controlsZhTW: DemoControlsMessages = {
     apiShape: '形狀（rounded / square）',
     apiValidation: '狀態配色（success / warning / error），未傳使用品牌色',
     apiAria: '無障礙名稱透過宿主上的 aria-label / aria-labelledby 傳入',
+  },
+  label: {
+    desc: '薄封裝官方 <fluent-label>，提供三段尺寸、兩種字重、必填星號與停用置灰，可獨立使用也可放進 VfkField 或元件標籤插槽。',
+    catalogDesc: '三段尺寸、兩種字重與必填星號',
+    secSizes: '尺寸與字重',
+    secStates: '必填與停用',
+    sampleText: '顯示名稱',
+    fieldLabel: '主題變數',
+    apiSize: '排版尺寸（small / medium / large）',
+    apiWeight: '字重（regular / semibold）',
+    apiRequired: '是否在列尾追加必填星號',
+    apiDisabled: '關聯元件停用時的置灰樣式',
+    apiSlotDefault: '預設插槽放標籤文字',
+  },
+  link: {
+    desc: '薄封裝官方 <fluent-link>，提供預設與 subtle 兩種外觀、行內模式、前後圖示插槽以及原生 <a> 屬性傳遞。',
+    catalogDesc: '兩種外觀、行內模式與原生 <a> 屬性傳遞',
+    secAppearance: '外觀與圖示',
+    secInline: '行內模式與外部連結',
+    sampleText: '檢視文件',
+    externalText: '在新分頁開啟範例',
+    inlinePrefix: '這裡是一段內文，',
+    inlineLinkText: '行內連結',
+    inlineMiddle: '會跟隨文字排版；',
+    inlineSubtleText: 'subtle 行內連結',
+    inlineSuffix: '也支援。',
+    apiHref: '連結位址',
+    apiTarget: '開啟位置（_self / _blank / _parent / _top）',
+    apiAppearance: '視覺外觀（預設品牌色或 subtle）',
+    apiInline: '行內連結模式，跟隨正文排版',
+    apiNativeType: '原生屬性',
+    apiNativeDesc: '原生 <a> 屬性原樣傳遞',
+    apiSlots: 'default 放文字，start / end 放與文字同行的前後圖示',
+  },
+  avatar: {
+    desc: '薄封裝官方 <fluent-avatar>，支援圖片、自動首字母與自訂首字母三種內容，以及配色、尺寸、線上狀態與角標插槽。',
+    catalogDesc: '圖片/首字母、配色與線上狀態角標',
+    secContent: '三種內容來源',
+    cardContentDesc: 'name 自動取首字母：拉丁字母姓名由官方截取，中文等中日韓姓名取名稱中第一個中日韓字元；initials 可覆寫自動結果。',
+    secColors: '配色與尺寸',
+    secSizes: '尺寸檔位',
+    secActive: '線上狀態與角標',
+    sampleName: '王小明',
+    sampleInitials: 'WX',
+    labelNamedColors: '命名色',
+    labelColorfulHash: 'colorful 雜湊 / colorId 固定',
+    badgeOnline: '線上',
+    apiName: '姓名，自動產生首字母（拉丁字母由官方截取，中日韓取第一個中日韓字元）',
+    apiInitials: '自訂首字母，優先於 name 的自動產生',
+    apiSrc: '圖片位址，傳入預設插槽內容時以插槽為準',
+    apiSize: '尺寸檔位（16 到 128 共 14 檔）',
+    apiColor: '配色（neutral / brand / colorful 或具體命名色）',
+    apiActive: '線上狀態（active / inactive）與描邊外觀',
+    apiShape: '形狀（circular / square）',
+    apiSlots: 'default 放自訂內容，badge 放右下角角標',
   },
   menu: {
     desc: '薄封裝官方 <fluent-menu>、<fluent-menu-button>、<fluent-menu-list> 與 <fluent-menu-item>，支援原生 Popover 浮層、拆分按鈕、多選/單選選單項、多層子選單與右鍵選單。',
@@ -2402,6 +2573,8 @@ export const controlsEnUS: DemoControlsMessages = {
     secDirections: 'Directions & Alignment',
     secContent: 'Rich Content & Custom Anchor',
     triggerLabel: 'Hover for a hint',
+    shareText: 'Share to chat',
+    deleteText: 'Deletion cannot be undone',
     richTextTitle: 'Release notes',
     richTextBody: 'Contains breaking changes — read the migration guide before upgrading.',
     cardDirectionsTitle: 'Four directions with alignment variants',
@@ -2463,6 +2636,61 @@ export const controlsEnUS: DemoControlsMessages = {
     apiShape: 'Shape (rounded / square)',
     apiValidation: 'Validation color (success / warning / error); brand color when unset',
     apiAria: 'Accessible name comes from aria-label / aria-labelledby on the host',
+  },
+  label: {
+    desc: 'Thin Vue wrapper over official <fluent-label> with three sizes, two weights, a required asterisk, and an optional disabled style.',
+    catalogDesc: 'Three sizes, two weights, and a required asterisk',
+    secSizes: 'Sizes & Weights',
+    secStates: 'Required & Disabled',
+    sampleText: 'Display name',
+    fieldLabel: 'Theme tokens',
+    apiSize: 'Label size (small / medium / large)',
+    apiWeight: 'Font weight (regular / semibold)',
+    apiRequired: 'Appends the required asterisk',
+    apiDisabled: 'Disabled styling for the associated control',
+    apiSlotDefault: 'Default slot holds the label text',
+  },
+  link: {
+    desc: 'Thin Vue wrapper over official <fluent-link> with default and subtle appearances, inline mode, start/end icon slots, and native anchor attributes.',
+    catalogDesc: 'Two appearances, inline mode, and native anchor attributes',
+    secAppearance: 'Appearance & Icons',
+    secInline: 'Inline Mode & External Links',
+    sampleText: 'Read the docs',
+    externalText: 'Open the example in a new tab',
+    inlinePrefix: 'Within a paragraph, an ',
+    inlineLinkText: 'inline link',
+    inlineMiddle: ' flows with surrounding copy, and a ',
+    inlineSubtleText: 'subtle inline link',
+    inlineSuffix: ' is also supported.',
+    apiHref: 'Target URL',
+    apiTarget: 'Where to open (_self / _blank / _parent / _top)',
+    apiAppearance: 'Visual appearance (brand by default, or subtle)',
+    apiInline: 'Inline mode that follows the surrounding text',
+    apiNativeType: 'Native attributes',
+    apiNativeDesc: 'Forwarded directly to the underlying <a> element',
+    apiSlots: 'default holds the text; start / end hold inline leading and trailing icons',
+  },
+  avatar: {
+    desc: 'Thin Vue wrapper over official <fluent-avatar> covering images, generated or custom initials, along with colors, sizes, presence state, and a badge slot.',
+    catalogDesc: 'Image/initials, colors, and a presence badge',
+    secContent: 'Three Content Sources',
+    cardContentDesc: 'name derives initials automatically: the official rule handles Latin letters, while CJK names use the first CJK character; initials overrides the result.',
+    secColors: 'Colors & Sizes',
+    secSizes: 'Size Scale',
+    secActive: 'Presence & Badges',
+    sampleName: 'Ada Lovelace',
+    sampleInitials: 'AL',
+    labelNamedColors: 'Named colors',
+    labelColorfulHash: 'colorful hash / fixed colorId',
+    badgeOnline: 'Online',
+    apiName: 'Name used to derive the initials (Latin via the official rule, CJK via the first CJK character)',
+    apiInitials: 'Custom initials, taking precedence over the name',
+    apiSrc: 'Image URL; ignored when default slot content is provided',
+    apiSize: 'Size scale (14 steps from 16 to 128)',
+    apiColor: 'Color (neutral / brand / colorful, or a named color)',
+    apiActive: 'Presence state (active / inactive) and ring appearance',
+    apiShape: 'Shape (circular / square)',
+    apiSlots: 'default holds custom content; badge holds the corner badge',
   },
   menu: {
     desc: 'Thin Vue wrapper over official <fluent-menu>, <fluent-menu-button>, <fluent-menu-list>, and <fluent-menu-item> supporting native Popover menus, split buttons, checkbox/radio items, submenus, and context menus.',

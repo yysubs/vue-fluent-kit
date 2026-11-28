@@ -32,8 +32,11 @@ export type DemoIconName =
   | 'layers'
   | 'dialog'
   | 'drawer'
+  | 'avatar'
   | 'badge'
   | 'counter-badge'
+  | 'label'
+  | 'link'
   | 'message-bar'
   | 'progress-bar'
   | 'textarea'
@@ -242,6 +245,18 @@ withDefaults(
     <template v-else-if="name === 'badge'">
       <rect x="2.75" y="5" width="10" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5" />
       <circle cx="15.25" cy="5.75" r="2.75" fill="currentColor" />
+    </template>
+    <template v-else-if="name === 'avatar'">
+      <circle cx="10" cy="7.5" r="3.25" stroke="currentColor" stroke-width="1.5" />
+      <path d="M3.75 16.25c.9-3 3.3-4.75 6.25-4.75s5.35 1.75 6.25 4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'label'">
+      <path d="M4 6h12M4 10h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M14 13.5v3M12.5 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'link'">
+      <path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2-2a3.54 3.54 0 0 0-5-5l-1.2 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M11.5 8.5a3.5 3.5 0 0 0-5 0l-2 2a3.54 3.54 0 0 0 5 5l1.2-1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </template>
     <template v-else-if="name === 'counter-badge'">
       <rect x="2.75" y="6" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.5" />
