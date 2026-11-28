@@ -144,6 +144,37 @@ describe('VfkDialog / VfkDialogBody', () => {
     expect(innerDialog(host)?.open).toBe(false)
   })
 
+  it('忽略内部嵌套组件冒泡上来的 toggle 事件', async () => {
+    const open = ref(true)
+    const changes: boolean[] = []
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDialog, VfkDialogBody },
+        setup: () => ({ open, onChange: (value: boolean) => changes.push(value) }),
+        template: `
+          <VfkDialog v-model="open" @open-change="onChange">
+            <VfkDialogBody title="可关闭对话框">
+              <div id="nested-content">内容</div>
+            </VfkDialogBody>
+          </VfkDialog>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-dialog').element as HTMLElement
+    const nested = wrapper.find('#nested-content').element as HTMLElement
+
+    nested.dispatchEvent(
+      new CustomEvent('toggle', { bubbles: true, detail: { newState: 'closed' } }),
+    )
+    await flushUpdates()
+
+    expect(open.value).toBe(true)
+    expect(changes).toEqual([])
+    expect(innerDialog(host)?.open).toBe(true)
+  })
+
   it('内置关闭按钮通过官方 close 插槽关闭对话框', async () => {
     const open = ref(true)
     const wrapper = mountAttached(

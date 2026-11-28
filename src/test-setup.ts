@@ -32,6 +32,7 @@ if (typeof HTMLDialogElement !== 'undefined') {
     }
     dialogProto.close = function closeDialog(this: HTMLDialogElement) {
       this.removeAttribute('open')
+      this.dispatchEvent(new Event('close'))
     }
   }
 }

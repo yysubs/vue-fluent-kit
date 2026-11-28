@@ -1,14 +1,10 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { defineComponent } from 'vue'
 import { VfkLink } from './index'
 
-interface FluentLinkElement extends HTMLElement {
-  href?: string
-  target?: string
-}
-
 describe('VfkLink', () => {
-  it('注册 fluent-link 并映射 href、target、rel 与 download', () => {
+  it('注册 fluent-link 并把 URL 属性落在内部原生 <a> 上', () => {
     expect(customElements.get('fluent-link')).toBeDefined()
 
     const wrapper = mount(VfkLink, {
@@ -23,15 +19,18 @@ describe('VfkLink', () => {
 
     const el = wrapper.find('fluent-link')
     expect(el.exists()).toBe(true)
-    expect(el.attributes('href')).toBe('https://example.com/docs')
-    expect(el.attributes('target')).toBe('_blank')
-    expect(el.attributes('rel')).toBe('noopener noreferrer')
-    expect(el.attributes('download')).toBe('manual.pdf')
+    // 宿主只保留空值 href（保住官方链接样式并停用官方代理导航），URL 属性在原生 <a> 上
+    expect(el.attributes('href')).toBe('')
+    expect(el.attributes('target')).toBeUndefined()
+    expect(el.attributes('rel')).toBeUndefined()
+    expect(el.attributes('download')).toBeUndefined()
     expect(el.text()).toBe('文档')
 
-    const element = el.element as FluentLinkElement
-    expect(element.href).toBe('https://example.com/docs')
-    expect(element.target).toBe('_blank')
+    const anchor = wrapper.find('a.vfk-link__anchor')
+    expect(anchor.attributes('href')).toBe('https://example.com/docs')
+    expect(anchor.attributes('target')).toBe('_blank')
+    expect(anchor.attributes('rel')).toBe('noopener noreferrer')
+    expect(anchor.attributes('download')).toBe('manual.pdf')
   })
 
   it('映射 appearance 与 inline，未传时不写入属性', () => {
@@ -97,6 +96,27 @@ describe('VfkLink', () => {
     await wrapper.find('fluent-link').trigger('keydown', { key: 'Enter' })
     expect(wrapper.emitted('click')).toHaveLength(2)
     expect(defaultPrevented).toBe(true)
+  })
+
+  it('点击继续冒泡到组件外层，外层委托可以捕获', async () => {
+    const outerEvents: Event[] = []
+    const wrapper = mount(
+      defineComponent({
+        components: { VfkLink },
+        setup: () => ({ onOuterClick: (event: MouseEvent) => outerEvents.push(event) }),
+        template: `
+          <div class="outer" @click="onOuterClick">
+            <VfkLink href="https://example.com">示例</VfkLink>
+          </div>
+        `,
+      }),
+    )
+
+    await wrapper.find('a.vfk-link__anchor').trigger('click')
+
+    expect(wrapper.emitted('click')).toHaveLength(1)
+    expect(outerEvents).toHaveLength(1)
+    expect(outerEvents[0]).toBeInstanceOf(MouseEvent)
   })
 
   it('渲染 start 与 end 图标插槽并透出 el', () => {

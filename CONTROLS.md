@@ -15,6 +15,7 @@
 | 焦点环 | 保留官方控件键盘焦点样式，使用 `colorStrokeFocus2` 与 `colorStrokeFocus1`；输入框类采用底部品牌色高亮条 |
 | 禁用态 | 使用 `colorNeutralBackgroundDisabled`、`colorNeutralForegroundDisabled`、`colorNeutralStrokeDisabled`；支持 `disabledFocusable` 的控件保持键盘焦点可达并阻止触发业务事件 |
 | 高对比度与动效 | 适配 `@media (forced-colors: active)`、`@media (prefers-reduced-motion: reduce)` 与 `@media (prefers-reduced-transparency: reduce)` |
+| 无障碍文案 | 内置无障碍文案（如关闭、清除按钮的 `aria-label`）默认使用简体中文；读屏无自动翻译，其他语言由业务方通过对应 prop（如 `closeLabel` / `dismissLabel`）覆盖 |
 
 ## 已实现控件
 
