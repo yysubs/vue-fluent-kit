@@ -99,7 +99,7 @@ describe('VfkLink', () => {
   })
 
   it('点击继续冒泡到组件外层，外层委托可以捕获', async () => {
-    const outerEvents: Event[] = []
+    const outerEvents: MouseEvent[] = []
     const wrapper = mount(
       defineComponent({
         components: { VfkLink },
@@ -114,9 +114,10 @@ describe('VfkLink', () => {
 
     await wrapper.find('a.vfk-link__anchor').trigger('click')
 
-    expect(wrapper.emitted('click')).toHaveLength(1)
+    expect(wrapper.findComponent(VfkLink).emitted('click')).toHaveLength(1)
     expect(outerEvents).toHaveLength(1)
-    expect(outerEvents[0]).toBeInstanceOf(MouseEvent)
+    // 内部原生 <a> 位于 Light DOM，外层监听看到的 target 就是它本身
+    expect(outerEvents[0].target).toBe(wrapper.find('a.vfk-link__anchor').element)
   })
 
   it('渲染 start 与 end 图标插槽并透出 el', () => {
