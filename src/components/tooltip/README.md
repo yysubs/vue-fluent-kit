@@ -11,7 +11,7 @@
 
 - **Props**：
   - `text?: string`（提示文字，未传 `#content` 插槽时生效）
-  - `anchor?: string`（触发元素的 `id`；不传时组件会自动为默认插槽里的第一个元素生成并注入 `id`）
+  - `anchor?: string`（触发元素的 `id`；不传时组件会自动为默认插槽里的第一个元素生成并注入 `id`。触发器是默认插槽里第一个元素，若使用方传入多根节点的组件或 `inheritAttrs: false` 且未透传 `id` 的组件，自动注入会失效，此时需手动传 `anchor` 或在触发元素上声明 `id`）
   - `positioning?: 'above' | 'above-start' | 'above-end' | 'below' | 'below-start' | 'below-end' | 'before' | 'before-top' | 'before-bottom' | 'after' | 'after-top' | 'after-bottom'`（默认 `'above'`）
   - `delay?: number`（悬停显示延迟，单位毫秒；聚焦时立即显示。默认 `250`）
 - **Slots**：

@@ -32,13 +32,8 @@ const emit = defineEmits<{
   click: [event: MouseEvent]
 }>()
 
-/** 宿主元素上的点击（无 href 或点击落在原生链接之外时） */
+/** 宿主元素上的点击：鼠标点击与键盘 Enter 转发的点击都从这里单次透出，事件不截断冒泡 */
 function handleHostClick(event: MouseEvent) {
-  emit('click', event)
-}
-
-/** 原生链接的点击：阻止冒泡以免官方 handler 再跳一次，同时把事件透给使用方 */
-function handleAnchorClick(event: MouseEvent) {
   emit('click', event)
 }
 
@@ -57,14 +52,7 @@ defineExpose({ el })
 <template>
   <fluent-link
     ref="el"
-    :href.attr="href"
-    :target.attr="target"
-    :rel.attr="rel"
-    :download.attr="download"
-    :hreflang.attr="hreflang"
-    :type.attr="type"
-    :ping.attr="ping"
-    :referrerpolicy.attr="referrerpolicy"
+    :href.attr="href ? '' : undefined"
     :appearance.attr="appearance"
     :inline.attr="inline ? '' : undefined"
     @click="handleHostClick"
@@ -83,7 +71,6 @@ defineExpose({ el })
       :ping="ping"
       :referrerpolicy="referrerpolicy"
       tabindex="-1"
-      @click.stop="handleAnchorClick"
     >
       <span v-if="$slots.start" class="vfk-link__icon vfk-link__icon--start">
         <slot name="start" />

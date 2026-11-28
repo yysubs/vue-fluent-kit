@@ -22,7 +22,7 @@ const props = withDefaults(defineProps<VfkSearchBoxProps>(), {
   autocomplete: undefined,
   maxlength: undefined,
   minlength: undefined,
-  dismissLabel: 'Clear',
+  dismissLabel: '清除',
 })
 
 const emit = defineEmits<{

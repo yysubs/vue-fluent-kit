@@ -58,6 +58,8 @@ function applyOpen(open: boolean) {
 }
 
 function handleToggle(event: Event) {
+  // 只认官方元素自身派发的 toggle，忽略内部嵌套组件冒泡上来的同名事件
+  if (event.target !== el.value) return
   const detail = (event as CustomEvent<{ newState?: string }>).detail
   const open = detail?.newState === 'open'
   if (open === isOpen.value) return

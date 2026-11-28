@@ -21,6 +21,15 @@ describe('VfkSearchBox', () => {
     expect(wrapper.find('.vfk-search-box__dismiss').exists()).toBe(false)
   })
 
+  it('未传 dismissLabel 时清除按钮默认使用「清除」', async () => {
+    const wrapper = mount(VfkSearchBox, {
+      props: { modelValue: '' },
+    })
+
+    await wrapper.find('fluent-text-input').trigger('focusin')
+    expect(wrapper.find('.vfk-search-box__dismiss').attributes('aria-label')).toBe('清除')
+  })
+
   it('聚焦或有值时显示清除按钮，点击清空并把焦点还给输入框', async () => {
     const wrapper = mount(VfkSearchBox, {
       props: {
