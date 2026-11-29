@@ -16,6 +16,18 @@ export {
 } from './theme'
 
 export {
+  VfkAccordion,
+  VfkAccordionItem,
+  type AccordionExpandMode,
+  type AccordionHeadingLevel,
+  type AccordionItemMarkerPosition,
+  type AccordionItemSize,
+  type AccordionModelValue,
+  type VfkAccordionItemProps,
+  type VfkAccordionProps,
+} from './components/accordion'
+
+export {
   VfkAvatar,
   type AvatarActive,
   type AvatarAppearance,
@@ -76,6 +88,15 @@ export {
   type VfkDialogBodyProps,
   type VfkDialogProps,
 } from './components/dialog'
+
+export {
+  VfkDivider,
+  type DividerAlignContent,
+  type DividerAppearance,
+  type DividerOrientation,
+  type DividerRole,
+  type VfkDividerProps,
+} from './components/divider'
 
 export {
   VfkDrawer,
@@ -169,6 +190,13 @@ export {
   type VfkOptionProps,
   type VfkSelectProps,
 } from './components/select'
+
+export {
+  VfkSpinner,
+  type SpinnerAppearance,
+  type SpinnerSize,
+  type VfkSpinnerProps,
+} from './components/spinner'
 
 export {
   VfkColorSwatch,

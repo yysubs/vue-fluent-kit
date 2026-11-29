@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import {
+  VfkAccordion,
+  VfkAccordionItem,
   VfkAvatar,
   VfkBadge,
   VfkButton,
@@ -12,6 +14,7 @@ import {
   VfkDialogBody,
   VfkDrawer,
   VfkDrawerBody,
+  VfkDivider,
   VfkField,
   VfkInput,
   VfkLabel,
@@ -27,6 +30,7 @@ import {
   VfkRadioGroup,
   VfkSearchBox,
   VfkSelect,
+  VfkSpinner,
   VfkSwatchPicker,
   VfkSwitch,
   VfkTab,
@@ -48,6 +52,7 @@ import { useDemoI18n } from '../i18n'
 
 export type DemoPageId =
   | 'overview'
+  | 'accordion'
   | 'avatar'
   | 'badge'
   | 'button'
@@ -55,6 +60,7 @@ export type DemoPageId =
   | 'combobox'
   | 'counter-badge'
   | 'dialog'
+  | 'divider'
   | 'drawer'
   | 'field'
   | 'input'
@@ -66,6 +72,7 @@ export type DemoPageId =
   | 'radio'
   | 'search-box'
   | 'select'
+  | 'spinner'
   | 'swatch-picker'
   | 'switch'
   | 'tabs'
@@ -224,6 +231,31 @@ function scrollToSection(id: string) {
         <div class="demo-catalog-grid">
           <article class="demo-catalog-card">
             <div class="demo-catalog-card__preview">
+              <div style="width: 100%; max-width: 260px">
+                <VfkAccordion expand-mode="single">
+                  <VfkAccordionItem value="general" :heading="messages.controls.accordion.itemGeneral" block>
+                    {{ messages.controls.accordion.contentGeneral }}
+                  </VfkAccordionItem>
+                  <VfkAccordionItem value="account" :heading="messages.controls.accordion.itemAccount" block>
+                    {{ messages.controls.accordion.contentAccount }}
+                  </VfkAccordionItem>
+                </VfkAccordion>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkAccordion</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.accordion.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'accordion')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
               <div class="demo-row">
                 <VfkAvatar initials="AL" color="brand" :size="40" />
                 <VfkAvatar name="Ada Lovelace" color="colorful" :size="40" />
@@ -366,6 +398,25 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.dialog.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'dialog')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-stack" style="width: 100%; max-width: 240px">
+                <VfkDivider>{{ messages.controls.divider.textOr }}</VfkDivider>
+                <VfkDivider appearance="brand" />
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkDivider</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.divider.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'divider')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>
@@ -604,6 +655,28 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.select.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'select')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-row">
+                <VfkSpinner size="small" :aria-label="messages.controls.spinner.labelLoading" />
+                <VfkSpinner size="medium" :aria-label="messages.controls.spinner.labelLoading" />
+                <div class="demo-spinner-brand">
+                  <VfkSpinner size="small" appearance="inverted" :aria-label="messages.controls.spinner.labelLoading" />
+                </div>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkSpinner</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.spinner.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'spinner')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

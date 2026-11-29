@@ -679,6 +679,79 @@ export interface DemoControlsMessages {
     apiItemProps: string
     apiSlots: string
   }
+  accordion: {
+    desc: string
+    catalogDesc: string
+    secModes: string
+    secStyles: string
+    itemGeneral: string
+    itemAccount: string
+    itemAdvanced: string
+    itemDisabled: string
+    contentGeneral: string
+    contentAccount: string
+    contentAdvanced: string
+    iconItem: string
+    contentIcon: string
+    markerItem: string
+    contentMarker: string
+    cardModesTitle: string
+    cardModesDesc: string
+    cardSizesTitle: string
+    cardSlotsTitle: string
+    cardSlotsDesc: string
+    apiModelValue: string
+    apiExpandMode: string
+    apiUpdate: string
+    apiChange: string
+    apiSlotDefault: string
+    apiItemValue: string
+    apiItemHeading: string
+    apiItemExpanded: string
+    apiItemDisabled: string
+    apiItemHeadingLevel: string
+    apiItemSize: string
+    apiItemMarkerPosition: string
+    apiItemBlock: string
+    apiItemSlots: string
+  }
+  divider: {
+    desc: string
+    catalogDesc: string
+    secHorizontal: string
+    secVertical: string
+    textOr: string
+    textStep: string
+    textToday: string
+    mailInbox: string
+    mailStarred: string
+    mailSent: string
+    cardContentTitle: string
+    cardVerticalTitle: string
+    cardVerticalDesc: string
+    cardAppearanceTitle: string
+    cardAppearanceDesc: string
+    apiOrientation: string
+    apiAlignContent: string
+    apiAppearance: string
+    apiInset: string
+    apiRole: string
+    apiSlotDefault: string
+  }
+  spinner: {
+    desc: string
+    catalogDesc: string
+    secSizes: string
+    secAppearance: string
+    labelLoading: string
+    cardSizesTitle: string
+    cardAppearanceTitle: string
+    cardAppearanceDesc: string
+    apiSize: string
+    apiAppearance: string
+    apiAria: string
+    apiSlotIndicator: string
+  }
 }
 
 export const controlsZhCN: DemoControlsMessages = {
@@ -1361,6 +1434,79 @@ export const controlsZhCN: DemoControlsMessages = {
     apiListSelect: '任意子级 VfkMenuItem 触发时在 VfkMenuList 上统一回调',
     apiItemProps: 'VfkMenuItem 支持 value、label、role、checked（v-model:checked）、disabled',
     apiSlots: 'VfkMenu 提供 trigger / primary-action / default；VfkMenuItem 提供 start / end / submenu',
+  },
+  accordion: {
+    desc: '薄封装官方 <fluent-accordion> 与 <fluent-accordion-item>，支持 single / multi 展开模式、v-model 受控展开、四档字号、箭头位置、标题前置内容与自定义箭头。',
+    catalogDesc: 'single / multi 展开模式、v-model 受控与自定义箭头',
+    secModes: '展开模式与 v-model',
+    secStyles: '字号、箭头位置与插槽',
+    itemGeneral: '通用设置',
+    itemAccount: '账户',
+    itemAdvanced: '高级选项',
+    itemDisabled: '已归档的分组',
+    contentGeneral: '在这里调整主题、语言和品牌色，设置会保存在本地。',
+    contentAccount: '管理个人资料、登录方式与通知偏好。',
+    contentAdvanced: '开启实验特性、调整缓存大小，或导出全部数据。',
+    iconItem: '带前置图标的分组',
+    contentIcon: '标题前放一枚图标，内容区与普通分组一致。',
+    markerItem: '自定义箭头的分组',
+    contentMarker: '展开与收起箭头分别由 marker-expanded 与 marker-collapsed 插槽提供。',
+    cardModesTitle: 'single / multi 展开模式',
+    cardModesDesc: 'single 同一时间只展开一项，点击已展开项不收起；multi 可同时展开多项，v-model 为展开项的 value 数组。',
+    cardSizesTitle: '四档字号与箭头位置',
+    cardSlotsTitle: '前置内容与自定义箭头',
+    cardSlotsDesc: 'start 插槽放在标题前，heading 插槽替换标题文案，箭头插槽替换默认图标。',
+    apiModelValue: '展开项的 value；single 模式为 string，multi 模式为 string[]；不传时按子项自身 expanded',
+    apiExpandMode: '展开模式（single / multi），默认 multi',
+    apiUpdate: '展开项变化时触发',
+    apiChange: '展开项变化时触发，附带原生事件',
+    apiSlotDefault: '放置 VfkAccordionItem 列表',
+    apiItemValue: '唯一标识，与 VfkAccordion 的 v-model 对应',
+    apiItemHeading: '标题文案，未传 heading 插槽时生效',
+    apiItemExpanded: '展开状态，只在 VfkAccordion 未传 modelValue 时生效',
+    apiItemDisabled: '禁用当前项',
+    apiItemHeadingLevel: '标题的 aria-level（1-6），默认 2',
+    apiItemSize: '标题字号（small / medium / large / extra-large），默认等同 medium',
+    apiItemMarkerPosition: '展开箭头位置（start / end），默认 start',
+    apiItemBlock: '撑满父级宽度',
+    apiItemSlots: 'heading 放标题，default 放内容，start 放前置内容，marker-expanded / marker-collapsed 放自定义箭头',
+  },
+  divider: {
+    desc: '薄封装官方 <fluent-divider>，支持水平 / 垂直方向、三种外观、两端留白与带文字排版。',
+    catalogDesc: '水平 / 垂直、三种外观与带文字排版',
+    secHorizontal: '水平分隔线',
+    secVertical: '垂直分隔线',
+    textOr: '或',
+    textStep: '第 1 步，共 3 步',
+    textToday: '今天',
+    mailInbox: '收件箱',
+    mailStarred: '已加星标',
+    mailSent: '已发送',
+    cardContentTitle: '带文字与两端留白',
+    cardVerticalTitle: '垂直方向',
+    cardVerticalDesc: '垂直分隔线取父级 100% 高度，父级需要有确定高度。',
+    cardAppearanceTitle: '三种外观',
+    cardAppearanceDesc: '默认、strong、brand、subtle 依次对应不同的线条与文字颜色。',
+    apiOrientation: '排列方向（horizontal / vertical），默认 horizontal',
+    apiAlignContent: '带文字时文字位置（center / start / end），默认 center',
+    apiAppearance: '外观（strong / brand / subtle），不传为默认线条',
+    apiInset: '两端各留 12px',
+    apiRole: '角色（separator / presentation），默认 separator，presentation 表示纯装饰',
+    apiSlotDefault: '分隔线中间的文字',
+  },
+  spinner: {
+    desc: '薄封装官方 <fluent-spinner>，支持七档尺寸与 primary / inverted 两种外观。',
+    catalogDesc: '七档尺寸与 primary / inverted 两种外观',
+    secSizes: '尺寸',
+    secAppearance: '外观',
+    labelLoading: '正在加载',
+    cardSizesTitle: '七档尺寸',
+    cardAppearanceTitle: 'primary 与 inverted',
+    cardAppearanceDesc: 'inverted 用在品牌色或深色实底背景上。',
+    apiSize: '尺寸（tiny / extra-small / small / medium / large / extra-large / huge），默认 medium',
+    apiAppearance: '外观（primary / inverted），默认 primary',
+    apiAria: '无障碍名称来自宿主上的 aria-label / aria-labelledby',
+    apiSlotIndicator: '替换默认的圆环指示器',
   },
 }
 
@@ -2045,6 +2191,79 @@ export const controlsZhTW: DemoControlsMessages = {
     apiItemProps: 'VfkMenuItem 支援 value、label、role、checked（v-model:checked）、disabled',
     apiSlots: 'VfkMenu 提供 trigger / primary-action / default；VfkMenuItem 提供 start / end / submenu',
   },
+  accordion: {
+    desc: '薄封裝官方 <fluent-accordion> 與 <fluent-accordion-item>，支援 single / multi 展開模式、v-model 受控展開、四段字號、箭頭位置、標題前置內容與自訂箭頭。',
+    catalogDesc: 'single / multi 展開模式、v-model 受控與自訂箭頭',
+    secModes: '展開模式與 v-model',
+    secStyles: '字號、箭頭位置與插槽',
+    itemGeneral: '一般設定',
+    itemAccount: '帳戶',
+    itemAdvanced: '進階選項',
+    itemDisabled: '已封存的群組',
+    contentGeneral: '在這裡調整主題、語言與品牌色，設定會儲存在本機。',
+    contentAccount: '管理個人資料、登入方式與通知偏好。',
+    contentAdvanced: '開啟實驗功能、調整快取大小，或匯出全部資料。',
+    iconItem: '帶前置圖示的群組',
+    contentIcon: '標題前放一枚圖示，內容區與一般群組一致。',
+    markerItem: '自訂箭頭的群組',
+    contentMarker: '展開與收合箭頭分別由 marker-expanded 與 marker-collapsed 插槽提供。',
+    cardModesTitle: 'single / multi 展開模式',
+    cardModesDesc: 'single 同一時間只展開一項，點擊已展開項不收合；multi 可同時展開多項，v-model 為展開項的 value 陣列。',
+    cardSizesTitle: '四段字號與箭頭位置',
+    cardSlotsTitle: '前置內容與自訂箭頭',
+    cardSlotsDesc: 'start 插槽放在標題前，heading 插槽替換標題文案，箭頭插槽替換預設圖示。',
+    apiModelValue: '展開項的 value；single 模式為 string，multi 模式為 string[]；不傳時按子項自身 expanded',
+    apiExpandMode: '展開模式（single / multi），預設 multi',
+    apiUpdate: '展開項變化時觸發',
+    apiChange: '展開項變化時觸發，附帶原生事件',
+    apiSlotDefault: '放置 VfkAccordionItem 列表',
+    apiItemValue: '唯一識別，與 VfkAccordion 的 v-model 對應',
+    apiItemHeading: '標題文案，未傳 heading 插槽時生效',
+    apiItemExpanded: '展開狀態，只在 VfkAccordion 未傳 modelValue 時生效',
+    apiItemDisabled: '停用目前項目',
+    apiItemHeadingLevel: '標題的 aria-level（1-6），預設 2',
+    apiItemSize: '標題字號（small / medium / large / extra-large），預設等同 medium',
+    apiItemMarkerPosition: '展開箭頭位置（start / end），預設 start',
+    apiItemBlock: '撐滿父級寬度',
+    apiItemSlots: 'heading 放標題，default 放內容，start 放前置內容，marker-expanded / marker-collapsed 放自訂箭頭',
+  },
+  divider: {
+    desc: '薄封裝官方 <fluent-divider>，支援水平 / 垂直方向、三種外觀、兩側留白與帶文字排版。',
+    catalogDesc: '水平 / 垂直、三種外觀與帶文字排版',
+    secHorizontal: '水平分隔線',
+    secVertical: '垂直分隔線',
+    textOr: '或',
+    textStep: '第 1 步，共 3 步',
+    textToday: '今天',
+    mailInbox: '收件匣',
+    mailStarred: '已加星號',
+    mailSent: '已寄出',
+    cardContentTitle: '帶文字與兩側留白',
+    cardVerticalTitle: '垂直方向',
+    cardVerticalDesc: '垂直分隔線取父級 100% 高度，父級需要有確定高度。',
+    cardAppearanceTitle: '三種外觀',
+    cardAppearanceDesc: '預設、strong、brand、subtle 依序對應不同的線條與文字顏色。',
+    apiOrientation: '排列方向（horizontal / vertical），預設 horizontal',
+    apiAlignContent: '帶文字時文字位置（center / start / end），預設 center',
+    apiAppearance: '外觀（strong / brand / subtle），不傳為預設線條',
+    apiInset: '兩側各留 12px',
+    apiRole: '角色（separator / presentation），預設 separator，presentation 表示純裝飾',
+    apiSlotDefault: '分隔線中間的文字',
+  },
+  spinner: {
+    desc: '薄封裝官方 <fluent-spinner>，支援七段尺寸與 primary / inverted 兩種外觀。',
+    catalogDesc: '七段尺寸與 primary / inverted 兩種外觀',
+    secSizes: '尺寸',
+    secAppearance: '外觀',
+    labelLoading: '正在載入',
+    cardSizesTitle: '七段尺寸',
+    cardAppearanceTitle: 'primary 與 inverted',
+    cardAppearanceDesc: 'inverted 用在品牌色或深色實底背景上。',
+    apiSize: '尺寸（tiny / extra-small / small / medium / large / extra-large / huge），預設 medium',
+    apiAppearance: '外觀（primary / inverted），預設 primary',
+    apiAria: '無障礙名稱來自宿主上的 aria-label / aria-labelledby',
+    apiSlotIndicator: '替換預設的圓環指示器',
+  },
 }
 
 export const controlsEnUS: DemoControlsMessages = {
@@ -2727,5 +2946,78 @@ export const controlsEnUS: DemoControlsMessages = {
     apiListSelect: 'Emitted on VfkMenuList whenever any descendant VfkMenuItem is invoked',
     apiItemProps: 'VfkMenuItem supports value, label, role, checked (v-model:checked), disabled',
     apiSlots: 'VfkMenu offers trigger / primary-action / default; VfkMenuItem offers start / end / submenu',
+  },
+  accordion: {
+    desc: 'Thin Vue wrapper over official <fluent-accordion> and <fluent-accordion-item> with single / multi expand modes, v-model, four sizes, marker position, leading content, and custom markers.',
+    catalogDesc: 'Single / multi expand modes, v-model, and custom markers',
+    secModes: 'Expand Modes & v-model',
+    secStyles: 'Sizes, Marker Position & Slots',
+    itemGeneral: 'General',
+    itemAccount: 'Account',
+    itemAdvanced: 'Advanced',
+    itemDisabled: 'Archived group',
+    contentGeneral: 'Adjust theme, language, and brand color here; settings are stored locally.',
+    contentAccount: 'Manage your profile, sign-in options, and notification preferences.',
+    contentAdvanced: 'Enable experimental features, tune the cache size, or export all data.',
+    iconItem: 'Group with a leading icon',
+    contentIcon: 'Place an icon before the heading; the content area is the same as any other group.',
+    markerItem: 'Group with custom markers',
+    contentMarker: 'The expanded and collapsed markers come from the marker-expanded and marker-collapsed slots.',
+    cardModesTitle: 'Single / multi expand modes',
+    cardModesDesc: 'Single keeps one item open and clicking the open item does not collapse it; multi opens several at once and v-model holds an array of expanded values.',
+    cardSizesTitle: 'Four sizes and marker position',
+    cardSlotsTitle: 'Leading content and custom markers',
+    cardSlotsDesc: 'The start slot sits before the heading, the heading slot replaces the heading text, and the marker slots replace the default icons.',
+    apiModelValue: 'Expanded values; a string in single mode and a string[] in multi mode; omit to use each item\'s expanded prop',
+    apiExpandMode: 'Expand mode (single / multi), multi by default',
+    apiUpdate: 'Emitted when the expanded items change',
+    apiChange: 'Emitted when the expanded items change, with the native event',
+    apiSlotDefault: 'Holds the VfkAccordionItem list',
+    apiItemValue: 'Unique key matched against the VfkAccordion v-model',
+    apiItemHeading: 'Heading text, used when the heading slot is absent',
+    apiItemExpanded: 'Expanded state, only used when VfkAccordion has no modelValue',
+    apiItemDisabled: 'Disables the item',
+    apiItemHeadingLevel: 'Heading aria-level (1-6), 2 by default',
+    apiItemSize: 'Heading size (small / medium / large / extra-large), medium by default',
+    apiItemMarkerPosition: 'Marker position (start / end), start by default',
+    apiItemBlock: 'Fills the parent width',
+    apiItemSlots: 'heading holds the title, default the content, start the leading content, and marker-expanded / marker-collapsed the custom markers',
+  },
+  divider: {
+    desc: 'Thin Vue wrapper over official <fluent-divider> with horizontal / vertical orientation, three appearances, inset, and with-content layout.',
+    catalogDesc: 'Horizontal / vertical, three appearances, and content layout',
+    secHorizontal: 'Horizontal Dividers',
+    secVertical: 'Vertical Dividers',
+    textOr: 'or',
+    textStep: 'Step 1 of 3',
+    textToday: 'Today',
+    mailInbox: 'Inbox',
+    mailStarred: 'Starred',
+    mailSent: 'Sent',
+    cardContentTitle: 'With Content & Inset',
+    cardVerticalTitle: 'Vertical Orientation',
+    cardVerticalDesc: 'A vertical divider fills 100% of its parent height, so the parent needs a fixed height.',
+    cardAppearanceTitle: 'Three Appearances',
+    cardAppearanceDesc: 'Default, strong, brand, and subtle map to different line and text colors.',
+    apiOrientation: 'Orientation (horizontal / vertical), horizontal by default',
+    apiAlignContent: 'Where content sits on the line (center / start / end), center by default',
+    apiAppearance: 'Appearance (strong / brand / subtle); default line when unset',
+    apiInset: 'Adds 12px padding on both ends',
+    apiRole: 'Role (separator / presentation), separator by default; presentation marks it as decorative',
+    apiSlotDefault: 'Content rendered on the divider line',
+  },
+  spinner: {
+    desc: 'Thin Vue wrapper over official <fluent-spinner> with seven sizes and primary / inverted appearances.',
+    catalogDesc: 'Seven sizes with primary / inverted appearances',
+    secSizes: 'Sizes',
+    secAppearance: 'Appearance',
+    labelLoading: 'Loading',
+    cardSizesTitle: 'Seven Sizes',
+    cardAppearanceTitle: 'Primary & Inverted',
+    cardAppearanceDesc: 'Inverted is for brand-color or dark solid backgrounds.',
+    apiSize: 'Size (tiny / extra-small / small / medium / large / extra-large / huge), medium by default',
+    apiAppearance: 'Appearance (primary / inverted), primary by default',
+    apiAria: 'Accessible name comes from aria-label / aria-labelledby on the host',
+    apiSlotIndicator: 'Replaces the default ring indicator',
   },
 }
