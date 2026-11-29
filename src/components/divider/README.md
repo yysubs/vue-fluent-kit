@@ -16,7 +16,7 @@
   - `inset?: boolean`（默认 `false`，两端各留 `12px`）
   - `role?: 'separator' | 'presentation'`（默认 `'separator'`；`presentation` 表示纯装饰，读屏忽略）
 - **Slots**：
-  - `default`：分隔线中间的文字，不传时为纯线条
+  - `default`：分隔线中间的文字，不传时为纯线条（插槽内容被 `v-if` 关掉时同样按纯线条渲染）
 - **Expose**：`{ el }`
 - **说明**：垂直方向需要父级有确定高度（元素高度取 `100%`）。
 

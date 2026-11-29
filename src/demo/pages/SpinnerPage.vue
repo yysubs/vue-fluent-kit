@@ -34,7 +34,7 @@ const playgroundCode = computed(() => {
   if (size.value !== 'medium') attrs.push(`size="${size.value}"`)
   if (appearance.value !== 'primary') attrs.push(`appearance="${appearance.value}"`)
   const attrText = attrs.length > 0 ? ` ${attrs.join(' ')}` : ''
-  return `<VfkSpinner${attrText} :aria-label="${messages.value.controls.spinner.labelLoading}" />`
+  return `<VfkSpinner${attrText} aria-label="${messages.value.controls.spinner.labelLoading}" />`
 })
 
 const sizesCode = computed(
@@ -46,9 +46,9 @@ const sizesCode = computed(
 
 const appearanceCode = computed(() => {
   const label = messages.value.controls.spinner.labelLoading
-  return `<VfkSpinner :aria-label="${label}" />
+  return `<VfkSpinner aria-label="${label}" />
 <div class="demo-spinner-brand">
-  <VfkSpinner appearance="inverted" :aria-label="${label}" />
+  <VfkSpinner appearance="inverted" aria-label="${label}" />
 </div>`
 })
 

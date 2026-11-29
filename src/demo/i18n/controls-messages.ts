@@ -684,16 +684,13 @@ export interface DemoControlsMessages {
     catalogDesc: string
     secModes: string
     secStyles: string
-    secSlots: string
     itemGeneral: string
     itemAccount: string
     itemAdvanced: string
     itemDisabled: string
-    itemHelp: string
     contentGeneral: string
     contentAccount: string
     contentAdvanced: string
-    contentHelp: string
     iconItem: string
     contentIcon: string
     markerItem: string
@@ -723,7 +720,6 @@ export interface DemoControlsMessages {
     catalogDesc: string
     secHorizontal: string
     secVertical: string
-    secAppearance: string
     textOr: string
     textStep: string
     textToday: string
@@ -1444,16 +1440,13 @@ export const controlsZhCN: DemoControlsMessages = {
     catalogDesc: 'single / multi 展开模式、v-model 受控与自定义箭头',
     secModes: '展开模式与 v-model',
     secStyles: '字号、箭头位置与插槽',
-    secSlots: 'API',
     itemGeneral: '通用设置',
     itemAccount: '账户',
     itemAdvanced: '高级选项',
     itemDisabled: '已归档的分组',
-    itemHelp: '帮助与反馈',
     contentGeneral: '在这里调整主题、语言和品牌色，设置会保存在本地。',
     contentAccount: '管理个人资料、登录方式与通知偏好。',
     contentAdvanced: '开启实验特性、调整缓存大小，或导出全部数据。',
-    contentHelp: '查看常见问题，或把使用体验告诉我们。',
     iconItem: '带前置图标的分组',
     contentIcon: '标题前放一枚图标，内容区与普通分组一致。',
     markerItem: '自定义箭头的分组',
@@ -1483,7 +1476,6 @@ export const controlsZhCN: DemoControlsMessages = {
     catalogDesc: '水平 / 垂直、三种外观与带文字排版',
     secHorizontal: '水平分隔线',
     secVertical: '垂直分隔线',
-    secAppearance: 'API',
     textOr: '或',
     textStep: '第 1 步，共 3 步',
     textToday: '今天',
@@ -2204,16 +2196,13 @@ export const controlsZhTW: DemoControlsMessages = {
     catalogDesc: 'single / multi 展開模式、v-model 受控與自訂箭頭',
     secModes: '展開模式與 v-model',
     secStyles: '字號、箭頭位置與插槽',
-    secSlots: 'API',
     itemGeneral: '一般設定',
     itemAccount: '帳戶',
     itemAdvanced: '進階選項',
     itemDisabled: '已封存的群組',
-    itemHelp: '說明與意見反應',
     contentGeneral: '在這裡調整主題、語言與品牌色，設定會儲存在本機。',
     contentAccount: '管理個人資料、登入方式與通知偏好。',
     contentAdvanced: '開啟實驗功能、調整快取大小，或匯出全部資料。',
-    contentHelp: '查看常見問題，或把使用體驗告訴我們。',
     iconItem: '帶前置圖示的群組',
     contentIcon: '標題前放一枚圖示，內容區與一般群組一致。',
     markerItem: '自訂箭頭的群組',
@@ -2243,7 +2232,6 @@ export const controlsZhTW: DemoControlsMessages = {
     catalogDesc: '水平 / 垂直、三種外觀與帶文字排版',
     secHorizontal: '水平分隔線',
     secVertical: '垂直分隔線',
-    secAppearance: 'API',
     textOr: '或',
     textStep: '第 1 步，共 3 步',
     textToday: '今天',
@@ -2964,16 +2952,13 @@ export const controlsEnUS: DemoControlsMessages = {
     catalogDesc: 'Single / multi expand modes, v-model, and custom markers',
     secModes: 'Expand Modes & v-model',
     secStyles: 'Sizes, Marker Position & Slots',
-    secSlots: 'API',
     itemGeneral: 'General',
     itemAccount: 'Account',
     itemAdvanced: 'Advanced',
     itemDisabled: 'Archived group',
-    itemHelp: 'Help & feedback',
     contentGeneral: 'Adjust theme, language, and brand color here; settings are stored locally.',
     contentAccount: 'Manage your profile, sign-in options, and notification preferences.',
     contentAdvanced: 'Enable experimental features, tune the cache size, or export all data.',
-    contentHelp: 'Browse the FAQ or tell us about your experience.',
     iconItem: 'Group with a leading icon',
     contentIcon: 'Place an icon before the heading; the content area is the same as any other group.',
     markerItem: 'Group with custom markers',
@@ -3003,7 +2988,6 @@ export const controlsEnUS: DemoControlsMessages = {
     catalogDesc: 'Horizontal / vertical, three appearances, and content layout',
     secHorizontal: 'Horizontal Dividers',
     secVertical: 'Vertical Dividers',
-    secAppearance: 'API',
     textOr: 'or',
     textStep: 'Step 1 of 3',
     textToday: 'Today',

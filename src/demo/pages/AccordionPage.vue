@@ -45,43 +45,44 @@ const sizeItems: { value: string; size: AccordionItemSize }[] = [
   { value: 'extra-large', size: 'extra-large' },
 ]
 
+const singleActive = ref('general')
 const multiExpanded = ref<string[]>(['account'])
 
 const playgroundCode = computed(() => {
   const t = messages.value.controls.accordion
   const itemAttrs = [`size="${size.value}"`, `marker-position="${markerPosition.value}"`]
   return `<VfkAccordion v-model="expanded" expand-mode="${expandMode.value}">
-  <VfkAccordionItem value="general" :heading="${t.itemGeneral}" ${itemAttrs.join(' ')} block>
+  <VfkAccordionItem value="general" heading="${t.itemGeneral}" ${itemAttrs.join(' ')} block>
     ${t.contentGeneral}
   </VfkAccordionItem>
-  <VfkAccordionItem value="account" :heading="${t.itemAccount}" ${itemAttrs.join(' ')} block />
-  <VfkAccordionItem value="advanced" :heading="${t.itemAdvanced}" ${itemAttrs.join(' ')} block />
+  <VfkAccordionItem value="account" heading="${t.itemAccount}" ${itemAttrs.join(' ')} block />
+  <VfkAccordionItem value="advanced" heading="${t.itemAdvanced}" ${itemAttrs.join(' ')} block />
 </VfkAccordion>`
 })
 
 const singleCode = computed(() => {
   const t = messages.value.controls.accordion
-  return `<VfkAccordion v-model="active" expand-mode="single">
-  <VfkAccordionItem value="general" :heading="${t.itemGeneral}" block>
+  return `<VfkAccordion v-model="singleActive" expand-mode="single">
+  <VfkAccordionItem value="general" heading="${t.itemGeneral}" block>
     ${t.contentGeneral}
   </VfkAccordionItem>
-  <VfkAccordionItem value="account" :heading="${t.itemAccount}" block>
+  <VfkAccordionItem value="account" heading="${t.itemAccount}" block>
     ${t.contentAccount}
   </VfkAccordionItem>
-  <VfkAccordionItem value="disabled" :heading="${t.itemDisabled}" disabled block />
+  <VfkAccordionItem value="disabled" heading="${t.itemDisabled}" disabled block />
 </VfkAccordion>`
 })
 
 const multiCode = computed(() => {
   const t = messages.value.controls.accordion
   return `<VfkAccordion v-model="expanded">
-  <VfkAccordionItem value="general" :heading="${t.itemGeneral}" block>
+  <VfkAccordionItem value="general" heading="${t.itemGeneral}" block>
     ${t.contentGeneral}
   </VfkAccordionItem>
-  <VfkAccordionItem value="account" :heading="${t.itemAccount}" block>
+  <VfkAccordionItem value="account" heading="${t.itemAccount}" block>
     ${t.contentAccount}
   </VfkAccordionItem>
-  <VfkAccordionItem value="advanced" :heading="${t.itemAdvanced}" block>
+  <VfkAccordionItem value="advanced" heading="${t.itemAdvanced}" block>
     ${t.contentAdvanced}
   </VfkAccordionItem>
 </VfkAccordion>`
@@ -94,12 +95,12 @@ const sizesCode = computed(() => {
     sizeItems
       .map(
         (item) =>
-          `  <VfkAccordionItem value="${item.value}" :heading="${t.itemGeneral}" size="${item.size}" block />`,
+          `  <VfkAccordionItem value="${item.value}" heading="${t.itemGeneral}" size="${item.size}" block />`,
       )
       .join('\n') +
     `
 
-  <VfkAccordionItem value="end" :heading="${t.itemGeneral}" marker-position="end" block>
+  <VfkAccordionItem value="end" heading="${t.itemGeneral}" marker-position="end" block>
     ${t.contentGeneral}
   </VfkAccordionItem>
 </VfkAccordion>`
@@ -114,7 +115,7 @@ const slotsCode = computed(() => {
   ${t.contentIcon}
 </VfkAccordionItem>
 
-<VfkAccordionItem value="marker" :heading="${t.markerItem}" block>
+<VfkAccordionItem value="marker" heading="${t.markerItem}" block>
   <template #marker-expanded><DemoIcons name="eye" :size="16" /></template>
   <template #marker-collapsed><DemoIcons name="eye-off" :size="16" /></template>
   ${t.contentMarker}
@@ -155,7 +156,7 @@ const itemRows = computed<ApiRow[]>(() => [
   {
     name: 'value',
     type: 'string',
-    defaultValue: '必填',
+    defaultValue: 'required',
     description: messages.value.controls.accordion.apiItemValue,
   },
   {
@@ -185,7 +186,7 @@ const itemRows = computed<ApiRow[]>(() => [
   {
     name: 'size',
     type: "'small' | 'medium' | 'large' | 'extra-large'",
-    defaultValue: '等同 medium',
+    defaultValue: 'medium',
     description: messages.value.controls.accordion.apiItemSize,
   },
   {
@@ -303,7 +304,7 @@ const itemRows = computed<ApiRow[]>(() => [
             :code="singleCode"
           >
             <div class="demo-stack">
-              <VfkAccordion model-value="general" expand-mode="single" style="width: 100%">
+              <VfkAccordion v-model="singleActive" expand-mode="single" style="width: 100%">
                 <VfkAccordionItem value="general" :heading="messages.controls.accordion.itemGeneral" block>
                   {{ messages.controls.accordion.contentGeneral }}
                 </VfkAccordionItem>

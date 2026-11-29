@@ -52,6 +52,19 @@
 | `VfkTooltip` | `<fluent-tooltip>` | `@yysubs/vue-fluent-kit/tooltip` | [src/components/tooltip/README.md](src/components/tooltip/README.md) |
 | `VfkTree` / `VfkTreeItem` | `<fluent-tree>` / `<fluent-tree-item>` | `@yysubs/vue-fluent-kit/tree` | [src/components/tree/README.md](src/components/tree/README.md) |
 
+## 导出入口
+
+通用导出路径：
+
+| 导出路径 | 说明 |
+| --- | --- |
+| `@yysubs/vue-fluent-kit` | 根入口，汇总版本、主题控制、`isFluentCustomElement` 与已封装组件 |
+| `@yysubs/vue-fluent-kit/style.css` | 合并后的 Design Tokens、品牌入口、Acrylic/Mica 材质与轻量组件样式 |
+| `@yysubs/vue-fluent-kit/theme` | `useTheme`、`setVfkTheme`、`applyBrandTokens`、`resetBrandTokens`、`VfkThemeProvider` |
+| `@yysubs/vue-fluent-kit/custom-elements` | `isFluentCustomElement`（供 Vite `compilerOptions.isCustomElement` 使用） |
+
+各控件的子路径（如 `@yysubs/vue-fluent-kit/button`）见上方「已实现控件」表格的「子路径导出」列，导出内容为对应控件与相关类型。
+
 ---
 
 ## 组合与反馈控件（计划中）
@@ -136,7 +149,7 @@
 
 ## 其它官方组件与项目边界
 
-- **按需补充的官方组件**：`Avatar`（`<fluent-avatar>`）、`Slider`（`<fluent-slider>`）、`RatingDisplay`（`<fluent-rating-display>`）、`Label`（`<fluent-label>`）、`Link`（`<fluent-link>`）、`AnchorButton`（`<fluent-anchor-button>`）、`CompoundButton`（`<fluent-compound-button>`）、`Image`（`<fluent-image>`）在 `@fluentui/web-components` v3 中均有自定义元素，后续需要时直接按官方规格排入开发。
+- **按需补充的官方组件**：`Slider`（`<fluent-slider>`）、`RatingDisplay`（`<fluent-rating-display>`）、`AnchorButton`（`<fluent-anchor-button>`）、`CompoundButton`（`<fluent-compound-button>`）、`Image`（`<fluent-image>`）在 `@fluentui/web-components` v3 中均有自定义元素，后续需要时直接按官方规格排入开发。
 - **官方 v3 未提供的组件**：`Breadcrumb`（面包屑）、`Toolbar`（工具栏）、`Table` / `DataGrid`（表格）在 web-components 包中没有对应元素，只有 React 实现，需要时按 Fluent 2 视觉自行实现。
 - **图表**：折线图等数据可视化在官方仓库独立于 `@fluentui/react-components`，位于 `@fluentui/react-charts`，配色取自 `colorPalette*` 与 `colorBrand*`，不混入基础控件包。
 - **不进控件库的应用层逻辑**：

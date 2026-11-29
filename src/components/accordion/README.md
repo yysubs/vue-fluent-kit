@@ -15,7 +15,7 @@
 - **Emits**：
   - `update:modelValue: [value: string | string[]]`
   - `change: [value: string | string[], event: Event]`
-- **受控同步**：传入 `modelValue` 后，子项按 `value` 匹配结果设置展开状态，每次 `change` 后按最新 `modelValue` 再同步一次，后续新增或移除子项时也会重新同步。折叠内容里其他元素冒泡上来的 `change` 事件不会被当成手风琴自己的变更。
+- **受控同步**：传入 `modelValue` 后，子项按 `value` 匹配结果设置展开状态，每次 `change` 后按最新 `modelValue` 再同步一次，后续新增或移除子项时也会重新同步；`multi` 模式下直接 `push` / `splice` 修改数组同样生效。折叠内容里其他元素冒泡上来的 `change` 事件不会被当成手风琴自己的变更。
 - **已知限制**：官方 `@fluentui/web-components` `3.2.5` 下，在折叠内容里再嵌套 `VfkAccordion` 时，点击内层项的事件会冒泡到外层项，被外层项的点击监听一并处理（`single` 模式下外层项被收起），封装层不对此做处理。
 - **Slots**：
   - `default`：放置 `VfkAccordionItem` 列表（只统计直接子级，放在折叠内容里的嵌套手风琴不会被计入）

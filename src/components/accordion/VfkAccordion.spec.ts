@@ -199,17 +199,52 @@ describe('VfkAccordion / VfkAccordionItem', () => {
     await nextTick()
     expect(getItems(wrapper).map((item) => item.expanded)).toEqual([false, true])
 
+    // 受控值先指向尚未渲染的 c，再把 c 加进来，新子项应按受控值自动展开
+    active.value = 'c'
+    await nextTick()
+    expect(getItems(wrapper).map((item) => item.expanded)).toEqual([false, false])
+
     list.value = ['a', 'b', 'c']
     await nextTick()
     await new Promise((resolve) => setTimeout(resolve, 0))
 
     const items = getItems(wrapper)
     expect(items).toHaveLength(3)
-    expect(items.map((item) => item.expanded)).toEqual([false, true, false])
+    expect(items.map((item) => item.expanded)).toEqual([false, false, true])
 
     active.value = ''
     await nextTick()
     expect(getItems(wrapper).every((item) => !item.expanded)).toBe(true)
+  })
+
+  it('multi 模式下直接 push / splice 修改 v-model 数组也会同步子项', async () => {
+    const expanded = ref<string[]>(['a'])
+
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkAccordion, VfkAccordionItem },
+        setup() {
+          return { expanded }
+        },
+        template: `
+          <VfkAccordion v-model="expanded">
+            <VfkAccordionItem value="a" heading="A" />
+            <VfkAccordionItem value="b" heading="B" />
+            <VfkAccordionItem value="c" heading="C" />
+          </VfkAccordion>
+        `,
+      }),
+    )
+    await ready(wrapper)
+    expect(getItems(wrapper).map((item) => item.expanded)).toEqual([true, false, false])
+
+    expanded.value.push('c')
+    await nextTick()
+    expect(getItems(wrapper).map((item) => item.expanded)).toEqual([true, false, true])
+
+    expanded.value.splice(0, 1)
+    await nextTick()
+    expect(getItems(wrapper).map((item) => item.expanded)).toEqual([false, false, true])
   })
 
   it('不传 modelValue 时按子项自身 expanded 渲染，点击仍触发 change', async () => {

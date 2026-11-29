@@ -30,7 +30,6 @@ const withContent = ref(true)
 
 const orientationOptions: DividerOrientation[] = ['horizontal', 'vertical']
 const alignOptions: DividerAlignContent[] = ['center', 'start', 'end']
-const appearanceOptions: DividerAppearance[] = ['strong', 'brand', 'subtle']
 const appearanceItems: { value: DividerAppearance | 'none'; label: string }[] = [
   { value: 'none', label: 'default' },
   { value: 'strong', label: 'strong' },

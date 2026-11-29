@@ -96,26 +96,7 @@ setTheme('system')
 
 ## 导出入口
 
-| 导出路径 | 说明 |
-| --- | --- |
-| `@yysubs/vue-fluent-kit` | 根入口，汇总版本、主题控制、`isFluentCustomElement` 与已封装组件 |
-| `@yysubs/vue-fluent-kit/style.css` | 合并后的 Design Tokens、品牌入口、Acrylic/Mica 材质与轻量组件样式 |
-| `@yysubs/vue-fluent-kit/theme` | `useTheme`、`setVfkTheme`、`applyBrandTokens`、`resetBrandTokens`、`VfkThemeProvider` |
-| `@yysubs/vue-fluent-kit/custom-elements` | `isFluentCustomElement`（供 Vite `compilerOptions.isCustomElement` 使用） |
-| `@yysubs/vue-fluent-kit/button` | `VfkButton` 及相关类型 |
-| `@yysubs/vue-fluent-kit/checkbox` | `VfkCheckbox` 及相关类型 |
-| `@yysubs/vue-fluent-kit/combobox` | `VfkCombobox`、`VfkOption` 及相关类型 |
-| `@yysubs/vue-fluent-kit/field` | `VfkField` 及相关类型 |
-| `@yysubs/vue-fluent-kit/input` | `VfkInput` 及相关类型 |
-| `@yysubs/vue-fluent-kit/menu` | `VfkMenu`、`VfkMenuList`、`VfkMenuItem`、`VfkMenuButton`、`VfkMenuDivider` 及相关类型 |
-| `@yysubs/vue-fluent-kit/radio` | `VfkRadioGroup`、`VfkRadio` 及相关类型 |
-| `@yysubs/vue-fluent-kit/search-box` | `VfkSearchBox` 及相关类型 |
-| `@yysubs/vue-fluent-kit/select` | `VfkSelect`、`VfkOption` 及相关类型 |
-| `@yysubs/vue-fluent-kit/swatch-picker` | `VfkSwatchPicker`、`VfkColorSwatch` 及相关类型 |
-| `@yysubs/vue-fluent-kit/switch` | `VfkSwitch` 及相关类型 |
-| `@yysubs/vue-fluent-kit/tabs` | `VfkTabList`、`VfkTab` 及相关类型 |
-| `@yysubs/vue-fluent-kit/toggle-button` | `VfkToggleButton` 及相关类型 |
-| `@yysubs/vue-fluent-kit/tree` | `VfkTree`、`VfkTreeItem` 及相关类型 |
+根入口、`style.css`、`theme`、`custom-elements` 与各控件的子路径统一列在 [CONTROLS.md 的「导出入口」](CONTROLS.md#导出入口)。
 
 ## 本地开发
 

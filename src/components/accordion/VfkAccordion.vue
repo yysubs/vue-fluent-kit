@@ -89,7 +89,8 @@ onBeforeUnmount(() => {
   observer?.disconnect()
 })
 
-watch(() => [props.modelValue, props.expandMode], syncExpanded, { flush: 'post' })
+// deep: 兼容业务方在 multi 模式下直接 push / splice 修改数组
+watch(() => [props.modelValue, props.expandMode], syncExpanded, { flush: 'post', deep: true })
 
 defineExpose({ el })
 </script>

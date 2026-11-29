@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { defineComponent, nextTick, ref } from 'vue'
 import { VfkDivider } from './index'
 
 describe('VfkDivider', () => {
@@ -48,5 +49,32 @@ describe('VfkDivider', () => {
   it('透传 aria-label 到宿主', () => {
     const wrapper = mount(VfkDivider, { attrs: { 'aria-label': '章节分隔' } })
     expect(wrapper.find('fluent-divider').attributes('aria-label')).toBe('章节分隔')
+  })
+
+  it('调用方用 v-if 关掉默认插槽时不渲染空的 span，切回后重新包裹', async () => {
+    const wrapper = mount(
+      defineComponent({
+        components: { VfkDivider },
+        setup: () => ({ withContent: ref(false) }),
+        template: `
+          <VfkDivider>
+            <template v-if="withContent">或</template>
+          </VfkDivider>
+        `,
+      }),
+    )
+
+    const divider = wrapper.findComponent(VfkDivider)
+    expect(divider.find('fluent-divider > span').exists()).toBe(false)
+
+    ;(wrapper.vm as unknown as { withContent: boolean }).withContent = true
+    await nextTick()
+    const content = divider.find('fluent-divider > span')
+    expect(content.exists()).toBe(true)
+    expect(content.text()).toBe('或')
+
+    ;(wrapper.vm as unknown as { withContent: boolean }).withContent = false
+    await nextTick()
+    expect(divider.find('fluent-divider > span').exists()).toBe(false)
   })
 })
