@@ -444,8 +444,9 @@ const eventSlotRows = computed<ApiRow[]>(() => [
           <DemoApiTable title="VfkCombobox Props" :rows="propRows" />
           <DemoApiTable
             :title="`VfkCombobox ${messages.controls.eventsSlots}`"
+            :kind-label="messages.controls.eventsSlots"
             :rows="eventSlotRows"
-            kind="event"
+            :show-default="false"
           />
         </div>
       </section>

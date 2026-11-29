@@ -249,8 +249,9 @@ const eventSlotRows = computed<ApiRow[]>(() => [
         </div>
 
         <div class="demo-stack">
-          <DemoApiTable :rows="propRows" />
+          <DemoApiTable title="Props" :rows="propRows" />
           <DemoApiTable
+            :title="messages.controls.eventsSlots"
             :kind-label="messages.controls.eventsSlots"
             :rows="eventSlotRows"
             :show-default="false"

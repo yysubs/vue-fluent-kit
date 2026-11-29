@@ -346,8 +346,9 @@ const optionRows = computed<ApiRow[]>(() => [
           <DemoApiTable title="VfkSelect Props" :rows="selectPropRows" />
           <DemoApiTable
             :title="`VfkSelect ${messages.controls.eventsSlots}`"
+            :kind-label="messages.controls.eventsSlots"
             :rows="selectEventSlotRows"
-            kind="event"
+            :show-default="false"
           />
           <DemoApiTable title="VfkOption Props / Slots" :rows="optionRows" />
         </div>

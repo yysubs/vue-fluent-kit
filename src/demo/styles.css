@@ -1153,6 +1153,14 @@ body {
   background: transparent;
 }
 
+.demo-api-title {
+  margin: 0 0 var(--spacingVerticalS);
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+  color: var(--colorNeutralForeground1);
+}
+
 .demo-api-scroll {
   overflow-x: auto;
 }
