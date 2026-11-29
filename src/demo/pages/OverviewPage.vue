@@ -16,6 +16,7 @@ import {
   VfkDrawerBody,
   VfkDivider,
   VfkField,
+  VfkImage,
   VfkInput,
   VfkLabel,
   VfkLink,
@@ -28,8 +29,10 @@ import {
   VfkProgressBar,
   VfkRadio,
   VfkRadioGroup,
+  VfkRatingDisplay,
   VfkSearchBox,
   VfkSelect,
+  VfkSlider,
   VfkSpinner,
   VfkSwatchPicker,
   VfkSwitch,
@@ -49,6 +52,7 @@ import DemoIcons from '../components/DemoIcons.vue'
 import DemoLogo from '../components/DemoLogo.vue'
 import DemoToc, { type TocItem } from '../components/DemoToc.vue'
 import { useDemoI18n } from '../i18n'
+import { demoLandscapeSrc } from '../sample-images'
 
 export type DemoPageId =
   | 'overview'
@@ -63,6 +67,7 @@ export type DemoPageId =
   | 'divider'
   | 'drawer'
   | 'field'
+  | 'image'
   | 'input'
   | 'label'
   | 'link'
@@ -70,8 +75,10 @@ export type DemoPageId =
   | 'message-bar'
   | 'progress-bar'
   | 'radio'
+  | 'rating-display'
   | 'search-box'
   | 'select'
+  | 'slider'
   | 'spinner'
   | 'swatch-picker'
   | 'switch'
@@ -473,6 +480,29 @@ function scrollToSection(id: string) {
 
           <article class="demo-catalog-card">
             <div class="demo-catalog-card__preview">
+              <div class="demo-row">
+                <VfkImage fit="cover" shape="rounded" style="width: 96px; height: 64px">
+                  <img :src="demoLandscapeSrc" :alt="messages.controls.image.altLandscape" />
+                </VfkImage>
+                <VfkImage fit="cover" shape="circular" style="width: 64px; height: 64px">
+                  <img :src="demoLandscapeSrc" alt="" />
+                </VfkImage>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkImage</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.image.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'image')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
               <VfkInput
                 v-model="miniInput"
                 :placeholder="messages.controls.input.searchPlaceholder"
@@ -599,6 +629,26 @@ function scrollToSection(id: string) {
 
           <article class="demo-catalog-card">
             <div class="demo-catalog-card__preview">
+              <div class="demo-row">
+                <VfkRatingDisplay :value="4.5" aria-label="4.5 / 5" />
+                <VfkRatingDisplay :value="3.5" color="brand" :count="1234" aria-label="3.5 / 5" />
+                <VfkRatingDisplay :value="5" size="small" compact aria-label="5 / 5" />
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkRatingDisplay</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.ratingDisplay.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'rating-display')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
               <VfkRadioGroup v-model="miniRadio" orientation="horizontal">
                 <VfkRadio value="standard" :label="messages.controls.radio.optStandard" />
                 <VfkRadio value="fast" :label="messages.controls.radio.optFast" />
@@ -655,6 +705,24 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.select.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'select')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div style="width: 100%; max-width: 220px">
+                <VfkSlider :model-value="45" style="width: 100%" aria-label="Slider" />
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkSlider</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.slider.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'slider')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

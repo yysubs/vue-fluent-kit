@@ -473,6 +473,16 @@ fluent-textarea::part(root) {
   display: contents;
 }
 
+/* 官方 fluent-image 默认是行内元素，指定的宽高不会生效，这里改为 inline-block */
+.vfk-image {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.vfk-image--block {
+  display: block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vfk-color-swatch {
     transition-duration: 0.01ms;

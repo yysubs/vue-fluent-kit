@@ -90,6 +90,10 @@
       "types": "./dist/components/field/index.d.ts",
       "import": "./dist/field.js"
     },
+    "./image": {
+      "types": "./dist/components/image/index.d.ts",
+      "import": "./dist/image.js"
+    },
     "./input": {
       "types": "./dist/components/input/index.d.ts",
       "import": "./dist/input.js"
@@ -118,6 +122,10 @@
       "types": "./dist/components/radio/index.d.ts",
       "import": "./dist/radio.js"
     },
+    "./rating-display": {
+      "types": "./dist/components/rating-display/index.d.ts",
+      "import": "./dist/rating-display.js"
+    },
     "./search-box": {
       "types": "./dist/components/search-box/index.d.ts",
       "import": "./dist/search-box.js"
@@ -125,6 +133,10 @@
     "./select": {
       "types": "./dist/components/select/index.d.ts",
       "import": "./dist/select.js"
+    },
+    "./slider": {
+      "types": "./dist/components/slider/index.d.ts",
+      "import": "./dist/slider.js"
     },
     "./spinner": {
       "types": "./dist/components/spinner/index.d.ts",
@@ -175,6 +187,7 @@
     "./dist/divider*.js",
     "./dist/drawer*.js",
     "./dist/field*.js",
+    "./dist/image*.js",
     "./dist/input*.js",
     "./dist/VfkInput*.js",
     "./dist/label*.js",
@@ -183,8 +196,10 @@
     "./dist/message-bar*.js",
     "./dist/progress-bar*.js",
     "./dist/radio*.js",
+    "./dist/rating-display*.js",
     "./dist/search-box*.js",
     "./dist/select*.js",
+    "./dist/slider*.js",
     "./dist/spinner*.js",
     "./dist/swatch-picker*.js",
     "./dist/switch*.js",

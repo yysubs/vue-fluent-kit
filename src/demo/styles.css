@@ -1911,3 +1911,43 @@ body {
   border-radius: var(--borderRadiusMedium);
   background: var(--colorBrandBackground);
 }
+
+/* 自定义滑块演示：与 medium 尺寸的默认滑块等大 */
+.demo-slider-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: var(--strokeWidthThin) solid var(--colorNeutralBackground1);
+  border-radius: var(--borderRadiusCircular);
+  background: var(--colorBrandBackground);
+  box-shadow: 0 0 0 1px var(--colorBrandStroke1);
+}
+
+/* compact 评分演示：名称与评分并排的一行 */
+.demo-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacingHorizontalM);
+  width: 100%;
+  max-width: 320px;
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+}
+
+/* 图片演示的三种固定尺寸 */
+.demo-image-frame {
+  width: 160px;
+  height: 120px;
+}
+
+.demo-image-tile {
+  width: 96px;
+  height: 96px;
+}
+
+.demo-image-block {
+  width: 100%;
+  max-width: 360px;
+}

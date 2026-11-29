@@ -44,6 +44,9 @@ export type DemoIconName =
   | 'accordion'
   | 'divider'
   | 'spinner'
+  | 'slider'
+  | 'rating-display'
+  | 'image'
 
 withDefaults(
   defineProps<{
@@ -298,6 +301,23 @@ withDefaults(
     </template>
     <template v-else-if="name === 'spinner'">
       <path d="M10 3.5a6.5 6.5 0 1 1-6.3 4.85" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'slider'">
+      <path d="M2.5 10h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <circle cx="12.5" cy="10" r="3" fill="currentColor" />
+    </template>
+    <template v-else-if="name === 'rating-display'">
+      <path
+        d="M10 3.25 12.05 7.45 16.65 8.1 13.3 11.35 14.1 15.95 10 13.8 5.9 15.95 6.7 11.35 3.35 8.1 7.95 7.45Z"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linejoin="round"
+      />
+    </template>
+    <template v-else-if="name === 'image'">
+      <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="7" cy="7.75" r="1.25" fill="currentColor" />
+      <path d="m3.5 14.5 4.25-4.5 3 3 2.5-2.5 3.25 3.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     </template>
   </svg>
 </template>

@@ -19,14 +19,17 @@ import DrawerPage from './pages/DrawerPage.vue'
 import LabelPage from './pages/LabelPage.vue'
 import LinkPage from './pages/LinkPage.vue'
 import FieldPage from './pages/FieldPage.vue'
+import ImagePage from './pages/ImagePage.vue'
 import InputPage from './pages/InputPage.vue'
 import MenuPage from './pages/MenuPage.vue'
 import MessageBarPage from './pages/MessageBarPage.vue'
 import ProgressBarPage from './pages/ProgressBarPage.vue'
 import OverviewPage, { type DemoPageId } from './pages/OverviewPage.vue'
+import RatingDisplayPage from './pages/RatingDisplayPage.vue'
 import RadioPage from './pages/RadioPage.vue'
 import SearchBoxPage from './pages/SearchBoxPage.vue'
 import SelectPage from './pages/SelectPage.vue'
+import SliderPage from './pages/SliderPage.vue'
 import SpinnerPage from './pages/SpinnerPage.vue'
 import SwatchPickerPage from './pages/SwatchPickerPage.vue'
 import SwitchPage from './pages/SwitchPage.vue'
@@ -197,6 +200,16 @@ const navItems = computed<NavItem[]>(() => [
     keywords: 'field vfkfield fluent-field form label validation hint 表单字段 表單欄位 校验 校驗 提示',
   },
   {
+    id: 'image',
+    title: 'Image',
+    sub: messages.value.shell.navImageSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'image',
+    keywords:
+      'image vfkimage fluent-image picture fit cover contain shape block bordered shadow 图片 圖片 图像 圖像 填充 填滿 圆形 圓形 裁剪',
+  },
+  {
     id: 'input',
     title: 'Input',
     sub: messages.value.shell.navInputSub,
@@ -260,6 +273,16 @@ const navItems = computed<NavItem[]>(() => [
     keywords: 'radio radiogroup vfkradio vfkradiogroup fluent-radio-group 单选 單選 单选组 單選組',
   },
   {
+    id: 'rating-display',
+    title: 'RatingDisplay',
+    sub: messages.value.shell.navRatingDisplaySub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'rating-display',
+    keywords:
+      'rating ratingdisplay vfkratingdisplay fluent-rating-display star score review count compact 评分 評分 评分展示 評分顯示 星级 星級 评价 評價',
+  },
+  {
     id: 'search-box',
     title: 'SearchBox',
     sub: messages.value.shell.navSearchBoxSub,
@@ -276,6 +299,16 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupComponents,
     icon: 'select',
     keywords: 'select option dropdown vfkselect vfkoption fluent-dropdown 下拉 选择器 選擇器 选项 選項',
+  },
+  {
+    id: 'slider',
+    title: 'Slider',
+    sub: messages.value.shell.navSliderSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'slider',
+    keywords:
+      'slider vfkslider fluent-slider range thumb track step vertical 滑块 滑桿 滑动条 滑動條 拖动 拖曳 步进 步進',
   },
   {
     id: 'spinner',
@@ -366,6 +399,7 @@ const validPageIds = new Set<DemoPageId>([
   'divider',
   'drawer',
   'field',
+  'image',
   'input',
   'label',
   'link',
@@ -373,8 +407,10 @@ const validPageIds = new Set<DemoPageId>([
   'message-bar',
   'progress-bar',
   'radio',
+  'rating-display',
   'search-box',
   'select',
+  'slider',
   'spinner',
   'swatch-picker',
   'switch',
@@ -764,6 +800,7 @@ onUnmounted(() => {
         <DividerPage v-else-if="currentPage === 'divider'" />
         <DrawerPage v-else-if="currentPage === 'drawer'" />
         <FieldPage v-else-if="currentPage === 'field'" />
+        <ImagePage v-else-if="currentPage === 'image'" />
         <InputPage v-else-if="currentPage === 'input'" />
         <LabelPage v-else-if="currentPage === 'label'" />
         <LinkPage v-else-if="currentPage === 'link'" />
@@ -771,8 +808,10 @@ onUnmounted(() => {
         <MessageBarPage v-else-if="currentPage === 'message-bar'" />
         <ProgressBarPage v-else-if="currentPage === 'progress-bar'" />
         <RadioPage v-else-if="currentPage === 'radio'" />
+        <RatingDisplayPage v-else-if="currentPage === 'rating-display'" />
         <SearchBoxPage v-else-if="currentPage === 'search-box'" />
         <SelectPage v-else-if="currentPage === 'select'" />
+        <SliderPage v-else-if="currentPage === 'slider'" />
         <SpinnerPage v-else-if="currentPage === 'spinner'" />
         <SwatchPickerPage v-else-if="currentPage === 'swatch-picker'" />
         <SwitchPage v-else-if="currentPage === 'switch'" />

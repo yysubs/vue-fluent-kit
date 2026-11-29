@@ -117,6 +117,13 @@ export {
 } from './components/field'
 
 export {
+  VfkImage,
+  type ImageFit,
+  type ImageShape,
+  type VfkImageProps,
+} from './components/image'
+
+export {
   VfkInput,
   type InputAppearance,
   type InputSize,
@@ -176,6 +183,13 @@ export {
 } from './components/radio'
 
 export {
+  VfkRatingDisplay,
+  type RatingDisplayColor,
+  type RatingDisplaySize,
+  type VfkRatingDisplayProps,
+} from './components/rating-display'
+
+export {
   VfkSearchBox,
   type SearchBoxAppearance,
   type SearchBoxSize,
@@ -190,6 +204,13 @@ export {
   type VfkOptionProps,
   type VfkSelectProps,
 } from './components/select'
+
+export {
+  VfkSlider,
+  type SliderOrientation,
+  type SliderSize,
+  type VfkSliderProps,
+} from './components/slider'
 
 export {
   VfkSpinner,

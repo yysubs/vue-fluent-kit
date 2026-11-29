@@ -752,6 +752,88 @@ export interface DemoControlsMessages {
     apiAria: string
     apiSlotIndicator: string
   }
+  slider: {
+    desc: string
+    catalogDesc: string
+    secSizes: string
+    secOrientation: string
+    secStep: string
+    secStates: string
+    secThumb: string
+    labelVolume: string
+    cardSizesTitle: string
+    cardSizesDesc: string
+    cardOrientationTitle: string
+    cardOrientationDesc: string
+    cardStepTitle: string
+    cardStepDesc: string
+    cardDisabledTitle: string
+    cardDisabledDesc: string
+    cardThumbTitle: string
+    cardThumbDesc: string
+    apiModelValue: string
+    apiMinMax: string
+    apiStep: string
+    apiSize: string
+    apiOrientation: string
+    apiDisabled: string
+    apiValueTextFormatter: string
+    apiUpdate: string
+    apiChange: string
+    apiSlotThumb: string
+    apiAria: string
+  }
+  ratingDisplay: {
+    desc: string
+    catalogDesc: string
+    secValues: string
+    secColors: string
+    secSizes: string
+    secCompact: string
+    secCustom: string
+    ratingWord: string
+    countUnit: string
+    sampleCountLabel: string
+    cardValuesTitle: string
+    cardColorsTitle: string
+    cardColorsDesc: string
+    cardSizesTitle: string
+    cardCompactTitle: string
+    cardCompactDesc: string
+    cardCustomTitle: string
+    cardCustomDesc: string
+    apiValue: string
+    apiMax: string
+    apiCount: string
+    apiColor: string
+    apiSize: string
+    apiCompact: string
+    apiSlotIcon: string
+    apiSlotValue: string
+    apiSlotCount: string
+    apiAria: string
+  }
+  image: {
+    desc: string
+    catalogDesc: string
+    secFit: string
+    secShape: string
+    secDecorations: string
+    altLandscape: string
+    altPortrait: string
+    cardFitTitle: string
+    cardFitDesc: string
+    cardShapeTitle: string
+    cardDecorationsTitle: string
+    cardDecorationsDesc: string
+    apiFit: string
+    apiShape: string
+    apiBlock: string
+    apiBordered: string
+    apiShadow: string
+    apiSlotDefault: string
+    apiLayout: string
+  }
 }
 
 export const controlsZhCN: DemoControlsMessages = {
@@ -1507,6 +1589,88 @@ export const controlsZhCN: DemoControlsMessages = {
     apiAppearance: '外观（primary / inverted），默认 primary',
     apiAria: '无障碍名称来自宿主上的 aria-label / aria-labelledby',
     apiSlotIndicator: '替换默认的圆环指示器',
+  },
+  slider: {
+    desc: '薄封装官方 <fluent-slider>，支持数值 v-model、两档尺寸、水平 / 垂直方向、步进刻度与自定义滑块。',
+    catalogDesc: '数值 v-model、两档尺寸、水平 / 垂直方向与步进刻度',
+    secSizes: '尺寸',
+    secOrientation: '方向',
+    secStep: '步进与读屏文案',
+    secStates: '状态',
+    secThumb: '自定义滑块',
+    labelVolume: '音量',
+    cardSizesTitle: 'small 与 medium',
+    cardSizesDesc: 'small 的滑块为 16px、轨道 2px；medium 为 20px 与 4px。',
+    cardOrientationTitle: '水平与垂直',
+    cardOrientationDesc: 'vertical 的高度由调用方通过 style 指定，最小 120px。',
+    cardStepTitle: '步进与读屏文案',
+    cardStepDesc: '设置 step 后轨道显示刻度；valueTextFormatter 生成读屏用的 aria-valuetext。',
+    cardDisabledTitle: '禁用态',
+    cardDisabledDesc: '禁用后不响应拖动、点击与键盘操作。',
+    cardThumbTitle: 'thumb 插槽',
+    cardThumbDesc: '通过 thumb 插槽替换默认的圆形滑块。',
+    apiModelValue: '当前数值，用于 v-model 双向绑定；不传时为非受控用法，初始值取区间中点',
+    apiMinMax: '最小值 / 最大值，默认 0 / 100',
+    apiStep: '步长，不传时按 1 递增且不显示刻度',
+    apiSize: "尺寸（small / medium），默认 medium",
+    apiOrientation: "方向（horizontal / vertical），默认 horizontal",
+    apiDisabled: '是否禁用，默认 false',
+    apiValueTextFormatter: '生成读屏用的 aria-valuetext，入参为当前数值',
+    apiUpdate: '数值变化时触发，参数为新数值',
+    apiChange: '拖动、点击轨道或键盘调整数值时触发，参数为新数值与原始事件',
+    apiSlotThumb: '替换默认的圆形滑块，内容自行设定尺寸',
+    apiAria: '无障碍名称来自宿主上的 aria-label / aria-labelledby 或关联的 label',
+  },
+  ratingDisplay: {
+    desc: '薄封装官方 <fluent-rating-display>，只读展示评分值与评价数量，支持三种颜色、三档尺寸与自定义图标。',
+    catalogDesc: '三种颜色、三档尺寸、compact 模式与自定义图标',
+    secValues: '分值',
+    secColors: '颜色',
+    secSizes: '尺寸',
+    secCompact: 'compact 模式',
+    secCustom: '自定义图标与文字',
+    ratingWord: '评分',
+    countUnit: '条评价',
+    sampleCountLabel: '带评价数量',
+    cardValuesTitle: '不同分值',
+    cardColorsTitle: 'neutral、brand 与 marigold',
+    cardColorsDesc: '分值按 0.5 取整后按比例填充图标。',
+    cardSizesTitle: '三档尺寸',
+    cardCompactTitle: 'compact',
+    cardCompactDesc: '只显示一个按比例填充的图标，适合放在紧凑列表中。',
+    cardCustomTitle: '自定义图标与文字',
+    cardCustomDesc: 'icon 插槽按 viewBox="0 0 20 20" 绘制；value 与 count 插槽可替换文字。',
+    apiValue: '评分值，按 0.5 取整后显示，默认 0',
+    apiMax: '满分，决定图标数量，需为大于 1 的整数，默认 5',
+    apiCount: '评价数量，按当前语言格式化后显示；不传时不显示',
+    apiColor: '图标颜色（neutral / brand / marigold），默认 marigold',
+    apiSize: '尺寸（small / medium / large），默认 medium',
+    apiCompact: '是否只显示一个按比例填充的图标，默认 false',
+    apiSlotIcon: '自定义评分图标的 SVG 内容，按 viewBox="0 0 20 20" 绘制',
+    apiSlotValue: '替换评分值文字',
+    apiSlotCount: '替换评价数量文字',
+    apiAria: '元素带 role="img"，必须传入 aria-label / aria-labelledby 描述评分',
+  },
+  image: {
+    desc: '薄封装官方 <fluent-image>，为插槽中的 img 提供填充方式、形状、边框与阴影。',
+    catalogDesc: '四种填充方式、三种形状与边框 / 阴影',
+    secFit: '填充方式',
+    secShape: '形状',
+    secDecorations: 'block、边框与阴影',
+    altLandscape: '远山与湖面的风景图',
+    altPortrait: '圆形的抽象头像',
+    cardFitTitle: 'none、center、contain 与 cover',
+    cardFitDesc: '使用 fit 时需给宿主指定宽高；none 左上角原尺寸裁切，center 居中原尺寸裁切。',
+    cardShapeTitle: 'circular、rounded 与 square',
+    cardDecorationsTitle: 'block、bordered 与 shadow',
+    cardDecorationsDesc: 'block 占满一行并让图片宽度跟随容器。',
+    apiFit: '填充方式（none / center / contain / cover），需要同时给宿主指定宽高',
+    apiShape: '形状（circular / rounded / square），默认 square',
+    apiBlock: '是否占满一行并让图片宽度跟随容器，默认 false',
+    apiBordered: '是否显示 1px 边框，默认 false',
+    apiShadow: '是否显示阴影，默认 false',
+    apiSlotDefault: 'img / picture / video / canvas 等媒体元素，只有 img 应用样式',
+    apiLayout: '宿主为 inline-block（带 vfk-image 类），fit 的百分比尺寸以宿主宽高为准',
   },
 }
 
@@ -2264,6 +2428,88 @@ export const controlsZhTW: DemoControlsMessages = {
     apiAria: '無障礙名稱來自宿主上的 aria-label / aria-labelledby',
     apiSlotIndicator: '替換預設的圓環指示器',
   },
+  slider: {
+    desc: '薄封裝官方 <fluent-slider>，支援數值 v-model、兩段尺寸、水平 / 垂直方向、步進刻度與自訂滑桿。',
+    catalogDesc: '數值 v-model、兩段尺寸、水平 / 垂直方向與步進刻度',
+    secSizes: '尺寸',
+    secOrientation: '方向',
+    secStep: '步進與朗讀文字',
+    secStates: '狀態',
+    secThumb: '自訂滑桿',
+    labelVolume: '音量',
+    cardSizesTitle: 'small 與 medium',
+    cardSizesDesc: 'small 的滑桿為 16px、軌道 2px；medium 為 20px 與 4px。',
+    cardOrientationTitle: '水平與垂直',
+    cardOrientationDesc: 'vertical 的高度由呼叫端透過 style 指定，最小 120px。',
+    cardStepTitle: '步進與朗讀文字',
+    cardStepDesc: '設定 step 後軌道顯示刻度；valueTextFormatter 產生朗讀用的 aria-valuetext。',
+    cardDisabledTitle: '停用狀態',
+    cardDisabledDesc: '停用後不再回應拖曳、點選與鍵盤操作。',
+    cardThumbTitle: 'thumb 插槽',
+    cardThumbDesc: '透過 thumb 插槽替換預設的圓形滑桿。',
+    apiModelValue: '目前數值，用於 v-model 雙向繫結；不傳時為非受控用法，初始值取區間中點',
+    apiMinMax: '最小值 / 最大值，預設 0 / 100',
+    apiStep: '步長，不傳時按 1 遞增且不顯示刻度',
+    apiSize: '尺寸（small / medium），預設 medium',
+    apiOrientation: '方向（horizontal / vertical），預設 horizontal',
+    apiDisabled: '是否停用，預設 false',
+    apiValueTextFormatter: '產生朗讀用的 aria-valuetext，參數為目前數值',
+    apiUpdate: '數值變更時觸發，參數為新數值',
+    apiChange: '拖曳、點選軌道或鍵盤調整數值時觸發，參數為新數值與原始事件',
+    apiSlotThumb: '替換預設的圓形滑桿，內容自行設定尺寸',
+    apiAria: '無障礙名稱來自宿主上的 aria-label / aria-labelledby 或關聯的 label',
+  },
+  ratingDisplay: {
+    desc: '薄封裝官方 <fluent-rating-display>，唯讀顯示評分值與評價數量，支援三種顏色、三段尺寸與自訂圖示。',
+    catalogDesc: '三種顏色、三段尺寸、compact 模式與自訂圖示',
+    secValues: '分值',
+    secColors: '顏色',
+    secSizes: '尺寸',
+    secCompact: 'compact 模式',
+    secCustom: '自訂圖示與文字',
+    ratingWord: '評分',
+    countUnit: '則評價',
+    sampleCountLabel: '帶評價數量',
+    cardValuesTitle: '不同分值',
+    cardColorsTitle: 'neutral、brand 與 marigold',
+    cardColorsDesc: '分值按 0.5 捨入後按比例填滿圖示。',
+    cardSizesTitle: '三段尺寸',
+    cardCompactTitle: 'compact',
+    cardCompactDesc: '只顯示一個按比例填滿的圖示，適合放在緊湊清單中。',
+    cardCustomTitle: '自訂圖示與文字',
+    cardCustomDesc: 'icon 插槽按 viewBox="0 0 20 20" 繪製；value 與 count 插槽可替換文字。',
+    apiValue: '評分值，按 0.5 捨入後顯示，預設 0',
+    apiMax: '滿分，決定圖示數量，需為大於 1 的整數，預設 5',
+    apiCount: '評價數量，按目前語言格式化後顯示；不傳時不顯示',
+    apiColor: '圖示顏色（neutral / brand / marigold），預設 marigold',
+    apiSize: '尺寸（small / medium / large），預設 medium',
+    apiCompact: '是否只顯示一個按比例填滿的圖示，預設 false',
+    apiSlotIcon: '自訂評分圖示的 SVG 內容，按 viewBox="0 0 20 20" 繪製',
+    apiSlotValue: '替換評分值文字',
+    apiSlotCount: '替換評價數量文字',
+    apiAria: '元素帶 role="img"，必須傳入 aria-label / aria-labelledby 描述評分',
+  },
+  image: {
+    desc: '薄封裝官方 <fluent-image>，為插槽中的 img 提供填充方式、形狀、邊框與陰影。',
+    catalogDesc: '四種填充方式、三種形狀與邊框 / 陰影',
+    secFit: '填滿方式',
+    secShape: '形狀',
+    secDecorations: 'block、邊框與陰影',
+    altLandscape: '遠山與湖面的風景圖',
+    altPortrait: '圓形的抽象頭像',
+    cardFitTitle: 'none、center、contain 與 cover',
+    cardFitDesc: '使用 fit 時需給宿主指定寬高；none 左上角原尺寸裁切，center 置中原尺寸裁切。',
+    cardShapeTitle: 'circular、rounded 與 square',
+    cardDecorationsTitle: 'block、bordered 與 shadow',
+    cardDecorationsDesc: 'block 佔滿一行並讓圖片寬度跟隨容器。',
+    apiFit: '填滿方式（none / center / contain / cover），需要同時給宿主指定寬高',
+    apiShape: '形狀（circular / rounded / square），預設 square',
+    apiBlock: '是否佔滿一行並讓圖片寬度跟隨容器，預設 false',
+    apiBordered: '是否顯示 1px 邊框，預設 false',
+    apiShadow: '是否顯示陰影，預設 false',
+    apiSlotDefault: 'img / picture / video / canvas 等媒體元素，只有 img 套用樣式',
+    apiLayout: '宿主為 inline-block（帶 vfk-image 類別），fit 的百分比尺寸以宿主寬高為準',
+  },
 }
 
 export const controlsEnUS: DemoControlsMessages = {
@@ -3019,5 +3265,87 @@ export const controlsEnUS: DemoControlsMessages = {
     apiAppearance: 'Appearance (primary / inverted), primary by default',
     apiAria: 'Accessible name comes from aria-label / aria-labelledby on the host',
     apiSlotIndicator: 'Replaces the default ring indicator',
+  },
+  slider: {
+    desc: 'Thin Vue wrapper over official <fluent-slider> with numeric v-model, two sizes, horizontal / vertical orientation, step ticks, and a custom thumb.',
+    catalogDesc: 'Numeric v-model, two sizes, horizontal / vertical orientation, and step ticks',
+    secSizes: 'Sizes',
+    secOrientation: 'Orientation',
+    secStep: 'Step & Value Text',
+    secStates: 'States',
+    secThumb: 'Custom Thumb',
+    labelVolume: 'Volume',
+    cardSizesTitle: 'Small & Medium',
+    cardSizesDesc: 'Small uses a 16px thumb and 2px track; medium uses 20px and 4px.',
+    cardOrientationTitle: 'Horizontal & Vertical',
+    cardOrientationDesc: 'The height of a vertical slider is set by the caller through style, with a 120px minimum.',
+    cardStepTitle: 'Step & Value Text',
+    cardStepDesc: 'Setting step shows tick marks on the track; valueTextFormatter builds the aria-valuetext for screen readers.',
+    cardDisabledTitle: 'Disabled',
+    cardDisabledDesc: 'A disabled slider ignores dragging, clicks, and keyboard input.',
+    cardThumbTitle: 'Thumb Slot',
+    cardThumbDesc: 'The thumb slot replaces the default round thumb.',
+    apiModelValue: 'Current value for v-model; without it the slider is uncontrolled and starts at the midpoint',
+    apiMinMax: 'Minimum / maximum, 0 / 100 by default',
+    apiStep: 'Step size; increments by 1 without tick marks when omitted',
+    apiSize: 'Size (small / medium), medium by default',
+    apiOrientation: 'Orientation (horizontal / vertical), horizontal by default',
+    apiDisabled: 'Disables the slider, false by default',
+    apiValueTextFormatter: 'Builds the aria-valuetext for screen readers from the current value',
+    apiUpdate: 'Fires when the value changes with the new value',
+    apiChange: 'Fires on drag, track click, or keyboard adjustment with the new value and the original event',
+    apiSlotThumb: 'Replaces the default round thumb; the content sets its own size',
+    apiAria: 'Accessible name comes from aria-label / aria-labelledby on the host or an associated label',
+  },
+  ratingDisplay: {
+    desc: 'Thin Vue wrapper over official <fluent-rating-display> that shows a rating value and review count, with three colors, three sizes, and a custom icon.',
+    catalogDesc: 'Three colors, three sizes, compact mode, and a custom icon',
+    secValues: 'Values',
+    secColors: 'Colors',
+    secSizes: 'Sizes',
+    secCompact: 'Compact',
+    secCustom: 'Custom Icon & Text',
+    ratingWord: 'Rating',
+    countUnit: 'reviews',
+    sampleCountLabel: 'With review count',
+    cardValuesTitle: 'Different Values',
+    cardColorsTitle: 'Neutral, Brand & Marigold',
+    cardColorsDesc: 'Values are rounded to 0.5 and fill the icons proportionally.',
+    cardSizesTitle: 'Three Sizes',
+    cardCompactTitle: 'Compact',
+    cardCompactDesc: 'Shows a single proportionally filled icon for compact lists.',
+    cardCustomTitle: 'Custom Icon & Text',
+    cardCustomDesc: 'The icon slot is drawn in viewBox="0 0 20 20"; the value and count slots replace the labels.',
+    apiValue: 'Rating value, rounded to 0.5, 0 by default',
+    apiMax: 'Maximum rating that sets the icon count; an integer greater than 1, 5 by default',
+    apiCount: 'Review count, formatted for the current locale; hidden when omitted',
+    apiColor: 'Icon color (neutral / brand / marigold), marigold by default',
+    apiSize: 'Size (small / medium / large), medium by default',
+    apiCompact: 'Shows a single proportionally filled icon, false by default',
+    apiSlotIcon: 'SVG content for a custom rating icon, drawn in viewBox="0 0 20 20"',
+    apiSlotValue: 'Replaces the value label',
+    apiSlotCount: 'Replaces the count label',
+    apiAria: 'The element has role="img"; pass aria-label / aria-labelledby to describe the rating',
+  },
+  image: {
+    desc: 'Thin Vue wrapper over official <fluent-image> that adds fit, shape, border, and shadow to the slotted img.',
+    catalogDesc: 'Four fits, three shapes, and border / shadow',
+    secFit: 'Fit',
+    secShape: 'Shape',
+    secDecorations: 'Block, Border & Shadow',
+    altLandscape: 'Landscape with distant mountains and a lake',
+    altPortrait: 'Abstract circular avatar',
+    cardFitTitle: 'None, Center, Contain & Cover',
+    cardFitDesc: 'Fit needs an explicit size on the host; none crops from the top left and center crops from the center.',
+    cardShapeTitle: 'Circular, Rounded & Square',
+    cardDecorationsTitle: 'Block, Bordered & Shadow',
+    cardDecorationsDesc: 'Block fills the row and lets the image width follow its container.',
+    apiFit: 'Fit (none / center / contain / cover); needs an explicit size on the host',
+    apiShape: 'Shape (circular / rounded / square), square by default',
+    apiBlock: 'Fills the row and lets the image width follow its container, false by default',
+    apiBordered: 'Shows a 1px border, false by default',
+    apiShadow: 'Shows a shadow, false by default',
+    apiSlotDefault: 'img / picture / video / canvas elements; only img receives the styles',
+    apiLayout: 'The host is inline-block (with the vfk-image class); fit percentages resolve against the host size',
   },
 }
