@@ -6,6 +6,30 @@
   justify-content: center;
 }
 
+/*
+ * 按钮家族的仅图标模式：官方 ::slotted(svg) 只匹配直接放在插槽上的 svg，并且给 start 插槽元素留了右侧间距。
+ * 图标外包了一层 .vfk-slot-inline，这里去掉间距并补回官方的图标尺寸，避免图标偏左、偏小
+ */
+:is(fluent-button, fluent-toggle-button, fluent-anchor-button, fluent-compound-button)[icon-only]
+  > .vfk-slot-inline {
+  margin-inline-end: 0;
+}
+
+:is(fluent-button, fluent-toggle-button, fluent-anchor-button, fluent-compound-button)[icon-only]
+  > .vfk-slot-inline
+  > svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+:is(fluent-button, fluent-toggle-button, fluent-anchor-button, fluent-compound-button)[size='large'][icon-only]
+  > .vfk-slot-inline
+  > svg {
+  width: 24px;
+  height: 24px;
+}
+
 .vfk-checkbox {
   display: inline-flex;
   align-items: center;
