@@ -232,7 +232,12 @@ const slotRows = computed<ApiRow[]>(() => [
 
         <div class="demo-stack">
           <DemoApiTable title="Props" :rows="propRows" />
-          <DemoApiTable :title="messages.controls.eventsSlots" :rows="slotRows" kind="event" />
+          <DemoApiTable
+            :title="messages.controls.eventsSlots"
+            :kind-label="messages.controls.eventsSlots"
+            :rows="slotRows"
+            :show-default="false"
+          />
           <DemoCard :title="messages.controls.tooltip.cardContentTitle" :code="anchorCode" />
         </div>
       </section>

@@ -513,8 +513,9 @@ const swatchRows = computed<ApiRow[]>(() => [
           <DemoApiTable title="VfkSwatchPicker Props" :rows="pickerPropRows" />
           <DemoApiTable
             :title="`VfkSwatchPicker ${messages.controls.eventsSlots}`"
+            :kind-label="messages.controls.eventsSlots"
             :rows="pickerEventSlotRows"
-            kind="event"
+            :show-default="false"
           />
           <DemoApiTable title="VfkColorSwatch Props / Slots" :rows="swatchRows" />
         </div>

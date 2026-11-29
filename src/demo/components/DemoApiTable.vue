@@ -14,6 +14,8 @@ export interface ApiRow {
 
 withDefaults(
   defineProps<{
+    /** 表格上方的小标题，多组件页面用它区分不同组件的表 */
+    title?: string
     /** 表格列头第一列标题 */
     kindLabel?: string
     /** API 条目列表 */
@@ -22,6 +24,7 @@ withDefaults(
     showDefault?: boolean
   }>(),
   {
+    title: undefined,
     kindLabel: undefined,
     showDefault: true,
   },
@@ -32,6 +35,7 @@ const { messages } = useDemoI18n()
 
 <template>
   <div class="demo-api-wrap">
+    <h3 v-if="title" class="demo-api-title">{{ title }}</h3>
     <div class="demo-api-scroll">
       <table class="demo-api-table">
         <thead>

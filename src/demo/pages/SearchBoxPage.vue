@@ -316,7 +316,12 @@ function handleClear() {
 
         <div class="demo-stack">
           <DemoApiTable title="Props" :rows="propRows" />
-          <DemoApiTable :title="messages.controls.eventsSlots" :rows="eventSlotRows" kind="event" />
+          <DemoApiTable
+            :title="messages.controls.eventsSlots"
+            :kind-label="messages.controls.eventsSlots"
+            :rows="eventSlotRows"
+            :show-default="false"
+          />
         </div>
       </section>
     </div>
