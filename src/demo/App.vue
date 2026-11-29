@@ -6,6 +6,7 @@ import './styles.css'
 import DemoIcons, { type DemoIconName } from './components/DemoIcons.vue'
 import DemoLogo from './components/DemoLogo.vue'
 import { useDemoI18n } from './i18n'
+import AccordionPage from './pages/AccordionPage.vue'
 import AvatarPage from './pages/AvatarPage.vue'
 import BadgePage from './pages/BadgePage.vue'
 import ButtonPage from './pages/ButtonPage.vue'
@@ -13,6 +14,7 @@ import CheckboxPage from './pages/CheckboxPage.vue'
 import ComboboxPage from './pages/ComboboxPage.vue'
 import CounterBadgePage from './pages/CounterBadgePage.vue'
 import DialogPage from './pages/DialogPage.vue'
+import DividerPage from './pages/DividerPage.vue'
 import DrawerPage from './pages/DrawerPage.vue'
 import LabelPage from './pages/LabelPage.vue'
 import LinkPage from './pages/LinkPage.vue'
@@ -25,6 +27,7 @@ import OverviewPage, { type DemoPageId } from './pages/OverviewPage.vue'
 import RadioPage from './pages/RadioPage.vue'
 import SearchBoxPage from './pages/SearchBoxPage.vue'
 import SelectPage from './pages/SelectPage.vue'
+import SpinnerPage from './pages/SpinnerPage.vue'
 import SwatchPickerPage from './pages/SwatchPickerPage.vue'
 import SwitchPage from './pages/SwitchPage.vue'
 import TabsPage from './pages/TabsPage.vue'
@@ -72,6 +75,16 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupOverview,
     icon: 'grid',
     keywords: 'overview introduction home 概览 概覽 首页 首頁 架构 架構 主题 主題 品牌 材质 材質 logo',
+  },
+  {
+    id: 'accordion',
+    title: 'Accordion',
+    sub: messages.value.shell.navAccordionSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'accordion',
+    keywords:
+      'accordion accordionitem vfkaccordion vfkaccordionitem fluent-accordion expand collapse 手风琴 手風琴 折叠 摺疊 展开 展開',
   },
   {
     id: 'avatar',
@@ -153,6 +166,16 @@ const navItems = computed<NavItem[]>(() => [
     icon: 'dialog',
     keywords:
       'dialog modal alert non-modal vfkdialog fluent-dialog overlay backdrop 对话框 對話方塊 模态 模態 弹窗 彈窗',
+  },
+  {
+    id: 'divider',
+    title: 'Divider',
+    sub: messages.value.shell.navDividerSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'divider',
+    keywords:
+      'divider vfkdivider fluent-divider separator horizontal vertical 分隔线 分隔線 分割线 分割線',
   },
   {
     id: 'drawer',
@@ -255,6 +278,16 @@ const navItems = computed<NavItem[]>(() => [
     keywords: 'select option dropdown vfkselect vfkoption fluent-dropdown 下拉 选择器 選擇器 选项 選項',
   },
   {
+    id: 'spinner',
+    title: 'Spinner',
+    sub: messages.value.shell.navSpinnerSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'spinner',
+    keywords:
+      'spinner vfkspinner fluent-spinner loading progress indicator 加载 載入 加载中 加载指示器 載入指示器',
+  },
+  {
     id: 'swatch-picker',
     title: 'SwatchPicker',
     sub: messages.value.shell.navSwatchPickerSub,
@@ -322,6 +355,7 @@ const navItems = computed<NavItem[]>(() => [
 
 const validPageIds = new Set<DemoPageId>([
   'overview',
+  'accordion',
   'avatar',
   'badge',
   'button',
@@ -329,6 +363,7 @@ const validPageIds = new Set<DemoPageId>([
   'combobox',
   'counter-badge',
   'dialog',
+  'divider',
   'drawer',
   'field',
   'input',
@@ -340,6 +375,7 @@ const validPageIds = new Set<DemoPageId>([
   'radio',
   'search-box',
   'select',
+  'spinner',
   'swatch-picker',
   'switch',
   'tabs',
@@ -717,6 +753,7 @@ onUnmounted(() => {
 
       <main class="demo-content">
         <OverviewPage v-if="currentPage === 'overview'" @navigate="navigate" />
+        <AccordionPage v-else-if="currentPage === 'accordion'" />
         <AvatarPage v-else-if="currentPage === 'avatar'" />
         <BadgePage v-else-if="currentPage === 'badge'" />
         <ButtonPage v-else-if="currentPage === 'button'" />
@@ -724,6 +761,7 @@ onUnmounted(() => {
         <ComboboxPage v-else-if="currentPage === 'combobox'" />
         <CounterBadgePage v-else-if="currentPage === 'counter-badge'" />
         <DialogPage v-else-if="currentPage === 'dialog'" />
+        <DividerPage v-else-if="currentPage === 'divider'" />
         <DrawerPage v-else-if="currentPage === 'drawer'" />
         <FieldPage v-else-if="currentPage === 'field'" />
         <InputPage v-else-if="currentPage === 'input'" />
@@ -735,6 +773,7 @@ onUnmounted(() => {
         <RadioPage v-else-if="currentPage === 'radio'" />
         <SearchBoxPage v-else-if="currentPage === 'search-box'" />
         <SelectPage v-else-if="currentPage === 'select'" />
+        <SpinnerPage v-else-if="currentPage === 'spinner'" />
         <SwatchPickerPage v-else-if="currentPage === 'swatch-picker'" />
         <SwitchPage v-else-if="currentPage === 'switch'" />
         <TabsPage v-else-if="currentPage === 'tabs'" />

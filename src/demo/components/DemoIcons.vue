@@ -41,6 +41,9 @@ export type DemoIconName =
   | 'progress-bar'
   | 'textarea'
   | 'tooltip'
+  | 'accordion'
+  | 'divider'
+  | 'spinner'
 
 withDefaults(
   defineProps<{
@@ -283,6 +286,18 @@ withDefaults(
       <rect x="2.75" y="3.5" width="14.5" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
       <path d="M7.5 3.5v13" stroke="currentColor" stroke-width="1.5" />
       <path d="M4.75 7h1.5M4.75 10h1.5M4.75 13h1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'accordion'">
+      <rect x="2.75" y="3.5" width="14.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+      <rect x="2.75" y="11" width="14.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+      <path d="M5.5 6.25h5M5.5 13.75h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'divider'">
+      <rect x="7.5" y="6.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+      <path d="M2.5 10h5M14.5 10h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'spinner'">
+      <path d="M10 3.5a6.5 6.5 0 1 1-6.3 4.85" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
     </template>
   </svg>
 </template>

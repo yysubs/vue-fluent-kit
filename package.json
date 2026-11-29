@@ -46,6 +46,10 @@
       "types": "./dist/custom-elements.d.ts",
       "import": "./dist/custom-elements.js"
     },
+    "./accordion": {
+      "types": "./dist/components/accordion/index.d.ts",
+      "import": "./dist/accordion.js"
+    },
     "./avatar": {
       "types": "./dist/components/avatar/index.d.ts",
       "import": "./dist/avatar.js"
@@ -73,6 +77,10 @@
     "./dialog": {
       "types": "./dist/components/dialog/index.d.ts",
       "import": "./dist/dialog.js"
+    },
+    "./divider": {
+      "types": "./dist/components/divider/index.d.ts",
+      "import": "./dist/divider.js"
     },
     "./drawer": {
       "types": "./dist/components/drawer/index.d.ts",
@@ -118,6 +126,10 @@
       "types": "./dist/components/select/index.d.ts",
       "import": "./dist/select.js"
     },
+    "./spinner": {
+      "types": "./dist/components/spinner/index.d.ts",
+      "import": "./dist/spinner.js"
+    },
     "./swatch-picker": {
       "types": "./dist/components/swatch-picker/index.d.ts",
       "import": "./dist/swatch-picker.js"
@@ -152,6 +164,7 @@
   "sideEffects": [
     "**/*.css",
     "./dist/index.js",
+    "./dist/accordion*.js",
     "./dist/avatar*.js",
     "./dist/badge*.js",
     "./dist/button*.js",
@@ -159,6 +172,7 @@
     "./dist/combobox*.js",
     "./dist/counter-badge*.js",
     "./dist/dialog*.js",
+    "./dist/divider*.js",
     "./dist/drawer*.js",
     "./dist/field*.js",
     "./dist/input*.js",
@@ -171,6 +185,7 @@
     "./dist/radio*.js",
     "./dist/search-box*.js",
     "./dist/select*.js",
+    "./dist/spinner*.js",
     "./dist/swatch-picker*.js",
     "./dist/switch*.js",
     "./dist/tabs*.js",

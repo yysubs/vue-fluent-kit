@@ -1864,3 +1864,42 @@ body {
   justify-content: center;
   min-width: 0;
 }
+
+/* 分隔线演示舞台：垂直方向需要父级有确定高度 */
+.demo-divider-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 96px;
+}
+
+.demo-divider-stage--vertical {
+  height: 160px;
+}
+
+.demo-divider-mail {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  height: 36px;
+  width: fit-content;
+}
+
+.demo-divider-mail > span {
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+}
+
+/* 加载指示器的品牌色底，用于展示 inverted 外观 */
+.demo-spinner-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  min-height: 56px;
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorBrandBackground);
+}

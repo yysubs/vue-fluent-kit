@@ -60,6 +60,7 @@ export interface DemoMessages {
     groupDesignSystem: string
     navOverviewTitle: string
     navOverviewSub: string
+    navAccordionSub: string
     navAvatarSub: string
     navBadgeSub: string
     navButtonSub: string
@@ -70,11 +71,13 @@ export interface DemoMessages {
     navSearchBoxSub: string
     navSelectSub: string
     navSwatchPickerSub: string
+    navSpinnerSub: string
     navCheckboxSub: string
     navComboboxSub: string
     navCounterBadgeSub: string
     navDialogSub: string
     navDrawerSub: string
+    navDividerSub: string
     navSwitchSub: string
     navRadioSub: string
     navFieldSub: string
@@ -147,6 +150,7 @@ export interface DemoMessages {
       desc: string
       status: 'done' | 'planned'
       page?:
+        | 'accordion'
         | 'avatar'
         | 'badge'
         | 'button'
@@ -154,6 +158,7 @@ export interface DemoMessages {
         | 'combobox'
         | 'counter-badge'
         | 'dialog'
+        | 'divider'
         | 'drawer'
         | 'field'
         | 'input'
@@ -165,6 +170,7 @@ export interface DemoMessages {
         | 'radio'
         | 'search-box'
         | 'select'
+        | 'spinner'
         | 'swatch-picker'
         | 'switch'
         | 'tabs'
@@ -250,6 +256,7 @@ const zhCN: DemoMessages = {
     groupDesignSystem: '设计系统',
     navOverviewTitle: 'Introduction',
     navOverviewSub: '概览',
+    navAccordionSub: '手风琴',
     navAvatarSub: '头像',
     navBadgeSub: '徽标',
     navButtonSub: '按钮',
@@ -260,11 +267,13 @@ const zhCN: DemoMessages = {
     navSearchBoxSub: '搜索框',
     navSelectSub: '下拉选择',
     navSwatchPickerSub: '色板单选',
+    navSpinnerSub: '加载指示器',
     navCheckboxSub: '复选框',
     navComboboxSub: '可输入下拉框',
     navCounterBadgeSub: '计数徽标',
     navDialogSub: '对话框',
     navDrawerSub: '抽屉',
+    navDividerSub: '分隔线',
     navSwitchSub: '开关',
     navRadioSub: '单选组',
     navFieldSub: '表单字段',
@@ -348,7 +357,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像（25 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线与加载指示器（28 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -486,6 +495,27 @@ const zhCN: DemoMessages = {
         page: 'avatar',
       },
       {
+        name: 'VfkAccordion / VfkAccordionItem',
+        tag: '<fluent-accordion>',
+        desc: '手风琴，支持 single / multi 展开模式、v-model 受控、四档字号、箭头位置与自定义箭头',
+        status: 'done',
+        page: 'accordion',
+      },
+      {
+        name: 'VfkDivider',
+        tag: '<fluent-divider>',
+        desc: '分隔线，支持水平 / 垂直、三种外观、两端留白与带文字排版',
+        status: 'done',
+        page: 'divider',
+      },
+      {
+        name: 'VfkSpinner',
+        tag: '<fluent-spinner>',
+        desc: '加载指示器，七档尺寸与 primary / inverted 两种外观',
+        status: 'done',
+        page: 'spinner',
+      },
+      {
         name: '浮层与反馈控件',
         tag: '自研',
         desc: 'Popover、Toast、Skeleton、Tag 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
@@ -617,6 +647,7 @@ const zhTW: DemoMessages = {
     groupDesignSystem: '設計系統',
     navOverviewTitle: 'Introduction',
     navOverviewSub: '概覽',
+    navAccordionSub: '手風琴',
     navAvatarSub: '頭像',
     navBadgeSub: '徽章',
     navButtonSub: '按鈕',
@@ -627,11 +658,13 @@ const zhTW: DemoMessages = {
     navSearchBoxSub: '搜尋框',
     navSelectSub: '下拉選擇',
     navSwatchPickerSub: '色板單選',
+    navSpinnerSub: '載入指示器',
     navCheckboxSub: '核取方塊',
     navComboboxSub: '可輸入下拉框',
     navCounterBadgeSub: '計數徽章',
     navDialogSub: '對話方塊',
     navDrawerSub: '抽屜',
+    navDividerSub: '分隔線',
     navSwitchSub: '開關',
     navRadioSub: '單選組',
     navFieldSub: '表單欄位',
@@ -715,7 +748,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像（25 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線與載入指示器（28 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -853,6 +886,27 @@ const zhTW: DemoMessages = {
         page: 'avatar',
       },
       {
+        name: 'VfkAccordion / VfkAccordionItem',
+        tag: '<fluent-accordion>',
+        desc: '手風琴，支援 single / multi 展開模式、v-model 受控、四段字號、箭頭位置與自訂箭頭',
+        status: 'done',
+        page: 'accordion',
+      },
+      {
+        name: 'VfkDivider',
+        tag: '<fluent-divider>',
+        desc: '分隔線，支援水平 / 垂直、三種外觀、兩側留白與帶文字排版',
+        status: 'done',
+        page: 'divider',
+      },
+      {
+        name: 'VfkSpinner',
+        tag: '<fluent-spinner>',
+        desc: '載入指示器，七段尺寸與 primary / inverted 兩種外觀',
+        status: 'done',
+        page: 'spinner',
+      },
+      {
         name: '浮層與回饋元件',
         tag: '自研',
         desc: 'Popover、Toast、Skeleton、Tag 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
@@ -984,6 +1038,7 @@ const enUS: DemoMessages = {
     groupDesignSystem: 'Design System',
     navOverviewTitle: 'Introduction',
     navOverviewSub: 'Start',
+    navAccordionSub: 'Accordion',
     navAvatarSub: 'Portrait',
     navBadgeSub: 'Label',
     navButtonSub: 'Action',
@@ -994,11 +1049,13 @@ const enUS: DemoMessages = {
     navSearchBoxSub: 'Search',
     navSelectSub: 'Dropdown',
     navSwatchPickerSub: 'Color Swatch',
+    navSpinnerSub: 'Spinner',
     navCheckboxSub: 'Tri-state',
     navComboboxSub: 'Autocomplete',
     navCounterBadgeSub: 'Count',
     navDialogSub: 'Modal',
     navDrawerSub: 'Side Panel',
+    navDividerSub: 'Divider',
     navSwitchSub: 'Toggle',
     navRadioSub: 'Single Choice',
     navFieldSub: 'Form Wrapper',
@@ -1082,7 +1139,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, and Avatar (25 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, and Spinner (28 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1211,6 +1268,27 @@ const enUS: DemoMessages = {
         desc: 'Avatar with images, generated or custom initials, 14 sizes, colorful hashed colors, presence state, and a badge slot',
         status: 'done',
         page: 'avatar',
+      },
+      {
+        name: 'VfkAccordion / VfkAccordionItem',
+        tag: '<fluent-accordion>',
+        desc: 'Accordion with single / multi expand modes, v-model, four sizes, marker position, and custom markers',
+        status: 'done',
+        page: 'accordion',
+      },
+      {
+        name: 'VfkDivider',
+        tag: '<fluent-divider>',
+        desc: 'Divider with horizontal / vertical orientation, three appearances, inset, and with-content layout',
+        status: 'done',
+        page: 'divider',
+      },
+      {
+        name: 'VfkSpinner',
+        tag: '<fluent-spinner>',
+        desc: 'Spinner with seven sizes and primary / inverted appearances',
+        status: 'done',
+        page: 'spinner',
       },
       {
         name: 'Overlays & Feedback',
