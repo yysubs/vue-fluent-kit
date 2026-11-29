@@ -2,6 +2,8 @@
 export type DemoIconName =
   | 'grid'
   | 'button'
+  | 'anchor-button'
+  | 'compound-button'
   | 'toggle'
   | 'input'
   | 'select'
@@ -79,6 +81,14 @@ withDefaults(
     <template v-else-if="name === 'button'">
       <rect x="2.5" y="5.5" width="15" height="9" rx="2.5" stroke="currentColor" stroke-width="1.5" />
       <path d="M6.5 10h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'anchor-button'">
+      <rect x="2.5" y="5.5" width="15" height="9" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+      <path d="M6.5 10h5M9.5 7.75 12 10l-2.5 2.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </template>
+    <template v-else-if="name === 'compound-button'">
+      <rect x="2.5" y="3.5" width="15" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+      <path d="M6.5 8h5.5M6.5 11.5h7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
     </template>
     <template v-else-if="name === 'toggle'">
       <rect x="2.5" y="5.5" width="15" height="9" rx="4.5" stroke="currentColor" stroke-width="1.5" />

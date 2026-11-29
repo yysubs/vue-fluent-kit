@@ -24,10 +24,12 @@
 | 控件 | 底层自定义元素 | 子路径导出 | 规格文档 |
 | --- | --- | --- | --- |
 | `VfkAccordion` / `VfkAccordionItem` | `<fluent-accordion>` / `<fluent-accordion-item>` | `@yysubs/vue-fluent-kit/accordion` | [src/components/accordion/README.md](src/components/accordion/README.md) |
+| `VfkAnchorButton` | `<fluent-anchor-button>` | `@yysubs/vue-fluent-kit/anchor-button` | [src/components/anchor-button/README.md](src/components/anchor-button/README.md) |
 | `VfkAvatar` | `<fluent-avatar>` | `@yysubs/vue-fluent-kit/avatar` | [src/components/avatar/README.md](src/components/avatar/README.md) |
 | `VfkBadge` | `<fluent-badge>` | `@yysubs/vue-fluent-kit/badge` | [src/components/badge/README.md](src/components/badge/README.md) |
 | `VfkButton` | `<fluent-button>` | `@yysubs/vue-fluent-kit/button` | [src/components/button/README.md](src/components/button/README.md) |
 | `VfkCheckbox` | `<fluent-checkbox>` | `@yysubs/vue-fluent-kit/checkbox` | [src/components/checkbox/README.md](src/components/checkbox/README.md) |
+| `VfkCompoundButton` | `<fluent-compound-button>` | `@yysubs/vue-fluent-kit/compound-button` | [src/components/compound-button/README.md](src/components/compound-button/README.md) |
 | `VfkCounterBadge` | `<fluent-counter-badge>` | `@yysubs/vue-fluent-kit/counter-badge` | [src/components/counter-badge/README.md](src/components/counter-badge/README.md) |
 | `VfkCombobox` / `VfkOption` | `<fluent-dropdown type="combobox">` / `<fluent-listbox>` / `<fluent-option>` | `@yysubs/vue-fluent-kit/combobox` | [src/components/combobox/README.md](src/components/combobox/README.md) |
 | `VfkDialog` / `VfkDialogBody` | `<fluent-dialog>` / `<fluent-dialog-body>` | `@yysubs/vue-fluent-kit/dialog` | [src/components/dialog/README.md](src/components/dialog/README.md) |
@@ -74,7 +76,7 @@
 
 以下为待按需薄封装的控件参考规格；每完成一个控件后，将其详细规格迁入对应 `src/components/<name>/README.md` 并更新上方「已实现控件」索引表。
 
-`@fluentui/web-components` v3 已提供官方元素、可直接薄封装的控件：`AnchorButton`、`CompoundButton`。`Toast`、`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在官方 v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker` 的 Light DOM 写法）。
+`@fluentui/web-components` v3 已提供官方元素并已全部完成薄封装。`Toast`、`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在官方 v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker` 的 Light DOM 写法）。
 
 ### Popover（气泡卡片）
 
@@ -152,7 +154,7 @@
 
 ## 其它官方组件与项目边界
 
-- **按需补充的官方组件**：`AnchorButton`（`<fluent-anchor-button>`）、`CompoundButton`（`<fluent-compound-button>`）在 `@fluentui/web-components` v3 中均有自定义元素，后续需要时直接按官方规格排入开发。
+- **按需补充的官方组件**：`@fluentui/web-components` v3 已提供的自定义元素均已封装完成，后续官方新增元素时直接按官方规格排入开发。
 - **官方 v3 未提供的组件**：`Breadcrumb`（面包屑）、`Toolbar`（工具栏）、`Table` / `DataGrid`（表格）在 web-components 包中没有对应元素，只有 React 实现，需要时按 Fluent 2 视觉自行实现。
 - **图表**：折线图等数据可视化在官方仓库独立于 `@fluentui/react-components`，位于 `@fluentui/react-charts`，配色取自 `colorPalette*` 与 `colorBrand*`，不混入基础控件包。
 - **不进控件库的应用层逻辑**：

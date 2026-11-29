@@ -28,6 +28,13 @@ export {
 } from './components/accordion'
 
 export {
+  VfkAnchorButton,
+  type AnchorButtonReferrerPolicy,
+  type AnchorButtonTarget,
+  type VfkAnchorButtonProps,
+} from './components/anchor-button'
+
+export {
   VfkAvatar,
   type AvatarActive,
   type AvatarAppearance,
@@ -71,6 +78,11 @@ export {
   type ComboboxSize,
   type VfkComboboxProps,
 } from './components/combobox'
+
+export {
+  VfkCompoundButton,
+  type VfkCompoundButtonProps,
+} from './components/compound-button'
 
 export {
   VfkCounterBadge,

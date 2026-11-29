@@ -3,12 +3,14 @@ import { computed, ref } from 'vue'
 import {
   VfkAccordion,
   VfkAccordionItem,
+  VfkAnchorButton,
   VfkAvatar,
   VfkBadge,
   VfkButton,
   VfkCheckbox,
   VfkColorSwatch,
   VfkCombobox,
+  VfkCompoundButton,
   VfkCounterBadge,
   VfkDialog,
   VfkDialogBody,
@@ -57,11 +59,13 @@ import { demoLandscapeSrc } from '../sample-images'
 export type DemoPageId =
   | 'overview'
   | 'accordion'
+  | 'anchor-button'
   | 'avatar'
   | 'badge'
   | 'button'
   | 'checkbox'
   | 'combobox'
+  | 'compound-button'
   | 'counter-badge'
   | 'dialog'
   | 'divider'
@@ -286,6 +290,29 @@ function scrollToSection(id: string) {
           <article class="demo-catalog-card">
             <div class="demo-catalog-card__preview">
               <div class="demo-row">
+                <VfkAnchorButton href="https://github.com/yysubs/vue-fluent-kit" target="_blank" rel="noopener noreferrer">
+                  {{ messages.controls.anchorButton.sampleLabel }}
+                </VfkAnchorButton>
+                <VfkAnchorButton appearance="subtle" href="https://github.com/yysubs/vue-fluent-kit" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <template #end><DemoIcons name="github" :size="16" /></template>
+                </VfkAnchorButton>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkAnchorButton</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.anchorButton.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'anchor-button')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-row">
                 <VfkBadge color="brand">3</VfkBadge>
                 <VfkBadge appearance="tint" color="success">Done</VfkBadge>
                 <VfkBadge appearance="outline" color="danger">!</VfkBadge>
@@ -360,6 +387,24 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.combobox.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'combobox')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <VfkCompoundButton appearance="primary">
+                {{ messages.controls.compoundButton.sampleLabel }}
+                <template #description>{{ messages.controls.compoundButton.sampleDescription }}</template>
+              </VfkCompoundButton>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkCompoundButton</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.compoundButton.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'compound-button')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

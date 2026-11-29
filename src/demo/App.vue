@@ -7,11 +7,13 @@ import DemoIcons, { type DemoIconName } from './components/DemoIcons.vue'
 import DemoLogo from './components/DemoLogo.vue'
 import { useDemoI18n } from './i18n'
 import AccordionPage from './pages/AccordionPage.vue'
+import AnchorButtonPage from './pages/AnchorButtonPage.vue'
 import AvatarPage from './pages/AvatarPage.vue'
 import BadgePage from './pages/BadgePage.vue'
 import ButtonPage from './pages/ButtonPage.vue'
 import CheckboxPage from './pages/CheckboxPage.vue'
 import ComboboxPage from './pages/ComboboxPage.vue'
+import CompoundButtonPage from './pages/CompoundButtonPage.vue'
 import CounterBadgePage from './pages/CounterBadgePage.vue'
 import DialogPage from './pages/DialogPage.vue'
 import DividerPage from './pages/DividerPage.vue'
@@ -90,6 +92,18 @@ const navItems = computed<NavItem[]>(() => [
       'accordion accordionitem vfkaccordion vfkaccordionitem fluent-accordion expand collapse 手风琴 手風琴 折叠 摺疊 展开 展開',
   },
   {
+    id: 'anchor-button',
+    title: 'AnchorButton',
+    sub: messages.value.shell.navAnchorButtonSub,
+    folderKey: 'button',
+    folderTitle: 'Button',
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'anchor-button',
+    keywords:
+      'anchor button anchorbutton vfkanchorbutton fluent-anchor-button href link target 链接按钮 連結按鈕 链接 連結 跳转 跳轉 新窗口 新視窗',
+  },
+  {
     id: 'avatar',
     title: 'Avatar',
     sub: messages.value.shell.navAvatarSub,
@@ -119,6 +133,18 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupComponents,
     icon: 'button',
     keywords: 'button vfkbutton fluent-button 按钮 按鈕 图标 圖示 action',
+  },
+  {
+    id: 'compound-button',
+    title: 'CompoundButton',
+    sub: messages.value.shell.navCompoundButtonSub,
+    folderKey: 'button',
+    folderTitle: 'Button',
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'compound-button',
+    keywords:
+      'compound button compoundbutton vfkcompoundbutton fluent-compound-button description 复合按钮 複合按鈕 说明文字 說明文字 双行 雙行',
   },
   {
     id: 'toggle-button',
@@ -389,11 +415,13 @@ const navItems = computed<NavItem[]>(() => [
 const validPageIds = new Set<DemoPageId>([
   'overview',
   'accordion',
+  'anchor-button',
   'avatar',
   'badge',
   'button',
   'checkbox',
   'combobox',
+  'compound-button',
   'counter-badge',
   'dialog',
   'divider',
@@ -790,11 +818,13 @@ onUnmounted(() => {
       <main class="demo-content">
         <OverviewPage v-if="currentPage === 'overview'" @navigate="navigate" />
         <AccordionPage v-else-if="currentPage === 'accordion'" />
+        <AnchorButtonPage v-else-if="currentPage === 'anchor-button'" />
         <AvatarPage v-else-if="currentPage === 'avatar'" />
         <BadgePage v-else-if="currentPage === 'badge'" />
         <ButtonPage v-else-if="currentPage === 'button'" />
         <CheckboxPage v-else-if="currentPage === 'checkbox'" />
         <ComboboxPage v-else-if="currentPage === 'combobox'" />
+        <CompoundButtonPage v-else-if="currentPage === 'compound-button'" />
         <CounterBadgePage v-else-if="currentPage === 'counter-badge'" />
         <DialogPage v-else-if="currentPage === 'dialog'" />
         <DividerPage v-else-if="currentPage === 'divider'" />

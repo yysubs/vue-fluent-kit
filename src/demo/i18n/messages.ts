@@ -61,9 +61,11 @@ export interface DemoMessages {
     navOverviewTitle: string
     navOverviewSub: string
     navAccordionSub: string
+    navAnchorButtonSub: string
     navAvatarSub: string
     navBadgeSub: string
     navButtonSub: string
+    navCompoundButtonSub: string
     navToggleButtonSub: string
     navInputSub: string
     navLabelSub: string
@@ -154,11 +156,13 @@ export interface DemoMessages {
       status: 'done' | 'planned'
       page?:
         | 'accordion'
+        | 'anchor-button'
         | 'avatar'
         | 'badge'
         | 'button'
         | 'checkbox'
         | 'combobox'
+        | 'compound-button'
         | 'counter-badge'
         | 'dialog'
         | 'divider'
@@ -263,9 +267,11 @@ const zhCN: DemoMessages = {
     navOverviewTitle: 'Introduction',
     navOverviewSub: '概览',
     navAccordionSub: '手风琴',
+    navAnchorButtonSub: '链接按钮',
     navAvatarSub: '头像',
     navBadgeSub: '徽标',
     navButtonSub: '按钮',
+    navCompoundButtonSub: '复合按钮',
     navToggleButtonSub: '切换按钮',
     navInputSub: '输入框',
     navLabelSub: '标签',
@@ -366,7 +372,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示与图片（31 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（33 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -546,6 +552,20 @@ const zhCN: DemoMessages = {
         page: 'image',
       },
       {
+        name: 'VfkAnchorButton',
+        tag: '<fluent-anchor-button>',
+        desc: '链接按钮，外观为按钮、语义为链接，5 种外观与原生链接属性',
+        status: 'done',
+        page: 'anchor-button',
+      },
+      {
+        name: 'VfkCompoundButton',
+        tag: '<fluent-compound-button>',
+        desc: '复合按钮，主文案加说明文字，接口与 VfkButton 一致',
+        status: 'done',
+        page: 'compound-button',
+      },
+      {
         name: '浮层与反馈控件',
         tag: '自研',
         desc: 'Popover、Toast、Skeleton、Tag 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
@@ -678,9 +698,11 @@ const zhTW: DemoMessages = {
     navOverviewTitle: 'Introduction',
     navOverviewSub: '概覽',
     navAccordionSub: '手風琴',
+    navAnchorButtonSub: '連結按鈕',
     navAvatarSub: '頭像',
     navBadgeSub: '徽章',
     navButtonSub: '按鈕',
+    navCompoundButtonSub: '複合按鈕',
     navToggleButtonSub: '切換按鈕',
     navInputSub: '輸入框',
     navLabelSub: '標籤',
@@ -781,7 +803,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示與圖片（31 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（33 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -961,6 +983,20 @@ const zhTW: DemoMessages = {
         page: 'image',
       },
       {
+        name: 'VfkAnchorButton',
+        tag: '<fluent-anchor-button>',
+        desc: '連結按鈕，外觀為按鈕、語意為連結，5 種外觀與原生連結屬性',
+        status: 'done',
+        page: 'anchor-button',
+      },
+      {
+        name: 'VfkCompoundButton',
+        tag: '<fluent-compound-button>',
+        desc: '複合按鈕，主文案加說明文字，介面與 VfkButton 一致',
+        status: 'done',
+        page: 'compound-button',
+      },
+      {
         name: '浮層與回饋元件',
         tag: '自研',
         desc: 'Popover、Toast、Skeleton、Tag 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
@@ -1093,9 +1129,11 @@ const enUS: DemoMessages = {
     navOverviewTitle: 'Introduction',
     navOverviewSub: 'Start',
     navAccordionSub: 'Accordion',
+    navAnchorButtonSub: 'Anchor',
     navAvatarSub: 'Portrait',
     navBadgeSub: 'Label',
     navButtonSub: 'Action',
+    navCompoundButtonSub: 'Compound',
     navToggleButtonSub: 'Toggle',
     navInputSub: 'Text Field',
     navLabelSub: 'Form Label',
@@ -1196,7 +1234,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, and Image (31 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (33 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1367,6 +1405,20 @@ const enUS: DemoMessages = {
         desc: 'Image with four fits, three shapes, and border / shadow',
         status: 'done',
         page: 'image',
+      },
+      {
+        name: 'VfkAnchorButton',
+        tag: '<fluent-anchor-button>',
+        desc: 'Anchor button with button appearance, link semantics, five appearances, and native link attributes',
+        status: 'done',
+        page: 'anchor-button',
+      },
+      {
+        name: 'VfkCompoundButton',
+        tag: '<fluent-compound-button>',
+        desc: 'Compound button with a description under the label, same API as VfkButton',
+        status: 'done',
+        page: 'compound-button',
       },
       {
         name: 'Overlays & Feedback',
