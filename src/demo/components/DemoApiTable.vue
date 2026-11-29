@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { useDemoI18n } from '../i18n'
 
+// 未声明的属性不落到根节点，避免再次出现 title 原生提示这类透传问题
+defineOptions({ inheritAttrs: false })
+
 export interface ApiRow {
   /** 属性、事件、插槽或方法名称 */
   name: string

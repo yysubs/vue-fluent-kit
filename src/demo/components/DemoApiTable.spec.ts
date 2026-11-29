@@ -16,6 +16,14 @@ describe('DemoApiTable', () => {
     expect(root.find('.demo-api-title').text()).toBe('Props')
   })
 
+  it('未声明的属性不会透传到根节点', () => {
+    const wrapper = mount(DemoApiTable, { props: { rows }, attrs: { title: 'Props', kind: 'event' } })
+
+    const root = wrapper.find('.demo-api-wrap')
+    expect(root.attributes('title')).toBeUndefined()
+    expect(root.attributes('kind')).toBeUndefined()
+  })
+
   it('不传 title 时没有小标题，列头使用默认「属性」', () => {
     const wrapper = mount(DemoApiTable, { props: { rows } })
 
