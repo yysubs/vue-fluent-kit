@@ -1,6 +1,6 @@
 {
   "name": "@yysubs/vue-fluent-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Lightweight Vue 3 thin-wrapper component library built on @fluentui/web-components (Fluent 2).",
   "type": "module",
   "license": "MIT",
@@ -50,6 +50,10 @@
       "types": "./dist/components/accordion/index.d.ts",
       "import": "./dist/accordion.js"
     },
+    "./anchor-button": {
+      "types": "./dist/components/anchor-button/index.d.ts",
+      "import": "./dist/anchor-button.js"
+    },
     "./avatar": {
       "types": "./dist/components/avatar/index.d.ts",
       "import": "./dist/avatar.js"
@@ -69,6 +73,10 @@
     "./combobox": {
       "types": "./dist/components/combobox/index.d.ts",
       "import": "./dist/combobox.js"
+    },
+    "./compound-button": {
+      "types": "./dist/components/compound-button/index.d.ts",
+      "import": "./dist/compound-button.js"
     },
     "./counter-badge": {
       "types": "./dist/components/counter-badge/index.d.ts",
@@ -177,11 +185,13 @@
     "**/*.css",
     "./dist/index.js",
     "./dist/accordion*.js",
+    "./dist/anchor-button*.js",
     "./dist/avatar*.js",
     "./dist/badge*.js",
     "./dist/button*.js",
     "./dist/checkbox*.js",
     "./dist/combobox*.js",
+    "./dist/compound-button*.js",
     "./dist/counter-badge*.js",
     "./dist/dialog*.js",
     "./dist/divider*.js",

@@ -834,6 +834,38 @@ export interface DemoControlsMessages {
     apiSlotDefault: string
     apiLayout: string
   }
+  anchorButton: {
+    desc: string
+    catalogDesc: string
+    secLinks: string
+    secVariants: string
+    sampleLabel: string
+    newTabLabel: string
+    sameTabLabel: string
+    downloadLabel: string
+    cardLinksTitle: string
+    cardLinksDesc: string
+    cardVariantsTitle: string
+    cardIconTitle: string
+    clickCountLabel: string
+    apiHref: string
+    apiTarget: string
+    apiAnchorAttrs: string
+    apiIconOnly: string
+    apiSlots: string
+    apiNoDisabled: string
+  }
+  compoundButton: {
+    desc: string
+    catalogDesc: string
+    secVariants: string
+    secStates: string
+    sampleLabel: string
+    sampleDescription: string
+    cardVariantsTitle: string
+    cardIconTitle: string
+    apiSlots: string
+  }
 }
 
 export const controlsZhCN: DemoControlsMessages = {
@@ -1671,6 +1703,38 @@ export const controlsZhCN: DemoControlsMessages = {
     apiShadow: '是否显示阴影，默认 false',
     apiSlotDefault: 'img / picture / video / canvas 等媒体元素，只有 img 应用样式',
     apiLayout: '宿主为 inline-block（带 vfk-image 类），fit 的百分比尺寸以宿主宽高为准',
+  },
+  anchorButton: {
+    desc: '基于官方 <fluent-anchor-button> 的薄封装链接按钮，外观为按钮、语义为链接，支持 5 种视觉外观、3 种尺寸与形状、前后置插槽以及原生 <a> 的链接属性。',
+    catalogDesc: '外观为按钮、语义为链接，5 种外观与原生链接属性',
+    secLinks: '链接用法',
+    secVariants: '尺寸、形状与仅图标模式',
+    sampleLabel: '查看文档',
+    newTabLabel: '新窗口打开',
+    sameTabLabel: '当前窗口打开',
+    downloadLabel: '下载文件',
+    cardLinksTitle: 'target、rel 与 download',
+    cardLinksDesc: 'target="_blank" 时建议同时传入 rel="noopener noreferrer"；传入 download 时点击改为下载。',
+    cardVariantsTitle: '三种尺寸与形状',
+    cardIconTitle: '仅图标模式',
+    clickCountLabel: '点击次数',
+    apiHref: '链接地址；不传时不跳转，仅触发 click',
+    apiTarget: '打开位置（_self / _blank / _parent / _top）',
+    apiAnchorAttrs: '与原生 <a> 同名的链接属性，透传到官方元素内部的代理链接',
+    apiIconOnly: '是否仅显示图标，未传时根据插槽自动判断；仅图标时需提供 aria-label',
+    apiSlots: '按钮正文及前后置图标插槽（映射 slot="start" / "end"）',
+    apiNoDisabled: '官方元素未提供 disabled 与 disabledFocusable，需要禁用态请改用 VfkButton；跳转在 click 派发前已执行，preventDefault 无法取消',
+  },
+  compoundButton: {
+    desc: '基于官方 <fluent-compound-button> 的薄封装复合按钮，在主文案下方附带说明文字，接口与 VfkButton 一致。',
+    catalogDesc: '主文案加说明文字的双行按钮，接口与 VfkButton 一致',
+    secVariants: '尺寸、形状与图标',
+    secStates: '禁用态',
+    sampleLabel: '新建任务',
+    sampleDescription: '创建一个待办事项',
+    cardVariantsTitle: '三种尺寸与形状',
+    cardIconTitle: '前后置图标与仅图标模式',
+    apiSlots: '主文案、说明文字（映射 slot="description"）及前后置图标插槽（映射 slot="start" / "end"）',
   },
 }
 
@@ -2510,6 +2574,38 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSlotDefault: 'img / picture / video / canvas 等媒體元素，只有 img 套用樣式',
     apiLayout: '宿主為 inline-block（帶 vfk-image 類別），fit 的百分比尺寸以宿主寬高為準',
   },
+  anchorButton: {
+    desc: '基於官方 <fluent-anchor-button> 的薄封裝連結按鈕，外觀為按鈕、語意為連結，支援 5 種視覺外觀、3 種尺寸與形狀、前後置插槽以及原生 <a> 的連結屬性。',
+    catalogDesc: '外觀為按鈕、語意為連結，5 種外觀與原生連結屬性',
+    secLinks: '連結用法',
+    secVariants: '尺寸、形狀與僅圖示模式',
+    sampleLabel: '檢視文件',
+    newTabLabel: '新視窗開啟',
+    sameTabLabel: '目前視窗開啟',
+    downloadLabel: '下載檔案',
+    cardLinksTitle: 'target、rel 與 download',
+    cardLinksDesc: 'target="_blank" 時建議同時傳入 rel="noopener noreferrer"；傳入 download 時點選改為下載。',
+    cardVariantsTitle: '三種尺寸與形狀',
+    cardIconTitle: '僅圖示模式',
+    clickCountLabel: '點選次數',
+    apiHref: '連結位址；不傳時不跳轉，僅觸發 click',
+    apiTarget: '開啟位置（_self / _blank / _parent / _top）',
+    apiAnchorAttrs: '與原生 <a> 同名的連結屬性，透傳到官方元素內部的代理連結',
+    apiIconOnly: '是否僅顯示圖示，未傳時依插槽自動判斷；僅圖示時需提供 aria-label',
+    apiSlots: '按鈕正文及前後置圖示插槽（對應 slot="start" / "end"）',
+    apiNoDisabled: '官方元素未提供 disabled 與 disabledFocusable，需要停用狀態請改用 VfkButton；跳轉在 click 派發前已執行，preventDefault 無法取消',
+  },
+  compoundButton: {
+    desc: '基於官方 <fluent-compound-button> 的薄封裝複合按鈕，在主文案下方附上說明文字，介面與 VfkButton 一致。',
+    catalogDesc: '主文案加說明文字的雙行按鈕，介面與 VfkButton 一致',
+    secVariants: '尺寸、形狀與圖示',
+    secStates: '停用狀態',
+    sampleLabel: '新增工作',
+    sampleDescription: '建立一個待辦事項',
+    cardVariantsTitle: '三種尺寸與形狀',
+    cardIconTitle: '前後置圖示與僅圖示模式',
+    apiSlots: '主文案、說明文字（對應 slot="description"）及前後置圖示插槽（對應 slot="start" / "end"）',
+  },
 }
 
 export const controlsEnUS: DemoControlsMessages = {
@@ -3347,5 +3443,37 @@ export const controlsEnUS: DemoControlsMessages = {
     apiShadow: 'Shows a shadow, false by default',
     apiSlotDefault: 'img / picture / video / canvas elements; only img receives the styles',
     apiLayout: 'The host is inline-block (with the vfk-image class); fit percentages resolve against the host size',
+  },
+  anchorButton: {
+    desc: 'Thin Vue wrapper over official <fluent-anchor-button> that looks like a button and behaves like a link, with five appearances, three sizes and shapes, start / end slots, and native <a> attributes.',
+    catalogDesc: 'Button appearance with link semantics, five appearances, and native link attributes',
+    secLinks: 'Link Usage',
+    secVariants: 'Sizes, Shapes & Icon-only',
+    sampleLabel: 'View docs',
+    newTabLabel: 'Open in new tab',
+    sameTabLabel: 'Open in current tab',
+    downloadLabel: 'Download file',
+    cardLinksTitle: 'Target, Rel & Download',
+    cardLinksDesc: 'Pass rel="noopener noreferrer" together with target="_blank"; passing download turns the click into a download.',
+    cardVariantsTitle: 'Three Sizes & Shapes',
+    cardIconTitle: 'Icon-only',
+    clickCountLabel: 'Clicks',
+    apiHref: 'Link target; without it the click only fires the event and does not navigate',
+    apiTarget: 'Where to open (_self / _blank / _parent / _top)',
+    apiAnchorAttrs: 'Native <a> attributes, forwarded to the proxy link inside the official element',
+    apiIconOnly: 'Icon-only mode, detected from slots when omitted; provide aria-label when icon-only',
+    apiSlots: 'Button content and start / end icon slots (mapped to slot="start" / "end")',
+    apiNoDisabled: 'The official element has no disabled or disabledFocusable; use VfkButton for disabled states. Navigation runs before click is emitted, so preventDefault cannot cancel it',
+  },
+  compoundButton: {
+    desc: 'Thin Vue wrapper over official <fluent-compound-button> that shows a description under the main label, with the same API as VfkButton.',
+    catalogDesc: 'Two-line button with a description under the label, same API as VfkButton',
+    secVariants: 'Sizes, Shapes & Icons',
+    secStates: 'Disabled',
+    sampleLabel: 'New task',
+    sampleDescription: 'Create a to-do item',
+    cardVariantsTitle: 'Three Sizes & Shapes',
+    cardIconTitle: 'Start / End Icons & Icon-only',
+    apiSlots: 'Main label, description (mapped to slot="description"), and start / end icon slots (mapped to slot="start" / "end")',
   },
 }
