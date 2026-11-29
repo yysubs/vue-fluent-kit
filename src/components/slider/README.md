@@ -17,17 +17,17 @@
   - `size?: 'small' | 'medium'`（默认 `'medium'`，滑块直径 `16` / `20px`，轨道厚度 `2` / `4px`）
   - `orientation?: 'horizontal' | 'vertical'`（默认 `'horizontal'`；`vertical` 时高度由调用方通过 `style` 指定，最小 `120px`）
   - `disabled?: boolean`（默认 `false`）
-  - `valueTextFormatter?: (value: number) => string`（生成读屏用的 `aria-valuetext`，例如返回 `30%`；不传时不设置）
+  - `valueTextFormatter?: (value: number) => string`（生成读屏用的 `aria-valuetext`，例如返回 `30%`；不传或传入 `undefined` 时使用空函数，不设置 `aria-valuetext`）
 - **Emits**：
   - `update:modelValue: [value: number]`
-  - `change: [value: number, event: Event]`（拖动滑块、点击轨道、键盘方向键 / Home / End 调整数值时触发）
+  - `change: [value: number, event: Event]`（拖动滑块、点击轨道、键盘方向键 / Home / End 调整数值时触发；禁用态下忽略变更事件）
 - **受控同步**：
   - 将 `modelValue` 夹到 `min` / `max` 之间后同步为底层 `<fluent-slider>` 的 `value`；若父级受控未更新，下一轮微任务恢复底层状态。
   - 不符合 `step` 的数值由官方元素取整，取整后的结果通过 `update:modelValue` 回传。
-  - `min` / `max` 变化导致当前数值被官方元素夹到新区间时，同样通过 `update:modelValue` 回传。
+  - 未禁用时，`min` / `max` 变化导致当前数值被官方元素夹到新区间，同样通过 `update:modelValue` 回传。
 - **Slots**：
   - `thumb`：替换默认的圆形滑块，内容由调用方自行设定尺寸
-- **Expose**：`{ el }`
+- **Expose**：`{ el, focus, blur }`
 - **布局**：官方元素为 `inline-grid`，最小宽度 `120px`；需要撑满容器时通过 `style="width: 100%"` 指定。
 - **属性透传**：`id`、`name`、`aria-label` / `aria-labelledby`、`class`、`style` 等属性自动透传到 `<fluent-slider>`。
 

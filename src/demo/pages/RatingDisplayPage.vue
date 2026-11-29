@@ -46,7 +46,7 @@ const playgroundCode = computed(() => {
   const attrs = [
     `:value="${value.value}"`,
     `:max="${max.value}"`,
-    `:aria-label="${messages.value.controls.ratingDisplay.ratingWord} ${value.value} / ${max.value}"`,
+    `aria-label="${messages.value.controls.ratingDisplay.ratingWord} ${value.value} / ${max.value}"`,
   ]
   if (color.value !== 'marigold') attrs.push(`color="${color.value}"`)
   if (size.value !== 'medium') attrs.push(`size="${size.value}"`)
@@ -74,8 +74,8 @@ const sizesCode = `<VfkRatingDisplay :value="4.5" size="small" aria-label="4.5 /
 <VfkRatingDisplay :value="4.5" size="medium" aria-label="4.5 / 5" />
 <VfkRatingDisplay :value="4.5" size="large" aria-label="4.5 / 5" />`
 
-const compactCode = `<VfkRatingDisplay :value="compactItems[0].value" compact />
-<VfkRatingDisplay :value="compactItems[0].value" compact :count="1234" />`
+const compactCode = `<VfkRatingDisplay :value="compactItems[0].value" compact aria-label="4.5 / 5" />
+<VfkRatingDisplay :value="compactItems[0].value" compact :count="1234" aria-label="4.5 / 5" />`
 
 const customCode = `<VfkRatingDisplay :value="4" :count="1234" aria-label="4 / 5">
   <template #icon><path d="M10 17.35 3.9 11.25a4.33 4.33 0 0 1 6.1-6.1 4.33 4.33 0 0 1 6.1 6.1Z" /></template>

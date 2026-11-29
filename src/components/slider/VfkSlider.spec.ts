@@ -95,6 +95,89 @@ describe('VfkSlider', () => {
     wrapper.unmount()
   })
 
+  it('不传 modelValue 时为非受控用法，变更正常派发且不被回写', async () => {
+    const wrapper = mount(VfkSlider, { attachTo: document.body })
+    const el = sliderOf(wrapper)
+    await nextFrame()
+
+    el.value = '60'
+    await nextTick()
+    await nextTick()
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[60]])
+    expect(wrapper.emitted('change')?.[0]?.[0]).toBe(60)
+    expect(el.value).toBe('60')
+
+    wrapper.unmount()
+  })
+
+  it('max 收缩导致数值被夹回时通过 update:modelValue 回传', async () => {
+    const wrapper = mount(VfkSlider, { attachTo: document.body, props: { modelValue: 80 } })
+    const el = sliderOf(wrapper)
+    await nextFrame()
+
+    await wrapper.setProps({ max: 50 })
+    await nextTick()
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[50]])
+    expect(wrapper.emitted('change')?.[0]?.[0]).toBe(50)
+    expect(el.value).toBe('50')
+
+    wrapper.unmount()
+  })
+
+  it('valueTextFormatter 写入驼峰属性并接收 number，改值不报错', async () => {
+    const wrapper = mount(VfkSlider, {
+      attachTo: document.body,
+      props: { modelValue: 30, valueTextFormatter: (value: number) => `${value}%` },
+    })
+    const el = sliderOf(wrapper) as SliderElement & { valueTextFormatter: (raw: string) => string }
+
+    expect('value-text-formatter' in el).toBe(false)
+    expect(typeof el.valueTextFormatter).toBe('function')
+    expect(el.valueTextFormatter('30')).toBe('30%')
+
+    await nextFrame()
+    el.value = '40'
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[40]])
+
+    wrapper.unmount()
+  })
+
+  it('未传 valueTextFormatter 时回退为空函数，改值不报错', async () => {
+    const wrapper = mount(VfkSlider, { attachTo: document.body, props: { modelValue: 30 } })
+    const el = sliderOf(wrapper) as SliderElement & { valueTextFormatter: (raw: string) => string }
+
+    expect(typeof el.valueTextFormatter).toBe('function')
+    expect(el.valueTextFormatter('30')).toBe('')
+
+    await nextFrame()
+    expect(() => {
+      el.value = '40'
+    }).not.toThrow()
+
+    wrapper.unmount()
+  })
+
+  it('disabled 时拦截变更并恢复底层数值，暴露 focus 与 blur', async () => {
+    const wrapper = mount(VfkSlider, { attachTo: document.body, props: { modelValue: 30, disabled: true } })
+    const el = sliderOf(wrapper)
+    await nextFrame()
+
+    el.value = '60'
+    await nextTick()
+    await nextTick()
+
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(wrapper.emitted('change')).toBeUndefined()
+    expect(el.value).toBe('30')
+    expect(typeof (wrapper.vm.$.exposed as { focus: () => void }).focus).toBe('function')
+    expect(typeof (wrapper.vm.$.exposed as { blur: () => void }).blur).toBe('function')
+
+    wrapper.unmount()
+  })
+
   it('透传 aria-label 并支持 thumb 插槽', () => {
     const wrapper = mount(VfkSlider, {
       attrs: { 'aria-label': '音量' },
