@@ -72,6 +72,9 @@ export interface DemoMessages {
     navSelectSub: string
     navSwatchPickerSub: string
     navSpinnerSub: string
+    navImageSub: string
+    navRatingDisplaySub: string
+    navSliderSub: string
     navCheckboxSub: string
     navComboboxSub: string
     navCounterBadgeSub: string
@@ -161,6 +164,7 @@ export interface DemoMessages {
         | 'divider'
         | 'drawer'
         | 'field'
+        | 'image'
         | 'input'
         | 'label'
         | 'link'
@@ -168,8 +172,10 @@ export interface DemoMessages {
         | 'message-bar'
         | 'progress-bar'
         | 'radio'
+        | 'rating-display'
         | 'search-box'
         | 'select'
+        | 'slider'
         | 'spinner'
         | 'swatch-picker'
         | 'switch'
@@ -268,6 +274,9 @@ const zhCN: DemoMessages = {
     navSelectSub: '下拉选择',
     navSwatchPickerSub: '色板单选',
     navSpinnerSub: '加载指示器',
+    navImageSub: '图片',
+    navRatingDisplaySub: '评分展示',
+    navSliderSub: '滑块',
     navCheckboxSub: '复选框',
     navComboboxSub: '可输入下拉框',
     navCounterBadgeSub: '计数徽标',
@@ -357,7 +366,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线与加载指示器（28 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示与图片（31 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -516,6 +525,27 @@ const zhCN: DemoMessages = {
         page: 'spinner',
       },
       {
+        name: 'VfkSlider',
+        tag: '<fluent-slider>',
+        desc: '滑块，数值 v-model、两档尺寸、水平 / 垂直方向与步进刻度',
+        status: 'done',
+        page: 'slider',
+      },
+      {
+        name: 'VfkRatingDisplay',
+        tag: '<fluent-rating-display>',
+        desc: '评分展示，三种颜色、三档尺寸与自定义图标',
+        status: 'done',
+        page: 'rating-display',
+      },
+      {
+        name: 'VfkImage',
+        tag: '<fluent-image>',
+        desc: '图片，四种填充方式、三种形状与边框 / 阴影',
+        status: 'done',
+        page: 'image',
+      },
+      {
         name: '浮层与反馈控件',
         tag: '自研',
         desc: 'Popover、Toast、Skeleton、Tag 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
@@ -659,6 +689,9 @@ const zhTW: DemoMessages = {
     navSelectSub: '下拉選擇',
     navSwatchPickerSub: '色板單選',
     navSpinnerSub: '載入指示器',
+    navImageSub: '圖片',
+    navRatingDisplaySub: '評分顯示',
+    navSliderSub: '滑桿',
     navCheckboxSub: '核取方塊',
     navComboboxSub: '可輸入下拉框',
     navCounterBadgeSub: '計數徽章',
@@ -748,7 +781,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線與載入指示器（28 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示與圖片（31 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -907,6 +940,27 @@ const zhTW: DemoMessages = {
         page: 'spinner',
       },
       {
+        name: 'VfkSlider',
+        tag: '<fluent-slider>',
+        desc: '滑桿，數值 v-model、兩段尺寸、水平 / 垂直方向與步進刻度',
+        status: 'done',
+        page: 'slider',
+      },
+      {
+        name: 'VfkRatingDisplay',
+        tag: '<fluent-rating-display>',
+        desc: '評分顯示，三種顏色、三段尺寸與自訂圖示',
+        status: 'done',
+        page: 'rating-display',
+      },
+      {
+        name: 'VfkImage',
+        tag: '<fluent-image>',
+        desc: '圖片，四種填滿方式、三種形狀與邊框 / 陰影',
+        status: 'done',
+        page: 'image',
+      },
+      {
         name: '浮層與回饋元件',
         tag: '自研',
         desc: 'Popover、Toast、Skeleton、Tag 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
@@ -1050,6 +1104,9 @@ const enUS: DemoMessages = {
     navSelectSub: 'Dropdown',
     navSwatchPickerSub: 'Color Swatch',
     navSpinnerSub: 'Spinner',
+    navImageSub: 'Image',
+    navRatingDisplaySub: 'Rating Display',
+    navSliderSub: 'Slider',
     navCheckboxSub: 'Tri-state',
     navComboboxSub: 'Autocomplete',
     navCounterBadgeSub: 'Count',
@@ -1139,7 +1196,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, and Spinner (28 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, and Image (31 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1289,6 +1346,27 @@ const enUS: DemoMessages = {
         desc: 'Spinner with seven sizes and primary / inverted appearances',
         status: 'done',
         page: 'spinner',
+      },
+      {
+        name: 'VfkSlider',
+        tag: '<fluent-slider>',
+        desc: 'Slider with numeric v-model, two sizes, horizontal / vertical orientation, and step ticks',
+        status: 'done',
+        page: 'slider',
+      },
+      {
+        name: 'VfkRatingDisplay',
+        tag: '<fluent-rating-display>',
+        desc: 'Rating display with three colors, three sizes, and a custom icon',
+        status: 'done',
+        page: 'rating-display',
+      },
+      {
+        name: 'VfkImage',
+        tag: '<fluent-image>',
+        desc: 'Image with four fits, three shapes, and border / shadow',
+        status: 'done',
+        page: 'image',
       },
       {
         name: 'Overlays & Feedback',
