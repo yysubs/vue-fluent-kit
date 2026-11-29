@@ -56,25 +56,29 @@ function proxyAnchor() {
 
 /**
  * 官方处理用户点击时会通过代理 <a> 再派发一次 click 完成跳转。
- * 记下用户事件，代理事件在同一轮派发中到达时不再重复向上派发
+ * 记下用户事件，代理事件在同一轮派发中到达时不再向上派发，也不再继续冒泡
  */
 let primaryClick: MouseEvent | null = null
 
 function handleClickCapture(event: MouseEvent) {
-  if (event.target !== proxyAnchor()) primaryClick = event
-}
-
-function handleClick(event: MouseEvent) {
-  if (event.target === proxyAnchor()) {
-    if (primaryClick) return
-    emit('click', event)
-    return
-  }
-  emit('click', event)
+  if (event.target === proxyAnchor()) return
+  primaryClick = event
   const current = event
   queueMicrotask(() => {
     if (primaryClick === current) primaryClick = null
   })
+}
+
+function handleClick(event: MouseEvent) {
+  if (event.target === proxyAnchor()) {
+    if (primaryClick) {
+      event.stopPropagation()
+      return
+    }
+    emit('click', event)
+    return
+  }
+  emit('click', event)
 }
 
 defineExpose({

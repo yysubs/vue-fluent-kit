@@ -45,7 +45,7 @@ const playgroundCode = computed(() => {
   if (shape.value !== 'rounded') attrs.push(`shape="${shape.value}"`)
   if (disabled.value) attrs.push('disabled')
   if (disabledFocusable.value) attrs.push('disabled-focusable')
-  const openTag = `<VfkCompoundButton ${attrs.join(' ')}>`
+  const openTag = attrs.length ? `<VfkCompoundButton ${attrs.join(' ')}>` : '<VfkCompoundButton>'
   const icon = withIcon.value ? '\n  <template #start><PlusIcon /></template>' : ''
   const description = withDescription.value
     ? `\n  <template #description>${messages.value.controls.compoundButton.sampleDescription}</template>`
@@ -53,7 +53,7 @@ const playgroundCode = computed(() => {
   return `${openTag}${icon}\n  ${messages.value.controls.compoundButton.sampleLabel}${description}\n</VfkCompoundButton>`
 })
 
-const appearancesCode = `<VfkCompoundButton appearance="secondary">
+const appearancesCode = computed(() => `<VfkCompoundButton appearance="secondary">
   Secondary
   <template #description>${messages.value.controls.compoundButton.sampleDescription}</template>
 </VfkCompoundButton>
@@ -72,9 +72,9 @@ const appearancesCode = `<VfkCompoundButton appearance="secondary">
 <VfkCompoundButton appearance="transparent">
   Transparent
   <template #description>${messages.value.controls.compoundButton.sampleDescription}</template>
-</VfkCompoundButton>`
+</VfkCompoundButton>`)
 
-const variantsCode = `<VfkCompoundButton size="small">
+const variantsCode = computed(() => `<VfkCompoundButton size="small">
   Small
   <template #description>${messages.value.controls.compoundButton.sampleDescription}</template>
 </VfkCompoundButton>
@@ -92,9 +92,9 @@ const variantsCode = `<VfkCompoundButton size="small">
 <VfkCompoundButton shape="square">
   Square
   <template #description>${messages.value.controls.compoundButton.sampleDescription}</template>
-</VfkCompoundButton>`
+</VfkCompoundButton>`)
 
-const iconCode = `<VfkCompoundButton appearance="primary">
+const iconCode = computed(() => `<VfkCompoundButton appearance="primary">
   <template #start><PlusIcon /></template>
   ${messages.value.controls.compoundButton.sampleLabel}
   <template #description>${messages.value.controls.compoundButton.sampleDescription}</template>
@@ -106,16 +106,16 @@ const iconCode = `<VfkCompoundButton appearance="primary">
 </VfkCompoundButton>
 <VfkCompoundButton appearance="subtle" aria-label="Add">
   <template #start><PlusIcon /></template>
-</VfkCompoundButton>`
+</VfkCompoundButton>`)
 
-const statesCode = `<VfkCompoundButton appearance="primary" disabled>
+const statesCode = computed(() => `<VfkCompoundButton appearance="primary" disabled>
   Disabled
   <template #description>${messages.value.controls.compoundButton.sampleDescription}</template>
 </VfkCompoundButton>
 <VfkCompoundButton disabled-focusable>
   Disabled focusable
   <template #description>${messages.value.controls.compoundButton.sampleDescription}</template>
-</VfkCompoundButton>`
+</VfkCompoundButton>`)
 
 const propRows = computed<ApiRow[]>(() => [
   {

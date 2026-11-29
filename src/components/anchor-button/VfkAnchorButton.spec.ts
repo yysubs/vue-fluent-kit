@@ -24,7 +24,7 @@ describe('VfkAnchorButton', () => {
         href: 'https://example.com/docs',
         target: '_blank',
         rel: 'noopener noreferrer',
-        download: undefined,
+        download: 'report.pdf',
         hreflang: 'en',
         type: 'text/html',
         ping: 'https://example.com/track',
@@ -44,6 +44,7 @@ describe('VfkAnchorButton', () => {
     expect(el.attributes('href')).toBe('https://example.com/docs')
     expect(el.attributes('target')).toBe('_blank')
     expect(el.attributes('rel')).toBe('noopener noreferrer')
+    expect(el.attributes('download')).toBe('report.pdf')
     expect(el.attributes('hreflang')).toBe('en')
     expect(el.attributes('type')).toBe('text/html')
     expect(el.attributes('ping')).toBe('https://example.com/track')
@@ -62,7 +63,13 @@ describe('VfkAnchorButton', () => {
     expect(wrapper.find('fluent-anchor-button').attributes('icon-only')).toBe('')
   })
 
-  it('用户点击只派发一次 click，官方代理链接补发的事件不重复派发', async () => {
+  it('用户点击只派发一次 click，官方代理链接补发的事件不重复派发也不冒泡到父级', async () => {
+    const parentClicks: Event[] = []
+    document.body.addEventListener('click', listener)
+    function listener(event: Event) {
+      parentClicks.push(event)
+    }
+
     const wrapper = mount(VfkAnchorButton, {
       attachTo: document.body,
       props: { href: '#docs' },
@@ -71,6 +78,26 @@ describe('VfkAnchorButton', () => {
     const el = wrapper.find('fluent-anchor-button')
 
     await el.trigger('click')
+    expect(wrapper.emitted('click')).toHaveLength(1)
+    expect(parentClicks).toHaveLength(1)
+
+    document.body.removeEventListener('click', listener)
+    wrapper.unmount()
+  })
+
+  it('内部内容阻止冒泡后，后续 Enter 激活仍能派发 click', async () => {
+    const wrapper = mount(VfkAnchorButton, {
+      attachTo: document.body,
+      props: { href: '#docs' },
+      slots: { default: '<span class="inner" @click.stop>查看文档</span>' },
+    })
+    const el = wrapper.find('fluent-anchor-button')
+
+    el.find('.inner').trigger('click')
+    await Promise.resolve()
+    expect(wrapper.emitted('click')).toBeUndefined()
+
+    ;(el.element.querySelector(':scope > a') as HTMLAnchorElement).click()
     expect(wrapper.emitted('click')).toHaveLength(1)
 
     wrapper.unmount()

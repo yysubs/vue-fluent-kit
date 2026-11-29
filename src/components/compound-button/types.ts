@@ -1,12 +1,14 @@
+import type { ButtonAppearance, ButtonShape, ButtonSize, ButtonType } from '../button/types'
+
 export interface VfkCompoundButtonProps {
   /** 按钮外观 */
-  appearance?: 'secondary' | 'primary' | 'outline' | 'subtle' | 'transparent'
+  appearance?: ButtonAppearance
   /** 按钮形状 */
-  shape?: 'rounded' | 'circular' | 'square'
+  shape?: ButtonShape
   /** 按钮尺寸 */
-  size?: 'small' | 'medium' | 'large'
+  size?: ButtonSize
   /** 原生按钮类型 */
-  type?: 'button' | 'submit' | 'reset'
+  type?: ButtonType
   /** 是否禁用 */
   disabled?: boolean
   /** 禁用但保留键盘聚焦，便于屏幕阅读器读取 */

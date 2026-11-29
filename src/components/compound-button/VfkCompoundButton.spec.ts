@@ -56,6 +56,14 @@ describe('VfkCompoundButton', () => {
     await enabled.find('fluent-compound-button').trigger('click')
     expect(enabled.emitted('click')).toHaveLength(1)
 
+    await enabled.setProps({ disabled: true })
+    await enabled.find('fluent-compound-button').trigger('click')
+    expect(enabled.emitted('click')).toHaveLength(1)
+
+    await enabled.setProps({ disabled: false, disabledFocusable: true })
+    await enabled.find('fluent-compound-button').trigger('click')
+    expect(enabled.emitted('click')).toHaveLength(1)
+
     const disabled = mount(VfkCompoundButton, { props: { disabled: true }, slots: { default: '禁用' } })
     expect(disabled.find('fluent-compound-button').attributes('disabled')).toBe('')
     await disabled.find('fluent-compound-button').trigger('click')
@@ -68,5 +76,15 @@ describe('VfkCompoundButton', () => {
     expect(focusableDisabled.find('fluent-compound-button').attributes('disabled-focusable')).toBe('')
     await focusableDisabled.find('fluent-compound-button').trigger('click')
     expect(focusableDisabled.emitted('click')).toBeUndefined()
+  })
+
+  it('暴露 focus 与 blur', () => {
+    const wrapper = mount(VfkCompoundButton, { attachTo: document.body, slots: { default: '点我' } })
+    const exposed = wrapper.vm.$.exposed as { focus: () => void; blur: () => void }
+
+    expect(typeof exposed.focus).toBe('function')
+    expect(typeof exposed.blur).toBe('function')
+
+    wrapper.unmount()
   })
 })

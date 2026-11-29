@@ -27,6 +27,9 @@ const tocItems = computed<TocItem[]>(() => [
 
 /** 演示用链接地址，指向仓库首页 */
 const DEMO_HREF = 'https://github.com/yysubs/vue-fluent-kit'
+/** 下载演示用的数据地址；浏览器会忽略跨域链接上的 download 属性 */
+const DOWNLOAD_HREF =
+  'data:text/plain;charset=utf-8,Vue%20Fluent%20Kit%0Ahttps%3A%2F%2Fgithub.com%2Fyysubs%2Fvue-fluent-kit'
 
 const appearance = ref<ButtonAppearance>('secondary')
 const size = ref<ButtonSize>('medium')
@@ -66,9 +69,9 @@ const appearancesCode = `<VfkAnchorButton href="/docs" appearance="secondary">Se
 <VfkAnchorButton href="/docs" appearance="subtle">Subtle</VfkAnchorButton>
 <VfkAnchorButton href="/docs" appearance="transparent">Transparent</VfkAnchorButton>`
 
-const linksCode = `<VfkAnchorButton href="/docs" target="_self">${messages.value.controls.anchorButton.sameTabLabel}</VfkAnchorButton>
+const linksCode = computed(() => `<VfkAnchorButton href="/docs" target="_self">${messages.value.controls.anchorButton.sameTabLabel}</VfkAnchorButton>
 <VfkAnchorButton href="/docs" target="_blank" rel="noopener noreferrer">${messages.value.controls.anchorButton.newTabLabel}</VfkAnchorButton>
-<VfkAnchorButton href="/files/report.pdf" download="report.pdf">${messages.value.controls.anchorButton.downloadLabel}</VfkAnchorButton>`
+<VfkAnchorButton :href="downloadHref" download="README.md">${messages.value.controls.anchorButton.downloadLabel}</VfkAnchorButton>`)
 
 const variantsCode = `<VfkAnchorButton href="/docs" size="small">Small</VfkAnchorButton>
 <VfkAnchorButton href="/docs" size="medium">Medium</VfkAnchorButton>
@@ -270,7 +273,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
               <template #end><DemoIcons name="arrow-right" :size="15" /></template>
               {{ messages.controls.anchorButton.newTabLabel }}
             </VfkAnchorButton>
-            <VfkAnchorButton :href="DEMO_HREF" download="README.md">
+            <VfkAnchorButton :href="DOWNLOAD_HREF" download="README.md">
               {{ messages.controls.anchorButton.downloadLabel }}
             </VfkAnchorButton>
           </div>

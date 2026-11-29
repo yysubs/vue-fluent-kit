@@ -1,3 +1,5 @@
+import type { ButtonAppearance, ButtonShape, ButtonSize } from '../button/types'
+
 /** 链接打开位置，对齐官方 fluent-anchor-button target */
 export type AnchorButtonTarget = '_self' | '_blank' | '_parent' | '_top'
 
@@ -22,11 +24,11 @@ export interface VfkAnchorButtonProps {
   /** 引用来源策略 */
   referrerpolicy?: AnchorButtonReferrerPolicy
   /** 按钮外观 */
-  appearance?: 'secondary' | 'primary' | 'outline' | 'subtle' | 'transparent'
+  appearance?: ButtonAppearance
   /** 按钮形状 */
-  shape?: 'rounded' | 'circular' | 'square'
+  shape?: ButtonShape
   /** 按钮尺寸 */
-  size?: 'small' | 'medium' | 'large'
+  size?: ButtonSize
   /** 仅图标模式，不传时根据插槽自动判断 */
   iconOnly?: boolean
 }
