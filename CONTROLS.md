@@ -93,15 +93,6 @@
 - **尺寸（`size`）**：`8`、`12`、`14`、`16`、`20`、`22`、`24`、`28`、`32`、`36`、`40`、`48`、`52`、`56`、`64`、`72`、`92`、`96`、`120`、`128`（单位 `px`）。
 - **动画（`animation`）**：`wave`（默认，`3s ease-in-out` 扫光，底色 `colorNeutralStencil1` / `colorNeutralStencil2`）或 `pulse`（`1s` 透明度脉冲）；`appearance` 支持 `opaque` 与 `translucent`。
 
-### Badge（徽标）
-
-参照 `@fluentui/react-badge`。
-
-- **外观（`appearance`）**：`filled`（默认，实心）、`tint`（浅底有边）、`outline`（透明底有边）、`ghost`（无底无边）。
-- **颜色（`color`）**：`brand`（默认）、`danger`、`important`、`informative`、`severe`、`subtle`、`success`、`warning`。
-- **尺寸（`size`）**：`tiny`（`6px`）、`extra-small`（`10px`）、`small`（`16px`）、`medium`（默认，`20px`）、`large`（`24px`）、`extra-large`（`32px`）。
-- **形状（`shape`）**：`circular`（默认）、`rounded`（`borderRadiusMedium`，小尺寸为 `borderRadiusSmall`）、`square`。
-
 ### Tag 与 InteractionTag（标签与可交互标签）
 
 参照 `@fluentui/react-tags`（`Tag`、`InteractionTag`、`TagGroup`）。
@@ -111,6 +102,19 @@
 - **尺寸（`size`）**：`extra-small`（高 `20px`）、`small`（高 `24px`）、`medium`（默认，高 `32px`）。
 - **形状（`shape`）**：`rounded`（默认，`borderRadiusMedium`）、`circular`（`borderRadiusCircular`）。
 - **选中态（`selected`）**：支持选中态，选中时底色 `colorBrandBackground`、文字 `colorNeutralForegroundOnBrand`、边框 `colorBrandStroke1`。
+
+### Toast（消息提示）
+
+参照 `@fluentui/react-toast` 实现。`@fluentui/web-components` v3 没有对应自定义元素，按 Fluent 2 视觉以 Light DOM 自研，采用 `VfkToaster`（消息容器）+ `VfkToast`（单条消息）结构。
+
+- **外观（`appearance`）**：`bar`（默认，窄条）、`body`（卡片式，可承载图标、正文、操作区与页脚）。
+- **语义（`intent`）**：`info`（默认，中性配色）、`success`、`warning`、`error`；状态图标与配色取对应 `colorStatus*` token。
+- **位置（`position`）**：`top-start` / `top-center` / `top-end` / `bottom-start` / `bottom-center` / `bottom-end`（默认 `bottom-end`）；Toaster 为 fixed 定位容器，层级用 `zIndexMessages`。
+- **自动关闭（`timeout`）**：默认 `3000ms` 后自动关闭，设为 `0` 表示不自动关闭；`pauseOnHover` 默认开启，悬停时暂停倒计时；默认值动工时对照官方规格核对。
+- **调用方式**：同时提供声明式（`VfkToaster` 用 `v-model` 绑定消息数组）与命令式（`useToaster()` 提供 `toast.success()` 等快捷方法，内部写回同一份状态）两种用法。
+- **挂载与堆叠**：Toaster 默认就地渲染、不 Teleport，保证继承局部主题变量，可选属性挂载到 `body`；同一位置的多条消息按出现顺序堆叠。
+- **动画与适配**：出入场动画用 `durationNormal` 与 `curveDecelerateMid`，适配 `prefers-reduced-motion`、`forced-colors` 与 `prefers-reduced-transparency`。
+- **无障碍**：消息容器为 `aria-live="polite"` 区域，`error` 语义用 `role="alert"`；内置关闭按钮默认文案「关闭」，可用 `dismissLabel` 覆盖。
 
 ---
 
