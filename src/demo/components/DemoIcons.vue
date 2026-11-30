@@ -42,6 +42,7 @@ export type DemoIconName =
   | 'message-bar'
   | 'progress-bar'
   | 'textarea'
+  | 'toast'
   | 'tooltip'
   | 'accordion'
   | 'divider'
@@ -291,6 +292,11 @@ withDefaults(
       <rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
       <path d="M5.75 7.5h8.5M5.75 10h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
       <path d="m14 13.5 2-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'toast'">
+      <rect x="2.5" y="6" width="15" height="8" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="6" cy="10" r="1.25" fill="currentColor" />
+      <path d="M9 8.75h5.5M9 11.25h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
     </template>
     <template v-else-if="name === 'tooltip'">
       <path d="M10 3.5c4.14 0 7.5 2.35 7.5 5.25S14.14 14 10 14c-.63 0-1.24-.06-1.82-.17L5.2 15.5l.85-2.85C4.02 11.5 2.5 10.3 2.5 8.75 2.5 5.85 5.86 3.5 10 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />

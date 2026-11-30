@@ -467,6 +467,198 @@ fluent-dialog[type='non-modal']::part(dialog) {
   align-items: center;
 }
 
+/*
+ * Toast 消息提示：fixed 定位容器按 position 贴边摆放，
+ * 消息本体全部用 Design Tokens 拼装，层级取 zIndexMessages
+ */
+.vfk-toaster {
+  position: fixed;
+  z-index: var(--zIndexMessages, 3000);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+  width: min(488px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.vfk-toaster--top-start {
+  top: 24px;
+  left: 24px;
+}
+
+.vfk-toaster--top-center {
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.vfk-toaster--top-end {
+  top: 24px;
+  right: 24px;
+}
+
+.vfk-toaster--bottom-start {
+  bottom: 24px;
+  left: 24px;
+}
+
+.vfk-toaster--bottom-center {
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.vfk-toaster--bottom-end {
+  bottom: 24px;
+  right: 24px;
+}
+
+.vfk-toast {
+  --vfk-toast-accent: var(--colorBrandForeground1);
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacingHorizontalS);
+  font-family: var(--fontFamilyBase);
+  animation: vfk-toast-in var(--durationNormal) var(--curveDecelerateMid);
+}
+
+.vfk-toast--info {
+  --vfk-toast-accent: var(--colorBrandForeground1);
+}
+
+.vfk-toast--success {
+  --vfk-toast-accent: var(--colorPaletteGreenForeground1);
+}
+
+.vfk-toast--warning {
+  --vfk-toast-accent: var(--colorPaletteDarkOrangeForeground1);
+}
+
+.vfk-toast--error {
+  --vfk-toast-accent: var(--colorPaletteRedForeground1);
+}
+
+.vfk-toast--bar {
+  padding: var(--spacingVerticalSNudge) var(--spacingHorizontalM);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow8);
+}
+
+.vfk-toast--body {
+  padding: var(--spacingVerticalM) var(--spacingHorizontalM);
+  border-radius: var(--borderRadiusLarge);
+  background: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  box-shadow: var(--shadow16);
+}
+
+.vfk-toast--leaving {
+  animation: vfk-toast-out var(--durationNormal) var(--curveAccelerateMid) forwards;
+}
+
+.vfk-toast__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--vfk-toast-accent);
+}
+
+.vfk-toast__icon > svg {
+  fill: none;
+}
+
+.vfk-toast__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.vfk-toast__title {
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+}
+
+.vfk-toast__body {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+}
+
+.vfk-toast__title + .vfk-toast__body,
+.vfk-toast__title + .vfk-toast__actions,
+.vfk-toast__body + .vfk-toast__actions {
+  margin-top: var(--spacingVerticalXS);
+}
+
+.vfk-toast__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+}
+
+.vfk-toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--borderRadiusSmall);
+  background: var(--colorTransparentBackground);
+  color: var(--colorNeutralForeground3);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+
+.vfk-toast__close:hover {
+  background: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground2Hover);
+}
+
+.vfk-toast__close:active {
+  background: var(--colorSubtleBackgroundPressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+.vfk-toast__close:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+@keyframes vfk-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vfk-toast-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+
 /* 让插槽内容直接参与官方 .actions 的弹性布局，避免多包一层影响间距 */
 .vfk-message-bar__actions {
   display: contents;
@@ -510,6 +702,36 @@ fluent-textarea::part(root) {
 @media (prefers-reduced-motion: reduce) {
   .vfk-color-swatch {
     transition-duration: 0.01ms;
+  }
+
+  .vfk-toast,
+  .vfk-toast--leaving {
+    animation-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .vfk-toast {
+    forced-color-adjust: none;
+    background: Canvas;
+    outline: var(--strokeWidthThin) solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .vfk-toast__icon {
+    color: LinkText;
+  }
+
+  .vfk-toast__title {
+    color: CanvasText;
+  }
+
+  .vfk-toast__body {
+    color: CanvasText;
+  }
+
+  .vfk-toast__close {
+    color: ButtonText;
   }
 }
 

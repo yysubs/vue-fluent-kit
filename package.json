@@ -166,6 +166,10 @@
       "types": "./dist/components/textarea/index.d.ts",
       "import": "./dist/textarea.js"
     },
+    "./toast": {
+      "types": "./dist/components/toast/index.d.ts",
+      "import": "./dist/toast.js"
+    },
     "./toggle-button": {
       "types": "./dist/components/toggle-button/index.d.ts",
       "import": "./dist/toggle-button.js"
@@ -215,6 +219,7 @@
     "./dist/switch*.js",
     "./dist/tabs*.js",
     "./dist/textarea*.js",
+    "./dist/toast*.js",
     "./dist/toggle-button*.js",
     "./dist/tooltip*.js",
     "./dist/tree*.js"

@@ -88,6 +88,7 @@ export type DemoPageId =
   | 'switch'
   | 'tabs'
   | 'textarea'
+  | 'toast'
   | 'toggle-button'
   | 'tooltip'
   | 'tree'

@@ -53,6 +53,7 @@
 | `VfkSwitch` | `<fluent-switch>` | `@yysubs/vue-fluent-kit/switch` | [src/components/switch/README.md](src/components/switch/README.md) |
 | `VfkTabList` / `VfkTab` | `<fluent-tablist>` / `<fluent-tab>` | `@yysubs/vue-fluent-kit/tabs` | [src/components/tabs/README.md](src/components/tabs/README.md) |
 | `VfkTextarea` | `<fluent-textarea>` | `@yysubs/vue-fluent-kit/textarea` | [src/components/textarea/README.md](src/components/textarea/README.md) |
+| `VfkToaster` / `VfkToast` | Light DOM（fixed 容器 + 单条消息） | `@yysubs/vue-fluent-kit/toast` | [src/components/toast/README.md](src/components/toast/README.md) |
 | `VfkToggleButton` | `<fluent-toggle-button>` | `@yysubs/vue-fluent-kit/toggle-button` | [src/components/toggle-button/README.md](src/components/toggle-button/README.md) |
 | `VfkTooltip` | `<fluent-tooltip>` | `@yysubs/vue-fluent-kit/tooltip` | [src/components/tooltip/README.md](src/components/tooltip/README.md) |
 | `VfkTree` / `VfkTreeItem` | `<fluent-tree>` / `<fluent-tree-item>` | `@yysubs/vue-fluent-kit/tree` | [src/components/tree/README.md](src/components/tree/README.md) |
@@ -76,7 +77,7 @@
 
 以下为待按需实现的控件参考规格；每完成一个控件后，将其详细规格迁入对应 `src/components/<name>/README.md` 并更新上方「已实现控件」索引表。
 
-`Toast`、`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker` 的 Light DOM 写法）。
+`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker`、`VfkToast` 的 Light DOM 写法）。
 
 ### Popover（气泡卡片）
 
@@ -102,19 +103,6 @@
 - **尺寸（`size`）**：`extra-small`（高 `20px`）、`small`（高 `24px`）、`medium`（默认，高 `32px`）。
 - **形状（`shape`）**：`rounded`（默认，`borderRadiusMedium`）、`circular`（`borderRadiusCircular`）。
 - **选中态（`selected`）**：支持选中态，选中时底色 `colorBrandBackground`、文字 `colorNeutralForegroundOnBrand`、边框 `colorBrandStroke1`。
-
-### Toast（消息提示）
-
-参照 `@fluentui/react-toast` 实现。`@fluentui/web-components` v3 没有对应自定义元素，按 Fluent 2 视觉以 Light DOM 自研，采用 `VfkToaster`（消息容器）+ `VfkToast`（单条消息）结构。
-
-- **外观（`appearance`）**：`bar`（默认，窄条）、`body`（卡片式，可承载图标、正文、操作区与页脚）。
-- **语义（`intent`）**：`info`（默认，中性配色）、`success`、`warning`、`error`；状态图标与配色取对应 `colorStatus*` token。
-- **位置（`position`）**：`top-start` / `top-center` / `top-end` / `bottom-start` / `bottom-center` / `bottom-end`（默认 `bottom-end`）；Toaster 为 fixed 定位容器，层级用 `zIndexMessages`。
-- **自动关闭（`timeout`）**：默认 `3000ms` 后自动关闭，设为 `0` 表示不自动关闭；`pauseOnHover` 默认开启，悬停时暂停倒计时；默认值动工时对照官方规格核对。
-- **调用方式**：同时提供声明式（`VfkToaster` 用 `v-model` 绑定消息数组）与命令式（`useToaster()` 提供 `toast.success()` 等快捷方法，内部写回同一份状态）两种用法。
-- **挂载与堆叠**：Toaster 默认就地渲染、不 Teleport，保证继承局部主题变量，可选属性挂载到 `body`；同一位置的多条消息按出现顺序堆叠。
-- **动画与适配**：出入场动画用 `durationNormal` 与 `curveDecelerateMid`，适配 `prefers-reduced-motion`、`forced-colors` 与 `prefers-reduced-transparency`。
-- **无障碍**：消息容器为 `aria-live="polite"` 区域，`error` 语义用 `role="alert"`；内置关闭按钮默认文案「关闭」，可用 `dismissLabel` 覆盖。
 
 ---
 
