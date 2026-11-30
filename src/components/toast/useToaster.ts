@@ -27,7 +27,7 @@ let uid = 0
 
 /**
  * 命令式消息控制器：维护自己的消息数组，
- * 绑定到 <VfkToaster v-model="toasts" /> 后即可用 toast.success() 等快捷方法发出消息。
+ * 绑定到 <VfkToaster v-model="toasts" /> 后即可用平级的 success() / error() 等快捷方法发出消息。
  */
 export function useToaster(): UseToasterReturn {
   const toasts = ref<VfkToastItem[]>([])

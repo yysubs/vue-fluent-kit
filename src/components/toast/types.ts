@@ -54,7 +54,7 @@ export interface VfkToastProps {
 }
 
 export interface VfkToasterProps {
-  /** 消息列表，用于 v-model 双向绑定 */
+  /** 消息列表，用于 v-model 双向绑定，默认空数组 */
   modelValue?: VfkToastItem[]
   /** 屏幕位置，默认 bottom-end */
   position?: ToastPosition

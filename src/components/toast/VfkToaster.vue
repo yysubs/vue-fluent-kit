@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import VfkToast from './VfkToast.vue'
 import type { VfkToastItem, VfkToasterProps } from './types'
 
 const props = withDefaults(defineProps<VfkToasterProps>(), {
-  modelValue: undefined,
+  modelValue: () => [],
   position: 'bottom-end',
   timeout: 3000,
   pauseOnHover: true,
@@ -18,23 +18,23 @@ const emit = defineEmits<{
 }>()
 
 defineSlots<{
-  /** 自定义单条消息的渲染（回退为内置 VfkToast）；作用域为 { item, dismiss } */
-  default?: (scope: { item: VfkToastItem; dismiss: () => void }) => unknown
+  /** 自定义单条消息的渲染（回退为内置 VfkToast）；作用域为 { item, dismiss, leaving } */
+  default?: (scope: { item: VfkToastItem; dismiss: () => void; leaving: boolean }) => unknown
 }>()
 
 /** 离场动画时长，对应 durationNormal（200ms） */
 const LEAVE_DURATION_MS = 200
 
 const el = ref<HTMLDivElement | null>(null)
-const uncontrolledItems = ref<VfkToastItem[]>([])
 const leavingKeys = ref<Set<string>>(new Set())
 
-/** 父级传入 modelValue 时以其为准，否则使用组件内部维护的消息列表 */
-const items = computed(() => props.modelValue ?? uncontrolledItems.value)
+type TimerRecord = { timer: number; remaining: number; startedAt: number; paused: boolean }
 
-type TimerRecord = { timer: number; remaining: number; startedAt: number }
 const timers = new Map<string, TimerRecord>()
 const startedKeys = new Set<string>()
+const leaveTimers = new Map<string, number>()
+const removalQueue = new Set<string>()
+let flushScheduled = false
 
 /** 渲染 key 与计时器 key：优先取消息 id，否则回退到数组下标 */
 function keyOf(item: VfkToastItem, index: number): string {
@@ -43,15 +43,15 @@ function keyOf(item: VfkToastItem, index: number): string {
 
 function startTimer(key: string, item: VfkToastItem) {
   if (startedKeys.has(key)) return
-  const timeout = item.timeout ?? props.timeout
   startedKeys.add(key)
+  const timeout = item.timeout ?? props.timeout
   if (timeout <= 0) return
-  const record: TimerRecord = {
+  timers.set(key, {
     timer: window.setTimeout(() => dismissByKey(key), timeout),
     remaining: timeout,
     startedAt: Date.now(),
-  }
-  timers.set(key, record)
+    paused: false,
+  })
 }
 
 function stopTimer(key: string) {
@@ -61,67 +61,93 @@ function stopTimer(key: string) {
   startedKeys.delete(key)
 }
 
-function scheduleRemoval(key: string) {
-  stopTimer(key)
-  leavingKeys.value = new Set(leavingKeys.value).add(key)
-  window.setTimeout(() => {
-    const nextLeaving = new Set(leavingKeys.value)
-    nextLeaving.delete(key)
-    leavingKeys.value = nextLeaving
-    removeByKey(key)
-  }, LEAVE_DURATION_MS)
+function clearLeaveTimer(key: string) {
+  const timer = leaveTimers.get(key)
+  if (timer !== undefined) window.clearTimeout(timer)
+  leaveTimers.delete(key)
 }
 
-function removeByKey(key: string) {
-  if (!props.modelValue) {
-    uncontrolledItems.value = uncontrolledItems.value.filter(
-      (item, index) => keyOf(item, index) !== key,
-    )
-    return
-  }
-  emit('update:modelValue', props.modelValue.filter((item, index) => keyOf(item, index) !== key))
+/** 同一批离场的消息合并为一次 update:modelValue，避免基于旧快照多次过滤互相覆盖 */
+function flushRemovals() {
+  flushScheduled = false
+  if (!removalQueue.size) return
+  const keys = new Set(removalQueue)
+  removalQueue.clear()
+  const next = props.modelValue.filter((item, index) => !keys.has(keyOf(item, index)))
+  if (next.length !== props.modelValue.length) emit('update:modelValue', next)
+}
+
+function scheduleRemoval(key: string) {
+  stopTimer(key)
+  const nextLeaving = new Set(leavingKeys.value)
+  nextLeaving.add(key)
+  leavingKeys.value = nextLeaving
+  removalQueue.add(key)
+  clearLeaveTimer(key)
+  leaveTimers.set(
+    key,
+    window.setTimeout(() => {
+      leaveTimers.delete(key)
+      const nextLeaving = new Set(leavingKeys.value)
+      nextLeaving.delete(key)
+      leavingKeys.value = nextLeaving
+      if (!flushScheduled) {
+        flushScheduled = true
+        Promise.resolve().then(flushRemovals)
+      }
+    }, LEAVE_DURATION_MS),
+  )
 }
 
 function dismiss(item: VfkToastItem, index: number) {
   const key = keyOf(item, index)
-  if (leavingKeys.value.has(key)) return
+  if (leavingKeys.value.has(key) || removalQueue.has(key)) return
   scheduleRemoval(key)
   emit('dismiss', item)
 }
 
 function dismissByKey(key: string) {
-  const index = items.value.findIndex((item, i) => keyOf(item, i) === key)
+  const index = props.modelValue.findIndex((item, i) => keyOf(item, i) === key)
   if (index === -1) return
-  dismiss(items.value[index], index)
+  dismiss(props.modelValue[index], index)
 }
 
-/** 悬停暂停：记录剩余时间并停表；移出后按剩余时间续表 */
+/** 悬停或键盘聚焦时暂停倒计时：记录剩余时间并停表；移出或失焦后按剩余时间续表 */
 function pause(key: string) {
   if (!props.pauseOnHover) return
   const record = timers.get(key)
-  if (!record) return
+  if (!record || record.paused) return
   window.clearTimeout(record.timer)
   record.remaining = Math.max(record.remaining - (Date.now() - record.startedAt), 0)
+  record.paused = true
 }
 
-function resume(key: string, item: VfkToastItem) {
+function resume(key: string) {
   if (!props.pauseOnHover) return
   const record = timers.get(key)
-  if (!record) return
+  if (!record || !record.paused) return
+  window.clearTimeout(record.timer)
   record.startedAt = Date.now()
+  record.paused = false
   record.timer = window.setTimeout(() => dismissByKey(key), record.remaining)
 }
 
 watch(
-  items,
+  () => props.modelValue,
   (current) => {
     const keys = new Set(current.map((item, index) => keyOf(item, index)))
-    for (const key of [...timers.keys()]) {
-      if (!keys.has(key)) stopTimer(key)
+    for (const key of [...startedKeys]) {
+      if (!keys.has(key)) {
+        stopTimer(key)
+        clearLeaveTimer(key)
+      }
     }
     const nextLeaving = new Set(leavingKeys.value)
     for (const key of nextLeaving) {
-      if (!keys.has(key)) nextLeaving.delete(key)
+      if (!keys.has(key)) {
+        nextLeaving.delete(key)
+        removalQueue.delete(key)
+      }
     }
     leavingKeys.value = nextLeaving
     current.forEach((item, index) => startTimer(keyOf(item, index), item))
@@ -131,19 +157,30 @@ watch(
 
 onBeforeUnmount(() => {
   for (const key of [...timers.keys()]) stopTimer(key)
+  for (const key of [...leaveTimers.keys()]) clearLeaveTimer(key)
 })
+
+defineExpose({ el })
 </script>
 
 <template>
   <Teleport to="body" :disabled="!teleport">
-    <div
-      ref="el"
-      class="vfk-toaster"
-      :class="`vfk-toaster--${position}`"
-      aria-live="polite"
-    >
-      <template v-for="(item, index) in items" :key="keyOf(item, index)">
-        <slot :item="item" :dismiss="() => dismiss(item, index)">
+    <div ref="el" class="vfk-toaster" :class="`vfk-toaster--${position}`">
+      <div
+        v-for="(item, index) in modelValue"
+        :key="keyOf(item, index)"
+        class="vfk-toaster__item"
+        :class="{ 'vfk-toaster__item--leaving': leavingKeys.has(keyOf(item, index)) }"
+        @mouseenter="pause(keyOf(item, index))"
+        @mouseleave="resume(keyOf(item, index))"
+        @focusin="pause(keyOf(item, index))"
+        @focusout="resume(keyOf(item, index))"
+      >
+        <slot
+          :item="item"
+          :dismiss="() => dismiss(item, index)"
+          :leaving="leavingKeys.has(keyOf(item, index))"
+        >
           <VfkToast
             :title="item.title"
             :body="item.body"
@@ -151,13 +188,10 @@ onBeforeUnmount(() => {
             :appearance="item.appearance ?? 'bar'"
             :closable="item.closable ?? true"
             :close-label="item.closeLabel ?? closeLabel"
-            :leaving="leavingKeys.has(keyOf(item, index))"
-            @mouseenter="pause(keyOf(item, index))"
-            @mouseleave="resume(keyOf(item, index), item)"
             @dismiss="dismiss(item, index)"
           />
         </slot>
-      </template>
+      </div>
     </div>
   </Teleport>
 </template>

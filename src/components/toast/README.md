@@ -19,7 +19,7 @@
 <VfkToaster v-model="toasts" position="bottom-end" />
 ```
 
-消息数组元素为 `VfkToastItem`（`id` / `title` / `body` / `intent` / `appearance` / `timeout` / `closable` / `closeLabel`）。容器负责自动关闭倒计时、悬停暂停与离场动画，移除后同步发出 `update:modelValue`。默认插槽可用作用域 `{ item, dismiss }` 完全自定义单条消息的渲染。
+消息数组元素为 `VfkToastItem`（`id` / `title` / `body` / `intent` / `appearance` / `timeout` / `closable` / `closeLabel`）。容器负责自动关闭倒计时、悬停暂停与离场动画，移除后同步发出 `update:modelValue`。默认插槽可用作用域 `{ item, dismiss, leaving }` 完全自定义单条消息的渲染，悬停/焦点暂停与离场动画由容器的承载层统一处理。
 
 ### 命令式（useToaster）
 
@@ -28,14 +28,14 @@ const { toasts, toast, info, success, warning, error, dismiss, clear } = useToas
 const id = success('已保存', { body: '更改已同步到云端' })
 ```
 
-`useToaster()` 维护自己的 `toasts` 数组，绑定到 `<VfkToaster v-model="toasts">` 后即可用快捷方法发出消息；`toast.success()` 等方法返回自动生成的 `id`，配合 `dismiss(id)` 与 `clear()` 使用。
+`useToaster()` 维护自己的 `toasts` 数组，绑定到 `<VfkToaster v-model="toasts">` 后即可用平级的 `success()` / `error()` 等快捷方法发出消息；快捷方法返回自动生成的 `id`，配合 `dismiss(id)` 与 `clear()` 使用。
 
 ## Vue 接口
 
 ### `VfkToaster`
 
 - **Props**：
-  - `modelValue?: VfkToastItem[]`（消息列表，用于 `v-model` 双向绑定）
+  - `modelValue?: VfkToastItem[]`（消息列表，用于 `v-model` 双向绑定，默认空数组）
   - `position?: ToastPosition`（默认 `'bottom-end'`）
   - `timeout?: number`（自动关闭毫秒数，默认 `3000`；`0` 表示不自动关闭；消息可单独用 `timeout` 覆盖）
   - `pauseOnHover?: boolean`（默认 `true`，悬停时暂停该条消息的倒计时）
@@ -45,7 +45,7 @@ const id = success('已保存', { body: '更改已同步到云端' })
   - `update:modelValue: [items: VfkToastItem[]]`
   - `dismiss: [item: VfkToastItem]`（点击关闭按钮或自动关闭时触发）
 - **Slots**：
-  - `default`（作用域 `{ item, dismiss }`）：自定义单条消息渲染，回退为内置 `VfkToast`
+  - `default`（作用域 `{ item, dismiss, leaving }`）：自定义单条消息渲染，回退为内置 `VfkToast`
 - **Expose**：`{ el }`
 
 ### `VfkToast`
@@ -79,5 +79,5 @@ const id = success('已保存', { body: '更改已同步到云端' })
 
 ## 可访问性与手动验证
 
-- **可访问性**：容器为 `aria-live="polite"` 区域；单条消息使用 `role="status"`，`error` 语义使用 `role="alert"`；关闭按钮默认无障碍名称「关闭」，可用 `closeLabel` 覆盖；适配 `prefers-reduced-motion` 与 `forced-colors`。
+- **可访问性**：单条消息使用 `role="status"`（隐式 `aria-live="polite"`），`error` 语义使用 `role="alert"`（隐式 `aria-live="assertive"`）；容器不再重复声明 `aria-live`，避免读屏重复播报；关闭按钮默认无障碍名称「关闭」，可用 `closeLabel` 覆盖；适配 `prefers-reduced-motion` 与 `forced-colors`。
 - **手动验证**：预览页覆盖四种语义、两种外观、六个位置、自动关闭与悬停暂停、声明式与命令式调用、`teleport` 挂载、自定义插槽内容，以及浅色/深色主题与品牌色切换。

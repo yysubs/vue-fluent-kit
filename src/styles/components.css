@@ -483,7 +483,7 @@ fluent-dialog[type='non-modal']::part(dialog) {
 
 .vfk-toaster--top-start {
   top: 24px;
-  left: 24px;
+  inset-inline-start: 24px;
 }
 
 .vfk-toaster--top-center {
@@ -494,12 +494,12 @@ fluent-dialog[type='non-modal']::part(dialog) {
 
 .vfk-toaster--top-end {
   top: 24px;
-  right: 24px;
+  inset-inline-end: 24px;
 }
 
 .vfk-toaster--bottom-start {
   bottom: 24px;
-  left: 24px;
+  inset-inline-start: 24px;
 }
 
 .vfk-toaster--bottom-center {
@@ -510,7 +510,18 @@ fluent-dialog[type='non-modal']::part(dialog) {
 
 .vfk-toaster--bottom-end {
   bottom: 24px;
-  right: 24px;
+  inset-inline-end: 24px;
+}
+
+/* 单条消息的承载层：接管悬停/焦点暂停事件与离场动画，自定义插槽内容也能获得相同行为 */
+.vfk-toaster__item {
+  display: flex;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.vfk-toaster__item--leaving .vfk-toast {
+  animation: vfk-toast-out var(--durationNormal) var(--curveAccelerateMid) forwards;
 }
 
 .vfk-toast {
@@ -722,10 +733,7 @@ fluent-textarea::part(root) {
     color: LinkText;
   }
 
-  .vfk-toast__title {
-    color: CanvasText;
-  }
-
+  .vfk-toast__title,
   .vfk-toast__body {
     color: CanvasText;
   }
@@ -733,9 +741,7 @@ fluent-textarea::part(root) {
   .vfk-toast__close {
     color: ButtonText;
   }
-}
 
-@media (forced-colors: active) {
   .vfk-color-swatch {
     forced-color-adjust: none;
     outline: var(--strokeWidthThin) solid CanvasText;

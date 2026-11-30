@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { defineComponent, h, ref } from 'vue'
+import { defineComponent, h } from 'vue'
 import { useToaster, VfkToast, VfkToaster } from './index'
 import type { VfkToastItem } from './types'
 
@@ -46,7 +46,7 @@ describe('VfkToast', () => {
 })
 
 describe('VfkToaster', () => {
-  it('渲染消息列表、位置样式与 aria-live 容器', () => {
+  it('渲染消息列表、位置样式，容器不重复声明 aria-live', () => {
     const items: VfkToastItem[] = [
       { id: 'a', title: '第一条', intent: 'info' },
       { id: 'b', title: '第二条', intent: 'warning', appearance: 'body' },
@@ -57,13 +57,14 @@ describe('VfkToaster', () => {
 
     const root = wrapper.find('.vfk-toaster')
     expect(root.classes()).toContain('vfk-toaster--top-center')
-    expect(root.attributes('aria-live')).toBe('polite')
+    expect(root.attributes('aria-live')).toBeUndefined()
 
     const toasts = wrapper.findAll('.vfk-toast')
     expect(toasts).toHaveLength(2)
     expect(toasts[0].classes()).toContain('vfk-toast--info')
     expect(toasts[1].classes()).toContain('vfk-toast--body')
     expect(toasts[1].find('.vfk-toast__close').attributes('aria-label')).toBe('Dismiss')
+    expect(wrapper.find('.vfk-toaster__item--leaving').exists()).toBe(false)
   })
 
   it('点击关闭按钮移除消息并同步 v-model', async () => {
@@ -78,10 +79,33 @@ describe('VfkToaster', () => {
 
     await wrapper.findAll('.vfk-toast')[0].find('.vfk-toast__close').trigger('click')
     expect(wrapper.emitted('dismiss')).toEqual([[{ id: 'a', title: '第一条' }]])
+    expect(wrapper.find('.vfk-toaster__item--leaving').exists()).toBe(true)
     // 离场动画（200ms）结束后移除并同步 v-model
     vi.advanceTimersByTime(220)
     await wrapper.vm.$nextTick()
     expect(wrapper.emitted('update:modelValue')).toEqual([[[{ id: 'b', title: '第二条' }]]])
+  })
+
+  it('同批次多条消息同时过期只合并为一次 v-model 更新', async () => {
+    vi.useFakeTimers()
+    const items: VfkToastItem[] = [
+      { id: 'a', title: '第一条' },
+      { id: 'b', title: '第二条' },
+      { id: 'c', title: '第三条' },
+    ]
+    const wrapper = mount(VfkToaster, {
+      props: { modelValue: items },
+    })
+
+    vi.advanceTimersByTime(3100)
+    // 三条同时进入离场
+    vi.advanceTimersByTime(220)
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[[]]])
+    // 模拟父级应用更新后 DOM 清空
+    const lastItems = wrapper.emitted('update:modelValue')!.at(-1)![0] as VfkToastItem[]
+    await wrapper.setProps({ modelValue: lastItems })
+    expect(wrapper.findAll('.vfk-toast')).toHaveLength(0)
   })
 
   it('超时后自动关闭，timeout=0 不自动关闭', async () => {
@@ -108,6 +132,24 @@ describe('VfkToaster', () => {
     keepWrapper.unmount()
   })
 
+  it('外部移除 timeout=0 的消息后，复用相同 id 的新消息仍能自动关闭', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(VfkToaster, {
+      props: { modelValue: [{ id: 'x', title: '常驻', timeout: 0 }] },
+    })
+    expect(wrapper.findAll('.vfk-toast')).toHaveLength(1)
+
+    await wrapper.setProps({ modelValue: [] })
+    await wrapper.setProps({ modelValue: [{ id: 'x', title: '复用 id' }] })
+
+    vi.advanceTimersByTime(3200)
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[[]]])
+    const lastItems = wrapper.emitted('update:modelValue')!.at(-1)![0] as VfkToastItem[]
+    await wrapper.setProps({ modelValue: lastItems })
+    expect(wrapper.findAll('.vfk-toast')).toHaveLength(0)
+  })
+
   it('悬停暂停倒计时，移出后按剩余时间续表', async () => {
     vi.useFakeTimers()
     const wrapper = mount(VfkToaster, {
@@ -115,14 +157,30 @@ describe('VfkToaster', () => {
       attachTo: document.body,
     })
 
-    const toast = wrapper.find('.vfk-toast')
-    await toast.trigger('mouseenter')
+    const item = wrapper.find('.vfk-toaster__item')
+    await item.trigger('mouseenter')
     vi.advanceTimersByTime(5000)
     await wrapper.vm.$nextTick()
     expect(wrapper.findAll('.vfk-toast')).toHaveLength(1)
 
-    await toast.trigger('mouseleave')
+    await item.trigger('mouseleave')
     vi.advanceTimersByTime(1100)
+    await wrapper.vm.$nextTick()
+    vi.advanceTimersByTime(220)
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[[]]])
+    wrapper.unmount()
+  })
+
+  it('未悬停直接触发 mouseleave 不会创建重复定时器', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(VfkToaster, {
+      props: { modelValue: [{ id: 'a', title: '直接移出' }], timeout: 1000 },
+      attachTo: document.body,
+    })
+
+    await wrapper.find('.vfk-toaster__item').trigger('mouseleave')
+    vi.advanceTimersByTime(1200)
     await wrapper.vm.$nextTick()
     vi.advanceTimersByTime(220)
     await wrapper.vm.$nextTick()
@@ -137,7 +195,7 @@ describe('VfkToaster', () => {
       attachTo: document.body,
     })
 
-    await wrapper.find('.vfk-toast').trigger('mouseenter')
+    await wrapper.find('.vfk-toaster__item').trigger('mouseenter')
     vi.advanceTimersByTime(1200)
     await wrapper.vm.$nextTick()
     vi.advanceTimersByTime(220)
@@ -157,34 +215,49 @@ describe('VfkToaster', () => {
     wrapper.unmount()
   })
 
-  it('自定义插槽渲染单条消息并提供 dismiss', async () => {
+  it('自定义插槽渲染单条消息并提供 dismiss 与 leaving', async () => {
     vi.useFakeTimers()
     const items: VfkToastItem[] = [{ id: 'a', title: '自定义' }]
     const wrapper = mount(VfkToaster, {
       props: { modelValue: items },
       slots: {
-        default: ({ item, dismiss }: { item: VfkToastItem; dismiss: () => void }) =>
-          h('div', { class: 'custom-toast', onClick: dismiss }, item.title),
+        default: ({
+          item,
+          dismiss,
+          leaving,
+        }: {
+          item: VfkToastItem
+          dismiss: () => void
+          leaving: boolean
+        }) =>
+          h(
+            'div',
+            {
+              class: ['custom-toast', { 'custom-toast--leaving': leaving }],
+              onClick: dismiss,
+            },
+            item.title,
+          ),
       },
     })
 
     expect(wrapper.find('.vfk-toast').exists()).toBe(false)
     expect(wrapper.find('.custom-toast').text()).toBe('自定义')
+    expect(wrapper.find('.custom-toast--leaving').exists()).toBe(false)
     await wrapper.find('.custom-toast').trigger('click')
+    expect(wrapper.find('.custom-toast--leaving').exists()).toBe(true)
     vi.advanceTimersByTime(220)
     await wrapper.vm.$nextTick()
     expect(wrapper.emitted('update:modelValue')).toEqual([[[]]])
   })
 
-  it('非受控模式：未绑定 v-model 时内部维护消息列表', async () => {
-    vi.useFakeTimers()
+  it('通过 expose 暴露容器元素', () => {
     const wrapper = mount(VfkToaster, {
-      props: { modelValue: undefined, timeout: 500 },
-      attrs: {},
+      props: { modelValue: [] as VfkToastItem[] },
     })
-    // 非受控且无初始消息：内部列表为空，emit 仍可正常工作
-    expect(wrapper.findAll('.vfk-toast')).toHaveLength(0)
-    wrapper.unmount()
+    expect((wrapper.vm as unknown as { el: HTMLDivElement | null }).el).toBeInstanceOf(
+      HTMLDivElement,
+    )
   })
 })
 
@@ -205,9 +278,9 @@ describe('useToaster', () => {
 
         toaster.clear()
         expect(toaster.toasts.value).toHaveLength(0)
-        return () => h('div')
+        return { toasts: toaster.toasts }
       },
-      template: '<div />',
+      template: '<VfkToaster v-model="toasts" />',
     })
 
     mount(Host)

@@ -560,6 +560,8 @@ export interface DemoControlsMessages {
     apiItemTimeout: string
     apiItemClosable: string
     apiItemCloseLabel: string
+    apiItemId: string
+    apiItemTimeoutDefault: string
     apiToastTitle: string
     apiToastBody: string
     apiToastIntent: string
@@ -1465,7 +1467,7 @@ export const controlsZhCN: DemoControlsMessages = {
     cardLifecycleTitle: '自动关闭与悬停暂停',
     cardLifecycleDesc: '默认 3000ms 自动关闭，timeout=0 常驻；悬停时暂停倒计时，移出后按剩余时间续表。',
     cardImperativeTitle: 'useToaster 命令式调用',
-    cardImperativeDesc: 'toast.success() 等快捷方法写回同一份消息数组，返回自动生成的 id。',
+    cardImperativeDesc: 'success() 等平级快捷方法写回同一份消息数组，返回自动生成的 id。',
     cardSlotsTitle: '自定义单条渲染',
     cardSlotsDesc: '默认插槽作用域为 { item, dismiss }，可完全接管单条消息的内容与操作按钮。',
     undoLabel: '撤销',
@@ -1486,6 +1488,8 @@ export const controlsZhCN: DemoControlsMessages = {
     apiItemTimeout: '单条自动关闭毫秒数（不传时用容器的 timeout）',
     apiItemClosable: '是否显示关闭按钮（默认 true）',
     apiItemCloseLabel: '关闭按钮无障碍名称（默认「关闭」）',
+    apiItemId: '消息唯一标识，用作渲染 key 与计时器 key；建议传入稳定 id',
+    apiItemTimeoutDefault: '容器的 timeout',
     apiToastTitle: '标题',
     apiToastBody: '正文',
     apiToastIntent: '语义（默认 info）',
@@ -2391,7 +2395,7 @@ export const controlsZhTW: DemoControlsMessages = {
     cardLifecycleTitle: '自動關閉與懸停暫停',
     cardLifecycleDesc: '預設 3000ms 自動關閉，timeout=0 常駐；懸停時暫停倒數，移出後按剩餘時間續表。',
     cardImperativeTitle: 'useToaster 命令式呼叫',
-    cardImperativeDesc: 'toast.success() 等快捷方法寫回同一份訊息陣列，回傳自動產生的 id。',
+    cardImperativeDesc: 'success() 等平級快捷方法寫回同一份訊息陣列，回傳自動產生的 id。',
     cardSlotsTitle: '自訂單條渲染',
     cardSlotsDesc: '預設插槽作用域為 { item, dismiss }，可完全接管單條訊息的內容與操作按鈕。',
     undoLabel: '復原',
@@ -2412,6 +2416,8 @@ export const controlsZhTW: DemoControlsMessages = {
     apiItemTimeout: '單條自動關閉毫秒數（不傳時用容器的 timeout）',
     apiItemClosable: '是否顯示關閉按鈕（預設 true）',
     apiItemCloseLabel: '關閉按鈕無障礙名稱（預設「關閉」）',
+    apiItemId: '訊息唯一識別，用作渲染 key 與計時器 key；建議傳入穩定 id',
+    apiItemTimeoutDefault: '容器的 timeout',
     apiToastTitle: '標題',
     apiToastBody: '正文',
     apiToastIntent: '語意（預設 info）',
@@ -3317,7 +3323,7 @@ export const controlsEnUS: DemoControlsMessages = {
     cardLifecycleTitle: 'Auto-dismiss & Hover Pause',
     cardLifecycleDesc: 'Toasts auto-dismiss after 3000ms by default and stay forever with timeout=0; hovering pauses the countdown, which resumes with the remaining time.',
     cardImperativeTitle: 'Imperative useToaster API',
-    cardImperativeDesc: 'Shortcuts like toast.success() write back into the same toast array and return a generated id.',
+    cardImperativeDesc: 'Peer shortcuts like success() write back into the same toast array and return a generated id.',
     cardSlotsTitle: 'Custom Toast Rendering',
     cardSlotsDesc: 'The default slot receives { item, dismiss } so you can take over the content and action buttons of each toast.',
     undoLabel: 'Undo',
@@ -3338,6 +3344,8 @@ export const controlsEnUS: DemoControlsMessages = {
     apiItemTimeout: 'Per-toast auto-dismiss in ms (falls back to the container timeout)',
     apiItemClosable: 'Whether to show the close button (default true)',
     apiItemCloseLabel: 'Accessible name of the close button (default "关闭")',
+    apiItemId: 'Unique toast id used as the render and timer key; pass a stable id',
+    apiItemTimeoutDefault: 'the container timeout',
     apiToastTitle: 'Title',
     apiToastBody: 'Body text',
     apiToastIntent: 'Intent (default info)',

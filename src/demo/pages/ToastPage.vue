@@ -28,13 +28,14 @@ const tocItems = computed<TocItem[]>(() => [
   { id: 'toast-positions', label: t.value.secPositions },
   { id: 'toast-lifecycle', label: t.value.secLifecycle },
   { id: 'toast-imperative', label: t.value.secImperative },
+  { id: 'toast-slots', label: t.value.cardSlotsTitle },
   { id: 'toast-api', label: 'API' },
 ])
 
 const intents: ToastIntent[] = ['info', 'success', 'warning', 'error']
 const appearances: ToastAppearance[] = ['bar', 'body']
 
-const title = ref('已保存更改')
+const title = ref('')
 const body = ref('')
 const intent = ref<ToastIntent>('info')
 const appearance = ref<ToastAppearance>('bar')
@@ -46,7 +47,7 @@ const teleport = ref(false)
 const timeouts: { label: string; value: number }[] = [
   { label: '3000ms', value: 3000 },
   { label: '5000ms', value: 5000 },
-  { label: '0（常驻）', value: 0 },
+  { label: '0', value: 0 },
 ]
 
 const positions: ToastPosition[] = ['top-start', 'top-center', 'top-end', 'bottom-start', 'bottom-center', 'bottom-end']
@@ -57,7 +58,7 @@ let uid = 0
 function pushTo(target: VfkToastItem[], overrides: Partial<VfkToastItem> = {}) {
   target.push({
     id: `demo-toast-${++uid}`,
-    title: title.value,
+    title: title.value || t.value.playgroundTitle,
     body: body.value || undefined,
     intent: intent.value,
     appearance: appearance.value,
@@ -131,8 +132,8 @@ const slotItems = ref<VfkToastItem[]>([])
 
 const imperative = useToaster()
 
-function pushPosition(target: VfkToastItem[], toastIntent: ToastIntent) {
-  target.push({ id: `demo-position-${++uid}`, title: position.value, intent: toastIntent, timeout: 0 })
+function pushPosition(target: VfkToastItem[], pos: ToastPosition, toastIntent: ToastIntent) {
+  target.push({ id: `demo-position-${++uid}`, title: pos, intent: toastIntent, timeout: 0 })
 }
 
 function pushLifecycle() {
@@ -152,7 +153,6 @@ function pushUndoToast() {
     intent: 'success',
     appearance: 'body',
     timeout: 0,
-    closeLabel: messages.value.controls.toast.apiCloseLabel,
   })
 }
 
@@ -218,12 +218,12 @@ const toasterEventRows = computed<ApiRow[]>(() => [
 ])
 
 const itemRows = computed<ApiRow[]>(() => [
-  { name: 'id', type: 'string | number', description: t.value.apiModelValue, defaultValue: 'undefined' },
+  { name: 'id', type: 'string | number', defaultValue: 'undefined', description: t.value.apiItemId },
   { name: 'title', type: 'string', description: t.value.apiItemTitle, defaultValue: 'undefined' },
   { name: 'body', type: 'string', description: t.value.apiItemBody, defaultValue: 'undefined' },
   { name: 'intent', type: "'info' | 'success' | 'warning' | 'error'", defaultValue: "'info'", description: t.value.apiItemIntent },
   { name: 'appearance', type: "'bar' | 'body'", defaultValue: "'bar'", description: t.value.apiItemAppearance },
-  { name: 'timeout', type: 'number', defaultValue: '容器的 timeout', description: t.value.apiItemTimeout },
+  { name: 'timeout', type: 'number', defaultValue: t.value.apiItemTimeoutDefault, description: t.value.apiItemTimeout },
   { name: 'closable', type: 'boolean', defaultValue: 'true', description: t.value.apiItemClosable },
   { name: 'closeLabel', type: 'string', defaultValue: "'关闭'", description: t.value.apiItemCloseLabel },
 ])
@@ -283,7 +283,7 @@ const useToasterRows = computed<ApiRow[]>(() => [
               <div class="demo-row" style="gap: 12px">
                 <div class="demo-control-field" style="flex: 1">
                   <label class="demo-control-field__label" for="toast-title">{{ t.playgroundTitle }}</label>
-                  <VfkInput id="toast-title" v-model="title" />
+                  <VfkInput id="toast-title" v-model="title" :placeholder="t.playgroundTitle" />
                 </div>
                 <div class="demo-control-field" style="flex: 1">
                   <label class="demo-control-field__label" for="toast-body">{{ t.playgroundBody }}</label>
@@ -388,9 +388,9 @@ const useToasterRows = computed<ApiRow[]>(() => [
               <VfkToaster v-model="bottomStartItems" position="bottom-start" :timeout="0" />
               <VfkToaster v-model="bottomEndItems" position="bottom-end" :timeout="0" />
               <div class="demo-row" style="gap: 12px">
-                <VfkButton appearance="secondary" @click="pushPosition(topCenterItems, 'info')">top-center</VfkButton>
-                <VfkButton appearance="secondary" @click="pushPosition(bottomStartItems, 'success')">bottom-start</VfkButton>
-                <VfkButton appearance="secondary" @click="pushPosition(bottomEndItems, 'warning')">bottom-end</VfkButton>
+                <VfkButton appearance="secondary" @click="pushPosition(topCenterItems, 'top-center', 'info')">top-center</VfkButton>
+                <VfkButton appearance="secondary" @click="pushPosition(bottomStartItems, 'bottom-start', 'success')">bottom-start</VfkButton>
+                <VfkButton appearance="secondary" @click="pushPosition(bottomEndItems, 'bottom-end', 'warning')">bottom-end</VfkButton>
               </div>
             </div>
           </template>
@@ -445,7 +445,14 @@ const useToasterRows = computed<ApiRow[]>(() => [
             <div class="demo-stack" style="gap: 12px">
               <VfkToaster v-model="slotItems" position="bottom-start" :timeout="0">
                 <template #default="{ item, dismiss }">
-                  <VfkToast v-bind="item" @dismiss="dismiss">
+                  <VfkToast
+                    :title="item.title"
+                    :body="item.body"
+                    :intent="item.intent ?? 'info'"
+                    :appearance="item.appearance ?? 'bar'"
+                    :closable="item.closable ?? true"
+                    @dismiss="dismiss"
+                  >
                     <template #actions>
                       <VfkButton appearance="subtle" size="small" @click="handleUndo(item)">
                         {{ t.undoLabel }}
