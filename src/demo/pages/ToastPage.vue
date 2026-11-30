@@ -133,7 +133,7 @@ const slotItems = ref<VfkToastItem[]>([])
 const imperative = useToaster()
 
 function pushPosition(target: VfkToastItem[], pos: ToastPosition, toastIntent: ToastIntent) {
-  target.push({ id: `demo-position-${++uid}`, title: pos, intent: toastIntent, timeout: 0 })
+  target.push({ id: `demo-position-${++uid}`, title: pos, intent: toastIntent })
 }
 
 function pushLifecycle() {
@@ -152,7 +152,7 @@ function pushUndoToast() {
     title: t.value.undoToast,
     intent: 'success',
     appearance: 'body',
-    timeout: 0,
+    timeout: 8000,
   })
 }
 
@@ -384,9 +384,9 @@ const useToasterRows = computed<ApiRow[]>(() => [
         <DemoCard :title="t.cardPositionsTitle" :code="positionsCode">
           <template #default>
             <div class="demo-stack" style="gap: 12px">
-              <VfkToaster v-model="topCenterItems" position="top-center" :timeout="0" />
-              <VfkToaster v-model="bottomStartItems" position="bottom-start" :timeout="0" />
-              <VfkToaster v-model="bottomEndItems" position="bottom-end" :timeout="0" />
+              <VfkToaster v-model="topCenterItems" position="top-center" />
+              <VfkToaster v-model="bottomStartItems" position="bottom-start" />
+              <VfkToaster v-model="bottomEndItems" position="bottom-end" />
               <div class="demo-row" style="gap: 12px">
                 <VfkButton appearance="secondary" @click="pushPosition(topCenterItems, 'top-center', 'info')">top-center</VfkButton>
                 <VfkButton appearance="secondary" @click="pushPosition(bottomStartItems, 'bottom-start', 'success')">bottom-start</VfkButton>
@@ -424,10 +424,10 @@ const useToasterRows = computed<ApiRow[]>(() => [
             <div class="demo-stack" style="gap: 12px">
               <VfkToaster v-model="imperative.toasts.value" position="bottom-end" />
               <div class="demo-row" style="gap: 12px">
-                <VfkButton appearance="secondary" @click="imperative.info(t.cardImperativeTitle, { timeout: 0 })">info</VfkButton>
-                <VfkButton appearance="secondary" @click="imperative.success(t.cardImperativeTitle, { timeout: 0 })">success</VfkButton>
-                <VfkButton appearance="secondary" @click="imperative.warning(t.cardImperativeTitle, { timeout: 0 })">warning</VfkButton>
-                <VfkButton appearance="secondary" @click="imperative.error(t.cardImperativeTitle, { timeout: 0 })">error</VfkButton>
+                <VfkButton appearance="secondary" @click="imperative.info(t.cardImperativeTitle)">info</VfkButton>
+                <VfkButton appearance="secondary" @click="imperative.success(t.cardImperativeTitle)">success</VfkButton>
+                <VfkButton appearance="secondary" @click="imperative.warning(t.cardImperativeTitle)">warning</VfkButton>
+                <VfkButton appearance="secondary" @click="imperative.error(t.cardImperativeTitle)">error</VfkButton>
                 <VfkButton appearance="subtle" @click="imperative.clear()">clear</VfkButton>
               </div>
             </div>
@@ -443,7 +443,7 @@ const useToasterRows = computed<ApiRow[]>(() => [
         <DemoCard :title="t.cardSlotsTitle" :description="t.cardSlotsDesc" :code="slotsCode">
           <template #default>
             <div class="demo-stack" style="gap: 12px">
-              <VfkToaster v-model="slotItems" position="bottom-start" :timeout="0">
+              <VfkToaster v-model="slotItems" position="bottom-start" :timeout="8000">
                 <template #default="{ item, dismiss }">
                   <VfkToast
                     :title="item.title"
