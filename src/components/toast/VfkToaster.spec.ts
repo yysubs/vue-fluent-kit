@@ -108,6 +108,36 @@ describe('VfkToaster', () => {
     expect(wrapper.findAll('.vfk-toast')).toHaveLength(0)
   })
 
+  it('错峰离场时先移除的消息不会提前截断后一条的离场动画', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(VfkToaster, {
+      props: {
+        modelValue: [
+          { id: 'a', title: 'A', timeout: 1000 },
+          { id: 'b', title: 'B', timeout: 1100 },
+        ],
+      },
+    })
+
+    // A 在 t=1000 开始离场，B 在 t=1100；A 的离场在 t=1200 完成
+    vi.advanceTimersByTime(1200)
+    await wrapper.vm.$nextTick()
+    // 只移除 A，B 仍在离场动画中且保留在数组里
+    expect(wrapper.emitted('update:modelValue')).toEqual([[[{ id: 'b', title: 'B', timeout: 1100 }]]])
+    expect(wrapper.findAll('.vfk-toast')).toHaveLength(2)
+    expect(wrapper.find('.vfk-toaster__item--leaving').classes()).toContain(
+      'vfk-toaster__item--leaving',
+    )
+
+    // B 的离场在 t=1300 完成；静态 props 场景下第二次更新返回的是过滤后的剩余列表
+    vi.advanceTimersByTime(120)
+    await wrapper.vm.$nextTick()
+    const calls = wrapper.emitted('update:modelValue')!
+    expect(calls).toHaveLength(2)
+    expect(calls[0]).toEqual([[{ id: 'b', title: 'B', timeout: 1100 }]])
+    expect(calls[1]).toEqual([[{ id: 'a', title: 'A', timeout: 1000 }]])
+  })
+
   it('超时后自动关闭，timeout=0 不自动关闭', async () => {
     vi.useFakeTimers()
     const autoWrapper = mount(VfkToaster, {
@@ -264,6 +294,7 @@ describe('VfkToaster', () => {
 describe('useToaster', () => {
   it('快捷方法写入消息数组并返回 id，dismiss 与 clear 可移除', () => {
     const Host = defineComponent({
+      components: { VfkToaster },
       setup() {
         const toaster = useToaster()
         const successId = toaster.success('已保存', { body: '更改已同步' })

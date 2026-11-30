@@ -82,7 +82,6 @@ function scheduleRemoval(key: string) {
   const nextLeaving = new Set(leavingKeys.value)
   nextLeaving.add(key)
   leavingKeys.value = nextLeaving
-  removalQueue.add(key)
   clearLeaveTimer(key)
   leaveTimers.set(
     key,
@@ -91,6 +90,8 @@ function scheduleRemoval(key: string) {
       const nextLeaving = new Set(leavingKeys.value)
       nextLeaving.delete(key)
       leavingKeys.value = nextLeaving
+      // 动画播完才入队，后一条尚未播完离场动画的消息不会被提前移除
+      removalQueue.add(key)
       if (!flushScheduled) {
         flushScheduled = true
         Promise.resolve().then(flushRemovals)
@@ -158,6 +159,9 @@ watch(
 onBeforeUnmount(() => {
   for (const key of [...timers.keys()]) stopTimer(key)
   for (const key of [...leaveTimers.keys()]) clearLeaveTimer(key)
+  // 清空离场队列，避免卸载瞬间已排入的 microtask 仍向外 emit
+  removalQueue.clear()
+  flushScheduled = false
 })
 
 defineExpose({ el })
