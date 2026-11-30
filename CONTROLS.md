@@ -53,6 +53,7 @@
 | `VfkSwitch` | `<fluent-switch>` | `@yysubs/vue-fluent-kit/switch` | [src/components/switch/README.md](src/components/switch/README.md) |
 | `VfkTabList` / `VfkTab` | `<fluent-tablist>` / `<fluent-tab>` | `@yysubs/vue-fluent-kit/tabs` | [src/components/tabs/README.md](src/components/tabs/README.md) |
 | `VfkTextarea` | `<fluent-textarea>` | `@yysubs/vue-fluent-kit/textarea` | [src/components/textarea/README.md](src/components/textarea/README.md) |
+| `VfkToaster` / `VfkToast` | Light DOM（fixed 容器 + 单条消息） | `@yysubs/vue-fluent-kit/toast` | [src/components/toast/README.md](src/components/toast/README.md) |
 | `VfkToggleButton` | `<fluent-toggle-button>` | `@yysubs/vue-fluent-kit/toggle-button` | [src/components/toggle-button/README.md](src/components/toggle-button/README.md) |
 | `VfkTooltip` | `<fluent-tooltip>` | `@yysubs/vue-fluent-kit/tooltip` | [src/components/tooltip/README.md](src/components/tooltip/README.md) |
 | `VfkTree` / `VfkTreeItem` | `<fluent-tree>` / `<fluent-tree-item>` | `@yysubs/vue-fluent-kit/tree` | [src/components/tree/README.md](src/components/tree/README.md) |
@@ -76,7 +77,7 @@
 
 以下为待按需实现的控件参考规格；每完成一个控件后，将其详细规格迁入对应 `src/components/<name>/README.md` 并更新上方「已实现控件」索引表。
 
-`Toast`、`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker` 的 Light DOM 写法）。
+`Skeleton`、`Popover`、`Tag`、`Table`、`Card`、`NavDrawer` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker`、`VfkToast` 的 Light DOM 写法）。
 
 ### Popover（气泡卡片）
 
@@ -92,15 +93,6 @@
 - **形状（`shape`）**：`rectangle`（默认，宽 `100%`，圆角 `borderRadiusMedium`）、`circle`（宽高相等，圆角 `50%`）、`square`（宽高相等，直角无圆角）。
 - **尺寸（`size`）**：`8`、`12`、`14`、`16`、`20`、`22`、`24`、`28`、`32`、`36`、`40`、`48`、`52`、`56`、`64`、`72`、`92`、`96`、`120`、`128`（单位 `px`）。
 - **动画（`animation`）**：`wave`（默认，`3s ease-in-out` 扫光，底色 `colorNeutralStencil1` / `colorNeutralStencil2`）或 `pulse`（`1s` 透明度脉冲）；`appearance` 支持 `opaque` 与 `translucent`。
-
-### Badge（徽标）
-
-参照 `@fluentui/react-badge`。
-
-- **外观（`appearance`）**：`filled`（默认，实心）、`tint`（浅底有边）、`outline`（透明底有边）、`ghost`（无底无边）。
-- **颜色（`color`）**：`brand`（默认）、`danger`、`important`、`informative`、`severe`、`subtle`、`success`、`warning`。
-- **尺寸（`size`）**：`tiny`（`6px`）、`extra-small`（`10px`）、`small`（`16px`）、`medium`（默认，`20px`）、`large`（`24px`）、`extra-large`（`32px`）。
-- **形状（`shape`）**：`circular`（默认）、`rounded`（`borderRadiusMedium`，小尺寸为 `borderRadiusSmall`）、`square`。
 
 ### Tag 与 InteractionTag（标签与可交互标签）
 

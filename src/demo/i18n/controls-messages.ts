@@ -518,6 +518,64 @@ export interface DemoControlsMessages {
     apiChange: string
     apiSlotLabel: string
   }
+  toast: {
+    desc: string
+    catalogDesc: string
+    secIntents: string
+    secAppearances: string
+    secPositions: string
+    secLifecycle: string
+    secImperative: string
+    playgroundTitle: string
+    playgroundBody: string
+    playgroundSend: string
+    playgroundBurst: string
+    currentCount: string
+    emptyList: string
+    cardIntentsTitle: string
+    cardIntentsDesc: string
+    cardAppearancesTitle: string
+    cardPositionsTitle: string
+    cardLifecycleTitle: string
+    cardLifecycleDesc: string
+    cardImperativeTitle: string
+    cardImperativeDesc: string
+    cardSlotsTitle: string
+    cardSlotsDesc: string
+    undoLabel: string
+    undoToast: string
+    apiModelValue: string
+    apiPosition: string
+    apiTimeout: string
+    apiPauseOnHover: string
+    apiTeleport: string
+    apiCloseLabel: string
+    apiUpdate: string
+    apiDismiss: string
+    apiSlotDefault: string
+    apiItemTitle: string
+    apiItemBody: string
+    apiItemIntent: string
+    apiItemAppearance: string
+    apiItemTimeout: string
+    apiItemClosable: string
+    apiItemCloseLabel: string
+    apiItemId: string
+    apiItemTimeoutDefault: string
+    apiToastTitle: string
+    apiToastBody: string
+    apiToastIntent: string
+    apiToastAppearance: string
+    apiToastClosable: string
+    apiToastCloseLabel: string
+    apiToastDismiss: string
+    apiToastSlots: string
+    apiUseToasts: string
+    apiUseToast: string
+    apiUseShortcuts: string
+    apiUseDismiss: string
+    apiUseClear: string
+  }
   tooltip: {
     desc: string
     catalogDesc: string
@@ -1387,6 +1445,64 @@ export const controlsZhCN: DemoControlsMessages = {
     apiUpdate: '输入时同步更新 v-model',
     apiChange: '失焦且内容变化时触发',
     apiSlotLabel: '标签插槽，用于放置 <fluent-label>',
+  },
+  toast: {
+    desc: '参照 Fluent 2 Toast 规范自研的消息提示：VfkToaster 容器负责六向定位、自动关闭与悬停暂停，VfkToast 单条消息支持四种语义与 bar / body 两种外观。',
+    catalogDesc: '四种语义、bar/body 外观、六向定位与 useToaster 命令式调用',
+    secIntents: '语义与状态图标',
+    secAppearances: '外观（bar / body）',
+    secPositions: '屏幕位置',
+    secLifecycle: '自动关闭与悬停暂停',
+    secImperative: 'useToaster 命令式调用',
+    playgroundTitle: '标题',
+    playgroundBody: '正文（可选）',
+    playgroundSend: '发出消息',
+    playgroundBurst: '一次发出三条',
+    currentCount: '当前消息数',
+    emptyList: '（空）',
+    cardIntentsTitle: '四种语义',
+    cardIntentsDesc: 'info 中性、success 成功、warning 警告与 error 错误，图标与强调色取对应状态 token；error 使用 role="alert" 播报。',
+    cardAppearancesTitle: 'bar 窄条与 body 卡片',
+    cardPositionsTitle: '三个常用屏幕位置',
+    cardLifecycleTitle: '自动关闭与悬停暂停',
+    cardLifecycleDesc: '默认 3000ms 自动关闭，timeout=0 常驻；悬停时暂停倒计时，移出后按剩余时间续表。',
+    cardImperativeTitle: 'useToaster 命令式调用',
+    cardImperativeDesc: 'success() 等平级快捷方法写回同一份消息数组，返回自动生成的 id。',
+    cardSlotsTitle: '自定义单条渲染',
+    cardSlotsDesc: '默认插槽作用域为 { item, dismiss }，可完全接管单条消息的内容与操作按钮。',
+    undoLabel: '撤销',
+    undoToast: '已删除「季度报表.xlsx」',
+    apiModelValue: '消息数组，用于 v-model 双向绑定',
+    apiPosition: '屏幕位置（top/bottom × start/center/end 六向，默认 bottom-end）',
+    apiTimeout: '自动关闭毫秒数（默认 3000，0 表示不自动关闭，单条消息可覆盖）',
+    apiPauseOnHover: '悬停时暂停该条消息的倒计时（默认 true）',
+    apiTeleport: '容器挂载到 body（默认 false，开启后脱离局部主题变量）',
+    apiCloseLabel: '关闭按钮的无障碍名称（默认「关闭」）',
+    apiUpdate: '消息移除后同步更新 v-model',
+    apiDismiss: '点击关闭按钮或自动关闭时触发，附带消息数据',
+    apiSlotDefault: '作用域插槽 { item, dismiss }，自定义单条消息渲染',
+    apiItemTitle: '标题',
+    apiItemBody: '正文',
+    apiItemIntent: '语义（info / success / warning / error，默认 info）',
+    apiItemAppearance: '外观（bar / body，默认 bar）',
+    apiItemTimeout: '单条自动关闭毫秒数（不传时用容器的 timeout）',
+    apiItemClosable: '是否显示关闭按钮（默认 true）',
+    apiItemCloseLabel: '关闭按钮无障碍名称（默认「关闭」）',
+    apiItemId: '消息唯一标识，用作渲染 key 与计时器 key；建议传入稳定 id',
+    apiItemTimeoutDefault: '容器的 timeout',
+    apiToastTitle: '标题',
+    apiToastBody: '正文',
+    apiToastIntent: '语义（默认 info）',
+    apiToastAppearance: '外观（默认 bar）',
+    apiToastClosable: '是否显示关闭按钮（默认 true）',
+    apiToastCloseLabel: '关闭按钮无障碍名称（默认「关闭」）',
+    apiToastDismiss: '点击关闭按钮时触发',
+    apiToastSlots: 'title / default（正文）/ actions 操作区插槽',
+    apiUseToasts: '消息数组，绑定到 VfkToaster 的 v-model',
+    apiUseToast: '追加一条消息并返回自动生成的 id',
+    apiUseShortcuts: 'info / success / warning / error 快捷方法（标题 + 可选项）',
+    apiUseDismiss: '按 id 移除一条消息',
+    apiUseClear: '清空全部消息',
   },
   tooltip: {
     desc: '薄封装官方 <fluent-tooltip>，通过原生 Popover 与 CSS Anchor Positioning 定位，悬停或键盘聚焦触发，自动为触发元素注入 id 与 aria-describedby。',
@@ -2258,6 +2374,64 @@ export const controlsZhTW: DemoControlsMessages = {
     apiChange: '失焦且內容變化時觸發',
     apiSlotLabel: '標籤插槽，用於放置 <fluent-label>',
   },
+  toast: {
+    desc: '參照 Fluent 2 Toast 規範自研的訊息提示：VfkToaster 容器負責六向定位、自動關閉與懸停暫停，VfkToast 單條訊息支援四種語意與 bar / body 兩種外觀。',
+    catalogDesc: '四種語意、bar/body 外觀、六向定位與 useToaster 命令式呼叫',
+    secIntents: '語意與狀態圖示',
+    secAppearances: '外觀（bar / body）',
+    secPositions: '螢幕位置',
+    secLifecycle: '自動關閉與懸停暫停',
+    secImperative: 'useToaster 命令式呼叫',
+    playgroundTitle: '標題',
+    playgroundBody: '正文（可選）',
+    playgroundSend: '發出訊息',
+    playgroundBurst: '一次發出三條',
+    currentCount: '目前訊息數',
+    emptyList: '（空）',
+    cardIntentsTitle: '四種語意',
+    cardIntentsDesc: 'info 中性、success 成功、warning 警告與 error 錯誤，圖示與強調色取對應狀態 token；error 使用 role="alert" 播報。',
+    cardAppearancesTitle: 'bar 窄條與 body 卡片',
+    cardPositionsTitle: '三個常用螢幕位置',
+    cardLifecycleTitle: '自動關閉與懸停暫停',
+    cardLifecycleDesc: '預設 3000ms 自動關閉，timeout=0 常駐；懸停時暫停倒數，移出後按剩餘時間續表。',
+    cardImperativeTitle: 'useToaster 命令式呼叫',
+    cardImperativeDesc: 'success() 等平級快捷方法寫回同一份訊息陣列，回傳自動產生的 id。',
+    cardSlotsTitle: '自訂單條渲染',
+    cardSlotsDesc: '預設插槽作用域為 { item, dismiss }，可完全接管單條訊息的內容與操作按鈕。',
+    undoLabel: '復原',
+    undoToast: '已刪除「季度報表.xlsx」',
+    apiModelValue: '訊息陣列，用於 v-model 雙向綁定',
+    apiPosition: '螢幕位置（top/bottom × start/center/end 六向，預設 bottom-end）',
+    apiTimeout: '自動關閉毫秒數（預設 3000，0 表示不自動關閉，單條訊息可覆蓋）',
+    apiPauseOnHover: '懸停時暫停該條訊息的倒數（預設 true）',
+    apiTeleport: '容器掛載到 body（預設 false，開啟後脫離局部主題變數）',
+    apiCloseLabel: '關閉按鈕的無障礙名稱（預設「關閉」）',
+    apiUpdate: '訊息移除後同步更新 v-model',
+    apiDismiss: '點擊關閉按鈕或自動關閉時觸發，附帶訊息資料',
+    apiSlotDefault: '作用域插槽 { item, dismiss }，自訂單條訊息渲染',
+    apiItemTitle: '標題',
+    apiItemBody: '正文',
+    apiItemIntent: '語意（info / success / warning / error，預設 info）',
+    apiItemAppearance: '外觀（bar / body，預設 bar）',
+    apiItemTimeout: '單條自動關閉毫秒數（不傳時用容器的 timeout）',
+    apiItemClosable: '是否顯示關閉按鈕（預設 true）',
+    apiItemCloseLabel: '關閉按鈕無障礙名稱（預設「關閉」）',
+    apiItemId: '訊息唯一識別，用作渲染 key 與計時器 key；建議傳入穩定 id',
+    apiItemTimeoutDefault: '容器的 timeout',
+    apiToastTitle: '標題',
+    apiToastBody: '正文',
+    apiToastIntent: '語意（預設 info）',
+    apiToastAppearance: '外觀（預設 bar）',
+    apiToastClosable: '是否顯示關閉按鈕（預設 true）',
+    apiToastCloseLabel: '關閉按鈕無障礙名稱（預設「關閉」）',
+    apiToastDismiss: '點擊關閉按鈕時觸發',
+    apiToastSlots: 'title / default（正文）/ actions 操作區插槽',
+    apiUseToasts: '訊息陣列，綁定到 VfkToaster 的 v-model',
+    apiUseToast: '追加一條訊息並回傳自動產生的 id',
+    apiUseShortcuts: 'info / success / warning / error 快捷方法（標題 + 可選項）',
+    apiUseDismiss: '按 id 移除一條訊息',
+    apiUseClear: '清空全部訊息',
+  },
   tooltip: {
     desc: '薄封裝官方 <fluent-tooltip>，透過原生 Popover 與 CSS Anchor Positioning 定位，懸停或鍵盤聚焦觸發，自動為觸發元素注入 id 與 aria-describedby。',
     catalogDesc: '原生 Popover 定位，懸停與聚焦觸發',
@@ -3127,6 +3301,64 @@ export const controlsEnUS: DemoControlsMessages = {
     apiUpdate: 'Emitted on input for v-model',
     apiChange: 'Emitted on blur when the content changed',
     apiSlotLabel: 'Label slot for a <fluent-label> element',
+  },
+  toast: {
+    desc: 'Toast notifications built to the Fluent 2 spec: the VfkToaster container handles six positions, auto-dismiss, and hover pausing, while each VfkToast supports four intents and bar / body appearances.',
+    catalogDesc: 'Four intents, bar/body appearances, six positions, and imperative useToaster calls',
+    secIntents: 'Intents & Status Icons',
+    secAppearances: 'Appearances (bar / body)',
+    secPositions: 'Screen Positions',
+    secLifecycle: 'Auto-dismiss & Hover Pause',
+    secImperative: 'Imperative useToaster API',
+    playgroundTitle: 'Title',
+    playgroundBody: 'Body (optional)',
+    playgroundSend: 'Push toast',
+    playgroundBurst: 'Push three toasts',
+    currentCount: 'Current toasts',
+    emptyList: '(empty)',
+    cardIntentsTitle: 'Four Intents',
+    cardIntentsDesc: 'info, success, warning, and error with icons and accent colors from the status tokens; error uses role="alert" for announcements.',
+    cardAppearancesTitle: 'Bar and Body Appearances',
+    cardPositionsTitle: 'Three Common Positions',
+    cardLifecycleTitle: 'Auto-dismiss & Hover Pause',
+    cardLifecycleDesc: 'Toasts auto-dismiss after 3000ms by default and stay forever with timeout=0; hovering pauses the countdown, which resumes with the remaining time.',
+    cardImperativeTitle: 'Imperative useToaster API',
+    cardImperativeDesc: 'Peer shortcuts like success() write back into the same toast array and return a generated id.',
+    cardSlotsTitle: 'Custom Toast Rendering',
+    cardSlotsDesc: 'The default slot receives { item, dismiss } so you can take over the content and action buttons of each toast.',
+    undoLabel: 'Undo',
+    undoToast: 'Deleted "Q4-report.xlsx"',
+    apiModelValue: 'Toast array for v-model two-way binding',
+    apiPosition: 'Screen position (top/bottom × start/center/end, default bottom-end)',
+    apiTimeout: 'Auto-dismiss in ms (default 3000, 0 disables auto-dismiss, per-toast override supported)',
+    apiPauseOnHover: 'Pause the countdown of the hovered toast (default true)',
+    apiTeleport: 'Mount the container to body (default false; opting in loses inherited theme variables)',
+    apiCloseLabel: 'Accessible name of the close button (default "关闭")',
+    apiUpdate: 'Emitted after a toast is removed to sync v-model',
+    apiDismiss: 'Emitted on close click or auto-dismiss with the toast data',
+    apiSlotDefault: 'Scoped slot { item, dismiss } for custom toast rendering',
+    apiItemTitle: 'Title',
+    apiItemBody: 'Body text',
+    apiItemIntent: 'Intent (info / success / warning / error, default info)',
+    apiItemAppearance: 'Appearance (bar / body, default bar)',
+    apiItemTimeout: 'Per-toast auto-dismiss in ms (falls back to the container timeout)',
+    apiItemClosable: 'Whether to show the close button (default true)',
+    apiItemCloseLabel: 'Accessible name of the close button (default "关闭")',
+    apiItemId: 'Unique toast id used as the render and timer key; pass a stable id',
+    apiItemTimeoutDefault: 'the container timeout',
+    apiToastTitle: 'Title',
+    apiToastBody: 'Body text',
+    apiToastIntent: 'Intent (default info)',
+    apiToastAppearance: 'Appearance (default bar)',
+    apiToastClosable: 'Whether to show the close button (default true)',
+    apiToastCloseLabel: 'Accessible name of the close button (default "关闭")',
+    apiToastDismiss: 'Emitted when the close button is clicked',
+    apiToastSlots: 'title / default (body) / actions slots',
+    apiUseToasts: 'Toast array to bind to the VfkToaster v-model',
+    apiUseToast: 'Appends a toast and returns the generated id',
+    apiUseShortcuts: 'info / success / warning / error shortcuts (title + options)',
+    apiUseDismiss: 'Removes a toast by id',
+    apiUseClear: 'Clears all toasts',
   },
   tooltip: {
     desc: 'Thin Vue wrapper over official <fluent-tooltip> positioned with native Popover and CSS Anchor Positioning, triggered by hover or keyboard focus, with automatic id and aria-describedby wiring.',

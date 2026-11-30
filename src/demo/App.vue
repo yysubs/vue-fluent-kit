@@ -39,6 +39,7 @@ import TabsPage from './pages/TabsPage.vue'
 import TextareaPage from './pages/TextareaPage.vue'
 import ToggleButtonPage from './pages/ToggleButtonPage.vue'
 import TokensPage from './pages/TokensPage.vue'
+import ToastPage from './pages/ToastPage.vue'
 import TooltipPage from './pages/TooltipPage.vue'
 import TreePage from './pages/TreePage.vue'
 
@@ -383,6 +384,16 @@ const navItems = computed<NavItem[]>(() => [
     keywords: 'textarea vfktextarea fluent-textarea multiline resize autoresize 多行 文本域 文字框 自動增高',
   },
   {
+    id: 'toast',
+    title: 'Toast',
+    sub: messages.value.shell.navToastSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'toast',
+    keywords:
+      'toast toaster vfktoast vfktoaster useToaster notification snackbar alert message 消息提示 訊息提示 通知 提醒 弹出提示 彈出提示',
+  },
+  {
     id: 'tooltip',
     title: 'Tooltip',
     sub: messages.value.shell.navTooltipSub,
@@ -444,6 +455,7 @@ const validPageIds = new Set<DemoPageId>([
   'switch',
   'tabs',
   'textarea',
+  'toast',
   'toggle-button',
   'tooltip',
   'tree',
@@ -847,6 +859,7 @@ onUnmounted(() => {
         <SwitchPage v-else-if="currentPage === 'switch'" />
         <TabsPage v-else-if="currentPage === 'tabs'" />
         <TextareaPage v-else-if="currentPage === 'textarea'" />
+        <ToastPage v-else-if="currentPage === 'toast'" />
         <ToggleButtonPage v-else-if="currentPage === 'toggle-button'" />
         <TooltipPage v-else-if="currentPage === 'tooltip'" />
         <TreePage v-else-if="currentPage === 'tree'" />

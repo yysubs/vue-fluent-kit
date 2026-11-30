@@ -91,6 +91,7 @@ export interface DemoMessages {
     navProgressBarSub: string
     navTabsSub: string
     navTextareaSub: string
+    navToastSub: string
     navTooltipSub: string
     navTreeSub: string
     navTokensTitle: string
@@ -185,6 +186,7 @@ export interface DemoMessages {
         | 'switch'
         | 'tabs'
         | 'textarea'
+        | 'toast'
         | 'toggle-button'
         | 'tooltip'
         | 'tree'
@@ -297,6 +299,7 @@ const zhCN: DemoMessages = {
     navProgressBarSub: '进度条',
     navTabsSub: '标签页',
     navTextareaSub: '多行文本',
+    navToastSub: '消息提示',
     navTooltipSub: '文字提示',
     navTreeSub: '树形控件',
     navTokensTitle: 'Design Tokens',
@@ -372,7 +375,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（33 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（34 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -466,6 +469,13 @@ const zhCN: DemoMessages = {
         desc: '多行文本框，支持受控 v-model、三种外观、拖拽缩放与随内容自动增高',
         status: 'done',
         page: 'textarea',
+      },
+      {
+        name: 'VfkToaster / VfkToast',
+        tag: 'Light DOM',
+        desc: '消息提示，四种语义、bar/body 两种外观与六向定位，声明式 v-model 与 useToaster() 命令式双用法',
+        status: 'done',
+        page: 'toast',
       },
       {
         name: 'VfkTooltip',
@@ -568,7 +578,7 @@ const zhCN: DemoMessages = {
       {
         name: '浮层与反馈控件',
         tag: '自研',
-        desc: 'Popover、Toast、Skeleton、Tag 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
+        desc: 'Popover、Skeleton、Tag 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
         status: 'planned',
       },
     ],
@@ -728,6 +738,7 @@ const zhTW: DemoMessages = {
     navProgressBarSub: '進度條',
     navTabsSub: '分頁列',
     navTextareaSub: '多行文字',
+    navToastSub: '訊息提示',
     navTooltipSub: '文字提示',
     navTreeSub: '樹狀元件',
     navTokensTitle: 'Design Tokens',
@@ -803,7 +814,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（33 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（34 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -897,6 +908,13 @@ const zhTW: DemoMessages = {
         desc: '多行文字框，支援受控 v-model、三種外觀、拖曳縮放與隨內容自動增高',
         status: 'done',
         page: 'textarea',
+      },
+      {
+        name: 'VfkToaster / VfkToast',
+        tag: 'Light DOM',
+        desc: '訊息提示，四種語意、bar/body 兩種外觀與六向定位，宣告式 v-model 與 useToaster() 命令式雙用法',
+        status: 'done',
+        page: 'toast',
       },
       {
         name: 'VfkTooltip',
@@ -999,7 +1017,7 @@ const zhTW: DemoMessages = {
       {
         name: '浮層與回饋元件',
         tag: '自研',
-        desc: 'Popover、Toast、Skeleton、Tag 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
+        desc: 'Popover、Skeleton、Tag 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
         status: 'planned',
       },
     ],
@@ -1159,6 +1177,7 @@ const enUS: DemoMessages = {
     navProgressBarSub: 'Progress',
     navTabsSub: 'TabList',
     navTextareaSub: 'Multiline',
+    navToastSub: 'Toast',
     navTooltipSub: 'Hint',
     navTreeSub: 'Hierarchy',
     navTokensTitle: 'Design Tokens',
@@ -1234,7 +1253,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (33 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (34 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1321,6 +1340,13 @@ const enUS: DemoMessages = {
         desc: 'Multi-line textarea with controlled v-model, three appearances, resize handles, and auto-resize',
         status: 'done',
         page: 'textarea',
+      },
+      {
+        name: 'VfkToaster / VfkToast',
+        tag: 'Light DOM',
+        desc: 'Toast notifications with four intents, bar/body appearances, six positions, and both declarative v-model and imperative useToaster() APIs',
+        status: 'done',
+        page: 'toast',
       },
       {
         name: 'VfkTooltip',
@@ -1423,7 +1449,7 @@ const enUS: DemoMessages = {
       {
         name: 'Overlays & Feedback',
         tag: 'Custom',
-        desc: 'Popover, Toast, Skeleton, and Tag have no v3 custom elements and must be built to the Fluent 2 spec',
+        desc: 'Popover, Skeleton, and Tag have no v3 custom elements and must be built to the Fluent 2 spec',
         status: 'planned',
       },
     ],

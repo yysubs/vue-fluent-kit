@@ -267,6 +267,20 @@ export {
 } from './components/textarea'
 
 export {
+  VfkToast,
+  VfkToaster,
+  useToaster,
+  type ToasterShortcutOptions,
+  type ToastAppearance,
+  type ToastIntent,
+  type ToastPosition,
+  type UseToasterReturn,
+  type VfkToastItem,
+  type VfkToastProps,
+  type VfkToasterProps,
+} from './components/toast'
+
+export {
   VfkToggleButton,
   type ToggleButtonValue,
   type VfkToggleButtonProps,

@@ -57,6 +57,7 @@ export default defineConfig({
         switch: fileURLToPath(new URL('./src/components/switch/index.ts', import.meta.url)),
         tabs: fileURLToPath(new URL('./src/components/tabs/index.ts', import.meta.url)),
         textarea: fileURLToPath(new URL('./src/components/textarea/index.ts', import.meta.url)),
+        toast: fileURLToPath(new URL('./src/components/toast/index.ts', import.meta.url)),
         'toggle-button': fileURLToPath(new URL('./src/components/toggle-button/index.ts', import.meta.url)),
         tooltip: fileURLToPath(new URL('./src/components/tooltip/index.ts', import.meta.url)),
         tree: fileURLToPath(new URL('./src/components/tree/index.ts', import.meta.url)),
