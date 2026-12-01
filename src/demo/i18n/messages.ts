@@ -72,6 +72,7 @@ export interface DemoMessages {
     navLinkSub: string
     navSearchBoxSub: string
     navSelectSub: string
+    navSkeletonSub: string
     navSwatchPickerSub: string
     navSpinnerSub: string
     navImageSub: string
@@ -182,6 +183,7 @@ export interface DemoMessages {
         | 'rating-display'
         | 'search-box'
         | 'select'
+        | 'skeleton'
         | 'slider'
         | 'spinner'
         | 'swatch-picker'
@@ -282,6 +284,7 @@ const zhCN: DemoMessages = {
     navLinkSub: '文字链接',
     navSearchBoxSub: '搜索框',
     navSelectSub: '下拉选择',
+    navSkeletonSub: '骨架屏',
     navSwatchPickerSub: '色板单选',
     navSpinnerSub: '加载指示器',
     navImageSub: '图片',
@@ -378,7 +381,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（35 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（36 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -586,9 +589,16 @@ const zhCN: DemoMessages = {
         page: 'popover',
       },
       {
+        name: 'VfkSkeleton / VfkSkeletonItem',
+        tag: 'Light DOM',
+        desc: '骨架屏，三种形状、20 档尺寸、扫光与脉冲动画，支持实色与半透明外观',
+        status: 'done',
+        page: 'skeleton',
+      },
+      {
         name: '浮层与反馈控件',
         tag: '自研',
-        desc: 'Skeleton、Tag 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
+        desc: 'Tag、Table 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
         status: 'planned',
       },
     ],
@@ -729,6 +739,7 @@ const zhTW: DemoMessages = {
     navLinkSub: '文字連結',
     navSearchBoxSub: '搜尋框',
     navSelectSub: '下拉選擇',
+    navSkeletonSub: '骨架屏',
     navSwatchPickerSub: '色板單選',
     navSpinnerSub: '載入指示器',
     navImageSub: '圖片',
@@ -825,7 +836,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（35 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（36 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1033,9 +1044,16 @@ const zhTW: DemoMessages = {
         page: 'popover',
       },
       {
+        name: 'VfkSkeleton / VfkSkeletonItem',
+        tag: 'Light DOM',
+        desc: '骨架屏，三種形狀、20 檔尺寸、掃光與脈衝動畫，支援實色與半透明外觀',
+        status: 'done',
+        page: 'skeleton',
+      },
+      {
         name: '浮層與回饋元件',
         tag: '自研',
-        desc: 'Skeleton、Tag 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
+        desc: 'Tag、Table 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
         status: 'planned',
       },
     ],
@@ -1176,6 +1194,7 @@ const enUS: DemoMessages = {
     navLinkSub: 'Hyperlink',
     navSearchBoxSub: 'Search',
     navSelectSub: 'Dropdown',
+    navSkeletonSub: 'Skeleton',
     navSwatchPickerSub: 'Color Swatch',
     navSpinnerSub: 'Spinner',
     navImageSub: 'Image',
@@ -1272,7 +1291,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (35 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (36 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1473,9 +1492,16 @@ const enUS: DemoMessages = {
         page: 'popover',
       },
       {
+        name: 'VfkSkeleton / VfkSkeletonItem',
+        tag: 'Light DOM',
+        desc: 'Skeleton with three shapes, 20 sizes, wave / pulse animations, and opaque or translucent appearance',
+        status: 'done',
+        page: 'skeleton',
+      },
+      {
         name: 'Overlays & Feedback',
         tag: 'Custom',
-        desc: 'Skeleton and Tag have no v3 custom elements and must be built to the Fluent 2 spec',
+        desc: 'Tag and Table have no v3 custom elements and must be built to the Fluent 2 spec',
         status: 'planned',
       },
     ],

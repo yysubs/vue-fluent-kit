@@ -190,6 +190,33 @@ export interface DemoControlsMessages {
     apiOptionDisabled: string
     apiOptionSlots: string
   }
+  skeleton: {
+    desc: string
+    secShapes: string
+    secSizes: string
+    secAnimation: string
+    secComposition: string
+    labelLoading: string
+    inheritParent: string
+    reducedMotionHint: string
+    cardShapesTitle: string
+    cardShapesDesc: string
+    cardSizesTitle: string
+    cardSizesDesc: string
+    cardAnimationTitle: string
+    cardAnimationDesc: string
+    cardCompositionTitle: string
+    cardCompositionDesc: string
+    sampleCardTitle: string
+    sampleListRow: string
+    catalogDesc: string
+    apiAnimation: string
+    apiAppearance: string
+    apiLabel: string
+    apiShape: string
+    apiSize: string
+    apiSlotDefault: string
+  }
   swatchPicker: {
     desc: string
     secSizesShapes: string
@@ -1163,6 +1190,34 @@ export const controlsZhCN: DemoControlsMessages = {
     apiOptionText: '选项包含描述等内容时，覆盖显示在触发器上的文案',
     apiOptionDisabled: '禁用单个选项，跳过键盘导航与点击',
     apiOptionSlots: '选项主文案、前置图标、副标题描述与自定义勾选图标',
+  },
+  skeleton: {
+    desc: '参照 Fluent 2 Skeleton 规范实现的骨架屏，用占位块在内容加载期间保持布局稳定；支持三种形状、20 档尺寸、扫光与脉冲两种动画，以及实色与半透明外观。',
+    secShapes: '形状',
+    secSizes: '尺寸',
+    secAnimation: '动画与外观',
+    secComposition: '组合示例',
+    labelLoading: '正在加载',
+    inheritParent: '继承 VfkSkeleton',
+    reducedMotionHint:
+      '当前系统或浏览器开启了「减少动态效果」，按无障碍约定已关闭扫光与脉冲动画。',
+    cardShapesTitle: '三种占位形状',
+    cardShapesDesc: 'rectangle 占满一行，circle 与 square 宽高相等；圆形的尺寸同时也是它的直径。',
+    cardSizesTitle: '20 档尺寸（8 – 128px）',
+    cardSizesDesc: '尺寸对应占位块的高度，circle 与 square 同时作为宽度。',
+    cardAnimationTitle: '扫光、脉冲与半透明外观',
+    cardAnimationDesc: 'wave 为 3s 循环扫光，pulse 为 1s 透明度脉冲；translucent 适合叠在图片或卡片上。',
+    cardCompositionTitle: '组合成卡片与列表占位',
+    cardCompositionDesc: '通过普通布局容器组合多个占位块，还原真实内容的结构与节奏。',
+    sampleCardTitle: '加载中的卡片标题',
+    sampleListRow: '列表项',
+    catalogDesc: 'Light DOM 骨架屏，支持三种形状、20 档尺寸与 wave / pulse 两种动画',
+    apiAnimation: '容器动画，子项未单独指定时继承；wave 为扫光，pulse 为透明度脉冲',
+    apiAppearance: '容器外观，子项未单独指定时继承；translucent 使用半透明占位色',
+    apiLabel: '读屏播报文案，默认「正在加载」；传空字符串则不渲染隐藏文案',
+    apiShape: '占位块形状：rectangle（默认，占满一行）、circle、square',
+    apiSize: '占位块高度（px），circle 与 square 同时作为宽度，默认 16',
+    apiSlotDefault: '放置 VfkSkeletonItem 或任意布局容器',
   },
   swatchPicker: {
     desc: '参照 Fluent 2 SwatchPicker 规范实现的色板单选组件，提供 radiogroup / radio 语义、roving tabindex 键盘导航、双层选中内阴影以及 4 档尺寸与 3 种形状。',
@@ -2138,6 +2193,34 @@ export const controlsZhTW: DemoControlsMessages = {
     apiOptionDisabled: '停用單一選項，略過鍵盤導覽與點擊',
     apiOptionSlots: '選項主文案、前置圖示、副標題描述與自訂勾選圖示',
   },
+  skeleton: {
+    desc: '參照 Fluent 2 Skeleton 規範實作的骨架屏，用佔位塊在內容載入期間維持版面穩定；支援三種形狀、20 檔尺寸、掃光與脈衝兩種動畫，以及實色與半透明外觀。',
+    secShapes: '形狀',
+    secSizes: '尺寸',
+    secAnimation: '動畫與外觀',
+    secComposition: '組合範例',
+    labelLoading: '正在載入',
+    inheritParent: '繼承 VfkSkeleton',
+    reducedMotionHint:
+      '目前系統或瀏覽器開啟了「減少動態效果」，依無障礙慣例已關閉掃光與脈衝動畫。',
+    cardShapesTitle: '三種佔位形狀',
+    cardShapesDesc: 'rectangle 佔滿一行，circle 與 square 寬高相等；圓形的尺寸同時也是它的直徑。',
+    cardSizesTitle: '20 檔尺寸（8 – 128px）',
+    cardSizesDesc: '尺寸對應佔位塊的高度，circle 與 square 同時作為寬度。',
+    cardAnimationTitle: '掃光、脈衝與半透明外觀',
+    cardAnimationDesc: 'wave 為 3s 循環掃光，pulse 為 1s 透明度脈衝；translucent 適合疊在圖片或卡片上。',
+    cardCompositionTitle: '組合成卡片與清單佔位',
+    cardCompositionDesc: '透過一般版面容器組合多個佔位塊，還原真實內容的結構與節奏。',
+    sampleCardTitle: '載入中的卡片標題',
+    sampleListRow: '清單項目',
+    catalogDesc: 'Light DOM 骨架屏，支援三種形狀、20 檔尺寸與 wave / pulse 兩種動畫',
+    apiAnimation: '容器動畫，子項未單獨指定時繼承；wave 為掃光，pulse 為透明度脈衝',
+    apiAppearance: '容器外觀，子項未單獨指定時繼承；translucent 使用半透明佔位色',
+    apiLabel: '讀屏播報文案，預設「正在載入」；傳空字串則不渲染隱藏文案',
+    apiShape: '佔位塊形狀：rectangle（預設，佔滿一行）、circle、square',
+    apiSize: '佔位塊高度（px），circle 與 square 同時作為寬度，預設 16',
+    apiSlotDefault: '放置 VfkSkeletonItem 或任意版面容器',
+  },
   swatchPicker: {
     desc: '參照 Fluent 2 SwatchPicker 規範實作的色板單選元件，提供 radiogroup / radio 語意、roving tabindex 鍵盤導覽、雙層選中內陰影以及 4 檔尺寸與 3 種形狀。',
     secSizesShapes: '尺寸與形狀',
@@ -3111,6 +3194,34 @@ export const controlsEnUS: DemoControlsMessages = {
     apiOptionText: 'Display label override for trigger when option includes description content',
     apiOptionDisabled: 'Disables this individual option',
     apiOptionSlots: 'Option label, leading icon, secondary description, and checked indicator slots',
+  },
+  skeleton: {
+    desc: 'Skeleton built to the Fluent 2 Skeleton spec. Placeholder blocks keep layout stable while content loads, with three shapes, 20 sizes, wave / pulse animations, and opaque or translucent appearance.',
+    secShapes: 'Shapes',
+    secSizes: 'Sizes',
+    secAnimation: 'Animation & Appearance',
+    secComposition: 'Composition',
+    labelLoading: 'Loading',
+    inheritParent: 'Inherits VfkSkeleton',
+    reducedMotionHint:
+      'Your system or browser has reduced motion enabled, so the wave and pulse animations are turned off by design.',
+    cardShapesTitle: 'Three Placeholder Shapes',
+    cardShapesDesc: 'rectangle fills the row, circle and square are equal in width and height; for circles the size is also the diameter.',
+    cardSizesTitle: '20 Sizes (8 – 128px)',
+    cardSizesDesc: 'The size sets the placeholder height and, for circle and square, the width as well.',
+    cardAnimationTitle: 'Wave, Pulse & Translucent',
+    cardAnimationDesc: 'wave sweeps every 3s, pulse fades every 1s, and translucent suits placeholders over images or cards.',
+    cardCompositionTitle: 'Card & List Placeholders',
+    cardCompositionDesc: 'Compose multiple items with regular layout containers to mirror the real structure and rhythm of content.',
+    sampleCardTitle: 'Loading card title',
+    sampleListRow: 'List item',
+    catalogDesc: 'Light DOM skeleton with three shapes, 20 sizes, and wave / pulse animations',
+    apiAnimation: 'Container animation inherited by items unless overridden; wave sweeps, pulse fades',
+    apiAppearance: 'Container appearance inherited by items unless overridden; translucent uses semi-transparent colors',
+    apiLabel: 'Screen reader text, defaults to a localized loading message; pass an empty string to omit it',
+    apiShape: 'Placeholder shape: rectangle (default, full row), circle, or square',
+    apiSize: 'Placeholder height in px, also the width for circle and square; defaults to 16',
+    apiSlotDefault: 'Place VfkSkeletonItem or any layout container',
   },
   swatchPicker: {
     desc: 'Single-select color swatch picker following Fluent 2 SwatchPicker conventions with radiogroup / radio semantics, roving tabindex navigation, dual-ring selection, 4 sizes, and 3 shapes.',

@@ -35,6 +35,8 @@ import {
   VfkRatingDisplay,
   VfkSearchBox,
   VfkSelect,
+  VfkSkeleton,
+  VfkSkeletonItem,
   VfkSlider,
   VfkSpinner,
   VfkSwatchPicker,
@@ -84,6 +86,7 @@ export type DemoPageId =
   | 'rating-display'
   | 'search-box'
   | 'select'
+  | 'skeleton'
   | 'slider'
   | 'spinner'
   | 'swatch-picker'
@@ -784,6 +787,33 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.select.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'select')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div style="width: 100%; max-width: 240px">
+                <VfkSkeleton animation="wave" :label="messages.controls.skeleton.labelLoading">
+                  <div style="display: flex; gap: 10px; align-items: flex-start">
+                    <VfkSkeletonItem shape="circle" :size="32" />
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+                      <VfkSkeletonItem :size="12" style="width: 55%" />
+                      <VfkSkeletonItem :size="12" style="width: 85%" />
+                      <VfkSkeletonItem :size="12" style="width: 70%" />
+                    </div>
+                  </div>
+                </VfkSkeleton>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkSkeleton</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.skeleton.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'skeleton')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

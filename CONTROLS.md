@@ -48,6 +48,7 @@
 | `VfkRatingDisplay` | `<fluent-rating-display>` | `@yysubs/vue-fluent-kit/rating-display` | [src/components/rating-display/README.md](src/components/rating-display/README.md) |
 | `VfkSearchBox` | `<fluent-text-input>`（基于 `VfkInput`） | `@yysubs/vue-fluent-kit/search-box` | [src/components/search-box/README.md](src/components/search-box/README.md) |
 | `VfkSelect` / `VfkOption` | `<fluent-dropdown>` / `<fluent-listbox>` / `<fluent-option>` | `@yysubs/vue-fluent-kit/select` | [src/components/select/README.md](src/components/select/README.md) |
+| `VfkSkeleton` / `VfkSkeletonItem` | Light DOM（`role="status"` + 占位块） | `@yysubs/vue-fluent-kit/skeleton` | [src/components/skeleton/README.md](src/components/skeleton/README.md) |
 | `VfkSlider` | `<fluent-slider>` | `@yysubs/vue-fluent-kit/slider` | [src/components/slider/README.md](src/components/slider/README.md) |
 | `VfkSpinner` | `<fluent-spinner>` | `@yysubs/vue-fluent-kit/spinner` | [src/components/spinner/README.md](src/components/spinner/README.md) |
 | `VfkSwatchPicker` / `VfkColorSwatch` | Light DOM（`role="radiogroup"` / `role="radio"`） | `@yysubs/vue-fluent-kit/swatch-picker` | [src/components/swatch-picker/README.md](src/components/swatch-picker/README.md) |
@@ -78,15 +79,7 @@
 
 以下为待按需实现的控件参考规格；每完成一个控件后，将其详细规格迁入对应 `src/components/<name>/README.md` 并更新上方「已实现控件」索引表。
 
-`Skeleton`、`Tag`、`Table`、`Card`、`NavDrawer` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker`、`VfkToast`、`VfkPopover` 的 Light DOM 写法）。
-
-### Skeleton（骨架屏）
-
-参照 `@fluentui/react-skeleton`（`Skeleton` 与 `SkeletonItem`）。
-
-- **形状（`shape`）**：`rectangle`（默认，宽 `100%`，圆角 `borderRadiusMedium`）、`circle`（宽高相等，圆角 `50%`）、`square`（宽高相等，直角无圆角）。
-- **尺寸（`size`）**：`8`、`12`、`14`、`16`、`20`、`22`、`24`、`28`、`32`、`36`、`40`、`48`、`52`、`56`、`64`、`72`、`92`、`96`、`120`、`128`（单位 `px`）。
-- **动画（`animation`）**：`wave`（默认，`3s ease-in-out` 扫光，底色 `colorNeutralStencil1` / `colorNeutralStencil2`）或 `pulse`（`1s` 透明度脉冲）；`appearance` 支持 `opaque` 与 `translucent`。
+`Tag`、`Table`、`Card`、`NavDrawer` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker`、`VfkToast`、`VfkPopover` 的 Light DOM 写法）。
 
 ### Tag 与 InteractionTag（标签与可交互标签）
 
