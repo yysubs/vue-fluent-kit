@@ -185,10 +185,12 @@ export default defineComponent({
     function focusTrigger() {
       const container = triggerEl.value
       if (!container) return
-      const focusable = container.querySelector<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      )
-      ;(focusable ?? container).focus()
+      const focusable =
+        container.querySelector<HTMLElement>(
+          'button, [href], input, select, textarea, fluent-button, fluent-anchor-button, fluent-compound-button, fluent-toggle-button, fluent-menu-button, fluent-link, [tabindex]:not([tabindex="-1"])',
+        ) ??
+        (container.firstElementChild instanceof HTMLElement ? container.firstElementChild : null)
+      focusable?.focus()
     }
 
     function handleTriggerClick(event: MouseEvent) {
@@ -220,6 +222,13 @@ export default defineComponent({
       scheduleHoverClose()
     }
 
+    function handleSurfaceFocusOut(event: FocusEvent) {
+      if (!props.openOnHover || !openedByHover) return
+      const next = event.relatedTarget as Node | null
+      if (next && (surfaceEl.value?.contains(next) || triggerEl.value?.contains(next))) return
+      scheduleHoverClose()
+    }
+
     function scheduleHoverClose() {
       clearHoverClose()
       hoverCloseTimer = window.setTimeout(() => {
@@ -230,7 +239,7 @@ export default defineComponent({
       }, HOVER_CLOSE_DELAY)
     }
 
-    function handleDocumentPointerDown(event: MouseEvent) {
+    function handleDocumentPointerDown(event: PointerEvent) {
       if (!props.closeOnOutsideClick) return
       const target = event.target as Node | null
       if (!target) return
@@ -240,9 +249,7 @@ export default defineComponent({
 
     function handleDocumentKeydown(event: KeyboardEvent) {
       if (!props.closeOnEscape || event.key !== 'Escape') return
-      const restoreFocus = surfaceEl.value?.contains(document.activeElement) ?? false
       setOpen(false, event)
-      if (restoreFocus) focusTrigger()
     }
 
     /** 依据锚点与浮层的实际尺寸计算位置：首选方位放不下时翻转，再按视口四边收敛 */
@@ -317,7 +324,8 @@ export default defineComponent({
     }
 
     function attachListeners() {
-      document.addEventListener('mousedown', handleDocumentPointerDown, true)
+      detachListeners()
+      document.addEventListener('pointerdown', handleDocumentPointerDown, true)
       document.addEventListener('keydown', handleDocumentKeydown)
       window.addEventListener('resize', updatePosition)
       window.addEventListener('scroll', updatePosition, true)
@@ -329,7 +337,7 @@ export default defineComponent({
     }
 
     function detachListeners() {
-      document.removeEventListener('mousedown', handleDocumentPointerDown, true)
+      document.removeEventListener('pointerdown', handleDocumentPointerDown, true)
       document.removeEventListener('keydown', handleDocumentKeydown)
       window.removeEventListener('resize', updatePosition)
       window.removeEventListener('scroll', updatePosition, true)
@@ -347,16 +355,25 @@ export default defineComponent({
 
     watch(
       currentOpen,
-      async (open) => {
+      async (open, _previous, onCleanup) => {
+        let cancelled = false
+        onCleanup(() => {
+          cancelled = true
+        })
         if (!open) {
+          const focusInside = surfaceEl.value?.contains(document.activeElement) ?? false
           openedByHover = false
           clearHoverClose()
           detachListeners()
           surfaceStyle.value = { top: '0px', left: '0px', visibility: 'hidden' }
+          // 焦点原先在浮层内时归还给触发元素；受控父级未真正关闭时等下次关闭再还
+          if (focusInside) focusTrigger()
           return
         }
         if (typeof document === 'undefined') return
         await nextTick()
+        // 等待渲染期间可能已关闭或卸载，过期流程不再绑定全局监听
+        if (cancelled || !currentOpen.value) return
         updatePosition()
         attachListeners()
       },
@@ -364,10 +381,26 @@ export default defineComponent({
     )
 
     watch(
-      () => [props.placement, props.offset, props.withArrow, props.teleport],
+      () => [props.placement, props.offset, props.withArrow],
       () => {
         if (!currentOpen.value) return
         void nextTick(updatePosition)
+      },
+    )
+
+    // teleport 会重建浮层节点，重新绑定监听器让 ResizeObserver 观察新节点
+    watch(
+      () => props.teleport,
+      async (_teleport, _previous, onCleanup) => {
+        let cancelled = false
+        onCleanup(() => {
+          cancelled = true
+        })
+        if (!currentOpen.value) return
+        await nextTick()
+        if (cancelled || !currentOpen.value) return
+        attachListeners()
+        updatePosition()
       },
     )
 
@@ -416,6 +449,7 @@ export default defineComponent({
               style: surfaceStyle.value,
               onMouseenter: handleSurfaceEnter,
               onMouseleave: handleSurfaceLeave,
+              onFocusout: handleSurfaceFocusOut,
             },
             [
               props.withArrow

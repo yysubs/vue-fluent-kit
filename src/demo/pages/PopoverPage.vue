@@ -280,9 +280,7 @@ const eventRows = computed<ApiRow[]>(() => [
                   <template #content="{ close }">
                     <div class="demo-stack" style="gap: 8px; min-width: 220px">
                       <strong style="font-size: 14px">{{ t.sampleContentTitle }}</strong>
-                      <p style="margin: 0; color: var(--colorNeutralForeground3)">
-                        {{ t.sampleContentBody }}
-                      </p>
+                      <p style="margin: 0">{{ t.sampleContentBody }}</p>
                       <span class="demo-inline-code">{{ placement }} · {{ appearance }} · {{ size }}</span>
                       <div class="demo-row" style="gap: 8px">
                         <VfkButton appearance="primary" size="small" @click="close">

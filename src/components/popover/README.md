@@ -22,7 +22,7 @@
 
 ## 交互与受控
 
-- **打开与关闭**：点击触发元素切换；`openOnHover` 为 `true` 时悬停打开、移出 `200ms` 后关闭（焦点仍在浮层内时保持打开）；`closeOnOutsideClick` 点击浮层与触发元素之外关闭；`closeOnEscape` 按 `Escape` 关闭并把焦点还给触发元素。
+- **打开与关闭**：点击触发元素切换；`openOnHover` 为 `true` 时悬停打开、移出 `200ms` 后关闭（焦点仍在浮层内时保持打开，焦点移出后按同样规则收起）；`closeOnOutsideClick` 点击浮层与触发元素之外关闭；`closeOnEscape` 按 `Escape` 关闭并把焦点还给触发元素。
 - **受控与非受控**：传入 `modelValue` 时以父级状态为准，通过 `v-model` 双向绑定；未传入时组件内部维护状态。
 - **关闭入口**：`content` 插槽作用域提供 `close()`，浮层内的操作按钮可直接关闭。
 
