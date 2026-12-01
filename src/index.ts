@@ -179,6 +179,15 @@ export {
 } from './components/message-bar'
 
 export {
+  VfkPopover,
+  type PopoverAppearance,
+  type PopoverPlacement,
+  type PopoverRole,
+  type PopoverSize,
+  type VfkPopoverProps,
+} from './components/popover'
+
+export {
   VfkProgressBar,
   type ProgressBarShape,
   type ProgressBarThickness,
