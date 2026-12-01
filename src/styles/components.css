@@ -468,6 +468,107 @@ fluent-dialog[type='non-modal']::part(dialog) {
 }
 
 /*
+ * Popover 气泡卡片：fixed 定位贴靠触发元素，位置由组件按锚点矩形计算，
+ * 层级取 zIndexPopup；外观、内边距与阴影全部用 Design Tokens 拼装
+ */
+.vfk-popover {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.vfk-popover__trigger {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.vfk-popover__surface {
+  position: fixed;
+  z-index: var(--zIndexPopup, 2000);
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  box-shadow: var(--shadow16);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  overflow-wrap: anywhere;
+  animation: vfk-popover-in var(--durationNormal) var(--curveDecelerateMid);
+}
+
+.vfk-popover__surface--inverted {
+  background-color: var(--colorNeutralBackgroundInverted);
+  color: var(--colorNeutralForegroundInverted);
+}
+
+.vfk-popover__surface--brand {
+  background-color: var(--colorBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.vfk-popover__surface--small {
+  padding: var(--spacingVerticalM) var(--spacingHorizontalM);
+}
+
+.vfk-popover__surface--medium {
+  padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+}
+
+.vfk-popover__surface--large {
+  padding: var(--spacingVerticalXL) var(--spacingHorizontalXL);
+}
+
+.vfk-popover__content {
+  display: block;
+}
+
+.vfk-popover__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: inherit;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.vfk-popover__surface[data-placement^='top'] .vfk-popover__arrow {
+  bottom: -4px;
+  left: var(--vfk-popover-arrow-x, 50%);
+  margin-left: -4px;
+}
+
+.vfk-popover__surface[data-placement^='bottom'] .vfk-popover__arrow {
+  top: -4px;
+  left: var(--vfk-popover-arrow-x, 50%);
+  margin-left: -4px;
+}
+
+.vfk-popover__surface[data-placement='left'] .vfk-popover__arrow {
+  right: -4px;
+  top: var(--vfk-popover-arrow-y, 50%);
+  margin-top: -4px;
+}
+
+.vfk-popover__surface[data-placement='right'] .vfk-popover__arrow {
+  left: -4px;
+  top: var(--vfk-popover-arrow-y, 50%);
+  margin-top: -4px;
+}
+
+@keyframes vfk-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
  * Toast 消息提示：fixed 定位容器按 position 贴边摆放，
  * 消息本体全部用 Design Tokens 拼装，层级取 zIndexMessages
  */
@@ -720,6 +821,10 @@ fluent-textarea::part(root) {
   .vfk-toaster__item--leaving {
     animation-duration: 0.01ms;
   }
+
+  .vfk-popover__surface {
+    animation-duration: 0.01ms;
+  }
 }
 
 @media (forced-colors: active) {
@@ -741,6 +846,17 @@ fluent-textarea::part(root) {
 
   .vfk-toast__close {
     color: ButtonText;
+  }
+
+  .vfk-popover__surface {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    color: CanvasText;
+    outline: var(--strokeWidthThin) solid CanvasText;
+  }
+
+  .vfk-popover__arrow {
+    background-color: Canvas;
   }
 
   .vfk-color-swatch {

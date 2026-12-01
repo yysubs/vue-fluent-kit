@@ -28,6 +28,7 @@ import {
   VfkMenuList,
   VfkMessageBar,
   VfkOption,
+  VfkPopover,
   VfkProgressBar,
   VfkRadio,
   VfkRadioGroup,
@@ -77,6 +78,7 @@ export type DemoPageId =
   | 'link'
   | 'menu'
   | 'message-bar'
+  | 'popover'
   | 'progress-bar'
   | 'radio'
   | 'rating-display'
@@ -124,6 +126,7 @@ const miniTextarea = ref('')
 const miniTree = ref('tree-a')
 const cardDialogOpen = ref(false)
 const cardDrawerOpen = ref(false)
+const cardPopoverOpen = ref(false)
 const scopedLightInput = ref('Fluent 2 Light')
 const scopedDarkInput = ref('Fluent 2 Dark')
 const scopedLightCheck = ref(true)
@@ -649,6 +652,36 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.messageBar.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'message-bar')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-row">
+                <VfkPopover v-model="cardPopoverOpen" with-arrow aria-label="Popover">
+                  <VfkButton appearance="secondary">
+                    {{ messages.controls.popover.playgroundTrigger }}
+                  </VfkButton>
+                  <template #content>
+                    <div class="demo-stack" style="gap: 6px; max-width: 220px">
+                      <strong style="font-size: 14px">{{ messages.controls.popover.sampleContentTitle }}</strong>
+                      <p style="margin: 0; color: var(--colorNeutralForeground3)">
+                        {{ messages.controls.popover.sampleContentBody }}
+                      </p>
+                    </div>
+                  </template>
+                </VfkPopover>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkPopover</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.popover.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'popover')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

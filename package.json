@@ -122,6 +122,10 @@
       "types": "./dist/components/message-bar/index.d.ts",
       "import": "./dist/message-bar.js"
     },
+    "./popover": {
+      "types": "./dist/components/popover/index.d.ts",
+      "import": "./dist/popover.js"
+    },
     "./progress-bar": {
       "types": "./dist/components/progress-bar/index.d.ts",
       "import": "./dist/progress-bar.js"
@@ -208,6 +212,7 @@
     "./dist/link*.js",
     "./dist/menu*.js",
     "./dist/message-bar*.js",
+    "./dist/popover*.js",
     "./dist/progress-bar*.js",
     "./dist/radio*.js",
     "./dist/rating-display*.js",

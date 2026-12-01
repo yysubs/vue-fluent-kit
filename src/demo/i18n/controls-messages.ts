@@ -646,6 +646,52 @@ export interface DemoControlsMessages {
     apiValidation: string
     apiAria: string
   }
+  popover: {
+    desc: string
+    catalogDesc: string
+    secAppearances: string
+    secSizes: string
+    secPlacements: string
+    secInteraction: string
+    playgroundTrigger: string
+    stateOpen: string
+    stateClosed: string
+    cardAppearancesTitle: string
+    cardAppearancesDesc: string
+    cardSizesTitle: string
+    cardSizesDesc: string
+    cardPlacementsTitle: string
+    cardPlacementsDesc: string
+    cardInteractionTitle: string
+    cardInteractionDesc: string
+    sampleNormal: string
+    sampleInverted: string
+    sampleBrand: string
+    sampleContentTitle: string
+    sampleContentBody: string
+    sampleName: string
+    sampleNotify: string
+    sampleSave: string
+    sampleCancel: string
+    triggerHover: string
+    apiModelValue: string
+    apiPlacement: string
+    apiAppearance: string
+    apiSize: string
+    apiWithArrow: string
+    apiOpenOnHover: string
+    apiCloseOutside: string
+    apiCloseEscape: string
+    apiOffset: string
+    apiTeleport: string
+    apiRole: string
+    apiAriaLabel: string
+    apiAriaLabelledby: string
+    apiUpdate: string
+    apiOpenChange: string
+    apiSlotDefault: string
+    apiSlotContent: string
+  }
   label: {
     desc: string
     catalogDesc: string
@@ -1573,6 +1619,52 @@ export const controlsZhCN: DemoControlsMessages = {
     apiShape: '形状（rounded / square）',
     apiValidation: '状态配色（success / warning / error），不传使用品牌色',
     apiAria: '无障碍名称通过宿主上的 aria-label / aria-labelledby 传入',
+  },
+  popover: {
+    desc: '参照 Fluent 2 Popover 规范自研的气泡卡片：浮层按触发元素定位并在空间不足时自动翻转，支持三种外观、三档尺寸、八个方位、箭头、悬停触发与受控开合。',
+    catalogDesc: '八个方位、三种外观与箭头，承载富交互内容',
+    secAppearances: '外观（normal / inverted / brand）',
+    secSizes: '尺寸与箭头',
+    secPlacements: '八个方位',
+    secInteraction: '悬停与富内容',
+    playgroundTrigger: '打开气泡卡片',
+    stateOpen: '已打开',
+    stateClosed: '已关闭',
+    cardAppearancesTitle: '三种外观',
+    cardAppearancesDesc: 'normal 用于普通内容，inverted 适合深色浮层，brand 用于强调操作。',
+    cardSizesTitle: '三档内边距与箭头',
+    cardSizesDesc: 'small 12px、medium 16px、large 20px；开启箭头后浮层与触发元素之间额外预留 8px 指向空间。',
+    cardPlacementsTitle: '八个方位',
+    cardPlacementsDesc: '首选方位空间不足时翻到相反方位，浮层与视口四边保持 8px 留白。',
+    cardInteractionTitle: '悬停触发与富内容',
+    cardInteractionDesc: 'openOnHover 悬停打开、移出 200ms 后关闭；浮层内可放输入框、复选框与按钮，content 插槽的 close() 可直接关闭。',
+    sampleNormal: '普通浮层',
+    sampleInverted: '反色浮层',
+    sampleBrand: '品牌浮层',
+    sampleContentTitle: '重命名笔记本',
+    sampleContentBody: '更改会同步到所有登录设备。',
+    sampleName: '名称',
+    sampleNotify: '同步通知',
+    sampleSave: '保存',
+    sampleCancel: '取消',
+    triggerHover: '悬停打开',
+    apiModelValue: '打开状态，用于 v-model 双向绑定；不传为非受控',
+    apiPlacement: '浮层方位（默认 bottom-start），空间不足自动翻转',
+    apiAppearance: '外观（normal / inverted / brand）',
+    apiSize: '尺寸（small / medium / large）',
+    apiWithArrow: '是否渲染指向触发元素的箭头',
+    apiOpenOnHover: '悬停触发元素时打开，移出后延迟关闭',
+    apiCloseOutside: '点击浮层与触发元素之外关闭（默认 true）',
+    apiCloseEscape: '按 Escape 关闭并把焦点还给触发元素（默认 true）',
+    apiOffset: '浮层与触发元素的基础间距（默认 4px）',
+    apiTeleport: '浮层挂载到 body（默认 false，开启后脱离局部主题变量）',
+    apiRole: '浮层语义角色（默认 dialog）',
+    apiAriaLabel: '浮层的无障碍名称',
+    apiAriaLabelledby: '浮层内部标题元素的 id，优先级高于 ariaLabel',
+    apiUpdate: '打开状态变化时同步 v-model',
+    apiOpenChange: '点击、悬停、Escape、外部点击或插槽内 close() 时触发',
+    apiSlotDefault: '触发元素，自动注入 aria-haspopup / aria-expanded / aria-controls',
+    apiSlotContent: '浮层内容，作用域 { close }',
   },
   label: {
     desc: '薄封装官方 <fluent-label>，提供三档尺寸、两种字重、必填星号与禁用置灰，可独立使用也可放进 VfkField 或控件标签插槽。',
@@ -2502,6 +2594,52 @@ export const controlsZhTW: DemoControlsMessages = {
     apiValidation: '狀態配色（success / warning / error），未傳使用品牌色',
     apiAria: '無障礙名稱透過宿主上的 aria-label / aria-labelledby 傳入',
   },
+  popover: {
+    desc: '參照 Fluent 2 Popover 規範自研的氣泡卡片：浮層依觸發元素定位並在空間不足時自動翻轉，支援三種外觀、三檔尺寸、八個方位、箭頭、懸停觸發與受控開合。',
+    catalogDesc: '八個方位、三種外觀與箭頭，承載豐富互動內容',
+    secAppearances: '外觀（normal / inverted / brand）',
+    secSizes: '尺寸與箭頭',
+    secPlacements: '八個方位',
+    secInteraction: '懸停與豐富內容',
+    playgroundTrigger: '開啟氣泡卡片',
+    stateOpen: '已開啟',
+    stateClosed: '已關閉',
+    cardAppearancesTitle: '三種外觀',
+    cardAppearancesDesc: 'normal 用於一般內容，inverted 適合深色浮層，brand 用於強調操作。',
+    cardSizesTitle: '三檔內距與箭頭',
+    cardSizesDesc: 'small 12px、medium 16px、large 20px；開啟箭頭後浮層與觸發元素之間額外預留 8px 指向空間。',
+    cardPlacementsTitle: '八個方位',
+    cardPlacementsDesc: '首選方位空間不足時翻到相反方位，浮層與視窗四邊保持 8px 留白。',
+    cardInteractionTitle: '懸停觸發與豐富內容',
+    cardInteractionDesc: 'openOnHover 懸停開啟、移出 200ms 後關閉；浮層內可放輸入框、核取方塊與按鈕，content 插槽的 close() 可直接關閉。',
+    sampleNormal: '一般浮層',
+    sampleInverted: '反色浮層',
+    sampleBrand: '品牌浮層',
+    sampleContentTitle: '重新命名筆記本',
+    sampleContentBody: '變更會同步到所有登入裝置。',
+    sampleName: '名稱',
+    sampleNotify: '同步通知',
+    sampleSave: '儲存',
+    sampleCancel: '取消',
+    triggerHover: '懸停開啟',
+    apiModelValue: '開啟狀態，用於 v-model 雙向綁定；不傳為非受控',
+    apiPlacement: '浮層方位（預設 bottom-start），空間不足自動翻轉',
+    apiAppearance: '外觀（normal / inverted / brand）',
+    apiSize: '尺寸（small / medium / large）',
+    apiWithArrow: '是否繪製指向觸發元素的箭頭',
+    apiOpenOnHover: '懸停觸發元素時開啟，移出後延遲關閉',
+    apiCloseOutside: '點擊浮層與觸發元素之外關閉（預設 true）',
+    apiCloseEscape: '按 Escape 關閉並把焦點還給觸發元素（預設 true）',
+    apiOffset: '浮層與觸發元素的基礎間距（預設 4px）',
+    apiTeleport: '浮層掛載到 body（預設 false，開啟後脫離區域主題變數）',
+    apiRole: '浮層語意角色（預設 dialog）',
+    apiAriaLabel: '浮層的無障礙名稱',
+    apiAriaLabelledby: '浮層內部標題元素的 id，優先於 ariaLabel',
+    apiUpdate: '開啟狀態變化時同步 v-model',
+    apiOpenChange: '點擊、懸停、Escape、外部點擊或插槽內 close() 時觸發',
+    apiSlotDefault: '觸發元素，自動注入 aria-haspopup / aria-expanded / aria-controls',
+    apiSlotContent: '浮層內容，作用域 { close }',
+  },
   label: {
     desc: '薄封裝官方 <fluent-label>，提供三段尺寸、兩種字重、必填星號與停用置灰，可獨立使用也可放進 VfkField 或元件標籤插槽。',
     catalogDesc: '三段尺寸、兩種字重與必填星號',
@@ -3429,6 +3567,52 @@ export const controlsEnUS: DemoControlsMessages = {
     apiShape: 'Shape (rounded / square)',
     apiValidation: 'Validation color (success / warning / error); brand color when unset',
     apiAria: 'Accessible name comes from aria-label / aria-labelledby on the host',
+  },
+  popover: {
+    desc: 'Popover built to the Fluent 2 spec: the surface anchors to the trigger and flips when space runs out, with three appearances, three sizes, eight placements, an optional arrow, hover opening, and controlled state.',
+    catalogDesc: 'Eight placements, three appearances, and an arrow for rich interactive content',
+    secAppearances: 'Appearances (normal / inverted / brand)',
+    secSizes: 'Sizes & Arrow',
+    secPlacements: 'Eight Placements',
+    secInteraction: 'Hover & Rich Content',
+    playgroundTrigger: 'Open popover',
+    stateOpen: 'Open',
+    stateClosed: 'Closed',
+    cardAppearancesTitle: 'Three Appearances',
+    cardAppearancesDesc: 'normal suits regular content, inverted works on dark surfaces, and brand highlights primary actions.',
+    cardSizesTitle: 'Three Paddings & Arrow',
+    cardSizesDesc: 'small 12px, medium 16px, large 20px; enabling the arrow reserves an extra 8px pointing space between surface and trigger.',
+    cardPlacementsTitle: 'Eight Placements',
+    cardPlacementsDesc: 'The surface flips to the opposite side when the preferred placement lacks space and keeps 8px from the viewport edges.',
+    cardInteractionTitle: 'Hover Trigger & Rich Content',
+    cardInteractionDesc: 'openOnHover opens on hover and closes 200ms after leaving; content can host inputs, checkboxes, and buttons, and the content slot exposes close().',
+    sampleNormal: 'Normal surface',
+    sampleInverted: 'Inverted surface',
+    sampleBrand: 'Brand surface',
+    sampleContentTitle: 'Rename notebook',
+    sampleContentBody: 'Changes sync to every signed-in device.',
+    sampleName: 'Name',
+    sampleNotify: 'Sync notifications',
+    sampleSave: 'Save',
+    sampleCancel: 'Cancel',
+    triggerHover: 'Hover to open',
+    apiModelValue: 'Open state for v-model two-way binding; omit for uncontrolled usage',
+    apiPlacement: 'Placement (default bottom-start), flips automatically when space runs out',
+    apiAppearance: 'Appearance (normal / inverted / brand)',
+    apiSize: 'Size (small / medium / large)',
+    apiWithArrow: 'Render an arrow pointing at the trigger',
+    apiOpenOnHover: 'Open on hover and close after leaving',
+    apiCloseOutside: 'Close when clicking outside the surface and trigger (default true)',
+    apiCloseEscape: 'Close on Escape and return focus to the trigger (default true)',
+    apiOffset: 'Base gap between surface and trigger (default 4px)',
+    apiTeleport: 'Mount the surface to body (default false; opting in loses local theme variables)',
+    apiRole: 'Surface ARIA role (default dialog)',
+    apiAriaLabel: 'Accessible name of the surface',
+    apiAriaLabelledby: 'id of the heading inside the surface, taking precedence over ariaLabel',
+    apiUpdate: 'Emitted when the open state changes for v-model',
+    apiOpenChange: 'Emitted on click, hover, Escape, outside click, or close() from the content slot',
+    apiSlotDefault: 'Trigger element; receives aria-haspopup, aria-expanded, and aria-controls',
+    apiSlotContent: 'Surface content with { close } scope',
   },
   label: {
     desc: 'Thin Vue wrapper over official <fluent-label> with three sizes, two weights, a required asterisk, and an optional disabled style.',

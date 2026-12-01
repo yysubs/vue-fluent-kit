@@ -25,6 +25,7 @@ import ImagePage from './pages/ImagePage.vue'
 import InputPage from './pages/InputPage.vue'
 import MenuPage from './pages/MenuPage.vue'
 import MessageBarPage from './pages/MessageBarPage.vue'
+import PopoverPage from './pages/PopoverPage.vue'
 import ProgressBarPage from './pages/ProgressBarPage.vue'
 import OverviewPage, { type DemoPageId } from './pages/OverviewPage.vue'
 import RatingDisplayPage from './pages/RatingDisplayPage.vue'
@@ -282,6 +283,16 @@ const navItems = computed<NavItem[]>(() => [
     keywords: 'message bar messagebar vfkmessagebar fluent-message-bar banner intent dismiss 横幅 橫幅 提示条 提示條 通知',
   },
   {
+    id: 'popover',
+    title: 'Popover',
+    sub: messages.value.shell.navPopoverSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'popover',
+    keywords:
+      'popover vfkpopover floating overlay anchored arrow placement hover 气泡卡片 氣泡卡片 浮层 浮層 弹出卡片 彈出卡片 定位',
+  },
+  {
     id: 'progress-bar',
     title: 'ProgressBar',
     sub: messages.value.shell.navProgressBarSub,
@@ -444,6 +455,7 @@ const validPageIds = new Set<DemoPageId>([
   'link',
   'menu',
   'message-bar',
+  'popover',
   'progress-bar',
   'radio',
   'rating-display',
@@ -848,6 +860,7 @@ onUnmounted(() => {
         <LinkPage v-else-if="currentPage === 'link'" />
         <MenuPage v-else-if="currentPage === 'menu'" />
         <MessageBarPage v-else-if="currentPage === 'message-bar'" />
+        <PopoverPage v-else-if="currentPage === 'popover'" />
         <ProgressBarPage v-else-if="currentPage === 'progress-bar'" />
         <RadioPage v-else-if="currentPage === 'radio'" />
         <RatingDisplayPage v-else-if="currentPage === 'rating-display'" />

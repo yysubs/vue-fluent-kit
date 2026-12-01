@@ -44,6 +44,7 @@ export type DemoIconName =
   | 'textarea'
   | 'toast'
   | 'tooltip'
+  | 'popover'
   | 'accordion'
   | 'divider'
   | 'spinner'
@@ -300,6 +301,11 @@ withDefaults(
     </template>
     <template v-else-if="name === 'tooltip'">
       <path d="M10 3.5c4.14 0 7.5 2.35 7.5 5.25S14.14 14 10 14c-.63 0-1.24-.06-1.82-.17L5.2 15.5l.85-2.85C4.02 11.5 2.5 10.3 2.5 8.75 2.5 5.85 5.86 3.5 10 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+    </template>
+    <template v-else-if="name === 'popover'">
+      <rect x="2.75" y="2.75" width="9.5" height="3" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+      <rect x="5" y="9" width="12.25" height="8.25" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <path d="M8 12h6M8 14.75h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
     </template>
     <template v-else-if="name === 'drawer'">
       <rect x="2.75" y="3.5" width="14.5" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />

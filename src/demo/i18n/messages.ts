@@ -88,6 +88,7 @@ export interface DemoMessages {
     navFieldSub: string
     navMenuSub: string
     navMessageBarSub: string
+    navPopoverSub: string
     navProgressBarSub: string
     navTabsSub: string
     navTextareaSub: string
@@ -175,6 +176,7 @@ export interface DemoMessages {
         | 'link'
         | 'menu'
         | 'message-bar'
+        | 'popover'
         | 'progress-bar'
         | 'radio'
         | 'rating-display'
@@ -296,6 +298,7 @@ const zhCN: DemoMessages = {
     navFieldSub: '表单字段',
     navMenuSub: '浮层菜单',
     navMessageBarSub: '页面横幅',
+    navPopoverSub: '气泡卡片',
     navProgressBarSub: '进度条',
     navTabsSub: '标签页',
     navTextareaSub: '多行文本',
@@ -375,7 +378,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（34 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（35 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -576,9 +579,16 @@ const zhCN: DemoMessages = {
         page: 'compound-button',
       },
       {
+        name: 'VfkPopover',
+        tag: 'Light DOM',
+        desc: '气泡卡片，支持八个方位自动翻转、三种外观、箭头、悬停触发与受控开合',
+        status: 'done',
+        page: 'popover',
+      },
+      {
         name: '浮层与反馈控件',
         tag: '自研',
-        desc: 'Popover、Skeleton、Tag 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
+        desc: 'Skeleton、Tag 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
         status: 'planned',
       },
     ],
@@ -735,6 +745,7 @@ const zhTW: DemoMessages = {
     navFieldSub: '表單欄位',
     navMenuSub: '浮層選單',
     navMessageBarSub: '頁面橫幅',
+    navPopoverSub: '氣泡卡片',
     navProgressBarSub: '進度條',
     navTabsSub: '分頁列',
     navTextareaSub: '多行文字',
@@ -814,7 +825,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（34 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（35 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1015,9 +1026,16 @@ const zhTW: DemoMessages = {
         page: 'compound-button',
       },
       {
+        name: 'VfkPopover',
+        tag: 'Light DOM',
+        desc: '氣泡卡片，支援八個方位自動翻轉、三種外觀、箭頭、懸停觸發與受控開合',
+        status: 'done',
+        page: 'popover',
+      },
+      {
         name: '浮層與回饋元件',
         tag: '自研',
-        desc: 'Popover、Skeleton、Tag 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
+        desc: 'Skeleton、Tag 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
         status: 'planned',
       },
     ],
@@ -1174,6 +1192,7 @@ const enUS: DemoMessages = {
     navFieldSub: 'Form Wrapper',
     navMenuSub: 'Popover Menu',
     navMessageBarSub: 'Banner',
+    navPopoverSub: 'Popover',
     navProgressBarSub: 'Progress',
     navTabsSub: 'TabList',
     navTextareaSub: 'Multiline',
@@ -1253,7 +1272,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (34 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (35 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1447,9 +1466,16 @@ const enUS: DemoMessages = {
         page: 'compound-button',
       },
       {
+        name: 'VfkPopover',
+        tag: 'Light DOM',
+        desc: 'Popover with eight auto-flipping placements, three appearances, an arrow, hover opening, and controlled state',
+        status: 'done',
+        page: 'popover',
+      },
+      {
         name: 'Overlays & Feedback',
         tag: 'Custom',
-        desc: 'Popover, Skeleton, and Tag have no v3 custom elements and must be built to the Fluent 2 spec',
+        desc: 'Skeleton and Tag have no v3 custom elements and must be built to the Fluent 2 spec',
         status: 'planned',
       },
     ],
