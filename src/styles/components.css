@@ -489,7 +489,9 @@ fluent-dialog[type='non-modal']::part(dialog) {
   border-radius: var(--borderRadiusMedium);
   background-color: var(--colorNeutralBackground1);
   color: var(--colorNeutralForeground1);
-  box-shadow: var(--shadow16);
+  /* 用 filter 投影而不是 box-shadow：阴影会顺着箭头轮廓一起绘制，三角缺口不会与浮层脱节 */
+  filter: drop-shadow(0 0 2px var(--colorNeutralShadowAmbient))
+    drop-shadow(0 8px 16px var(--colorNeutralShadowKey));
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   font-weight: var(--fontWeightRegular);

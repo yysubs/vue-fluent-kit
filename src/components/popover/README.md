@@ -8,7 +8,7 @@
 ## 外观与尺寸
 
 - **外观（`appearance`）**：`normal`（默认，底色 `colorNeutralBackground1`，文字 `colorNeutralForeground1`）、`inverted`（底色 `colorNeutralBackgroundInverted`，文字 `colorNeutralForegroundInverted`）、`brand`（底色 `colorBrandBackground`，文字 `colorNeutralForegroundOnBrand`）。
-- **尺寸（`size`）**：`small`（内边距 `12px`）、`medium`（默认，内边距 `16px`）、`large`（内边距 `20px`），圆角 `borderRadiusMedium`，阴影 `shadow16`，层级 `zIndexPopup`。
+- **尺寸（`size`）**：`small`（内边距 `12px`）、`medium`（默认，内边距 `16px`）、`large`（内边距 `20px`），圆角 `borderRadiusMedium`，层级 `zIndexPopup`；阴影取 `shadow16` 的投影值，并用 `filter: drop-shadow` 绘制，让箭头轮廓与浮层一起投影。
 - **箭头（`withArrow`）**：默认关闭；开启后在浮层靠近触发元素的一侧渲染 `8×8px` 旋转方块，颜色跟随外观，位置对齐触发元素中心并限制在浮层范围内。
 - **宽度**：浮层宽度随内容自适应，最大不超过视口宽度减 `16px`。
 
