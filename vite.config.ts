@@ -52,6 +52,7 @@ export default defineConfig({
         'rating-display': fileURLToPath(new URL('./src/components/rating-display/index.ts', import.meta.url)),
         'search-box': fileURLToPath(new URL('./src/components/search-box/index.ts', import.meta.url)),
         select: fileURLToPath(new URL('./src/components/select/index.ts', import.meta.url)),
+        skeleton: fileURLToPath(new URL('./src/components/skeleton/index.ts', import.meta.url)),
         slider: fileURLToPath(new URL('./src/components/slider/index.ts', import.meta.url)),
         spinner: fileURLToPath(new URL('./src/components/spinner/index.ts', import.meta.url)),
         'swatch-picker': fileURLToPath(new URL('./src/components/swatch-picker/index.ts', import.meta.url)),

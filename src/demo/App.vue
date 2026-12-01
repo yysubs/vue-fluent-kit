@@ -32,6 +32,7 @@ import RatingDisplayPage from './pages/RatingDisplayPage.vue'
 import RadioPage from './pages/RadioPage.vue'
 import SearchBoxPage from './pages/SearchBoxPage.vue'
 import SelectPage from './pages/SelectPage.vue'
+import SkeletonPage from './pages/SkeletonPage.vue'
 import SliderPage from './pages/SliderPage.vue'
 import SpinnerPage from './pages/SpinnerPage.vue'
 import SwatchPickerPage from './pages/SwatchPickerPage.vue'
@@ -339,6 +340,16 @@ const navItems = computed<NavItem[]>(() => [
     keywords: 'select option dropdown vfkselect vfkoption fluent-dropdown 下拉 选择器 選擇器 选项 選項',
   },
   {
+    id: 'skeleton',
+    title: 'Skeleton',
+    sub: messages.value.shell.navSkeletonSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'skeleton',
+    keywords:
+      'skeleton skeletonitem vfkskeleton placeholder loading shimmer wave pulse 骨架屏 骨架 占位 佔位 加载 載入',
+  },
+  {
     id: 'slider',
     title: 'Slider',
     sub: messages.value.shell.navSliderSub,
@@ -461,6 +472,7 @@ const validPageIds = new Set<DemoPageId>([
   'rating-display',
   'search-box',
   'select',
+  'skeleton',
   'slider',
   'spinner',
   'swatch-picker',
@@ -866,6 +878,7 @@ onUnmounted(() => {
         <RatingDisplayPage v-else-if="currentPage === 'rating-display'" />
         <SearchBoxPage v-else-if="currentPage === 'search-box'" />
         <SelectPage v-else-if="currentPage === 'select'" />
+        <SkeletonPage v-else-if="currentPage === 'skeleton'" />
         <SliderPage v-else-if="currentPage === 'slider'" />
         <SpinnerPage v-else-if="currentPage === 'spinner'" />
         <SwatchPickerPage v-else-if="currentPage === 'swatch-picker'" />

@@ -227,6 +227,17 @@ export {
 } from './components/select'
 
 export {
+  VfkSkeleton,
+  VfkSkeletonItem,
+  type SkeletonAnimation,
+  type SkeletonAppearance,
+  type SkeletonShape,
+  type SkeletonSize,
+  type VfkSkeletonItemProps,
+  type VfkSkeletonProps,
+} from './components/skeleton'
+
+export {
   VfkSlider,
   type SliderOrientation,
   type SliderSize,

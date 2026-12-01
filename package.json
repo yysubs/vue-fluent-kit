@@ -146,6 +146,10 @@
       "types": "./dist/components/select/index.d.ts",
       "import": "./dist/select.js"
     },
+    "./skeleton": {
+      "types": "./dist/components/skeleton/index.d.ts",
+      "import": "./dist/skeleton.js"
+    },
     "./slider": {
       "types": "./dist/components/slider/index.d.ts",
       "import": "./dist/slider.js"
@@ -218,6 +222,7 @@
     "./dist/rating-display*.js",
     "./dist/search-box*.js",
     "./dist/select*.js",
+    "./dist/skeleton*.js",
     "./dist/slider*.js",
     "./dist/spinner*.js",
     "./dist/swatch-picker*.js",

@@ -51,6 +51,7 @@ export type DemoIconName =
   | 'slider'
   | 'rating-display'
   | 'image'
+  | 'skeleton'
 
 withDefaults(
   defineProps<{
@@ -335,6 +336,12 @@ withDefaults(
         stroke-width="1.4"
         stroke-linejoin="round"
       />
+    </template>
+    <template v-else-if="name === 'skeleton'">
+      <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <rect x="5" y="6" width="6.5" height="2" rx="1" fill="currentColor" opacity="0.6" />
+      <rect x="5" y="9.5" width="10" height="1.6" rx="0.8" fill="currentColor" opacity="0.35" />
+      <rect x="5" y="12.5" width="7.5" height="1.6" rx="0.8" fill="currentColor" opacity="0.35" />
     </template>
     <template v-else-if="name === 'image'">
       <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2" stroke="currentColor" stroke-width="1.5" />
