@@ -39,17 +39,18 @@ const appearance = ref<SkeletonAppearance>('opaque')
 const shape = ref<SkeletonShape>('circle')
 const size = ref<SkeletonSize>(40)
 
-const playgroundCode = computed(
-  () => `<VfkSkeleton animation="${animation.value}" appearance="${appearance.value}" label="${t.value.labelLoading}">
+const playgroundCode = computed(() => {
+  const itemStyle = shape.value === 'rectangle' ? ' style="width: 120px"' : ''
+  return `<VfkSkeleton animation="${animation.value}" appearance="${appearance.value}" label="${t.value.labelLoading}">
   <div style="display: flex; gap: 12px">
-    <VfkSkeletonItem shape="${shape.value}" :size="${size.value}" />
+    <VfkSkeletonItem shape="${shape.value}" :size="${size.value}"${itemStyle} />
     <div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
       <VfkSkeletonItem :size="14" style="width: 55%" />
       <VfkSkeletonItem :size="12" style="width: 85%" />
     </div>
   </div>
-</VfkSkeleton>`,
-)
+</VfkSkeleton>`
+})
 
 const shapesCode = `<div style="width: 240px">
   <VfkSkeletonItem shape="rectangle" :size="16" />
@@ -94,7 +95,7 @@ const skeletonPropRows = computed<ApiRow[]>(() => [
   {
     name: 'label',
     type: 'string',
-    defaultValue: t.value.labelLoading,
+    defaultValue: "'正在加载'",
     description: t.value.apiLabel,
   },
 ])
@@ -115,13 +116,13 @@ const itemPropRows = computed<ApiRow[]>(() => [
   {
     name: 'animation',
     type: "'wave' | 'pulse'",
-    defaultValue: '继承 VfkSkeleton',
+    defaultValue: t.value.inheritParent,
     description: t.value.apiAnimation,
   },
   {
     name: 'appearance',
     type: "'opaque' | 'translucent'",
-    defaultValue: '继承 VfkSkeleton',
+    defaultValue: t.value.inheritParent,
     description: t.value.apiAppearance,
   },
 ])
@@ -160,7 +161,11 @@ const slotRows = computed<ApiRow[]>(() => [
             <div style="width: 100%; max-width: 360px">
               <VfkSkeleton :animation="animation" :appearance="appearance" :label="t.labelLoading">
                 <div style="display: flex; gap: 12px; align-items: flex-start">
-                  <VfkSkeletonItem :shape="shape" :size="size" />
+                  <VfkSkeletonItem
+                    :shape="shape"
+                    :size="size"
+                    :style="shape === 'rectangle' ? 'width: 120px' : undefined"
+                  />
                   <div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
                     <VfkSkeletonItem :size="14" style="width: 55%" />
                     <VfkSkeletonItem :size="12" style="width: 85%" />
@@ -257,7 +262,7 @@ const slotRows = computed<ApiRow[]>(() => [
             "
           >
             <div class="demo-field demo-field--center">
-              <VfkSkeleton animation="wave" appearance="opaque">
+              <VfkSkeleton animation="wave" appearance="opaque" :label="t.labelLoading">
                 <div style="display: flex; flex-direction: column; gap: 8px; width: 100%">
                   <VfkSkeletonItem :size="14" style="width: 60%" />
                   <VfkSkeletonItem :size="120" />
@@ -267,7 +272,7 @@ const slotRows = computed<ApiRow[]>(() => [
             </div>
 
             <div class="demo-field demo-field--center">
-              <VfkSkeleton animation="pulse" appearance="opaque">
+              <VfkSkeleton animation="pulse" appearance="opaque" :label="t.labelLoading">
                 <div style="display: flex; flex-direction: column; gap: 8px; width: 100%">
                   <VfkSkeletonItem :size="14" style="width: 60%" />
                   <VfkSkeletonItem :size="120" />
@@ -289,7 +294,7 @@ const slotRows = computed<ApiRow[]>(() => [
                   );
                 "
               >
-                <VfkSkeleton animation="wave" appearance="translucent">
+                <VfkSkeleton animation="wave" appearance="translucent" :label="t.labelLoading">
                   <div style="display: flex; flex-direction: column; gap: 8px">
                     <VfkSkeletonItem :size="14" style="width: 60%" />
                     <VfkSkeletonItem :size="120" />

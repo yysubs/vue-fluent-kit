@@ -36,6 +36,7 @@
   - `size?: 8 | 12 | ... | 128`（默认 `16`）
   - `animation?: 'wave' | 'pulse'`（不传时使用父级 `VfkSkeleton` 的 `animation`，独立使用时默认 `'wave'`）
   - `appearance?: 'opaque' | 'translucent'`（不传时使用父级 `VfkSkeleton` 的 `appearance`，独立使用时默认 `'opaque'`）
+- **Expose**：`{ el }`
 - **属性透传**：`class`、`style` 等属性透传到占位块，例如给 `rectangle` 指定固定宽度。
 
 ## 组合示例
@@ -54,5 +55,5 @@
 
 ## 可访问性与手动验证
 
-- **可访问性**：容器使用 `role="status"` 与 `aria-busy="true"`，内部渲染视觉隐藏的 `label` 文案供读屏播报；占位块统一 `aria-hidden="true"`，不参与读屏与 Tab 焦点。骨架屏应只用于加载占位，加载完成后移除并替换为真实内容；同时适配 `prefers-reduced-motion`（关闭扫光与脉冲）与 `forced-colors`。
+- **可访问性**：容器声明 `aria-busy="true"`，视觉隐藏的 `label` 文案使用 `role="status"` 供读屏播报，避免容器同时处于 busy 与 live region 状态导致播报被推迟；占位块统一 `aria-hidden="true"`，不参与读屏与 Tab 焦点。骨架屏应只用于加载占位，加载完成后移除并替换为真实内容；同时适配 `prefers-reduced-motion`（关闭扫光与脉冲）与 `forced-colors`。
 - **手动验证**：预览页覆盖三种形状、全部尺寸、`wave` / `pulse` 动画、`opaque` / `translucent` 外观、组合卡片与列表占位，并检查浅色/深色主题、降级动效与品牌色切换。

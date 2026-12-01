@@ -796,7 +796,7 @@ function scrollToSection(id: string) {
           <article class="demo-catalog-card">
             <div class="demo-catalog-card__preview">
               <div style="width: 100%; max-width: 240px">
-                <VfkSkeleton animation="wave">
+                <VfkSkeleton animation="wave" :label="messages.controls.skeleton.labelLoading">
                   <div style="display: flex; gap: 10px; align-items: flex-start">
                     <VfkSkeletonItem shape="circle" :size="32" />
                     <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">

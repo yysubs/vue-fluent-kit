@@ -197,6 +197,7 @@ export interface DemoControlsMessages {
     secAnimation: string
     secComposition: string
     labelLoading: string
+    inheritParent: string
     cardShapesTitle: string
     cardShapesDesc: string
     cardSizesTitle: string
@@ -206,7 +207,6 @@ export interface DemoControlsMessages {
     cardCompositionTitle: string
     cardCompositionDesc: string
     sampleCardTitle: string
-    sampleCardBody: string
     sampleListRow: string
     catalogDesc: string
     apiAnimation: string
@@ -1197,6 +1197,7 @@ export const controlsZhCN: DemoControlsMessages = {
     secAnimation: '动画与外观',
     secComposition: '组合示例',
     labelLoading: '正在加载',
+    inheritParent: '继承 VfkSkeleton',
     cardShapesTitle: '三种占位形状',
     cardShapesDesc: 'rectangle 占满一行，circle 与 square 宽高相等；圆形的尺寸同时也是它的直径。',
     cardSizesTitle: '20 档尺寸（8 – 128px）',
@@ -1206,7 +1207,6 @@ export const controlsZhCN: DemoControlsMessages = {
     cardCompositionTitle: '组合成卡片与列表占位',
     cardCompositionDesc: '通过普通布局容器组合多个占位块，还原真实内容的结构与节奏。',
     sampleCardTitle: '加载中的卡片标题',
-    sampleCardBody: '正文占位块模拟两行描述文字，加载完成后整体替换为真实内容。',
     sampleListRow: '列表项',
     catalogDesc: 'Light DOM 骨架屏，支持三种形状、20 档尺寸与 wave / pulse 两种动画',
     apiAnimation: '容器动画，子项未单独指定时继承；wave 为扫光，pulse 为透明度脉冲',
@@ -2197,6 +2197,7 @@ export const controlsZhTW: DemoControlsMessages = {
     secAnimation: '動畫與外觀',
     secComposition: '組合範例',
     labelLoading: '正在載入',
+    inheritParent: '繼承 VfkSkeleton',
     cardShapesTitle: '三種佔位形狀',
     cardShapesDesc: 'rectangle 佔滿一行，circle 與 square 寬高相等；圓形的尺寸同時也是它的直徑。',
     cardSizesTitle: '20 檔尺寸（8 – 128px）',
@@ -2206,7 +2207,6 @@ export const controlsZhTW: DemoControlsMessages = {
     cardCompositionTitle: '組合成卡片與清單佔位',
     cardCompositionDesc: '透過一般版面容器組合多個佔位塊，還原真實內容的結構與節奏。',
     sampleCardTitle: '載入中的卡片標題',
-    sampleCardBody: '內文佔位塊模擬兩行描述文字，載入完成後整體替換為真實內容。',
     sampleListRow: '清單項目',
     catalogDesc: 'Light DOM 骨架屏，支援三種形狀、20 檔尺寸與 wave / pulse 兩種動畫',
     apiAnimation: '容器動畫，子項未單獨指定時繼承；wave 為掃光，pulse 為透明度脈衝',
@@ -3197,6 +3197,7 @@ export const controlsEnUS: DemoControlsMessages = {
     secAnimation: 'Animation & Appearance',
     secComposition: 'Composition',
     labelLoading: 'Loading',
+    inheritParent: 'Inherits VfkSkeleton',
     cardShapesTitle: 'Three Placeholder Shapes',
     cardShapesDesc: 'rectangle fills the row, circle and square are equal in width and height; for circles the size is also the diameter.',
     cardSizesTitle: '20 Sizes (8 – 128px)',
@@ -3206,7 +3207,6 @@ export const controlsEnUS: DemoControlsMessages = {
     cardCompositionTitle: 'Card & List Placeholders',
     cardCompositionDesc: 'Compose multiple items with regular layout containers to mirror the real structure and rhythm of content.',
     sampleCardTitle: 'Loading card title',
-    sampleCardBody: 'Body placeholders mimic two lines of description and are replaced by real content once loading finishes.',
     sampleListRow: 'List item',
     catalogDesc: 'Light DOM skeleton with three shapes, 20 sizes, and wave / pulse animations',
     apiAnimation: 'Container animation inherited by items unless overridden; wave sweeps, pulse fades',

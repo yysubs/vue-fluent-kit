@@ -25,8 +25,8 @@ defineExpose({ el })
 </script>
 
 <template>
-  <div ref="el" class="vfk-skeleton" role="status" aria-busy="true">
-    <span v-if="label" class="vfk-skeleton__label">{{ label }}</span>
+  <div ref="el" class="vfk-skeleton" aria-busy="true">
+    <span v-if="label" class="vfk-skeleton__label" role="status">{{ label }}</span>
     <slot />
   </div>
 </template>
