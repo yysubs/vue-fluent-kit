@@ -262,7 +262,7 @@ const slotRows = computed<ApiRow[]>(() => [
             "
           >
             <div class="demo-field demo-field--center">
-              <VfkSkeleton animation="wave" appearance="opaque" :label="t.labelLoading">
+              <VfkSkeleton animation="wave" appearance="opaque" :label="t.labelLoading" style="width: 100%">
                 <div style="display: flex; flex-direction: column; gap: 8px; width: 100%">
                   <VfkSkeletonItem :size="14" style="width: 60%" />
                   <VfkSkeletonItem :size="120" />
@@ -272,7 +272,7 @@ const slotRows = computed<ApiRow[]>(() => [
             </div>
 
             <div class="demo-field demo-field--center">
-              <VfkSkeleton animation="pulse" appearance="opaque" :label="t.labelLoading">
+              <VfkSkeleton animation="pulse" appearance="opaque" :label="t.labelLoading" style="width: 100%">
                 <div style="display: flex; flex-direction: column; gap: 8px; width: 100%">
                   <VfkSkeletonItem :size="14" style="width: 60%" />
                   <VfkSkeletonItem :size="120" />
