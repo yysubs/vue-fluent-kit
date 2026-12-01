@@ -198,6 +198,7 @@ export interface DemoControlsMessages {
     secComposition: string
     labelLoading: string
     inheritParent: string
+    reducedMotionHint: string
     cardShapesTitle: string
     cardShapesDesc: string
     cardSizesTitle: string
@@ -1198,6 +1199,8 @@ export const controlsZhCN: DemoControlsMessages = {
     secComposition: '组合示例',
     labelLoading: '正在加载',
     inheritParent: '继承 VfkSkeleton',
+    reducedMotionHint:
+      '当前系统或浏览器开启了「减少动态效果」，按无障碍约定已关闭扫光与脉冲动画。',
     cardShapesTitle: '三种占位形状',
     cardShapesDesc: 'rectangle 占满一行，circle 与 square 宽高相等；圆形的尺寸同时也是它的直径。',
     cardSizesTitle: '20 档尺寸（8 – 128px）',
@@ -2198,6 +2201,8 @@ export const controlsZhTW: DemoControlsMessages = {
     secComposition: '組合範例',
     labelLoading: '正在載入',
     inheritParent: '繼承 VfkSkeleton',
+    reducedMotionHint:
+      '目前系統或瀏覽器開啟了「減少動態效果」，依無障礙慣例已關閉掃光與脈衝動畫。',
     cardShapesTitle: '三種佔位形狀',
     cardShapesDesc: 'rectangle 佔滿一行，circle 與 square 寬高相等；圓形的尺寸同時也是它的直徑。',
     cardSizesTitle: '20 檔尺寸（8 – 128px）',
@@ -3198,6 +3203,8 @@ export const controlsEnUS: DemoControlsMessages = {
     secComposition: 'Composition',
     labelLoading: 'Loading',
     inheritParent: 'Inherits VfkSkeleton',
+    reducedMotionHint:
+      'Your system or browser has reduced motion enabled, so the wave and pulse animations are turned off by design.',
     cardShapesTitle: 'Three Placeholder Shapes',
     cardShapesDesc: 'rectangle fills the row, circle and square are equal in width and height; for circles the size is also the diameter.',
     cardSizesTitle: '20 Sizes (8 – 128px)',

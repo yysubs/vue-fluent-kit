@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import {
   VfkSkeleton,
   VfkSkeletonItem,
@@ -33,6 +33,23 @@ const shapes: SkeletonShape[] = ['rectangle', 'circle', 'square']
 const sizes: SkeletonSize[] = [
   8, 12, 14, 16, 20, 22, 24, 28, 32, 36, 40, 48, 52, 56, 64, 72, 92, 96, 120, 128,
 ]
+
+const prefersReducedMotion = ref(false)
+let motionQuery: MediaQueryList | undefined
+
+function syncMotionPreference(event: MediaQueryList | MediaQueryListEvent) {
+  prefersReducedMotion.value = event.matches
+}
+
+onMounted(() => {
+  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  syncMotionPreference(motionQuery)
+  motionQuery.addEventListener('change', syncMotionPreference)
+})
+
+onBeforeUnmount(() => {
+  motionQuery?.removeEventListener('change', syncMotionPreference)
+})
 
 const animation = ref<SkeletonAnimation>('wave')
 const appearance = ref<SkeletonAppearance>('opaque')
@@ -253,6 +270,17 @@ const slotRows = computed<ApiRow[]>(() => [
         </div>
 
         <DemoCard :title="t.cardAnimationTitle" :description="t.cardAnimationDesc" :code="animationCode">
+          <p
+            v-if="prefersReducedMotion"
+            style="
+              margin: 0 0 16px;
+              font-size: var(--fontSizeBase200);
+              line-height: var(--lineHeightBase200);
+              color: var(--colorNeutralForeground3);
+            "
+          >
+            {{ t.reducedMotionHint }}
+          </p>
           <div
             style="
               display: grid;
