@@ -11,6 +11,7 @@ import AnchorButtonPage from './pages/AnchorButtonPage.vue'
 import AvatarPage from './pages/AvatarPage.vue'
 import BadgePage from './pages/BadgePage.vue'
 import ButtonPage from './pages/ButtonPage.vue'
+import CardPage from './pages/CardPage.vue'
 import CheckboxPage from './pages/CheckboxPage.vue'
 import ComboboxPage from './pages/ComboboxPage.vue'
 import CompoundButtonPage from './pages/CompoundButtonPage.vue'
@@ -160,6 +161,16 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupComponents,
     icon: 'toggle',
     keywords: 'toggle button vfktogglebutton fluent-toggle-button pressed mixed 切换按钮 切換按鈕 按压 按壓',
+  },
+  {
+    id: 'card',
+    title: 'Card',
+    sub: messages.value.shell.navCardSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'card',
+    keywords:
+      'card cardheader cardpreview cardfooter vfkcard 卡片 卡片容器 图片预览 圖片預覽 选中 選中 可交互 可互動 整卡点击',
   },
   {
     id: 'checkbox',
@@ -463,6 +474,7 @@ const validPageIds = new Set<DemoPageId>([
   'avatar',
   'badge',
   'button',
+  'card',
   'checkbox',
   'combobox',
   'compound-button',
@@ -870,6 +882,7 @@ onUnmounted(() => {
         <AvatarPage v-else-if="currentPage === 'avatar'" />
         <BadgePage v-else-if="currentPage === 'badge'" />
         <ButtonPage v-else-if="currentPage === 'button'" />
+        <CardPage v-else-if="currentPage === 'card'" />
         <CheckboxPage v-else-if="currentPage === 'checkbox'" />
         <ComboboxPage v-else-if="currentPage === 'combobox'" />
         <CompoundButtonPage v-else-if="currentPage === 'compound-button'" />

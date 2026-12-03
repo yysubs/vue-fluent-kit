@@ -7,6 +7,10 @@ import {
   VfkAvatar,
   VfkBadge,
   VfkButton,
+  VfkCard,
+  VfkCardFooter,
+  VfkCardHeader,
+  VfkCardPreview,
   VfkCheckbox,
   VfkColorSwatch,
   VfkCombobox,
@@ -68,6 +72,7 @@ export type DemoPageId =
   | 'avatar'
   | 'badge'
   | 'button'
+  | 'card'
   | 'checkbox'
   | 'combobox'
   | 'compound-button'
@@ -354,6 +359,35 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.button.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'button')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <VfkCard size="small" style="width: 220px">
+                <VfkCardHeader
+                  :header="messages.controls.card.sampleTitle"
+                  :description="messages.controls.card.sampleDesc"
+                />
+                <VfkCardPreview>
+                  <img :src="demoLandscapeSrc" :alt="messages.controls.card.samplePreviewAlt" />
+                </VfkCardPreview>
+                <VfkCardFooter>
+                  <VfkButton appearance="subtle" size="small">
+                    {{ messages.controls.card.sampleSecondary }}
+                  </VfkButton>
+                </VfkCardFooter>
+              </VfkCard>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkCard</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.card.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'card')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

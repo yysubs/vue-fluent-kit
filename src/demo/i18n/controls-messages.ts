@@ -217,6 +217,53 @@ export interface DemoControlsMessages {
     apiSize: string
     apiSlotDefault: string
   }
+  card: {
+    desc: string
+    secAppearances: string
+    secSizes: string
+    secComposition: string
+    secInteractive: string
+    cardAppearancesTitle: string
+    cardAppearancesDesc: string
+    cardSizesTitle: string
+    cardSizesDesc: string
+    cardCompositionTitle: string
+    cardCompositionDesc: string
+    cardInteractiveTitle: string
+    cardInteractiveDesc: string
+    sampleTitle: string
+    sampleDesc: string
+    sampleLongDesc: string
+    samplePreviewAlt: string
+    sampleAuthor: string
+    sampleUpdated: string
+    sampleBody: string
+    samplePrimary: string
+    sampleSecondary: string
+    sampleFollow: string
+    sampleMore: string
+    sampleSelectedDesc: string
+    sampleDisabledDesc: string
+    clickCount: string
+    selectedState: string
+    keyboardHint: string
+    reset: string
+    slotsTitle: string
+    catalogDesc: string
+    apiAppearance: string
+    apiSize: string
+    apiSelected: string
+    apiDisabled: string
+    apiInteractive: string
+    apiClick: string
+    apiHeader: string
+    apiDescription: string
+    apiSlotDefault: string
+    apiSlotImage: string
+    apiSlotHeader: string
+    apiSlotDescription: string
+    apiSlotAction: string
+  }
   swatchPicker: {
     desc: string
     secSizesShapes: string
@@ -1255,6 +1302,53 @@ export const controlsZhCN: DemoControlsMessages = {
     apiShape: '占位块形状：rectangle（默认，占满一行）、circle、square',
     apiSize: '占位块高度（px），circle 与 square 同时作为宽度，默认 16',
     apiSlotDefault: '放置 VfkSkeletonItem 或任意布局容器',
+  },
+  card: {
+    desc: '参照 Fluent 2 Card 规范实现的卡片容器，提供四种外观、三档尺寸与选中、禁用、整卡可交互状态；可组合头部、预览与底部操作区。',
+    secAppearances: '外观',
+    secSizes: '尺寸',
+    secComposition: '结构组合',
+    secInteractive: '交互与状态',
+    cardAppearancesTitle: '四种外观',
+    cardAppearancesDesc: 'filled 与 filled-alternative 带投影，outline 使用描边，subtle 只使用弱背景。',
+    cardSizesTitle: '三档尺寸',
+    cardSizesDesc: '尺寸同时控制内边距、分区间距与圆角。',
+    cardCompositionTitle: '头部、预览与底部操作',
+    cardCompositionDesc: '三个分区可自由组合：图片预览贴齐卡片边缘，头部承载标题与说明，底部放置操作按钮。',
+    cardInteractiveTitle: '整卡交互、选中与禁用',
+    cardInteractiveDesc: '开启 interactive 后整张卡片可点击，并支持 Enter / Space 键盘触发；selected 与 disabled 只改变视觉与焦点行为。',
+    sampleTitle: 'Fluent 2 设计规范',
+    sampleDesc: '更新于 3 天前',
+    sampleLongDesc: '用 Design Tokens 搭建设计系统，让明暗主题、品牌色与材质表面保持一致。',
+    samplePreviewAlt: '配色与山脉组成的示例封面图',
+    sampleAuthor: '林墨',
+    sampleUpdated: '产品设计师',
+    sampleBody: '卡片把相关内容聚合成一个整体，适合承载图片、标题、说明与操作。',
+    samplePrimary: '查看详情',
+    sampleSecondary: '稍后阅读',
+    sampleFollow: '关注',
+    sampleMore: '更多操作',
+    sampleSelectedDesc: 'selected 展示选中底色与描边，不改变交互语义',
+    sampleDisabledDesc: 'disabled 降低对比度并阻止整卡点击',
+    clickCount: '点击次数',
+    selectedState: '选中状态',
+    keyboardHint: '可交互卡片支持鼠标点击，聚焦后按 Enter 或 Space 触发',
+    reset: '重置',
+    slotsTitle: '插槽',
+    catalogDesc: 'Light DOM 卡片容器，支持四种外观、三档尺寸与整卡交互',
+    apiAppearance: '卡片外观：filled（默认）、filled-alternative、outline、subtle',
+    apiSize: '卡片尺寸：small（8px 内边距）、medium（默认，12px）、large（16px）',
+    apiSelected: '选中态，切换底色与描边，仅改变视觉',
+    apiDisabled: '禁用态，降低对比度并阻止整卡点击',
+    apiInteractive: '整张卡片作为点击区域，支持键盘 Enter / Space 触发',
+    apiClick: '根节点点击事件，禁用时不派发',
+    apiHeader: '标题文案，未传 #header 插槽时生效',
+    apiDescription: '说明文案，未传 #description 插槽时生效',
+    apiSlotDefault: '卡片内容，放置 VfkCardHeader / VfkCardPreview / VfkCardFooter 或自定义内容',
+    apiSlotImage: '头部左侧图片或图标',
+    apiSlotHeader: '标题内容，优先于 header 属性，建议使用标题元素',
+    apiSlotDescription: '说明内容，优先于 description 属性',
+    apiSlotAction: '头部右侧操作区，放置按钮或菜单',
   },
   swatchPicker: {
     desc: '参照 Fluent 2 SwatchPicker 规范实现的色板单选组件，提供 radiogroup / radio 语义、roving tabindex 键盘导航、双层选中内阴影以及 4 档尺寸与 3 种形状。',
@@ -2295,6 +2389,53 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSize: '佔位塊高度（px），circle 與 square 同時作為寬度，預設 16',
     apiSlotDefault: '放置 VfkSkeletonItem 或任意版面容器',
   },
+  card: {
+    desc: '參照 Fluent 2 Card 規範實作的卡片容器，提供四種外觀、三檔尺寸與選中、停用、整卡可互動狀態；可組合標頭、預覽與底部操作區。',
+    secAppearances: '外觀',
+    secSizes: '尺寸',
+    secComposition: '結構組合',
+    secInteractive: '互動與狀態',
+    cardAppearancesTitle: '四種外觀',
+    cardAppearancesDesc: 'filled 與 filled-alternative 帶投影，outline 使用描邊，subtle 只使用弱背景。',
+    cardSizesTitle: '三檔尺寸',
+    cardSizesDesc: '尺寸同時控制內距、分區間距與圓角。',
+    cardCompositionTitle: '標頭、預覽與底部操作',
+    cardCompositionDesc: '三個分區可自由組合：圖片預覽貼齊卡片邊緣，標頭承載標題與說明，底部放置操作按鈕。',
+    cardInteractiveTitle: '整卡互動、選中與停用',
+    cardInteractiveDesc: '開啟 interactive 後整張卡片可點擊，並支援 Enter / Space 鍵盤觸發；selected 與 disabled 只改變視覺與焦點行為。',
+    sampleTitle: 'Fluent 2 設計規範',
+    sampleDesc: '更新於 3 天前',
+    sampleLongDesc: '用 Design Tokens 建置設計系統，讓明暗主題、品牌色與材質表面保持一致。',
+    samplePreviewAlt: '配色與山脈組成的範例封面圖',
+    sampleAuthor: '林墨',
+    sampleUpdated: '產品設計師',
+    sampleBody: '卡片把相關內容聚合成一個整體，適合承載圖片、標題、說明與操作。',
+    samplePrimary: '查看詳情',
+    sampleSecondary: '稍後閱讀',
+    sampleFollow: '追蹤',
+    sampleMore: '更多操作',
+    sampleSelectedDesc: 'selected 展示選中底色與描邊，不改變互動語意',
+    sampleDisabledDesc: 'disabled 降低對比度並阻止整卡點擊',
+    clickCount: '點擊次數',
+    selectedState: '選中狀態',
+    keyboardHint: '可互動卡片支援滑鼠點擊，聚焦後按 Enter 或 Space 觸發',
+    reset: '重設',
+    slotsTitle: '插槽',
+    catalogDesc: 'Light DOM 卡片容器，支援四種外觀、三檔尺寸與整卡互動',
+    apiAppearance: '卡片外觀：filled（預設）、filled-alternative、outline、subtle',
+    apiSize: '卡片尺寸：small（8px 內距）、medium（預設，12px）、large（16px）',
+    apiSelected: '選中態，切換底色與描邊，僅改變視覺',
+    apiDisabled: '停用態，降低對比度並阻止整卡點擊',
+    apiInteractive: '整張卡片作為點擊區域，支援鍵盤 Enter / Space 觸發',
+    apiClick: '根節點點擊事件，停用時不派發',
+    apiHeader: '標題文案，未傳 #header 插槽時生效',
+    apiDescription: '說明文案，未傳 #description 插槽時生效',
+    apiSlotDefault: '卡片內容，放置 VfkCardHeader / VfkCardPreview / VfkCardFooter 或自訂內容',
+    apiSlotImage: '標頭左側圖片或圖示',
+    apiSlotHeader: '標題內容，優先於 header 屬性，建議使用標題元素',
+    apiSlotDescription: '說明內容，優先於 description 屬性',
+    apiSlotAction: '標頭右側操作區，放置按鈕或選單',
+  },
   swatchPicker: {
     desc: '參照 Fluent 2 SwatchPicker 規範實作的色板單選元件，提供 radiogroup / radio 語意、roving tabindex 鍵盤導覽、雙層選中內陰影以及 4 檔尺寸與 3 種形狀。',
     secSizesShapes: '尺寸與形狀',
@@ -3333,6 +3474,53 @@ export const controlsEnUS: DemoControlsMessages = {
     apiShape: 'Placeholder shape: rectangle (default, full row), circle, or square',
     apiSize: 'Placeholder height in px, also the width for circle and square; defaults to 16',
     apiSlotDefault: 'Place VfkSkeletonItem or any layout container',
+  },
+  card: {
+    desc: 'Card container following the Fluent 2 Card spec, with four appearances, three sizes, and selected, disabled, and whole-card interactive states; compose a header, preview, and footer actions.',
+    secAppearances: 'Appearances',
+    secSizes: 'Sizes',
+    secComposition: 'Composition',
+    secInteractive: 'Interaction & States',
+    cardAppearancesTitle: 'Four Appearances',
+    cardAppearancesDesc: 'filled and filled-alternative use elevation, outline uses a border, and subtle uses only a low-contrast background.',
+    cardSizesTitle: 'Three Sizes',
+    cardSizesDesc: 'Size controls padding, spacing between sections, and corner radius.',
+    cardCompositionTitle: 'Header, Preview & Footer',
+    cardCompositionDesc: 'The three regions compose freely: previews bleed to the card edges, the header holds title and description, and the footer hosts actions.',
+    cardInteractiveTitle: 'Interactive, Selected & Disabled',
+    cardInteractiveDesc: 'With interactive enabled the whole card is clickable and responds to Enter / Space; selected and disabled only change visuals and focus behavior.',
+    sampleTitle: 'Fluent 2 design guidelines',
+    sampleDesc: 'Updated 3 days ago',
+    sampleLongDesc: 'Build a design system with Design Tokens so light and dark themes, brand colors, and surfaces stay consistent.',
+    samplePreviewAlt: 'Sample cover with mountains and colors',
+    sampleAuthor: 'Lin Mo',
+    sampleUpdated: 'Product designer',
+    sampleBody: 'A card groups related content into one surface for images, titles, descriptions, and actions.',
+    samplePrimary: 'View details',
+    sampleSecondary: 'Read later',
+    sampleFollow: 'Follow',
+    sampleMore: 'More actions',
+    sampleSelectedDesc: 'selected adds the selected background and border without changing semantics',
+    sampleDisabledDesc: 'disabled lowers contrast and blocks clicks on the whole card',
+    clickCount: 'Clicks',
+    selectedState: 'Selected',
+    keyboardHint: 'Interactive cards respond to clicks and to Enter / Space when focused',
+    reset: 'Reset',
+    slotsTitle: 'Slots',
+    catalogDesc: 'Light DOM card container with four appearances, three sizes, and whole-card interaction',
+    apiAppearance: 'Card appearance: filled (default), filled-alternative, outline, or subtle',
+    apiSize: 'Card size: small (8px padding), medium (default, 12px), or large (16px)',
+    apiSelected: 'Selected state that switches background and border, visual only',
+    apiDisabled: 'Disabled state that lowers contrast and blocks clicks on the whole card',
+    apiInteractive: 'Makes the whole card a click target with Enter / Space keyboard activation',
+    apiClick: 'Root click event, not emitted while disabled',
+    apiHeader: 'Header text used when the #header slot is not provided',
+    apiDescription: 'Description text used when the #description slot is not provided',
+    apiSlotDefault: 'Card content: VfkCardHeader / VfkCardPreview / VfkCardFooter or custom content',
+    apiSlotImage: 'Image or icon on the leading side of the header',
+    apiSlotHeader: 'Header content, takes precedence over the header prop; a heading element is recommended',
+    apiSlotDescription: 'Description content, takes precedence over the description prop',
+    apiSlotAction: 'Trailing action area in the header for buttons or menus',
   },
   swatchPicker: {
     desc: 'Single-select color swatch picker following Fluent 2 SwatchPicker conventions with radiogroup / radio semantics, roving tabindex navigation, dual-ring selection, 4 sizes, and 3 shapes.',

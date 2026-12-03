@@ -66,6 +66,10 @@
       "types": "./dist/components/button/index.d.ts",
       "import": "./dist/button.js"
     },
+    "./card": {
+      "types": "./dist/components/card/index.d.ts",
+      "import": "./dist/card.js"
+    },
     "./checkbox": {
       "types": "./dist/components/checkbox/index.d.ts",
       "import": "./dist/checkbox.js"
@@ -205,6 +209,7 @@
     "./dist/avatar*.js",
     "./dist/badge*.js",
     "./dist/button*.js",
+    "./dist/card*.js",
     "./dist/checkbox*.js",
     "./dist/combobox*.js",
     "./dist/compound-button*.js",
