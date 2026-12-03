@@ -209,6 +209,7 @@ export {
 export {
   VfkRadio,
   VfkRadioGroup,
+  type RadioGroupAppearance,
   type RadioGroupOrientation,
   type VfkRadioGroupProps,
   type VfkRadioProps,

@@ -1,8 +1,11 @@
 import type { ComputedRef, InjectionKey } from 'vue'
+import type { RadioGroupAppearance } from './types'
 
 export interface RadioGroupContext {
   /** 父级单选组受控值 */
   modelValue: ComputedRef<string | undefined>
+  /** 父级单选组外观 */
+  appearance: ComputedRef<RadioGroupAppearance>
   /** 父级单选组禁用状态 */
   disabled: ComputedRef<boolean>
   /** 父级单选组表单字段名 */

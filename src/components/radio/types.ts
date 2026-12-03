@@ -1,10 +1,15 @@
 /** 单选组排列方向 */
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
+/** 单选组外观：默认圆形单选框 / 分段按钮 */
+export type RadioGroupAppearance = 'default' | 'segmented'
+
 export interface VfkRadioGroupProps {
   /** 当前选中项的值，用于 v-model 双向绑定 */
   modelValue?: string
-  /** 排列方向 */
+  /** 外观，默认 default；segmented 为分段按钮外观 */
+  appearance?: RadioGroupAppearance
+  /** 排列方向，未传时随外观取值（default 垂直、segmented 水平） */
   orientation?: RadioGroupOrientation
   /** 是否禁用整组 */
   disabled?: boolean

@@ -11,7 +11,7 @@
 1. `src/styles/tokens.css`：Fluent 2 浅色/深色 459 项官方变量与层级变量（不手改）。
 2. `src/styles/brand.css`：品牌字体与圆角覆写入口（`--vfkBrandFontFamily`、`--vfkBrandRadiusMedium`）。
 3. `src/styles/surfaces.css`：Acrylic（亚克力）与 Mica（云母）材质变量及工具类。
-4. `src/styles/components.css`：薄封装组件的外层 Light DOM 轻量布局样式（不穿透 Shadow DOM）。
+4. `src/styles/components.css`：薄封装组件的外层 Light DOM 轻量布局样式，样式落在宿主与插槽内容上；仅在隐藏官方内部指示器这类场景用官方公开的 `::part()`，不修改 `shadowRoot`。
 
 ## 命名
 

@@ -333,19 +333,28 @@ export interface DemoControlsMessages {
   }
   radio: {
     desc: string
+    secAppearance: string
     secOrientation: string
     secStates: string
     currentValue: string
     cardOrientationTitle: string
     cardOrientationDesc: string
     cardStatesTitle: string
+    cardSegmentedTitle: string
+    cardSegmentedDesc: string
+    cardSegmentedFixedTitle: string
+    cardSegmentedFixedDesc: string
+    cardSegmentedVerticalTitle: string
+    cardSegmentedVerticalDesc: string
     optStandard: string
     optFast: string
     optCustom: string
     optDisabled: string
     catalogDesc: string
     apiModelValue: string
+    apiAppearance: string
     apiOrientation: string
+    apiOrientationDefault: string
     apiFlags: string
     apiName: string
     apiUpdate: string
@@ -1418,20 +1427,29 @@ export const controlsZhCN: DemoControlsMessages = {
     apiSlotDefault: '自定义标签内容',
   },
   radio: {
-    desc: '基于官方 <fluent-radio-group> 与 <fluent-radio> 的薄封装单选组，支持受控 v-model、垂直/水平排列、方向键切换与单项或整组禁用。',
+    desc: '基于官方 <fluent-radio-group> 与 <fluent-radio> 的薄封装单选组，支持受控 v-model、垂直/水平排列、圆形单选与分段按钮两种外观、方向键切换与单项或整组禁用。',
+    secAppearance: '外观',
     secOrientation: '排列方向',
     secStates: '整组禁用',
     currentValue: '当前选中值',
     cardOrientationTitle: '水平排列（orientation="horizontal"）',
     cardOrientationDesc: '支持通过上下/左右方向键在可用单选项间循环切换焦点。',
     cardStatesTitle: '整组禁用态',
+    cardSegmentedTitle: '分段按钮外观（appearance="segmented"）',
+    cardSegmentedDesc: '互斥视图切换的常见写法：轨道内选中项以表面色高亮，方向键与 v-model 行为与默认外观一致。',
+    cardSegmentedFixedTitle: '固定宽度轨道下的等分分段',
+    cardSegmentedFixedDesc: '轨道宽度默认由内容决定，被外部撑满后各分段等分剩余宽度。',
+    cardSegmentedVerticalTitle: '垂直分段与整组禁用',
+    cardSegmentedVerticalDesc: '传入 orientation="vertical" 逐行堆叠；整组禁用时所有分段都不可选。',
     optStandard: '标准构建',
     optFast: '极速缓存',
     optCustom: '自定义脚本',
     optDisabled: '旧版镜像（不可选）',
-    catalogDesc: '受控单选组、垂直/水平排列、方向键导航与标签配对',
+    catalogDesc: '受控单选组、垂直/水平排列、圆形与分段两种外观、方向键导航与标签配对',
     apiModelValue: '当前选中项的值，用于 v-model 双向绑定',
-    apiOrientation: '单选项排列方向',
+    apiAppearance: '单选组外观（default 圆形单选 / segmented 分段按钮）',
+    apiOrientation: '单选项排列方向，未传时随外观取值',
+    apiOrientationDefault: '随外观取值',
     apiFlags: '整组禁用与必选状态',
     apiName: '表单字段名，自动同步到所有子级 VfkRadio',
     apiUpdate: '选中项变更时同步更新 v-model',
@@ -2504,20 +2522,29 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSlotDefault: '自訂標籤內容',
   },
   radio: {
-    desc: '基於官方 <fluent-radio-group> 與 <fluent-radio> 的薄封裝單選組，支援受控 v-model、垂直/水平排列、方向鍵切換與單項或整組停用。',
+    desc: '基於官方 <fluent-radio-group> 與 <fluent-radio> 的薄封裝單選組，支援受控 v-model、垂直/水平排列、圓形單選與分段按鈕兩種外觀、方向鍵切換與單項或整組停用。',
+    secAppearance: '外觀',
     secOrientation: '排列方向',
     secStates: '整組停用',
     currentValue: '目前選取值',
     cardOrientationTitle: '水平排列（orientation="horizontal"）',
     cardOrientationDesc: '支援透過上下/左右方向鍵在可用單選項間循環切換焦點。',
     cardStatesTitle: '整組停用態',
+    cardSegmentedTitle: '分段按鈕外觀（appearance="segmented"）',
+    cardSegmentedDesc: '互斥檢視切換的常見寫法：軌道內選取項以表面色高亮，方向鍵與 v-model 行為與預設外觀一致。',
+    cardSegmentedFixedTitle: '固定寬度軌道下的等分分段',
+    cardSegmentedFixedDesc: '軌道寬度預設由內容決定，被外部撐滿後各分段等分剩餘寬度。',
+    cardSegmentedVerticalTitle: '垂直分段與整組停用',
+    cardSegmentedVerticalDesc: '傳入 orientation="vertical" 逐列堆疊；整組停用時所有分段都不可選。',
     optStandard: '標準建置',
     optFast: '極速快取',
     optCustom: '自訂腳本',
     optDisabled: '舊版映像（不可選）',
-    catalogDesc: '受控單選組、垂直/水平排列、方向鍵導覽與標籤配對',
+    catalogDesc: '受控單選組、垂直/水平排列、圓形與分段兩種外觀、方向鍵導覽與標籤配對',
     apiModelValue: '目前選取項的值，用於 v-model 雙向繫結',
-    apiOrientation: '單選項排列方向',
+    apiAppearance: '單選組外觀（default 圓形單選 / segmented 分段按鈕）',
+    apiOrientation: '單選項排列方向，未傳時隨外觀取值',
+    apiOrientationDefault: '隨外觀取值',
     apiFlags: '整組停用與必選狀態',
     apiName: '表單欄位名稱，自動同步到所有子級 VfkRadio',
     apiUpdate: '選取項變更時同步更新 v-model',
@@ -3590,20 +3617,29 @@ export const controlsEnUS: DemoControlsMessages = {
     apiSlotDefault: 'Custom label content',
   },
   radio: {
-    desc: 'Thin Vue wrapper over official <fluent-radio-group> and <fluent-radio> with controlled v-model, vertical/horizontal layout, arrow-key navigation, and disabled states.',
+    desc: 'Thin Vue wrapper over official <fluent-radio-group> and <fluent-radio> with controlled v-model, vertical/horizontal layout, circle and segmented appearances, arrow-key navigation, and disabled states.',
+    secAppearance: 'Appearance',
     secOrientation: 'Orientation',
     secStates: 'Disabled Group',
     currentValue: 'Selected value',
     cardOrientationTitle: 'Horizontal Layout (orientation="horizontal")',
     cardOrientationDesc: 'Supports arrow-key roving focus across enabled radio options.',
     cardStatesTitle: 'Disabled Group',
+    cardSegmentedTitle: 'Segmented Appearance (appearance="segmented")',
+    cardSegmentedDesc: 'Typical mutually exclusive view switch: the selected segment is highlighted with a surface color, with the same arrow keys and v-model behavior as the default appearance.',
+    cardSegmentedFixedTitle: 'Equal Segments in a Fixed-Width Track',
+    cardSegmentedFixedDesc: 'The track sizes to its content by default; segments split the remaining width equally once the track is stretched.',
+    cardSegmentedVerticalTitle: 'Vertical Segments & Disabled Group',
+    cardSegmentedVerticalDesc: 'Pass orientation="vertical" to stack segments; a disabled group blocks every segment.',
     optStandard: 'Standard build',
     optFast: 'Fast cache',
     optCustom: 'Custom script',
     optDisabled: 'Legacy image (disabled)',
-    catalogDesc: 'Controlled radio group, vertical/horizontal layout & arrow-key navigation',
+    catalogDesc: 'Controlled radio group, vertical/horizontal layout, circle and segmented appearances & arrow-key navigation',
     apiModelValue: 'Controlled selected value for v-model',
-    apiOrientation: 'Layout direction of radio items',
+    apiAppearance: 'Group appearance (default circle radios / segmented buttons)',
+    apiOrientation: 'Layout direction of radio items; follows the appearance when omitted',
+    apiOrientationDefault: 'Follows appearance',
     apiFlags: 'Group disabled and required states',
     apiName: 'Form field name synced to child VfkRadio items',
     apiUpdate: 'Emitted when selected radio changes',
