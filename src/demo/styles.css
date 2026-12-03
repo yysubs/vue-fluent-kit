@@ -1102,6 +1102,10 @@ body {
   font-size: 13px;
 }
 
+.demo-inline-code--center {
+  text-align: center;
+}
+
 /* Demo Preview Helpers */
 .demo-row {
   display: flex;

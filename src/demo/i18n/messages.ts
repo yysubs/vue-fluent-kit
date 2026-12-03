@@ -92,6 +92,7 @@ export interface DemoMessages {
     navPopoverSub: string
     navProgressBarSub: string
     navTabsSub: string
+    navTagSub: string
     navTextareaSub: string
     navToastSub: string
     navTooltipSub: string
@@ -189,6 +190,7 @@ export interface DemoMessages {
         | 'swatch-picker'
         | 'switch'
         | 'tabs'
+        | 'tag'
         | 'textarea'
         | 'toast'
         | 'toggle-button'
@@ -304,6 +306,7 @@ const zhCN: DemoMessages = {
     navPopoverSub: '气泡卡片',
     navProgressBarSub: '进度条',
     navTabsSub: '标签页',
+    navTagSub: '标签与筛选',
     navTextareaSub: '多行文本',
     navToastSub: '消息提示',
     navTooltipSub: '文字提示',
@@ -381,7 +384,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（36 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（37 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -596,9 +599,16 @@ const zhCN: DemoMessages = {
         page: 'skeleton',
       },
       {
+        name: 'VfkTag / VfkInteractionTag',
+        tag: 'Light DOM',
+        desc: '标签与可交互标签，支持三种外观、三档尺寸、两种形状、选中态与关闭按钮',
+        status: 'done',
+        page: 'tag',
+      },
+      {
         name: '浮层与反馈控件',
         tag: '自研',
-        desc: 'Tag、Table 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
+        desc: 'Table、Card、NavDrawer 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
         status: 'planned',
       },
     ],
@@ -759,6 +769,7 @@ const zhTW: DemoMessages = {
     navPopoverSub: '氣泡卡片',
     navProgressBarSub: '進度條',
     navTabsSub: '分頁列',
+    navTagSub: '標籤與篩選',
     navTextareaSub: '多行文字',
     navToastSub: '訊息提示',
     navTooltipSub: '文字提示',
@@ -836,7 +847,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（36 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（37 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1051,9 +1062,16 @@ const zhTW: DemoMessages = {
         page: 'skeleton',
       },
       {
+        name: 'VfkTag / VfkInteractionTag',
+        tag: 'Light DOM',
+        desc: '標籤與可互動標籤，支援三種外觀、三檔尺寸、兩種形狀、選取態與關閉按鈕',
+        status: 'done',
+        page: 'tag',
+      },
+      {
         name: '浮層與回饋元件',
         tag: '自研',
-        desc: 'Tag、Table 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
+        desc: 'Table、Card、NavDrawer 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
         status: 'planned',
       },
     ],
@@ -1214,6 +1232,7 @@ const enUS: DemoMessages = {
     navPopoverSub: 'Popover',
     navProgressBarSub: 'Progress',
     navTabsSub: 'TabList',
+    navTagSub: 'Tag & Filter',
     navTextareaSub: 'Multiline',
     navToastSub: 'Toast',
     navTooltipSub: 'Hint',
@@ -1291,7 +1310,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (36 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (37 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1499,9 +1518,16 @@ const enUS: DemoMessages = {
         page: 'skeleton',
       },
       {
+        name: 'VfkTag / VfkInteractionTag',
+        tag: 'Light DOM',
+        desc: 'Tags and interactive tags with three appearances, three sizes, two shapes, selection, and dismiss buttons',
+        status: 'done',
+        page: 'tag',
+      },
+      {
         name: 'Overlays & Feedback',
         tag: 'Custom',
-        desc: 'Tag and Table have no v3 custom elements and must be built to the Fluent 2 spec',
+        desc: 'Table, Card, and NavDrawer have no v3 custom elements and must be built to the Fluent 2 spec',
         status: 'planned',
       },
     ],
