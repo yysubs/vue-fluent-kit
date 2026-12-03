@@ -1148,20 +1148,24 @@ fluent-textarea::part(root) {
   cursor: inherit;
 }
 
-.vfk-interaction-tag--dismissible .vfk-interaction-tag__button,
 .vfk-tag.vfk-tag--dismissible .vfk-interaction-tag__button {
-  padding-inline-end: var(--vfk-tag-padding-dismiss-end);
+  padding-inline-end: var(--vfk-tag-gap);
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }
 
-.vfk-interaction-tag:not(.vfk-tag--disabled):hover {
+.vfk-tag.vfk-interaction-tag.vfk-tag--dismissible {
+  padding-inline-end: var(--vfk-tag-padding-dismiss-end);
+}
+
+/* 只在主按钮上触发整枚标签的悬停与按下反馈，避免关闭按钮带出选中切换的视觉暗示 */
+.vfk-interaction-tag:not(.vfk-tag--disabled):has(.vfk-interaction-tag__button:hover) {
   border-color: var(--vfk-tag-hover-border-color);
   background: var(--vfk-tag-hover-background);
   color: var(--vfk-tag-hover-foreground);
 }
 
-.vfk-interaction-tag:not(.vfk-tag--disabled):active {
+.vfk-interaction-tag:not(.vfk-tag--disabled):has(.vfk-interaction-tag__button:active) {
   border-color: var(--vfk-tag-pressed-border-color);
   background: var(--vfk-tag-pressed-background);
   color: var(--vfk-tag-pressed-foreground);
@@ -1244,6 +1248,7 @@ fluent-textarea::part(root) {
 
   .vfk-tag--disabled {
     border-color: GrayText;
+    background-color: Canvas;
     color: GrayText;
   }
 

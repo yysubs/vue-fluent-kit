@@ -34,7 +34,7 @@ const currentSelected = computed(() => props.selected ?? uncontrolledSelected.va
 function handleSelect(event: MouseEvent) {
   if (props.disabled) return
   const next = !currentSelected.value
-  uncontrolledSelected.value = next
+  if (props.selected === undefined) uncontrolledSelected.value = next
   emit('update:selected', next)
   emit('select', next, event)
 }
@@ -64,7 +64,6 @@ defineExpose({
         'vfk-tag--disabled': disabled,
       },
     ]"
-    :aria-disabled="disabled ? 'true' : undefined"
   >
     <button
       ref="button"

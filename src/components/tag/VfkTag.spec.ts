@@ -116,7 +116,9 @@ describe('VfkInteractionTag', () => {
     expect(wrapper.find('.vfk-interaction-tag__button').attributes('disabled')).toBeDefined()
     expect(wrapper.find('.vfk-tag__dismiss').attributes('disabled')).toBeDefined()
     await wrapper.find('.vfk-interaction-tag__button').trigger('click')
+    await wrapper.find('.vfk-tag__dismiss').trigger('click')
     expect(wrapper.emitted('update:selected')).toBeUndefined()
+    expect(wrapper.emitted('dismiss')).toHaveLength(1)
   })
 
   it('expose focus 聚焦主按钮', async () => {

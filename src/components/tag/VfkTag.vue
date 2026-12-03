@@ -46,7 +46,6 @@ defineExpose({ el })
         'vfk-tag--disabled': disabled,
       },
     ]"
-    :aria-disabled="disabled ? 'true' : undefined"
   >
     <span class="vfk-tag__content"><slot /></span>
     <TagDismissButton
