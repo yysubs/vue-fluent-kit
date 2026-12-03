@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import type { VfkCardHeaderProps } from './types'
 
-const props = withDefaults(defineProps<VfkCardHeaderProps>(), {
+withDefaults(defineProps<VfkCardHeaderProps>(), {
   header: undefined,
   description: undefined,
 })
