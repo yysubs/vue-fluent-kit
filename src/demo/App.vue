@@ -321,7 +321,8 @@ const navItems = computed<NavItem[]>(() => [
     groupKey: 'components',
     groupLabel: messages.value.shell.groupComponents,
     icon: 'radio',
-    keywords: 'radio radiogroup vfkradio vfkradiogroup fluent-radio-group 单选 單選 单选组 單選組',
+    keywords:
+      'radio radiogroup segmented vfkradio vfkradiogroup fluent-radio-group 单选 單選 单选组 單選組 分段',
   },
   {
     id: 'rating-display',

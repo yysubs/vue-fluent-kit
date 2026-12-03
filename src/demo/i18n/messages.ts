@@ -429,7 +429,7 @@ const zhCN: DemoMessages = {
       {
         name: 'VfkRadioGroup / VfkRadio',
         tag: '<fluent-radio-group>',
-        desc: '受控单选组，支持垂直/水平排列、方向键导航与整组禁用',
+        desc: '受控单选组，支持垂直/水平排列、圆形与分段两种外观、方向键导航与整组禁用',
         status: 'done',
         page: 'radio',
       },
@@ -900,7 +900,7 @@ const zhTW: DemoMessages = {
       {
         name: 'VfkRadioGroup / VfkRadio',
         tag: '<fluent-radio-group>',
-        desc: '受控單選組，支援垂直/水平排列、方向鍵導覽與整組停用',
+        desc: '受控單選組，支援垂直/水平排列、圓形與分段兩種外觀、方向鍵導覽與整組停用',
         status: 'done',
         page: 'radio',
       },
@@ -1364,7 +1364,7 @@ const enUS: DemoMessages = {
       {
         name: 'VfkRadioGroup / VfkRadio',
         tag: '<fluent-radio-group>',
-        desc: 'Controlled radio group with vertical/horizontal layout, arrow-key navigation, and disabled states',
+        desc: 'Controlled radio group with vertical/horizontal layout, circle and segmented appearances, arrow-key navigation, and disabled states',
         status: 'done',
         page: 'radio',
       },

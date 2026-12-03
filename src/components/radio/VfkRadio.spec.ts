@@ -84,4 +84,62 @@ describe('VfkRadioGroup / VfkRadio', () => {
     await nextTick()
     expect(wrapper.vm.value).toBe('b')
   })
+
+  it('segmented 外观同步外观类、方向与选中类', async () => {
+    const Host = defineComponent({
+      components: { VfkRadioGroup, VfkRadio },
+      setup() {
+        const value = ref('b')
+        return { value }
+      },
+      template: `
+        <VfkRadioGroup v-model="value" appearance="segmented">
+          <VfkRadio value="a" label="选项 A" />
+          <VfkRadio value="b" label="选项 B" />
+        </VfkRadioGroup>
+      `,
+    })
+
+    const wrapper = mount(Host)
+    await nextTick()
+
+    const group = wrapper.find('fluent-radio-group')
+    expect(group.classes()).toContain('vfk-radio-group--segmented')
+    expect(group.attributes('orientation')).toBe('horizontal')
+
+    const items = wrapper.findAll('.vfk-radio')
+    expect(items[0].classes()).toContain('vfk-radio--segmented')
+    expect(items[0].classes()).not.toContain('vfk-radio--checked')
+    expect(items[1].classes()).toContain('vfk-radio--checked')
+
+    wrapper.vm.value = 'a'
+    await nextTick()
+    expect(items[0].classes()).toContain('vfk-radio--checked')
+    expect(items[1].classes()).not.toContain('vfk-radio--checked')
+  })
+
+  it('显式方向优先于外观默认值，默认外观不带分段类', async () => {
+    const Host = defineComponent({
+      components: { VfkRadioGroup, VfkRadio },
+      template: `
+        <div>
+          <VfkRadioGroup appearance="segmented" orientation="vertical" model-value="a">
+            <VfkRadio value="a" label="选项 A" />
+          </VfkRadioGroup>
+          <VfkRadioGroup model-value="a">
+            <VfkRadio value="a" label="选项 A" />
+          </VfkRadioGroup>
+        </div>
+      `,
+    })
+
+    const wrapper = mount(Host)
+    await nextTick()
+
+    const groups = wrapper.findAll('fluent-radio-group')
+    expect(groups[0].attributes('orientation')).toBe('vertical')
+    expect(groups[1].attributes('orientation')).toBe('vertical')
+    expect(groups[1].classes()).not.toContain('vfk-radio-group--segmented')
+    expect(wrapper.findAll('.vfk-radio')[1].classes()).not.toContain('vfk-radio--segmented')
+  })
 })

@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { VfkCheckbox, VfkRadio, VfkRadioGroup, type RadioGroupOrientation } from '../../index'
+import {
+  VfkCheckbox,
+  VfkRadio,
+  VfkRadioGroup,
+  type RadioGroupAppearance,
+  type RadioGroupOrientation,
+} from '../../index'
 import DemoApiTable, { type ApiRow } from '../components/DemoApiTable.vue'
 import DemoCard from '../components/DemoCard.vue'
 import DemoPlayground from '../components/DemoPlayground.vue'
@@ -11,21 +17,32 @@ const { messages } = useDemoI18n()
 
 const tocItems = computed<TocItem[]>(() => [
   { id: 'radio-playground', label: messages.value.controls.playground },
+  { id: 'radio-appearance', label: messages.value.controls.radio.secAppearance },
   { id: 'radio-orientation', label: messages.value.controls.radio.secOrientation },
   { id: 'radio-states', label: messages.value.controls.radio.secStates },
   { id: 'radio-api', label: 'API' },
 ])
 
 const selected = ref('standard')
+const appearance = ref<RadioGroupAppearance>('default')
 const orientation = ref<RadioGroupOrientation>('vertical')
 const disabled = ref(false)
 const required = ref(false)
 
 const horizontalVal = ref('fast')
+const segmentedVal = ref('standard')
+const segmentedFixedVal = ref('fast')
+const segmentedVerticalVal = ref('standard')
+
+/** 未显式指定方向时，分段外观按水平排列，默认外观按垂直排列 */
+const defaultOrientation = computed<RadioGroupOrientation>(() =>
+  appearance.value === 'segmented' ? 'horizontal' : 'vertical',
+)
 
 const playgroundCode = computed(() => {
   const attrs: string[] = ['v-model="selected"']
-  if (orientation.value !== 'vertical') attrs.push(`orientation="${orientation.value}"`)
+  if (appearance.value !== 'default') attrs.push(`appearance="${appearance.value}"`)
+  if (orientation.value !== defaultOrientation.value) attrs.push(`orientation="${orientation.value}"`)
   if (disabled.value) attrs.push('disabled')
   if (required.value) attrs.push('required')
   return `<VfkRadioGroup ${attrs.join(' ')}>
@@ -41,6 +58,25 @@ const orientationCode = `<VfkRadioGroup v-model="val" orientation="horizontal">
   <VfkRadio value="custom" label="Custom" />
 </VfkRadioGroup>`
 
+const segmentedCode = `<VfkRadioGroup v-model="selected" appearance="segmented">
+  <VfkRadio value="standard" label="Standard" />
+  <VfkRadio value="fast" label="Fast" />
+  <VfkRadio value="custom" label="Custom" />
+  <VfkRadio value="legacy" label="Legacy" disabled />
+</VfkRadioGroup>`
+
+const segmentedFixedCode = `<div style="width: 320px">
+  <VfkRadioGroup v-model="val" appearance="segmented">
+    <VfkRadio value="standard" label="Standard" />
+    <VfkRadio value="fast" label="Fast" />
+  </VfkRadioGroup>
+</div>`
+
+const segmentedVerticalCode = `<VfkRadioGroup v-model="val" appearance="segmented" orientation="vertical" disabled>
+  <VfkRadio value="standard" label="Standard" />
+  <VfkRadio value="fast" label="Fast" />
+</VfkRadioGroup>`
+
 const statesCode = `<VfkRadioGroup model-value="standard" disabled>
   <VfkRadio value="standard" label="Standard" />
   <VfkRadio value="fast" label="Fast" />
@@ -54,9 +90,15 @@ const propRows = computed<ApiRow[]>(() => [
     description: messages.value.controls.radio.apiModelValue,
   },
   {
+    name: 'appearance',
+    type: "'default' | 'segmented'",
+    defaultValue: "'default'",
+    description: messages.value.controls.radio.apiAppearance,
+  },
+  {
     name: 'orientation',
     type: "'vertical' | 'horizontal'",
-    defaultValue: "'vertical'",
+    defaultValue: '随外观取值',
     description: messages.value.controls.radio.apiOrientation,
   },
   {
@@ -116,6 +158,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
           <template #stage>
             <VfkRadioGroup
               v-model="selected"
+              :appearance="appearance"
               :orientation="orientation"
               :disabled="disabled"
               :required="required"
@@ -135,6 +178,14 @@ const eventSlotRows = computed<ApiRow[]>(() => [
 
           <template #controls>
             <div class="demo-control-field">
+              <label class="demo-control-field__label" for="rg-appearance">appearance</label>
+              <select id="rg-appearance" v-model="appearance" class="demo-native-select">
+                <option value="default">default</option>
+                <option value="segmented">segmented</option>
+              </select>
+            </div>
+
+            <div class="demo-control-field">
               <label class="demo-control-field__label" for="rg-orientation">orientation</label>
               <select id="rg-orientation" v-model="orientation" class="demo-native-select">
                 <option value="vertical">vertical</option>
@@ -148,6 +199,68 @@ const eventSlotRows = computed<ApiRow[]>(() => [
             </div>
           </template>
         </DemoPlayground>
+      </section>
+
+      <section id="radio-appearance" class="demo-section">
+        <div class="demo-section__head">
+          <h2 class="demo-section__title">{{ messages.controls.radio.secAppearance }}</h2>
+        </div>
+
+        <div class="demo-stack">
+          <DemoCard
+            :title="messages.controls.radio.cardSegmentedTitle"
+            :description="messages.controls.radio.cardSegmentedDesc"
+            :code="segmentedCode"
+          >
+            <VfkRadioGroup
+              v-model="segmentedVal"
+              appearance="segmented"
+              name="demo-segmented"
+              :aria-label="messages.controls.radio.cardSegmentedTitle"
+            >
+              <VfkRadio value="standard" :label="messages.controls.radio.optStandard" />
+              <VfkRadio value="fast" :label="messages.controls.radio.optFast" />
+              <VfkRadio value="custom" :label="messages.controls.radio.optCustom" />
+              <VfkRadio value="legacy" :label="messages.controls.radio.optDisabled" disabled />
+            </VfkRadioGroup>
+          </DemoCard>
+
+          <DemoCard
+            :title="messages.controls.radio.cardSegmentedFixedTitle"
+            :description="messages.controls.radio.cardSegmentedFixedDesc"
+            :code="segmentedFixedCode"
+          >
+            <div style="width: 320px">
+              <VfkRadioGroup
+                v-model="segmentedFixedVal"
+                appearance="segmented"
+                name="demo-segmented-fixed"
+                :aria-label="messages.controls.radio.cardSegmentedFixedTitle"
+              >
+                <VfkRadio value="standard" :label="messages.controls.radio.optStandard" />
+                <VfkRadio value="fast" :label="messages.controls.radio.optFast" />
+              </VfkRadioGroup>
+            </div>
+          </DemoCard>
+
+          <DemoCard
+            :title="messages.controls.radio.cardSegmentedVerticalTitle"
+            :description="messages.controls.radio.cardSegmentedVerticalDesc"
+            :code="segmentedVerticalCode"
+          >
+            <VfkRadioGroup
+              v-model="segmentedVerticalVal"
+              appearance="segmented"
+              orientation="vertical"
+              name="demo-segmented-vertical"
+              disabled
+              :aria-label="messages.controls.radio.cardSegmentedVerticalTitle"
+            >
+              <VfkRadio value="standard" :label="messages.controls.radio.optStandard" />
+              <VfkRadio value="fast" :label="messages.controls.radio.optFast" />
+            </VfkRadioGroup>
+          </DemoCard>
+        </div>
       </section>
 
       <section id="radio-orientation" class="demo-section">

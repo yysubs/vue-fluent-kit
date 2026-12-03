@@ -35,6 +35,7 @@ const isChecked = computed(
     groupContext?.modelValue.value !== undefined && groupContext.modelValue.value === props.value,
 )
 const groupName = computed(() => groupContext?.name.value)
+const isSegmented = computed(() => groupContext?.appearance.value === 'segmented')
 
 const rootClass = computed(() => attrs.class)
 const rootStyle = computed(() => attrs.style as StyleValue)
@@ -61,7 +62,14 @@ defineExpose({
 <template>
   <span
     class="vfk-radio"
-    :class="[{ 'vfk-radio--disabled': isDisabled }, rootClass]"
+    :class="[
+      {
+        'vfk-radio--disabled': isDisabled,
+        'vfk-radio--segmented': isSegmented,
+        'vfk-radio--checked': isChecked,
+      },
+      rootClass,
+    ]"
     :style="rootStyle"
   >
     <fluent-radio

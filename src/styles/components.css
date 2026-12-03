@@ -1,4 +1,4 @@
-/* 薄封装组件的外层轻量布局样式（仅作用于宿主与 Light DOM，不穿透 Shadow DOM） */
+/* 薄封装组件的外层轻量布局样式（作用于宿主与 Light DOM，仅隐藏官方指示器时用到 ::part()） */
 
 .vfk-slot-inline {
   display: inline-flex;
@@ -101,6 +101,110 @@
 .vfk-switch--disabled .vfk-switch__label,
 .vfk-radio--disabled .vfk-radio__label {
   cursor: not-allowed;
+}
+
+/*
+ * 分段外观：轨道承载中性底色，选中分段用表面色加投影高亮。
+ * 原生圆形指示器由公开 ::part(checked-indicator) 隐藏，选中与焦点态由外层分段表达
+ */
+.vfk-radio-group--segmented {
+  display: inline-flex;
+  gap: var(--spacingHorizontalXXS);
+  padding: var(--spacingHorizontalXXS);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground3);
+}
+
+.vfk-radio--segmented {
+  position: relative;
+  flex: 1 1 auto;
+  align-items: stretch;
+  min-height: 32px;
+}
+
+/* 保留原生宿主的可聚焦、表单参与与方向键行为，仅做视觉隐藏 */
+.vfk-radio--segmented > fluent-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.vfk-radio--segmented > fluent-radio::part(checked-indicator) {
+  display: none;
+}
+
+.vfk-radio--segmented > .vfk-radio__label {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacingVerticalSNudge) var(--spacingHorizontalM);
+  border-radius: var(--borderRadiusSmall);
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  transition: background-color var(--durationFaster) var(--curveEasyEase);
+}
+
+.vfk-radio--segmented:not(.vfk-radio--disabled) > .vfk-radio__label:hover {
+  background-color: var(--colorNeutralBackground3Hover);
+}
+
+.vfk-radio--segmented:not(.vfk-radio--disabled) > .vfk-radio__label:active {
+  background-color: var(--colorNeutralBackground3Pressed);
+}
+
+.vfk-radio--segmented.vfk-radio--checked > .vfk-radio__label {
+  background-color: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow2);
+  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.vfk-radio--segmented.vfk-radio--checked > .vfk-radio__label:hover {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.vfk-radio--segmented.vfk-radio--checked > .vfk-radio__label:active {
+  background-color: var(--colorNeutralBackground1Pressed);
+}
+
+.vfk-radio--segmented:has(fluent-radio:focus-visible) > .vfk-radio__label {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: calc(var(--strokeWidthThin) * -1);
+}
+
+.vfk-radio--segmented.vfk-radio--disabled > .vfk-radio__label {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfk-radio--segmented > .vfk-radio__label {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .vfk-radio-group--segmented {
+    border: var(--strokeWidthThin) solid CanvasText;
+  }
+
+  .vfk-radio--segmented.vfk-radio--checked > .vfk-radio__label {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .vfk-radio--segmented.vfk-radio--disabled > .vfk-radio__label {
+    color: GrayText;
+  }
 }
 
 .vfk-switch__required,

@@ -2,7 +2,7 @@
 import '@fluentui/web-components/radio-group.js'
 import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
 import { RADIO_GROUP_CONTEXT_KEY } from './context'
-import type { VfkRadioGroupProps } from './types'
+import type { RadioGroupOrientation, VfkRadioGroupProps } from './types'
 
 interface FluentRadioElement extends HTMLElement {
   value: string
@@ -18,7 +18,8 @@ interface FluentRadioGroupElement extends HTMLElement {
 
 const props = withDefaults(defineProps<VfkRadioGroupProps>(), {
   modelValue: undefined,
-  orientation: 'vertical',
+  appearance: 'default',
+  orientation: undefined,
   disabled: false,
   required: false,
   name: undefined,
@@ -36,8 +37,14 @@ defineSlots<{
 
 const el = ref<FluentRadioGroupElement | null>(null)
 
+/** 未显式指定方向时，分段外观按水平排列，默认外观保持垂直排列 */
+const resolvedOrientation = computed<RadioGroupOrientation>(
+  () => props.orientation ?? (props.appearance === 'segmented' ? 'horizontal' : 'vertical'),
+)
+
 provide(RADIO_GROUP_CONTEXT_KEY, {
   modelValue: computed(() => props.modelValue),
+  appearance: computed(() => props.appearance),
   disabled: computed(() => props.disabled),
   name: computed(() => props.name),
 })
@@ -76,7 +83,9 @@ defineExpose({
 <template>
   <fluent-radio-group
     ref="el"
-    :orientation.attr="orientation"
+    class="vfk-radio-group"
+    :class="{ 'vfk-radio-group--segmented': appearance === 'segmented' }"
+    :orientation.attr="resolvedOrientation"
     :disabled.attr="disabled ? '' : undefined"
     :required.attr="required ? '' : undefined"
     :name.attr="name"
