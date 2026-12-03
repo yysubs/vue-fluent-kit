@@ -1012,6 +1012,7 @@ fluent-textarea::part(root) {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--vfk-tag-gap);
   max-width: 100%;
   height: var(--vfk-tag-height);
@@ -1110,6 +1111,7 @@ fluent-textarea::part(root) {
 .vfk-tag__content {
   min-width: 0;
   overflow: hidden;
+  text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

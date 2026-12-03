@@ -62,7 +62,8 @@ const playgroundCode = computed(() => {
 const appearancesCode = `<VfkTag v-for="item in ['filled', 'outline', 'brand']" :key="item" :appearance="item">Fluent 2</VfkTag>
 
 <VfkTag appearance="brand" selected>Fluent 2</VfkTag>
-<VfkTag appearance="outline" dismissible>Vue 3</VfkTag>`
+<VfkTag appearance="outline" dismissible>Vue 3</VfkTag>
+<VfkInteractionTag appearance="brand">Fluent 2</VfkInteractionTag>`
 
 const sizesCode = `<VfkTag v-for="size in ['extra-small', 'small', 'medium']" :key="size" :size="size">Fluent 2</VfkTag>
 
@@ -87,9 +88,7 @@ const selectionCode = `<VfkInteractionTag
   v-for="filter in filters"
   :key="filter"
   :selected="activeFilters.includes(filter)"
-  dismissible
   @select="toggleFilter(filter, $event)"
-  @dismiss="removeFilter(filter)"
 >
   {{ filter }}
 </VfkInteractionTag>`
@@ -115,10 +114,6 @@ function toggleFilter(filter: string, next: boolean) {
     if (!activeFilters.value.includes(filter)) activeFilters.value.push(filter)
     return
   }
-  activeFilters.value = activeFilters.value.filter((item) => item !== filter)
-}
-
-function removeFilter(filter: string) {
   activeFilters.value = activeFilters.value.filter((item) => item !== filter)
 }
 
@@ -355,11 +350,11 @@ const interactionEventRows = computed<ApiRow[]>(() => [
         >
           <div class="demo-stack">
             <div v-for="item in appearances" :key="item" class="demo-row">
-              <code class="demo-inline-code" style="min-width: 64px">{{ item }}</code>
+              <code class="demo-inline-code demo-inline-code--center" style="min-width: 64px">{{ item }}</code>
               <VfkTag :appearance="item">Fluent 2</VfkTag>
               <VfkTag :appearance="item" selected>Fluent 2</VfkTag>
               <VfkTag :appearance="item" dismissible>Fluent 2</VfkTag>
-              <VfkInteractionTag :appearance="item" dismissible>Fluent 2</VfkInteractionTag>
+              <VfkInteractionTag :appearance="item">Fluent 2</VfkInteractionTag>
             </div>
           </div>
         </DemoCard>
@@ -383,7 +378,7 @@ const interactionEventRows = computed<ApiRow[]>(() => [
                 class="demo-row"
                 style="align-items: center; gap: 12px"
               >
-                <code class="demo-inline-code" style="min-width: 96px">{{ item }}</code>
+                <code class="demo-inline-code demo-inline-code--center" style="min-width: 96px">{{ item }}</code>
                 <VfkTag :size="item">Fluent 2</VfkTag>
                 <VfkTag :size="item" appearance="brand" dismissible>Vue 3</VfkTag>
                 <VfkInteractionTag :size="item" selected>selected</VfkInteractionTag>
@@ -403,7 +398,7 @@ const interactionEventRows = computed<ApiRow[]>(() => [
                 class="demo-row"
                 style="align-items: center; gap: 12px"
               >
-                <code class="demo-inline-code" style="min-width: 80px">{{ item }}</code>
+                <code class="demo-inline-code demo-inline-code--center" style="min-width: 80px">{{ item }}</code>
                 <VfkTag :shape="item">Fluent 2</VfkTag>
                 <VfkTag :shape="item" dismissible>Fluent 2</VfkTag>
                 <VfkInteractionTag :shape="item" selected>selected</VfkInteractionTag>
@@ -466,10 +461,7 @@ const interactionEventRows = computed<ApiRow[]>(() => [
                 v-for="filter in filters"
                 :key="filter"
                 :selected="activeFilters.includes(filter)"
-                dismissible
-                :dismiss-label="`${messages.controls.tag.removeLabel} ${filter}`"
                 @select="toggleFilter(filter, $event)"
-                @dismiss="removeFilter(filter)"
               >
                 {{ filter }}
               </VfkInteractionTag>
