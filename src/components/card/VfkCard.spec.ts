@@ -77,6 +77,39 @@ describe('VfkCard', () => {
     expect(onClick).toHaveBeenCalledTimes(2)
   })
 
+  it('点击根节点派发 click，禁用时阻止点击且不派发', async () => {
+    const onClick = vi.fn()
+    const wrapper = mount(VfkCard, {
+      props: { interactive: true },
+      attrs: { onClick },
+    })
+
+    await wrapper.find('.vfk-card').trigger('click')
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(onClick.mock.calls[0]?.[0]).toBeInstanceOf(MouseEvent)
+
+    await wrapper.setProps({ disabled: true })
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true })
+    wrapper.find('.vfk-card').element.dispatchEvent(event)
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(event.defaultPrevented).toBe(true)
+  })
+
+  it('长按 Enter / Space 不重复触发点击', async () => {
+    const onClick = vi.fn()
+    const wrapper = mount(VfkCard, {
+      props: { interactive: true },
+      attrs: { onClick },
+    })
+
+    await wrapper.find('.vfk-card').trigger('keydown', { key: 'Enter', repeat: true })
+    await wrapper.find('.vfk-card').trigger('keydown', { key: ' ', repeat: true })
+    expect(onClick).not.toHaveBeenCalled()
+
+    await wrapper.find('.vfk-card').trigger('keydown', { key: 'Enter' })
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
   it('只处理根节点自身的键盘事件，内部按钮的按键不会重复触发整卡点击', async () => {
     const onClick = vi.fn()
     const wrapper = mount(VfkCard, {

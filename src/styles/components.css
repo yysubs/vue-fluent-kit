@@ -1338,6 +1338,7 @@ fluent-textarea::part(root) {
 
 .vfk-card--interactive.vfk-card--subtle:not(.vfk-card--disabled):hover {
   background-color: var(--colorSubtleBackgroundHover);
+  box-shadow: none;
 }
 
 .vfk-card--interactive.vfk-card--selected:not(.vfk-card--disabled):hover {
@@ -1476,6 +1477,10 @@ fluent-textarea::part(root) {
 
   .vfk-card--interactive:focus-visible {
     outline-color: Highlight;
+  }
+
+  .vfk-card--selected {
+    border-color: Highlight;
   }
 
   .vfk-card--disabled {

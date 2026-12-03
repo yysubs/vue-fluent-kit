@@ -17,7 +17,7 @@
   - `medium`（默认）：内边距 `12px`，圆角 `borderRadiusMedium`（`4px`），分区间距 `12px`。
   - `large`：内边距 `16px`，圆角 `borderRadiusLarge`（`6px`），分区间距 `16px`。
 - **选中态（`selected`）**：底色切为 `colorNeutralBackground1Selected`，边框 `colorNeutralStroke1Selected`，悬停与按下保持选中底色。仅表达视觉状态，不改变交互语义。
-- **禁用态（`disabled`）**：底色 `colorNeutralBackgroundDisabled`、文字 `colorNeutralForegroundDisabled`、边框 `colorNeutralStrokeDisabled`，无阴影；可交互卡片同时设置 `aria-disabled="true"` 并移出 Tab 顺序。
+- **禁用态（`disabled`）**：底色 `colorNeutralBackgroundDisabled`、文字 `colorNeutralForegroundDisabled`、边框 `colorNeutralStrokeDisabled`，无阴影；可交互卡片同时设置 `aria-disabled="true"` 并移出 Tab 顺序。禁用时根节点的点击会被阻止并停止冒泡，不派发 `click` 事件，内部按钮的点击不会继续传给外层。
 - **可交互（`interactive`）**：整张卡片成为点击区域，鼠标指针为 `pointer`，键盘 `Enter` / `Space` 触发点击；配合 `:focus-visible` 显示 `colorStrokeFocus2` 焦点环。未开启时卡片只是普通容器。
 - **分区布局**：卡片为纵向 `flex` 布局，内边距由 `VfkCard` 统一提供。`VfkCardPreview` 左右延伸到卡片边缘，位于首尾时同时贴齐上下边缘，图片由卡片圆角裁切。
 
@@ -31,6 +31,8 @@
   - `selected?: boolean`（默认 `false`，仅视觉选中态）
   - `disabled?: boolean`（默认 `false`）
   - `interactive?: boolean`（默认 `false`，开启整卡点击与键盘触发）
+- **Emits**：
+  - `click: [event: MouseEvent]`（根节点点击时派发；`disabled` 时不派发）
 - **Slots**：
   - `default`：卡片内容，通常放置 `VfkCardHeader`、`VfkCardPreview`、`VfkCardFooter`，也可直接放自定义内容
 - **Expose**：`{ el }`

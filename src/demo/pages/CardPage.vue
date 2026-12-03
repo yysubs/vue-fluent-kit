@@ -45,13 +45,13 @@ const cardSelected = ref(false)
 const playgroundCode = computed(() => {
   const attrs = [`appearance="${appearance.value}"`, `size="${size.value}"`]
   if (selected.value) attrs.push('selected')
-  if (interactive.value) attrs.push('interactive')
+  if (interactive.value) attrs.push('interactive', `aria-label="${t.value.sampleTitle}"`)
   const preview = showPreview.value
     ? `\n  <VfkCardPreview>
     <img src="cover.svg" alt="${t.value.samplePreviewAlt}" />
   </VfkCardPreview>`
     : ''
-  return `<VfkCard ${attrs.join(' ')} aria-label="${t.value.sampleTitle}" style="width: 300px">
+  return `<VfkCard ${attrs.join(' ')} style="width: 300px">
   <VfkCardHeader header="${t.value.sampleTitle}" description="${t.value.sampleDesc}">
     <template #image>
       <img src="avatar.svg" alt="" width="32" height="32" />
@@ -168,6 +168,11 @@ const headerPropRows = computed<ApiRow[]>(() => [
 
 const slotRows = computed<ApiRow[]>(() => [
   {
+    name: '@click',
+    type: '(event: MouseEvent) => void',
+    description: t.value.apiClick,
+  },
+  {
     name: '#default',
     type: 'slot',
     description: t.value.apiSlotDefault,
@@ -222,7 +227,7 @@ const slotRows = computed<ApiRow[]>(() => [
               :size="size"
               :selected="selected"
               :interactive="interactive"
-              :aria-label="t.sampleTitle"
+              :aria-label="interactive ? t.sampleTitle : undefined"
               style="width: 300px"
             >
               <VfkCardHeader :header="t.sampleTitle" :description="t.sampleDesc">

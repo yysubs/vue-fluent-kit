@@ -255,6 +255,7 @@ export interface DemoControlsMessages {
     apiSelected: string
     apiDisabled: string
     apiInteractive: string
+    apiClick: string
     apiHeader: string
     apiDescription: string
     apiSlotDefault: string
@@ -1340,6 +1341,7 @@ export const controlsZhCN: DemoControlsMessages = {
     apiSelected: '选中态，切换底色与描边，仅改变视觉',
     apiDisabled: '禁用态，降低对比度并阻止整卡点击',
     apiInteractive: '整张卡片作为点击区域，支持键盘 Enter / Space 触发',
+    apiClick: '根节点点击事件，禁用时不派发',
     apiHeader: '标题文案，未传 #header 插槽时生效',
     apiDescription: '说明文案，未传 #description 插槽时生效',
     apiSlotDefault: '卡片内容，放置 VfkCardHeader / VfkCardPreview / VfkCardFooter 或自定义内容',
@@ -2425,6 +2427,7 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSelected: '選中態，切換底色與描邊，僅改變視覺',
     apiDisabled: '停用態，降低對比度並阻止整卡點擊',
     apiInteractive: '整張卡片作為點擊區域，支援鍵盤 Enter / Space 觸發',
+    apiClick: '根節點點擊事件，停用時不派發',
     apiHeader: '標題文案，未傳 #header 插槽時生效',
     apiDescription: '說明文案，未傳 #description 插槽時生效',
     apiSlotDefault: '卡片內容，放置 VfkCardHeader / VfkCardPreview / VfkCardFooter 或自訂內容',
@@ -3510,6 +3513,7 @@ export const controlsEnUS: DemoControlsMessages = {
     apiSelected: 'Selected state that switches background and border, visual only',
     apiDisabled: 'Disabled state that lowers contrast and blocks clicks on the whole card',
     apiInteractive: 'Makes the whole card a click target with Enter / Space keyboard activation',
+    apiClick: 'Root click event, not emitted while disabled',
     apiHeader: 'Header text used when the #header slot is not provided',
     apiDescription: 'Description text used when the #description slot is not provided',
     apiSlotDefault: 'Card content: VfkCardHeader / VfkCardPreview / VfkCardFooter or custom content',
