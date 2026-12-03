@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import {
   VfkCheckbox,
   VfkRadio,
@@ -39,6 +39,11 @@ const defaultOrientation = computed<RadioGroupOrientation>(() =>
   appearance.value === 'segmented' ? 'horizontal' : 'vertical',
 )
 
+/** 切换外观时把方向带回该外观的默认值，便于对比两种外观的默认排列 */
+watch(appearance, () => {
+  orientation.value = defaultOrientation.value
+})
+
 const playgroundCode = computed(() => {
   const attrs: string[] = ['v-model="selected"']
   if (appearance.value !== 'default') attrs.push(`appearance="${appearance.value}"`)
@@ -65,12 +70,10 @@ const segmentedCode = `<VfkRadioGroup v-model="selected" appearance="segmented">
   <VfkRadio value="legacy" label="Legacy" disabled />
 </VfkRadioGroup>`
 
-const segmentedFixedCode = `<div style="width: 320px">
-  <VfkRadioGroup v-model="val" appearance="segmented">
-    <VfkRadio value="standard" label="Standard" />
-    <VfkRadio value="fast" label="Fast" />
-  </VfkRadioGroup>
-</div>`
+const segmentedFixedCode = `<VfkRadioGroup v-model="val" appearance="segmented" style="width: 320px">
+  <VfkRadio value="standard" label="Standard" />
+  <VfkRadio value="fast" label="Fast" />
+</VfkRadioGroup>`
 
 const segmentedVerticalCode = `<VfkRadioGroup v-model="val" appearance="segmented" orientation="vertical" disabled>
   <VfkRadio value="standard" label="Standard" />
@@ -98,7 +101,7 @@ const propRows = computed<ApiRow[]>(() => [
   {
     name: 'orientation',
     type: "'vertical' | 'horizontal'",
-    defaultValue: '随外观取值',
+    defaultValue: messages.value.controls.radio.apiOrientationDefault,
     description: messages.value.controls.radio.apiOrientation,
   },
   {
@@ -230,17 +233,16 @@ const eventSlotRows = computed<ApiRow[]>(() => [
             :description="messages.controls.radio.cardSegmentedFixedDesc"
             :code="segmentedFixedCode"
           >
-            <div style="width: 320px">
-              <VfkRadioGroup
-                v-model="segmentedFixedVal"
-                appearance="segmented"
-                name="demo-segmented-fixed"
-                :aria-label="messages.controls.radio.cardSegmentedFixedTitle"
-              >
-                <VfkRadio value="standard" :label="messages.controls.radio.optStandard" />
-                <VfkRadio value="fast" :label="messages.controls.radio.optFast" />
-              </VfkRadioGroup>
-            </div>
+            <VfkRadioGroup
+              v-model="segmentedFixedVal"
+              appearance="segmented"
+              name="demo-segmented-fixed"
+              style="width: 320px"
+              :aria-label="messages.controls.radio.cardSegmentedFixedTitle"
+            >
+              <VfkRadio value="standard" :label="messages.controls.radio.optStandard" />
+              <VfkRadio value="fast" :label="messages.controls.radio.optFast" />
+            </VfkRadioGroup>
           </DemoCard>
 
           <DemoCard

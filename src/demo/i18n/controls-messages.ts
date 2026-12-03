@@ -354,6 +354,7 @@ export interface DemoControlsMessages {
     apiModelValue: string
     apiAppearance: string
     apiOrientation: string
+    apiOrientationDefault: string
     apiFlags: string
     apiName: string
     apiUpdate: string
@@ -1448,6 +1449,7 @@ export const controlsZhCN: DemoControlsMessages = {
     apiModelValue: '当前选中项的值，用于 v-model 双向绑定',
     apiAppearance: '单选组外观（default 圆形单选 / segmented 分段按钮）',
     apiOrientation: '单选项排列方向，未传时随外观取值',
+    apiOrientationDefault: '随外观取值',
     apiFlags: '整组禁用与必选状态',
     apiName: '表单字段名，自动同步到所有子级 VfkRadio',
     apiUpdate: '选中项变更时同步更新 v-model',
@@ -2542,6 +2544,7 @@ export const controlsZhTW: DemoControlsMessages = {
     apiModelValue: '目前選取項的值，用於 v-model 雙向繫結',
     apiAppearance: '單選組外觀（default 圓形單選 / segmented 分段按鈕）',
     apiOrientation: '單選項排列方向，未傳時隨外觀取值',
+    apiOrientationDefault: '隨外觀取值',
     apiFlags: '整組停用與必選狀態',
     apiName: '表單欄位名稱，自動同步到所有子級 VfkRadio',
     apiUpdate: '選取項變更時同步更新 v-model',
@@ -3636,6 +3639,7 @@ export const controlsEnUS: DemoControlsMessages = {
     apiModelValue: 'Controlled selected value for v-model',
     apiAppearance: 'Group appearance (default circle radios / segmented buttons)',
     apiOrientation: 'Layout direction of radio items; follows the appearance when omitted',
+    apiOrientationDefault: 'Follows appearance',
     apiFlags: 'Group disabled and required states',
     apiName: 'Form field name synced to child VfkRadio items',
     apiUpdate: 'Emitted when selected radio changes',

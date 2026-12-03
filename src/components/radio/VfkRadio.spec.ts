@@ -142,4 +142,58 @@ describe('VfkRadioGroup / VfkRadio', () => {
     expect(groups[1].classes()).not.toContain('vfk-radio-group--segmented')
     expect(wrapper.findAll('.vfk-radio')[1].classes()).not.toContain('vfk-radio--segmented')
   })
+
+  it('非受控分段外观也能显示选中高亮', async () => {
+    const Host = defineComponent({
+      components: { VfkRadioGroup, VfkRadio },
+      template: `
+        <VfkRadioGroup appearance="segmented">
+          <VfkRadio value="a" label="选项 A" />
+          <VfkRadio value="b" label="选项 B" />
+        </VfkRadioGroup>
+      `,
+    })
+
+    const wrapper = mount(Host)
+    await nextTick()
+    expect(wrapper.findAll('.vfk-radio--checked')).toHaveLength(0)
+
+    const radioB = wrapper.findAll('fluent-radio')[1].element as HTMLElement & { checked: boolean }
+    radioB.checked = true
+    radioB.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    await nextTick()
+
+    const items = wrapper.findAll('.vfk-radio')
+    expect(items[1].classes()).toContain('vfk-radio--checked')
+    expect((wrapper.findAll('fluent-radio')[1].element as HTMLElement & { checked: boolean }).checked)
+      .toBe(true)
+  })
+
+  it('未指定方向时切换外观会同步方向属性', async () => {
+    const Host = defineComponent({
+      components: { VfkRadioGroup, VfkRadio },
+      setup() {
+        const appearance = ref<'default' | 'segmented'>('default')
+        return { appearance }
+      },
+      template: `
+        <VfkRadioGroup :appearance="appearance" model-value="a">
+          <VfkRadio value="a" label="选项 A" />
+          <VfkRadio value="b" label="选项 B" />
+        </VfkRadioGroup>
+      `,
+    })
+
+    const wrapper = mount(Host)
+    await nextTick()
+
+    const group = wrapper.find('fluent-radio-group')
+    expect(group.attributes('orientation')).toBe('vertical')
+
+    wrapper.vm.appearance = 'segmented'
+    await nextTick()
+    expect(group.attributes('orientation')).toBe('horizontal')
+    expect(wrapper.findAll('.vfk-radio')[0].classes()).toContain('vfk-radio--segmented')
+  })
 })

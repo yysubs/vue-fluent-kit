@@ -36,6 +36,10 @@ defineSlots<{
 }>()
 
 const el = ref<FluentRadioGroupElement | null>(null)
+const uncontrolledValue = ref<string | undefined>(undefined)
+
+/** 父级传入 modelValue 时以其为准，否则记录内部选中值，保证分段外观在非受控用法下也有选中态 */
+const currentValue = computed(() => props.modelValue ?? uncontrolledValue.value)
 
 /** 未显式指定方向时，分段外观按水平排列，默认外观保持垂直排列 */
 const resolvedOrientation = computed<RadioGroupOrientation>(
@@ -43,23 +47,23 @@ const resolvedOrientation = computed<RadioGroupOrientation>(
 )
 
 provide(RADIO_GROUP_CONTEXT_KEY, {
-  modelValue: computed(() => props.modelValue),
+  modelValue: currentValue,
   appearance: computed(() => props.appearance),
   disabled: computed(() => props.disabled),
   name: computed(() => props.name),
 })
 
-/** 将底层各 fluent-radio 的 checked 状态与受控 modelValue 保持一致 */
+/** 将底层各 fluent-radio 的 checked 状态与当前选中值保持一致 */
 function syncCheckedValue() {
-  if (props.modelValue === undefined || !el.value) return
+  if (currentValue.value === undefined || !el.value) return
   const radios = Array.from(el.value.querySelectorAll('fluent-radio')) as FluentRadioElement[]
   for (const radio of radios) {
-    radio.checked = radio.value === props.modelValue
+    radio.checked = radio.value === currentValue.value
   }
 }
 
 onMounted(syncCheckedValue)
-watch(() => props.modelValue, syncCheckedValue, { flush: 'post' })
+watch(currentValue, syncCheckedValue, { flush: 'post' })
 
 function handleChange(event: Event) {
   if (props.disabled) {
@@ -68,6 +72,7 @@ function handleChange(event: Event) {
   }
   const target = event.target as (HTMLElement & { value?: string }) | null
   const next = target?.value ?? el.value?.value ?? ''
+  if (props.modelValue === undefined) uncontrolledValue.value = next
   emit('update:modelValue', next)
   emit('change', next, event)
   void nextTick(syncCheckedValue)

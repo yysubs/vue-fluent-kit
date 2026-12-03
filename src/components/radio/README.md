@@ -20,6 +20,7 @@
   - `update:modelValue: [value: string]`
   - `change: [value: string, event: Event]`
 - **受控同步**：通过 `provide/inject` 将 `modelValue`、`appearance`、`disabled` 与 `name` 同步给子级 `VfkRadio`；禁用态下忽略变更；受控模式下若父级未更新 `modelValue`，会在下一轮微任务恢复选中状态。
+- **非受控回退**：未传 `modelValue` 时组件内部记录当前选中值，`change` 事件照常抛出，分段外观同样能显示选中高亮；推荐仍用 `v-model` 明确选中态。
 - **Slots**：
   - `default`：放置 `VfkRadio` 列表
 - **Expose**：`{ el, focus, blur }`
@@ -49,7 +50,7 @@
 一组等高的分段按钮拼成一条轨道，选中项以表面色高亮，常见于互斥视图切换。
 
 - **轨道**：底色 `colorNeutralBackground3`，圆角 `borderRadiusMedium`，内边距与分段间距均为 `spacingHorizontalXXS`（`2px`）；`orientation="horizontal"` 时行向排列，`vertical` 时列向堆叠。
-- **分段**：最小高度 `32px`（`spacingVerticalSNudge` ×2 加 `lineHeightBase300`），水平内边距 `spacingHorizontalM`（`12px`），圆角 `borderRadiusSmall`，排版 `body1`；分段采用 `flex: 1 1 auto`，轨道宽度由内容决定时按内容分配，轨道被外部撑满时等分宽度。
+- **分段**：最小高度 `32px`（`spacingVerticalSNudge` ×2 加 `lineHeightBase300`），水平内边距 `spacingHorizontalM`（`12px`），圆角 `borderRadiusSmall`，排版 `body1`；分段采用 `flex: 1 1 auto`，轨道宽度由内容决定时按内容分配，轨道被外部宽度撑满时在内容宽度基础上等分剩余空间。
 - **未选中**：文字 `colorNeutralForeground2`，背景透明；悬停底色 `colorNeutralBackground3Hover`，按下 `colorNeutralBackground3Pressed`。
 - **选中**：底色 `colorNeutralBackground1`，文字 `colorNeutralForeground1` 且字重 `fontWeightSemibold`，叠加 `shadow2`；悬停 `colorNeutralBackground1Hover`，按下 `colorNeutralBackground1Pressed`。
 - **焦点**：只在键盘聚焦时出现 `strokeWidthThick`（`2px`）的 `colorStrokeFocus2` 圆环，向内偏移 `strokeWidthThin`，由外层分段绘制。
