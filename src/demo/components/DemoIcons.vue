@@ -13,6 +13,7 @@ export type DemoIconName =
   | 'field'
   | 'tree'
   | 'tabs'
+  | 'tag'
   | 'folder'
   | 'file'
   | 'palette'
@@ -131,6 +132,10 @@ withDefaults(
     <template v-else-if="name === 'tabs'">
       <rect x="2.75" y="4.5" width="14.5" height="11" rx="2" stroke="currentColor" stroke-width="1.5" />
       <path d="M2.75 9h14.5M8.5 4.5V9" stroke="currentColor" stroke-width="1.5" />
+    </template>
+    <template v-else-if="name === 'tag'">
+      <path d="M3.25 6.5A3.25 3.25 0 0 1 6.5 3.25h2.52c.86 0 1.69.34 2.3.95l4.48 4.48a3.25 3.25 0 0 1 0 4.6l-2.54 2.54a3.25 3.25 0 0 1-4.6 0L4.2 11.34a3.25 3.25 0 0 1-.95-2.3V6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      <circle cx="7.75" cy="7.75" r="1.25" fill="currentColor" />
     </template>
     <template v-else-if="name === 'folder'">
       <path

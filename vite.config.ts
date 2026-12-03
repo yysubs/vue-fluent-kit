@@ -58,6 +58,7 @@ export default defineConfig({
         'swatch-picker': fileURLToPath(new URL('./src/components/swatch-picker/index.ts', import.meta.url)),
         switch: fileURLToPath(new URL('./src/components/switch/index.ts', import.meta.url)),
         tabs: fileURLToPath(new URL('./src/components/tabs/index.ts', import.meta.url)),
+        tag: fileURLToPath(new URL('./src/components/tag/index.ts', import.meta.url)),
         textarea: fileURLToPath(new URL('./src/components/textarea/index.ts', import.meta.url)),
         toast: fileURLToPath(new URL('./src/components/toast/index.ts', import.meta.url)),
         'toggle-button': fileURLToPath(new URL('./src/components/toggle-button/index.ts', import.meta.url)),

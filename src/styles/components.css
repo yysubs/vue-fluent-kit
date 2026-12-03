@@ -985,3 +985,268 @@ fluent-textarea::part(root) {
     background-image: none;
   }
 }
+
+/*
+ * 标签：Light DOM 结构，根节点只负责外观与布局；可交互标签的主点击区与关闭按钮并排，
+ * 避免按钮嵌套。悬停/按下状态从外观变量取值，选中态统一覆盖为品牌实底。
+ */
+.vfk-tag {
+  --vfk-tag-height: 32px;
+  --vfk-tag-padding-start: var(--spacingHorizontalM);
+  --vfk-tag-padding-end: var(--spacingHorizontalM);
+  --vfk-tag-padding-dismiss-end: var(--spacingHorizontalSNudge);
+  --vfk-tag-gap: var(--spacingHorizontalXS);
+  --vfk-tag-font-size: var(--fontSizeBase300);
+  --vfk-tag-line-height: var(--lineHeightBase300);
+  --vfk-tag-dismiss-size: 24px;
+  --vfk-tag-dismiss-icon-size: 16px;
+  --vfk-tag-background: var(--colorNeutralBackground3);
+  --vfk-tag-foreground: var(--colorNeutralForeground2);
+  --vfk-tag-border-color: var(--colorTransparentStroke);
+  --vfk-tag-hover-background: var(--colorNeutralBackground3Hover);
+  --vfk-tag-hover-foreground: var(--colorNeutralForeground2Hover);
+  --vfk-tag-hover-border-color: var(--colorTransparentStroke);
+  --vfk-tag-pressed-background: var(--colorNeutralBackground3Pressed);
+  --vfk-tag-pressed-foreground: var(--colorNeutralForeground2Pressed);
+  --vfk-tag-pressed-border-color: var(--colorTransparentStroke);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vfk-tag-gap);
+  max-width: 100%;
+  height: var(--vfk-tag-height);
+  padding-inline: var(--vfk-tag-padding-start) var(--vfk-tag-padding-end);
+  border: var(--strokeWidthThin) solid var(--vfk-tag-border-color);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--vfk-tag-background);
+  color: var(--vfk-tag-foreground);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--vfk-tag-font-size);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--vfk-tag-line-height);
+  vertical-align: middle;
+  white-space: nowrap;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+
+.vfk-tag--extra-small {
+  --vfk-tag-height: 20px;
+  --vfk-tag-padding-start: var(--spacingHorizontalXS);
+  --vfk-tag-padding-end: var(--spacingHorizontalXS);
+  --vfk-tag-padding-dismiss-end: var(--spacingHorizontalXXS);
+  --vfk-tag-gap: var(--spacingHorizontalXXS);
+  --vfk-tag-font-size: var(--fontSizeBase100);
+  --vfk-tag-line-height: var(--lineHeightBase100);
+  --vfk-tag-dismiss-size: 16px;
+  --vfk-tag-dismiss-icon-size: 12px;
+}
+
+.vfk-tag--small {
+  --vfk-tag-height: 24px;
+  --vfk-tag-padding-start: var(--spacingHorizontalS);
+  --vfk-tag-padding-end: var(--spacingHorizontalS);
+  --vfk-tag-padding-dismiss-end: var(--spacingHorizontalXS);
+  --vfk-tag-gap: var(--spacingHorizontalXS);
+  --vfk-tag-font-size: var(--fontSizeBase200);
+  --vfk-tag-line-height: var(--lineHeightBase200);
+  --vfk-tag-dismiss-size: 20px;
+  --vfk-tag-dismiss-icon-size: 12px;
+}
+
+.vfk-tag--rounded {
+  border-radius: var(--borderRadiusMedium);
+}
+
+.vfk-tag--circular {
+  border-radius: var(--borderRadiusCircular);
+}
+
+.vfk-tag--outline {
+  --vfk-tag-background: var(--colorSubtleBackground);
+  --vfk-tag-border-color: var(--colorNeutralStroke1);
+  --vfk-tag-hover-background: var(--colorSubtleBackgroundHover);
+  --vfk-tag-hover-border-color: var(--colorNeutralStroke1Hover);
+  --vfk-tag-pressed-background: var(--colorSubtleBackgroundPressed);
+  --vfk-tag-pressed-border-color: var(--colorNeutralStroke1Pressed);
+}
+
+.vfk-tag--brand {
+  --vfk-tag-background: var(--colorBrandBackground2);
+  --vfk-tag-foreground: var(--colorBrandForeground2);
+  --vfk-tag-border-color: var(--colorTransparentStroke);
+  --vfk-tag-hover-background: var(--colorBrandBackground2Hover);
+  --vfk-tag-hover-foreground: var(--colorBrandForeground2Hover);
+  --vfk-tag-hover-border-color: var(--colorTransparentStroke);
+  --vfk-tag-pressed-background: var(--colorBrandBackground2Pressed);
+  --vfk-tag-pressed-foreground: var(--colorBrandForeground2Pressed);
+  --vfk-tag-pressed-border-color: var(--colorTransparentStroke);
+}
+
+.vfk-tag--selected {
+  --vfk-tag-background: var(--colorBrandBackground);
+  --vfk-tag-foreground: var(--colorNeutralForegroundOnBrand);
+  --vfk-tag-border-color: var(--colorBrandStroke1);
+  --vfk-tag-hover-background: var(--colorBrandBackgroundHover);
+  --vfk-tag-hover-foreground: var(--colorNeutralForegroundOnBrand);
+  --vfk-tag-hover-border-color: var(--colorBrandStroke1);
+  --vfk-tag-pressed-background: var(--colorBrandBackgroundPressed);
+  --vfk-tag-pressed-foreground: var(--colorNeutralForegroundOnBrand);
+  --vfk-tag-pressed-border-color: var(--colorBrandStroke1);
+}
+
+.vfk-tag--disabled {
+  --vfk-tag-background: var(--colorNeutralBackgroundDisabled);
+  --vfk-tag-foreground: var(--colorNeutralForegroundDisabled);
+  --vfk-tag-border-color: var(--colorNeutralStrokeDisabled);
+  cursor: not-allowed;
+}
+
+.vfk-tag--dismissible {
+  padding-inline-end: var(--vfk-tag-padding-dismiss-end);
+}
+
+.vfk-tag__content {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vfk-interaction-tag {
+  cursor: pointer;
+}
+
+.vfk-tag--disabled.vfk-interaction-tag {
+  cursor: not-allowed;
+}
+
+/* 可交互标签的根节点保留外观，内层主按钮只负责点击、焦点与内边距 */
+.vfk-tag.vfk-interaction-tag {
+  gap: 0;
+  padding-inline: 0;
+}
+
+.vfk-interaction-tag__button {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  padding-block: 0;
+  padding-inline: var(--vfk-tag-padding-start) var(--vfk-tag-padding-end);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: start;
+  white-space: inherit;
+  cursor: inherit;
+}
+
+.vfk-interaction-tag--dismissible .vfk-interaction-tag__button,
+.vfk-tag.vfk-tag--dismissible .vfk-interaction-tag__button {
+  padding-inline-end: var(--vfk-tag-padding-dismiss-end);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.vfk-interaction-tag:not(.vfk-tag--disabled):hover {
+  border-color: var(--vfk-tag-hover-border-color);
+  background: var(--vfk-tag-hover-background);
+  color: var(--vfk-tag-hover-foreground);
+}
+
+.vfk-interaction-tag:not(.vfk-tag--disabled):active {
+  border-color: var(--vfk-tag-pressed-border-color);
+  background: var(--vfk-tag-pressed-background);
+  color: var(--vfk-tag-pressed-foreground);
+}
+
+.vfk-tag__dismiss {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--vfk-tag-dismiss-size);
+  height: var(--vfk-tag-dismiss-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--borderRadiusCircular);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--durationFaster) var(--curveEasyEase);
+}
+
+/* 用当前文字色的透明叠层表达关闭按钮的悬停与按下，适配浅底、品牌底与选中实底 */
+.vfk-tag__dismiss::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  content: '';
+  opacity: 0;
+  transition: opacity var(--durationFaster) var(--curveEasyEase);
+}
+
+.vfk-tag__dismiss:hover::before {
+  opacity: 0.12;
+}
+
+.vfk-tag__dismiss:active::before {
+  opacity: 0.2;
+}
+
+.vfk-tag__dismiss:disabled {
+  cursor: not-allowed;
+}
+
+.vfk-tag__dismiss:disabled::before {
+  opacity: 0;
+}
+
+.vfk-tag__dismiss svg {
+  display: block;
+  width: var(--vfk-tag-dismiss-icon-size);
+  height: var(--vfk-tag-dismiss-icon-size);
+}
+
+.vfk-tag__dismiss:focus-visible,
+.vfk-interaction-tag__button:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfk-tag,
+  .vfk-tag__dismiss,
+  .vfk-tag__dismiss::before {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .vfk-tag {
+    border-color: CanvasText;
+  }
+
+  .vfk-tag--selected {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .vfk-tag--disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .vfk-tag__dismiss:focus-visible,
+  .vfk-interaction-tag__button:focus-visible {
+    outline-color: Highlight;
+  }
+}

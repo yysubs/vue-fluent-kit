@@ -20,6 +20,7 @@ import {
   VfkField,
   VfkImage,
   VfkInput,
+  VfkInteractionTag,
   VfkLabel,
   VfkLink,
   VfkMenu,
@@ -43,6 +44,7 @@ import {
   VfkSwitch,
   VfkTab,
   VfkTabList,
+  VfkTag,
   VfkTextarea,
   VfkThemeProvider,
   VfkToggleButton,
@@ -92,6 +94,7 @@ export type DemoPageId =
   | 'swatch-picker'
   | 'switch'
   | 'tabs'
+  | 'tag'
   | 'textarea'
   | 'toast'
   | 'toggle-button'
@@ -916,6 +919,26 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.tabs.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'tabs')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-row" style="justify-content: center">
+                <VfkTag appearance="filled">Fluent 2</VfkTag>
+                <VfkTag appearance="brand">Vue 3</VfkTag>
+                <VfkInteractionTag selected>Accessibility</VfkInteractionTag>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkTag</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.tag.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'tag')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

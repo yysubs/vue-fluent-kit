@@ -170,6 +170,10 @@
       "types": "./dist/components/tabs/index.d.ts",
       "import": "./dist/tabs.js"
     },
+    "./tag": {
+      "types": "./dist/components/tag/index.d.ts",
+      "import": "./dist/tag.js"
+    },
     "./textarea": {
       "types": "./dist/components/textarea/index.d.ts",
       "import": "./dist/textarea.js"
@@ -228,6 +232,7 @@
     "./dist/swatch-picker*.js",
     "./dist/switch*.js",
     "./dist/tabs*.js",
+    "./dist/tag*.js",
     "./dist/textarea*.js",
     "./dist/toast*.js",
     "./dist/toggle-button*.js",

@@ -279,6 +279,16 @@ export {
 } from './components/tabs'
 
 export {
+  VfkInteractionTag,
+  VfkTag,
+  type TagAppearance,
+  type TagShape,
+  type TagSize,
+  type VfkInteractionTagProps,
+  type VfkTagProps,
+} from './components/tag'
+
+export {
   VfkTextarea,
   type TextareaAppearance,
   type TextareaResize,

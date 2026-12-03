@@ -448,6 +448,43 @@ export interface DemoControlsMessages {
     apiChange: string
     apiTabProps: string
   }
+  tag: {
+    desc: string
+    variantTag: string
+    variantInteraction: string
+    secAppearance: string
+    secSizesShapes: string
+    secDismiss: string
+    secSelection: string
+    cardAppearanceTitle: string
+    cardAppearanceDesc: string
+    cardSizesTitle: string
+    cardSizesDesc: string
+    cardShapesTitle: string
+    cardShapesDesc: string
+    cardDismissTitle: string
+    cardDismissDesc: string
+    cardSelectionTitle: string
+    cardSelectionDesc: string
+    emptyTags: string
+    activeFilters: string
+    emptyFilters: string
+    lastAction: string
+    reset: string
+    removeLabel: string
+    catalogDesc: string
+    apiAppearance: string
+    apiSize: string
+    apiShape: string
+    apiSelected: string
+    apiDismissible: string
+    apiDismissLabel: string
+    apiDisabled: string
+    apiUpdateSelected: string
+    apiSelect: string
+    apiDismiss: string
+    apiSlotDefault: string
+  }
   dialog: {
     desc: string
     catalogDesc: string
@@ -1449,6 +1486,43 @@ export const controlsZhCN: DemoControlsMessages = {
     apiUpdate: '选中标签变化时触发，用于 v-model',
     apiChange: '选中标签变化时触发，附带原生事件对象',
     apiTabProps: 'VfkTab 支持 value、label、disabled、id 以及 default / start / end 插槽',
+  },
+  tag: {
+    desc: '参照 Fluent 2 Tag 规范实现的标签与可交互标签，使用 Light DOM 语义结构，支持三种外观、三档尺寸、两种形状、选中态与独立关闭按钮。',
+    variantTag: 'Tag（展示 / 可关闭）',
+    variantInteraction: 'InteractionTag（可切换选中）',
+    secAppearance: '外观与选中态',
+    secSizesShapes: '尺寸与形状',
+    secDismiss: '可移除标签',
+    secSelection: '筛选标签',
+    cardAppearanceTitle: '三种外观与选中态',
+    cardAppearanceDesc: 'filled 为默认中性底色，outline 带描边，brand 使用品牌浅底；选中后统一切换为品牌实底。',
+    cardSizesTitle: '三档尺寸（extra-small / small / medium）',
+    cardSizesDesc: '高度分别为 20px、24px、32px，关闭按钮与图标随尺寸缩放。',
+    cardShapesTitle: '两种形状（rounded / circular）',
+    cardShapesDesc: 'rounded 使用 4px 圆角，circular 使用全圆角胶囊外观。',
+    cardDismissTitle: '带关闭按钮的标签列表',
+    cardDismissDesc: '点击关闭按钮只派发 dismiss 事件，由业务侧决定从列表中移除。',
+    cardSelectionTitle: '可点击的筛选标签',
+    cardSelectionDesc: '点击主区域切换选中，点击关闭按钮移除筛选条件；两者互不触发。',
+    emptyTags: '所有标签已移除，点击重置恢复。',
+    activeFilters: '当前筛选',
+    emptyFilters: '未选择筛选条件',
+    lastAction: '最近事件',
+    reset: '重置',
+    removeLabel: '移除',
+    catalogDesc: '标签与可交互标签，支持三种外观、三档尺寸、选中态与关闭按钮',
+    apiAppearance: '标签外观（filled / outline / brand）',
+    apiSize: '标签尺寸（extra-small 20px / small 24px / medium 32px）',
+    apiShape: '标签形状（rounded / circular）',
+    apiSelected: '选中态；VfkTag 仅展示样式，VfkInteractionTag 用于 v-model:selected',
+    apiDismissible: '是否显示关闭按钮',
+    apiDismissLabel: '关闭按钮的无障碍名称，默认「关闭」',
+    apiDisabled: '禁用标签与关闭按钮',
+    apiUpdateSelected: '点击主区域切换选中时触发，用于 v-model:selected',
+    apiSelect: '点击主区域切换选中时触发，返回新的选中状态与原生事件',
+    apiDismiss: '点击关闭按钮时触发，返回原生事件',
+    apiSlotDefault: '标签文字',
   },
   dialog: {
     catalogDesc: '原生 <dialog> 模态、非模态与警报三种模式，标题自动关联',
@@ -2452,6 +2526,43 @@ export const controlsZhTW: DemoControlsMessages = {
     apiChange: '選取分頁變化時觸發，附帶原生事件物件',
     apiTabProps: 'VfkTab 支援 value、label、disabled、id 以及 default / start / end 插槽',
   },
+  tag: {
+    desc: '參照 Fluent 2 Tag 規範實作的標籤與可互動標籤，使用 Light DOM 語意結構，支援三種外觀、三檔尺寸、兩種形狀、選取態與獨立關閉按鈕。',
+    variantTag: 'Tag（展示 / 可關閉）',
+    variantInteraction: 'InteractionTag（可切換選取）',
+    secAppearance: '外觀與選取態',
+    secSizesShapes: '尺寸與形狀',
+    secDismiss: '可移除標籤',
+    secSelection: '篩選標籤',
+    cardAppearanceTitle: '三種外觀與選取態',
+    cardAppearanceDesc: 'filled 為預設中性底色，outline 帶描邊，brand 使用品牌淺底；選取後統一切換為品牌實底。',
+    cardSizesTitle: '三檔尺寸（extra-small / small / medium）',
+    cardSizesDesc: '高度分別為 20px、24px、32px，關閉按鈕與圖示隨尺寸縮放。',
+    cardShapesTitle: '兩種形狀（rounded / circular）',
+    cardShapesDesc: 'rounded 使用 4px 圓角，circular 使用全圓角膠囊外觀。',
+    cardDismissTitle: '帶關閉按鈕的標籤列表',
+    cardDismissDesc: '點擊關閉按鈕只派發 dismiss 事件，由業務端決定從列表中移除。',
+    cardSelectionTitle: '可點擊的篩選標籤',
+    cardSelectionDesc: '點擊主區域切換選取，點擊關閉按鈕移除篩選條件；兩者互不觸發。',
+    emptyTags: '所有標籤已移除，點擊重設恢復。',
+    activeFilters: '目前篩選',
+    emptyFilters: '未選擇篩選條件',
+    lastAction: '最近事件',
+    reset: '重設',
+    removeLabel: '移除',
+    catalogDesc: '標籤與可互動標籤，支援三種外觀、三檔尺寸、選取態與關閉按鈕',
+    apiAppearance: '標籤外觀（filled / outline / brand）',
+    apiSize: '標籤尺寸（extra-small 20px / small 24px / medium 32px）',
+    apiShape: '標籤形狀（rounded / circular）',
+    apiSelected: '選取態；VfkTag 僅展示樣式，VfkInteractionTag 用於 v-model:selected',
+    apiDismissible: '是否顯示關閉按鈕',
+    apiDismissLabel: '關閉按鈕的無障礙名稱，預設「關閉」',
+    apiDisabled: '停用標籤與關閉按鈕',
+    apiUpdateSelected: '點擊主區域切換選取時觸發，用於 v-model:selected',
+    apiSelect: '點擊主區域切換選取時觸發，回傳新的選取狀態與原生事件',
+    apiDismiss: '點擊關閉按鈕時觸發，回傳原生事件',
+    apiSlotDefault: '標籤文字',
+  },
   dialog: {
     catalogDesc: '原生 <dialog> 模態、非模態與警報三種模式，標題自動關聯',
     desc: '薄封裝官方 <fluent-dialog> 與 <fluent-dialog-body>，基於原生 <dialog> 提供模態、非模態與警報三種模式，內建焦點陷阱、Escape 關閉、標題自動關聯與底部操作區。',
@@ -3453,6 +3564,43 @@ export const controlsEnUS: DemoControlsMessages = {
     apiUpdate: 'Emitted when the active tab changes for v-model',
     apiChange: 'Emitted on tab change with native event',
     apiTabProps: 'VfkTab supports value, label, disabled, id and default / start / end slots',
+  },
+  tag: {
+    desc: 'Fluent 2 tags built with Light DOM semantics: static or dismissible tags, clickable selection tags, three appearances, three sizes, two shapes, and independent dismiss buttons.',
+    variantTag: 'Tag (display / dismissible)',
+    variantInteraction: 'InteractionTag (toggle selection)',
+    secAppearance: 'Appearances & Selected State',
+    secSizesShapes: 'Sizes & Shapes',
+    secDismiss: 'Dismissible Tags',
+    secSelection: 'Filter Tags',
+    cardAppearanceTitle: 'Three Appearances & Selected State',
+    cardAppearanceDesc: 'filled is the default neutral surface, outline adds a stroke, and brand uses a tinted brand surface; selecting any tag switches it to a solid brand fill.',
+    cardSizesTitle: 'Three Sizes (extra-small / small / medium)',
+    cardSizesDesc: 'Heights are 20px, 24px, and 32px; the dismiss button and icon scale with the tag.',
+    cardShapesTitle: 'Two Shapes (rounded / circular)',
+    cardShapesDesc: 'rounded uses a 4px radius, while circular uses a pill shape.',
+    cardDismissTitle: 'Dismissible Tag List',
+    cardDismissDesc: 'Dismissing only emits the dismiss event, leaving removal to the parent list.',
+    cardSelectionTitle: 'Clickable Filter Tags',
+    cardSelectionDesc: 'Click the main area to toggle selection or the dismiss button to remove a filter; the two never trigger each other.',
+    emptyTags: 'All tags removed. Use reset to restore them.',
+    activeFilters: 'Active filters',
+    emptyFilters: 'No filters selected',
+    lastAction: 'Last event',
+    reset: 'Reset',
+    removeLabel: 'Remove',
+    catalogDesc: 'Tags and interactive tags with three appearances, three sizes, selection, and dismiss buttons',
+    apiAppearance: 'Tag appearance (filled / outline / brand)',
+    apiSize: 'Tag size (extra-small 20px / small 24px / medium 32px)',
+    apiShape: 'Tag shape (rounded / circular)',
+    apiSelected: 'Selected state; visual only on VfkTag, interactive via v-model:selected on VfkInteractionTag',
+    apiDismissible: 'Shows the dismiss button',
+    apiDismissLabel: 'Accessible name for the dismiss button, defaults to "Close"',
+    apiDisabled: 'Disables the tag and its dismiss button',
+    apiUpdateSelected: 'Emitted when the main area toggles selection, for v-model:selected',
+    apiSelect: 'Emitted on selection change with the next state and native event',
+    apiDismiss: 'Emitted when the dismiss button is clicked, with the native event',
+    apiSlotDefault: 'Tag text',
   },
   dialog: {
     catalogDesc: 'Native <dialog> with modal, non-modal, and alert modes plus automatic title association',
