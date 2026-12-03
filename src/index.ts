@@ -64,6 +64,17 @@ export {
 } from './components/button'
 
 export {
+  VfkCard,
+  VfkCardFooter,
+  VfkCardHeader,
+  VfkCardPreview,
+  type CardAppearance,
+  type CardSize,
+  type VfkCardHeaderProps,
+  type VfkCardProps,
+} from './components/card'
+
+export {
   VfkCheckbox,
   type CheckboxLabelPosition,
   type CheckboxShape,

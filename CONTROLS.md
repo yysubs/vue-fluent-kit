@@ -28,6 +28,7 @@
 | `VfkAvatar` | `<fluent-avatar>` | `@yysubs/vue-fluent-kit/avatar` | [src/components/avatar/README.md](src/components/avatar/README.md) |
 | `VfkBadge` | `<fluent-badge>` | `@yysubs/vue-fluent-kit/badge` | [src/components/badge/README.md](src/components/badge/README.md) |
 | `VfkButton` | `<fluent-button>` | `@yysubs/vue-fluent-kit/button` | [src/components/button/README.md](src/components/button/README.md) |
+| `VfkCard` / `VfkCardHeader` / `VfkCardPreview` / `VfkCardFooter` | Light DOM（卡片容器） | `@yysubs/vue-fluent-kit/card` | [src/components/card/README.md](src/components/card/README.md) |
 | `VfkCheckbox` | `<fluent-checkbox>` | `@yysubs/vue-fluent-kit/checkbox` | [src/components/checkbox/README.md](src/components/checkbox/README.md) |
 | `VfkCompoundButton` | `<fluent-compound-button>` | `@yysubs/vue-fluent-kit/compound-button` | [src/components/compound-button/README.md](src/components/compound-button/README.md) |
 | `VfkCounterBadge` | `<fluent-counter-badge>` | `@yysubs/vue-fluent-kit/counter-badge` | [src/components/counter-badge/README.md](src/components/counter-badge/README.md) |
@@ -80,7 +81,7 @@
 
 以下为待按需实现的控件参考规格；每完成一个控件后，将其详细规格迁入对应 `src/components/<name>/README.md` 并更新上方「已实现控件」索引表。
 
-`Table`、`Card`、`NavDrawer` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker`、`VfkToast`、`VfkPopover` 的 Light DOM 写法）。
+`Table`、`NavDrawer` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker`、`VfkToast`、`VfkPopover` 的 Light DOM 写法）。
 
 ---
 
@@ -97,21 +98,6 @@
 - **排序表头（`TableHeaderCell`）**：
   - 可排序列内嵌占满表头的按钮（最小高 `32px`），悬停底色 `colorSubtleBackgroundHover`。
   - 点击切换 `ascending` / `descending`，在表头设置 `aria-sort` 并展示方向箭头图标。
-
-### Card（卡片）
-
-参照 `@fluentui/react-card`（`Card`、`CardHeader`、`CardPreview`、`CardFooter`）。
-
-- **外观（`appearance`）**：
-  - `filled`（默认）：底色 `colorNeutralBackground1`，阴影 `shadow4`（可交互卡片悬停升为 `shadow8`）。
-  - `filled-alternative`：底色 `colorNeutralBackground2`，阴影 `shadow4`。
-  - `outline`：底色透明，边框 `1px solid colorNeutralStroke1`，无阴影。
-  - `subtle`：底色 `colorSubtleBackground`，无边框无阴影。
-- **尺寸（`size`）**：
-  - `small`：内边距 `8px`，圆角 `borderRadiusSmall`（`2px`）。
-  - `medium`（默认）：内边距 `12px`，圆角 `borderRadiusMedium`（`4px`）。
-  - `large`：内边距 `16px`，圆角 `borderRadiusLarge`（`6px`）。
-- **选中态（`selected`）**：背景切为 `colorNeutralBackground1Selected`，边框 `colorNeutralStroke1Selected`。
 
 ### NavDrawer（侧栏导航）
 

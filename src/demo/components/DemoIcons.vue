@@ -1,6 +1,7 @@
 <script setup lang="ts">
 export type DemoIconName =
   | 'grid'
+  | 'card'
   | 'button'
   | 'anchor-button'
   | 'compound-button'
@@ -81,6 +82,12 @@ withDefaults(
       <rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5" />
       <rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5" />
       <rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+    </template>
+    <template v-else-if="name === 'card'">
+      <rect x="2.75" y="3.5" width="14.5" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <path d="M2.75 7.5h14.5" stroke="currentColor" stroke-width="1.4" />
+      <rect x="5.5" y="10.25" width="4" height="3.25" rx=".75" stroke="currentColor" stroke-width="1.3" />
+      <path d="M11.5 10.75h3.25M11.5 13.25h2.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
     </template>
     <template v-else-if="name === 'button'">
       <rect x="2.5" y="5.5" width="15" height="9" rx="2.5" stroke="currentColor" stroke-width="1.5" />

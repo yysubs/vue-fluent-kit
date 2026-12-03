@@ -66,6 +66,7 @@ export interface DemoMessages {
     navBadgeSub: string
     navButtonSub: string
     navCompoundButtonSub: string
+    navCardSub: string
     navToggleButtonSub: string
     navInputSub: string
     navLabelSub: string
@@ -164,6 +165,7 @@ export interface DemoMessages {
         | 'avatar'
         | 'badge'
         | 'button'
+        | 'card'
         | 'checkbox'
         | 'combobox'
         | 'compound-button'
@@ -280,6 +282,7 @@ const zhCN: DemoMessages = {
     navBadgeSub: '徽标',
     navButtonSub: '按钮',
     navCompoundButtonSub: '复合按钮',
+    navCardSub: '卡片',
     navToggleButtonSub: '切换按钮',
     navInputSub: '输入框',
     navLabelSub: '标签',
@@ -384,7 +387,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮与复合按钮（37 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮与卡片（38 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -606,9 +609,16 @@ const zhCN: DemoMessages = {
         page: 'tag',
       },
       {
+        name: 'VfkCard / VfkCardHeader / VfkCardPreview / VfkCardFooter',
+        tag: 'Light DOM',
+        desc: '卡片容器，四种外观、三档尺寸、选中与禁用态，支持整卡点击、键盘触发与图片预览贴边',
+        status: 'done',
+        page: 'card',
+      },
+      {
         name: '浮层与反馈控件',
         tag: '自研',
-        desc: 'Table、Card、NavDrawer 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
+        desc: 'Table、NavDrawer 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
         status: 'planned',
       },
     ],
@@ -743,6 +753,7 @@ const zhTW: DemoMessages = {
     navBadgeSub: '徽章',
     navButtonSub: '按鈕',
     navCompoundButtonSub: '複合按鈕',
+    navCardSub: '卡片',
     navToggleButtonSub: '切換按鈕',
     navInputSub: '輸入框',
     navLabelSub: '標籤',
@@ -847,7 +858,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕與複合按鈕（37 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕與卡片（38 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1069,9 +1080,16 @@ const zhTW: DemoMessages = {
         page: 'tag',
       },
       {
+        name: 'VfkCard / VfkCardHeader / VfkCardPreview / VfkCardFooter',
+        tag: 'Light DOM',
+        desc: '卡片容器，四種外觀、三檔尺寸、選取與停用態，支援整卡點擊、鍵盤觸發與圖片預覽貼邊',
+        status: 'done',
+        page: 'card',
+      },
+      {
         name: '浮層與回饋元件',
         tag: '自研',
-        desc: 'Table、Card、NavDrawer 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
+        desc: 'Table、NavDrawer 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
         status: 'planned',
       },
     ],
@@ -1206,6 +1224,7 @@ const enUS: DemoMessages = {
     navBadgeSub: 'Label',
     navButtonSub: 'Action',
     navCompoundButtonSub: 'Compound',
+    navCardSub: 'Card',
     navToggleButtonSub: 'Toggle',
     navInputSub: 'Text Field',
     navLabelSub: 'Form Label',
@@ -1310,7 +1329,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, and CompoundButton (37 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, and Card (38 component suites) are implemented; overlays and feedback controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1525,9 +1544,16 @@ const enUS: DemoMessages = {
         page: 'tag',
       },
       {
+        name: 'VfkCard / VfkCardHeader / VfkCardPreview / VfkCardFooter',
+        tag: 'Light DOM',
+        desc: 'Card container with four appearances, three sizes, selected and disabled states, whole-card interaction, keyboard activation, and edge-to-edge previews',
+        status: 'done',
+        page: 'card',
+      },
+      {
         name: 'Overlays & Feedback',
         tag: 'Custom',
-        desc: 'Table, Card, and NavDrawer have no v3 custom elements and must be built to the Fluent 2 spec',
+        desc: 'Table and NavDrawer have no v3 custom elements and must be built to the Fluent 2 spec',
         status: 'planned',
       },
     ],

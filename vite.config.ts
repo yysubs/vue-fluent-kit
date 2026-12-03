@@ -32,6 +32,7 @@ export default defineConfig({
         avatar: fileURLToPath(new URL('./src/components/avatar/index.ts', import.meta.url)),
         badge: fileURLToPath(new URL('./src/components/badge/index.ts', import.meta.url)),
         button: fileURLToPath(new URL('./src/components/button/index.ts', import.meta.url)),
+        card: fileURLToPath(new URL('./src/components/card/index.ts', import.meta.url)),
         checkbox: fileURLToPath(new URL('./src/components/checkbox/index.ts', import.meta.url)),
         combobox: fileURLToPath(new URL('./src/components/combobox/index.ts', import.meta.url)),
         'compound-button': fileURLToPath(new URL('./src/components/compound-button/index.ts', import.meta.url)),
