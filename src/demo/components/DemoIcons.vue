@@ -36,6 +36,7 @@ export type DemoIconName =
   | 'layers'
   | 'dialog'
   | 'drawer'
+  | 'nav-drawer'
   | 'avatar'
   | 'badge'
   | 'counter-badge'
@@ -324,6 +325,11 @@ withDefaults(
       <rect x="2.75" y="3.5" width="14.5" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
       <path d="M7.5 3.5v13" stroke="currentColor" stroke-width="1.5" />
       <path d="M4.75 7h1.5M4.75 10h1.5M4.75 13h1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'nav-drawer'">
+      <rect x="2.75" y="3.5" width="14.5" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <path d="M7.5 3.5v13" stroke="currentColor" stroke-width="1.5" />
+      <path d="M9.75 7.25h4.75M9.75 10h3.5M9.75 12.75h4.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
     </template>
     <template v-else-if="name === 'accordion'">
       <rect x="2.75" y="3.5" width="14.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5" />

@@ -87,6 +87,7 @@ export type DemoPageId =
   | 'link'
   | 'menu'
   | 'message-bar'
+  | 'nav-drawer'
   | 'popover'
   | 'progress-bar'
   | 'radio'

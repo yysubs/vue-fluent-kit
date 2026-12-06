@@ -1877,6 +1877,49 @@ body {
   min-width: 0;
 }
 
+.demo-nav-drawer-stage {
+  display: flex;
+  height: 420px;
+  overflow: hidden;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground1);
+}
+
+.demo-nav-drawer-stage__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacingVerticalXS);
+  min-width: 0;
+  padding: var(--spacingVerticalL);
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+}
+
+.demo-nav-drawer__footer-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-nav-drawer__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--spacingHorizontalXS);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorNeutralBackground4Selected);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase100);
+  line-height: var(--lineHeightBase100);
+}
+
 /* 分隔线演示舞台：垂直方向需要父级有确定高度 */
 .demo-divider-stage {
   display: flex;
