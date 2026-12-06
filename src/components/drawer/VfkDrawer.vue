@@ -79,19 +79,29 @@ function showNonModal(node: FluentDrawerElement) {
 }
 
 /** 将受控 modelValue 同步到底层 fluent-drawer 的打开状态 */
-function applyOpen(open: boolean) {
+async function applyOpen(open: boolean) {
   const node = el.value
   if (!node || open === isOpen.value) return
   isOpen.value = open
   if (open) {
+    // 页面首次渲染时自定义元素可能尚未升级，等定义完成后再调用官方方法
+    if (typeof node.show !== 'function' && typeof customElements !== 'undefined') {
+      await customElements.whenDefined('fluent-drawer')
+      if (!isOpen.value || !el.value) return
+      customElements.upgrade(el.value)
+    }
+    const drawer = el.value
+    if (!drawer || typeof drawer.show !== 'function') return
     if (props.type === 'modal') {
-      node.show()
+      drawer.show()
     } else {
-      showNonModal(node)
+      showNonModal(drawer)
     }
   } else {
     showToken += 1
-    node.hide()
+    if (typeof node.hide === 'function') {
+      node.hide()
+    }
   }
 }
 
@@ -110,8 +120,8 @@ onMounted(() => applyOpen(Boolean(props.modelValue)))
 watch(() => props.modelValue, (next) => applyOpen(Boolean(next)), { flush: 'post' })
 
 onBeforeUnmount(() => {
-  if (isOpen.value) {
-    el.value?.hide()
+  if (isOpen.value && typeof el.value?.hide === 'function') {
+    el.value.hide()
   }
 })
 
@@ -120,7 +130,7 @@ defineExpose({
   /** 命令式打开，由底层 toggle 事件回写 v-model */
   show: () => {
     const node = el.value
-    if (isOpen.value || !node) return
+    if (isOpen.value || !node || typeof node.show !== 'function') return
     if (props.type === 'modal') {
       node.show()
     } else {
@@ -129,7 +139,9 @@ defineExpose({
   },
   /** 命令式关闭，由底层 toggle 事件回写 v-model */
   hide: () => {
-    if (isOpen.value) el.value?.hide()
+    if (isOpen.value && typeof el.value?.hide === 'function') {
+      el.value.hide()
+    }
   },
 })
 </script>
