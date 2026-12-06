@@ -115,6 +115,37 @@ describe('VfkDrawer / VfkDrawerBody', () => {
     expect(innerDialog(host)?.open).toBe(false)
   })
 
+  it('非模态抽屉打开时保持原焦点与滚动位置', async () => {
+    const open = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer },
+        setup: () => ({ open }),
+        template: `
+          <button class="outside-trigger" type="button">触发</button>
+          <VfkDrawer v-model="open" type="inline">
+            <button class="inside-action" type="button">内部操作</button>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const outside = wrapper.find('.outside-trigger').element as HTMLElement
+    outside.focus()
+    expect(document.activeElement).toBe(outside)
+
+    const host = wrapper.find('fluent-drawer').element as HTMLElement & { show: () => void }
+    host.show = () => {
+      (wrapper.find('.inside-action').element as HTMLElement).focus()
+    }
+    open.value = true
+    await nextTick()
+    await new Promise((resolve) => setTimeout(resolve, 30))
+
+    expect(document.activeElement).toBe(outside)
+  })
+
   it('非受控关闭（遮罩或 Escape）通过 toggle 事件回写 modelValue', async () => {
     const open = ref(true)
     const changes: boolean[] = []

@@ -45,13 +45,48 @@ const rootStyle = computed<StyleValue>(() =>
   props.width ? { '--drawer-width': props.width } : undefined,
 )
 
+/**
+ * 非模态与内嵌抽屉调用官方 show() 时，浏览器会把焦点移到首个可聚焦子元素并滚动页面。
+ * 内容没有显式 [autofocus] 时，恢复打开前的焦点与滚动位置，避免页面跳动。
+ */
+function showNonModal(node: FluentDrawerElement) {
+  const active = document.activeElement as HTMLElement | null
+  const scrollX = window.scrollX
+  const scrollY = window.scrollY
+  node.show()
+  if (node.querySelector('[autofocus]')) return
+
+  const restore = () => {
+    if (!isOpen.value || !node.isConnected) return
+    if (active && active !== document.body && active.isConnected) {
+      active.focus({ preventScroll: true })
+    } else {
+      const current = document.activeElement as HTMLElement | null
+      current?.blur?.()
+    }
+    if (window.scrollX !== scrollX || window.scrollY !== scrollY) {
+      window.scrollTo({ left: scrollX, top: scrollY, behavior: 'auto' })
+    }
+  }
+
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(restore)
+  } else {
+    setTimeout(restore, 0)
+  }
+}
+
 /** 将受控 modelValue 同步到底层 fluent-drawer 的打开状态 */
 function applyOpen(open: boolean) {
   const node = el.value
   if (!node || open === isOpen.value) return
   isOpen.value = open
   if (open) {
-    node.show()
+    if (props.type === 'modal') {
+      node.show()
+    } else {
+      showNonModal(node)
+    }
   } else {
     node.hide()
   }

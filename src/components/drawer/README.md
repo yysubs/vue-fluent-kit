@@ -27,6 +27,7 @@
   - `modal`：带遮罩浮层，开启焦点陷阱，点击遮罩或按 `Escape` 关闭。
   - `non-modal`：固定定位贴边浮层但无遮罩，不锁背景焦点。
   - `inline`：内嵌在文档流中，与内容并排，无遮罩无阴影，`height` 跟随容器。
+- **焦点**：`modal` 打开时由原生 `<dialog>` 接管焦点；`non-modal` 与 `inline` 打开时不会改变当前焦点或滚动页面，除非内容中显式标记 `autofocus`。
 
 ### `VfkDrawerBody`
 
