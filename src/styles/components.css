@@ -1707,16 +1707,15 @@ fluent-textarea::part(root) {
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  top: 50%;
+  top: var(--spacingVerticalMNudge);
   width: 4px;
   height: 20px;
   border-radius: var(--borderRadiusCircular);
   background-color: var(--colorCompoundBrandForeground1);
-  transform: translateY(-50%);
   pointer-events: none;
 }
 
-.vfk-nav-item[selected] .vfk-slot-inline,
+.vfk-nav-item[selected] > [slot='start'],
 .vfk-nav-item[selected]::part(chevron) {
   color: var(--colorNeutralForeground2BrandSelected);
 }

@@ -16,4 +16,6 @@ export interface VfkNavItemProps {
   label?: string
   /** 是否参与选中；设为 false 时点击仅切换展开收起 */
   selectable?: boolean
+  /** 是否展开子级导航项，传入后由父级受控 */
+  expanded?: boolean
 }

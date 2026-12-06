@@ -607,6 +607,7 @@ export interface DemoControlsMessages {
     secNested: string
     sampleTitle: string
     sampleFooter: string
+    headerActionLabel: string
     itemOverview: string
     itemComponents: string
     itemTokens: string
@@ -632,7 +633,9 @@ export interface DemoControlsMessages {
     apiItemValue: string
     apiItemLabel: string
     apiItemSelectable: string
+    apiItemExpanded: string
     apiItemSlots: string
+    apiItemSelect: string
   }
   badge: {
     desc: string
@@ -1736,6 +1739,7 @@ export const controlsZhCN: DemoControlsMessages = {
     secNested: '可展开分组与底部区域',
     sampleTitle: 'Fluent 示例',
     sampleFooter: 'Fluent 2 · 组件库',
+    headerActionLabel: '新建',
     itemOverview: '概览',
     itemComponents: '组件',
     itemTokens: '设计变量',
@@ -1761,7 +1765,9 @@ export const controlsZhCN: DemoControlsMessages = {
     apiItemValue: '导航项唯一标识，与 VfkNavDrawer 的 modelValue 对应',
     apiItemLabel: '导航项文案，未传默认插槽时生效',
     apiItemSelectable: '是否参与选中；设为 false 时点击仅切换展开收起',
+    apiItemExpanded: '是否展开子级导航项，支持 v-model:expanded',
     apiItemSlots: 'start、end、aside、items 与 chevron 插槽；items 放置子级导航项',
+    apiItemSelect: '导航项选中状态变化时触发，附带原生事件对象',
   },
   badge: {
     desc: '薄封装官方 <fluent-badge>，支持 filled / tint / outline / ghost 四种外观、八种语义颜色、六档尺寸（tiny 与 extra-small 为纯圆点）与三种形状。',
@@ -2865,6 +2871,7 @@ export const controlsZhTW: DemoControlsMessages = {
     secNested: '可展開分組與底部區域',
     sampleTitle: 'Fluent 範例',
     sampleFooter: 'Fluent 2 · 元件庫',
+    headerActionLabel: '新增',
     itemOverview: '概覽',
     itemComponents: '元件',
     itemTokens: '設計變數',
@@ -2883,14 +2890,16 @@ export const controlsZhTW: DemoControlsMessages = {
     apiModelValue: '目前選取導覽項的值，用於 v-model 雙向綁定',
     apiTitle: '頭部標題文案，未傳 #header 插槽時生效',
     apiWidth: '抽屜寬度，預設 260px',
-    apiAriaLabel: '導覽區無障礙名稱，預設「主導覽」',
+    apiAriaLabel: '導覽區無障礙名稱，預設「主导航」',
     apiUpdate: '選取項變化時同步更新 v-model',
     apiChange: '選取項變化時觸發，附帶原生事件物件',
     apiSlots: 'header、header-actions、default 與 footer 插槽',
     apiItemValue: '導覽項唯一識別，與 VfkNavDrawer 的 modelValue 對應',
     apiItemLabel: '導覽項文案，未傳預設插槽時生效',
     apiItemSelectable: '是否參與選取；設為 false 時點擊僅切換展開收合',
+    apiItemExpanded: '是否展開子層導覽項，支援 v-model:expanded',
     apiItemSlots: 'start、end、aside、items 與 chevron 插槽；items 放置子層導覽項',
+    apiItemSelect: '導覽項選取狀態變化時觸發，附帶原生事件物件',
   },
   badge: {
     desc: '薄封裝官方 <fluent-badge>，支援 filled / tint / outline / ghost 四種外觀、八種語意顏色、六段尺寸（tiny 與 extra-small 為純圓點）與三種形狀。',
@@ -3994,6 +4003,7 @@ export const controlsEnUS: DemoControlsMessages = {
     secNested: 'Expandable groups and footer',
     sampleTitle: 'Fluent example',
     sampleFooter: 'Fluent 2 · Component library',
+    headerActionLabel: 'Create',
     itemOverview: 'Overview',
     itemComponents: 'Components',
     itemTokens: 'Tokens',
@@ -4019,7 +4029,9 @@ export const controlsEnUS: DemoControlsMessages = {
     apiItemValue: 'Unique nav item value, matched by VfkNavDrawer modelValue',
     apiItemLabel: 'Nav item label, used when no default slot is provided',
     apiItemSelectable: 'Whether the item participates in selection; false only toggles expansion',
+    apiItemExpanded: 'Whether child nav items are expanded; supports v-model:expanded',
     apiItemSlots: 'start, end, aside, items, and chevron slots; put child nav items in items',
+    apiItemSelect: 'Fires when the nav item selection changes, with the native event',
   },
   badge: {
     desc: 'Thin Vue wrapper over official <fluent-badge> supporting filled / tint / outline / ghost appearances, eight semantic colors, six sizes (tiny and extra-small render as dots), and three shapes.',

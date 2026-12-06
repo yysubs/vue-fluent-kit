@@ -226,6 +226,40 @@ describe('VfkDrawer / VfkDrawerBody', () => {
     expect(open.value).toBe(false)
   })
 
+  it('恢复焦点前用户已聚焦外部元素时不抢占', async () => {
+    const open = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer },
+        setup: () => ({ open }),
+        template: `
+          <button class="first-trigger" type="button">触发一</button>
+          <button class="second-trigger" type="button">触发二</button>
+          <VfkDrawer v-model="open" type="inline">
+            <button class="inside-action" type="button">内部操作</button>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const first = wrapper.find('.first-trigger').element as HTMLElement
+    const second = wrapper.find('.second-trigger').element as HTMLElement
+    first.focus()
+
+    const host = wrapper.find('fluent-drawer').element as HTMLElement & { show: () => void }
+    host.show = () => {
+      (wrapper.find('.inside-action').element as HTMLElement).focus()
+    }
+
+    open.value = true
+    await nextTick()
+    second.focus()
+    await new Promise((resolve) => setTimeout(resolve, 30))
+
+    expect(document.activeElement).toBe(second)
+  })
+
   it('命令式打开内嵌抽屉时保持原焦点', async () => {
     const open = ref(false)
     const wrapper = mountAttached(

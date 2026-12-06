@@ -29,7 +29,7 @@ const playgroundCode = computed(() => `<VfkNavDrawer v-model="selected" title="F
 
 const basicCode = computed(() => `<VfkNavDrawer v-model="selected" :title="title">
   <template #header-actions>
-    <VfkButton appearance="subtle" icon-only aria-label="新建">…</VfkButton>
+    <VfkButton appearance="subtle" icon-only aria-label="${messages.value.controls.navDrawer.headerActionLabel}">…</VfkButton>
   </template>
   <VfkNavItem value="overview" label="概览">
     <template #start><DemoIcons name="grid" /></template>
@@ -87,13 +87,8 @@ const eventSlotRows = computed<ApiRow[]>(() => [
     description: messages.value.controls.navDrawer.apiChange,
   },
   {
-    name: '#header / #header-actions',
-    type: 'slot',
-    description: messages.value.controls.navDrawer.apiSlots,
-  },
-  {
-    name: '#footer',
-    type: 'slot',
+    name: '#header / #header-actions / #default / #footer',
+    type: 'slots',
     description: messages.value.controls.navDrawer.apiSlots,
   },
 ])
@@ -118,10 +113,22 @@ const itemRows = computed<ApiRow[]>(() => [
     description: messages.value.controls.navDrawer.apiItemSelectable,
   },
   {
+    name: 'expanded',
+    type: 'boolean',
+    defaultValue: 'undefined',
+    description: messages.value.controls.navDrawer.apiItemExpanded,
+  },
+  {
     name: '#start / #end / #aside / #items / #chevron',
     type: 'slots',
     defaultValue: '—',
     description: messages.value.controls.navDrawer.apiItemSlots,
+  },
+  {
+    name: '@select',
+    type: '(selected: boolean, event: Event) => void',
+    defaultValue: '—',
+    description: messages.value.controls.navDrawer.apiItemSelect,
   },
 ])
 </script>
@@ -193,7 +200,11 @@ const itemRows = computed<ApiRow[]>(() => [
           <div class="demo-nav-drawer-stage">
             <VfkNavDrawer v-model="selected" :title="messages.controls.navDrawer.sampleTitle">
               <template #header-actions>
-                <VfkButton appearance="subtle" icon-only aria-label="新建">
+                <VfkButton
+                  appearance="subtle"
+                  icon-only
+                  :aria-label="messages.controls.navDrawer.headerActionLabel"
+                >
                   <DemoIcons name="plus" />
                 </VfkButton>
               </template>

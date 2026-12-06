@@ -41,8 +41,11 @@
   - `value: string`（导航项唯一标识，与 `VfkNavDrawer` 的 `v-model` 对应）
   - `label?: string`（导航项文案，未传默认插槽时生效）
   - `selectable?: boolean`（默认 `true`；设为 `false` 时点击仅切换展开收起，不改变当前选中项）
+  - `expanded?: boolean`（是否展开子级导航项，支持 `v-model:expanded`；未传时由用户点击自由切换）
 - **Emits**：
   - `select: [selected: boolean, event: Event]`
+  - `update:expanded: [expanded: boolean]`
+  - `toggle: [expanded: boolean, event: Event]`
 - **Slots**：
   - `default`：导航项内容（优先于 `label` 属性）
   - `start`：文案前置内容（如图标）

@@ -60,10 +60,12 @@ function showNonModal(node: FluentDrawerElement) {
 
   const restore = () => {
     if (token !== showToken || !node.isConnected) return
+    const current = document.activeElement as HTMLElement | null
+    // 只有焦点确实被 show() 移入抽屉时才恢复，避免覆盖用户在下一帧前的新焦点
+    if (current !== node && (!current || !node.contains(current))) return
     if (active && active !== document.body && active.isConnected) {
       active.focus({ preventScroll: true })
     } else {
-      const current = document.activeElement as HTMLElement | null
       current?.blur?.()
     }
     if (window.scrollX !== scrollX || window.scrollY !== scrollY) {
@@ -83,11 +85,12 @@ async function applyOpen(open: boolean) {
   const node = el.value
   if (!node || open === isOpen.value) return
   isOpen.value = open
+  const token = ++showToken
   if (open) {
     // 页面首次渲染时自定义元素可能尚未升级，等定义完成后再调用官方方法
     if (typeof node.show !== 'function' && typeof customElements !== 'undefined') {
       await customElements.whenDefined('fluent-drawer')
-      if (!isOpen.value || !el.value) return
+      if (token !== showToken || !isOpen.value || !el.value) return
       customElements.upgrade(el.value)
     }
     const drawer = el.value
@@ -97,11 +100,8 @@ async function applyOpen(open: boolean) {
     } else {
       showNonModal(drawer)
     }
-  } else {
-    showToken += 1
-    if (typeof node.hide === 'function') {
-      node.hide()
-    }
+  } else if (typeof node.hide === 'function') {
+    node.hide()
   }
 }
 
@@ -111,6 +111,7 @@ function handleToggle(event: Event) {
   const detail = (event as CustomEvent<{ newState?: string }>).detail
   const open = detail?.newState === 'open'
   if (open === isOpen.value) return
+  if (!open) showToken += 1
   isOpen.value = open
   emit('update:modelValue', open)
   emit('open-change', open, event)
@@ -131,6 +132,7 @@ defineExpose({
   show: () => {
     const node = el.value
     if (isOpen.value || !node || typeof node.show !== 'function') return
+    showToken += 1
     if (props.type === 'modal') {
       node.show()
     } else {
@@ -139,7 +141,9 @@ defineExpose({
   },
   /** 命令式关闭，由底层 toggle 事件回写 v-model */
   hide: () => {
-    if (isOpen.value && typeof el.value?.hide === 'function') {
+    if (!isOpen.value) return
+    showToken += 1
+    if (typeof el.value?.hide === 'function') {
       el.value.hide()
     }
   },

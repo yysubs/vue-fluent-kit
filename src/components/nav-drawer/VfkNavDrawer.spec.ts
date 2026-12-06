@@ -217,6 +217,35 @@ describe('VfkNavItem', () => {
     expect(expose.el.value).toBe(item.element)
   })
 
+  it('expanded 受控映射到宿主属性，便于 v-model:expanded 管理分组', async () => {
+    const expanded = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDrawer, VfkNavItem },
+        setup() {
+          return { expanded }
+        },
+        template: `
+          <VfkNavDrawer>
+            <VfkNavItem value="group" label="分组" :selectable="false" :expanded="expanded">
+              <template #items>
+                <VfkNavItem value="child" label="子项" />
+              </template>
+            </VfkNavItem>
+          </VfkNavDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const group = wrapper.find('fluent-tree-item[data-vfk-value="group"]')
+    expect(group.attributes('expanded')).toBeUndefined()
+
+    expanded.value = true
+    await nextTick()
+    expect(group.attributes('expanded')).toBe('')
+  })
+
   it('selectable=false 映射到宿主属性，便于样式与读屏区分分组项', async () => {
     const wrapper = mountAttached(
       defineComponent({

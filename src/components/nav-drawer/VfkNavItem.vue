@@ -13,10 +13,13 @@ interface VfkTreeItemExpose {
 const props = withDefaults(defineProps<VfkNavItemProps>(), {
   label: undefined,
   selectable: true,
+  expanded: undefined,
 })
 
 const emit = defineEmits<{
   select: [selected: boolean, event: Event]
+  'update:expanded': [expanded: boolean]
+  toggle: [expanded: boolean, event: Event]
 }>()
 
 defineSlots<{
@@ -38,6 +41,18 @@ const itemRef = ref<VfkTreeItemExpose | null>(null)
 
 const el = computed(() => itemRef.value?.el ?? null)
 
+function handleSelect(selected: boolean, event: Event) {
+  emit('select', selected, event)
+}
+
+function handleUpdateExpanded(expanded: boolean) {
+  emit('update:expanded', expanded)
+}
+
+function handleToggle(expanded: boolean, event: Event) {
+  emit('toggle', expanded, event)
+}
+
 defineExpose({
   el,
   focus: () => itemRef.value?.focus(),
@@ -52,7 +67,10 @@ defineExpose({
     class="vfk-nav-item"
     :value="value"
     :selectable="selectable"
-    @select="(selected, event) => emit('select', selected, event)"
+    :expanded="expanded"
+    @select="handleSelect"
+    @update:expanded="handleUpdateExpanded"
+    @toggle="handleToggle"
   >
     <template v-if="$slots.start" #start>
       <slot name="start" />
