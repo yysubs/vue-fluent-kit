@@ -32,6 +32,7 @@ defineSlots<{
 const el = ref<FluentDrawerElement | null>(null)
 const titleId = ref<string | undefined>()
 const isOpen = ref(false)
+let showToken = 0
 
 provide(DRAWER_CONTEXT_KEY, {
   setTitleId: (id) => {
@@ -50,6 +51,7 @@ const rootStyle = computed<StyleValue>(() =>
  * 内容没有显式 [autofocus] 时，恢复打开前的焦点与滚动位置，避免页面跳动。
  */
 function showNonModal(node: FluentDrawerElement) {
+  const token = ++showToken
   const active = document.activeElement as HTMLElement | null
   const scrollX = window.scrollX
   const scrollY = window.scrollY
@@ -57,7 +59,7 @@ function showNonModal(node: FluentDrawerElement) {
   if (node.querySelector('[autofocus]')) return
 
   const restore = () => {
-    if (!isOpen.value || !node.isConnected) return
+    if (token !== showToken || !node.isConnected) return
     if (active && active !== document.body && active.isConnected) {
       active.focus({ preventScroll: true })
     } else {
@@ -88,6 +90,7 @@ function applyOpen(open: boolean) {
       showNonModal(node)
     }
   } else {
+    showToken += 1
     node.hide()
   }
 }
@@ -116,7 +119,13 @@ defineExpose({
   el,
   /** 命令式打开，由底层 toggle 事件回写 v-model */
   show: () => {
-    if (!isOpen.value) el.value?.show()
+    const node = el.value
+    if (isOpen.value || !node) return
+    if (props.type === 'modal') {
+      node.show()
+    } else {
+      showNonModal(node)
+    }
   },
   /** 命令式关闭，由底层 toggle 事件回写 v-model */
   hide: () => {

@@ -226,6 +226,39 @@ describe('VfkDrawer / VfkDrawerBody', () => {
     expect(open.value).toBe(false)
   })
 
+  it('命令式打开内嵌抽屉时保持原焦点', async () => {
+    const open = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer },
+        setup: () => ({ open }),
+        template: `
+          <button class="outside-trigger" type="button">触发</button>
+          <VfkDrawer v-model="open" type="inline">
+            <button class="inside-action" type="button">内部操作</button>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const outside = wrapper.find('.outside-trigger').element as HTMLElement
+    outside.focus()
+    const host = wrapper.find('fluent-drawer').element as HTMLElement & { show: () => void }
+    host.show = () => {
+      (wrapper.find('.inside-action').element as HTMLElement).focus()
+    }
+
+    const drawerInstance = wrapper.findComponent(VfkDrawer).vm as unknown as {
+      show: () => void
+    }
+    drawerInstance.show()
+    await nextTick()
+    await new Promise((resolve) => setTimeout(resolve, 30))
+
+    expect(document.activeElement).toBe(outside)
+  })
+
   it('暴露 show / hide 命令式方法，双向同步打开状态', async () => {
     const open = ref(false)
     const wrapper = mountAttached(
