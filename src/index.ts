@@ -190,6 +190,13 @@ export {
 } from './components/message-bar'
 
 export {
+  VfkNavDrawer,
+  VfkNavItem,
+  type VfkNavDrawerProps,
+  type VfkNavItemProps,
+} from './components/nav-drawer'
+
+export {
   VfkPopover,
   type PopoverAppearance,
   type PopoverPlacement,

@@ -115,6 +115,37 @@ describe('VfkDrawer / VfkDrawerBody', () => {
     expect(innerDialog(host)?.open).toBe(false)
   })
 
+  it('非模态抽屉打开时保持原焦点与滚动位置', async () => {
+    const open = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer },
+        setup: () => ({ open }),
+        template: `
+          <button class="outside-trigger" type="button">触发</button>
+          <VfkDrawer v-model="open" type="inline">
+            <button class="inside-action" type="button">内部操作</button>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const outside = wrapper.find('.outside-trigger').element as HTMLElement
+    outside.focus()
+    expect(document.activeElement).toBe(outside)
+
+    const host = wrapper.find('fluent-drawer').element as HTMLElement & { show: () => void }
+    host.show = () => {
+      (wrapper.find('.inside-action').element as HTMLElement).focus()
+    }
+    open.value = true
+    await nextTick()
+    await new Promise((resolve) => setTimeout(resolve, 30))
+
+    expect(document.activeElement).toBe(outside)
+  })
+
   it('非受控关闭（遮罩或 Escape）通过 toggle 事件回写 modelValue', async () => {
     const open = ref(true)
     const changes: boolean[] = []
@@ -193,6 +224,73 @@ describe('VfkDrawer / VfkDrawerBody', () => {
 
     expect(innerDialog(host)?.open).toBe(false)
     expect(open.value).toBe(false)
+  })
+
+  it('恢复焦点前用户已聚焦外部元素时不抢占', async () => {
+    const open = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer },
+        setup: () => ({ open }),
+        template: `
+          <button class="first-trigger" type="button">触发一</button>
+          <button class="second-trigger" type="button">触发二</button>
+          <VfkDrawer v-model="open" type="inline">
+            <button class="inside-action" type="button">内部操作</button>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const first = wrapper.find('.first-trigger').element as HTMLElement
+    const second = wrapper.find('.second-trigger').element as HTMLElement
+    first.focus()
+
+    const host = wrapper.find('fluent-drawer').element as HTMLElement & { show: () => void }
+    host.show = () => {
+      (wrapper.find('.inside-action').element as HTMLElement).focus()
+    }
+
+    open.value = true
+    await nextTick()
+    second.focus()
+    await new Promise((resolve) => setTimeout(resolve, 30))
+
+    expect(document.activeElement).toBe(second)
+  })
+
+  it('命令式打开内嵌抽屉时保持原焦点', async () => {
+    const open = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer },
+        setup: () => ({ open }),
+        template: `
+          <button class="outside-trigger" type="button">触发</button>
+          <VfkDrawer v-model="open" type="inline">
+            <button class="inside-action" type="button">内部操作</button>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const outside = wrapper.find('.outside-trigger').element as HTMLElement
+    outside.focus()
+    const host = wrapper.find('fluent-drawer').element as HTMLElement & { show: () => void }
+    host.show = () => {
+      (wrapper.find('.inside-action').element as HTMLElement).focus()
+    }
+
+    const drawerInstance = wrapper.findComponent(VfkDrawer).vm as unknown as {
+      show: () => void
+    }
+    drawerInstance.show()
+    await nextTick()
+    await new Promise((resolve) => setTimeout(resolve, 30))
+
+    expect(document.activeElement).toBe(outside)
   })
 
   it('暴露 show / hide 命令式方法，双向同步打开状态', async () => {

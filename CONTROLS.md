@@ -43,6 +43,7 @@
 | `VfkInput` | `<fluent-text-input>` | `@yysubs/vue-fluent-kit/input` | [src/components/input/README.md](src/components/input/README.md) |
 | `VfkMessageBar` | `<fluent-message-bar>` | `@yysubs/vue-fluent-kit/message-bar` | [src/components/message-bar/README.md](src/components/message-bar/README.md) |
 | `VfkMenu` / `VfkMenuList` / `VfkMenuItem` / `VfkMenuButton` / `VfkMenuDivider` | `<fluent-menu>` / `<fluent-menu-list>` / `<fluent-menu-item>` / `<fluent-menu-button>` | `@yysubs/vue-fluent-kit/menu` | [src/components/menu/README.md](src/components/menu/README.md) |
+| `VfkNavDrawer` / `VfkNavItem` | Light DOM（内嵌抽屉 + 树形控件） | `@yysubs/vue-fluent-kit/nav-drawer` | [src/components/nav-drawer/README.md](src/components/nav-drawer/README.md) |
 | `VfkPopover` | Light DOM（fixed 定位浮层） | `@yysubs/vue-fluent-kit/popover` | [src/components/popover/README.md](src/components/popover/README.md) |
 | `VfkProgressBar` | `<fluent-progress-bar>` | `@yysubs/vue-fluent-kit/progress-bar` | [src/components/progress-bar/README.md](src/components/progress-bar/README.md) |
 | `VfkRadioGroup` / `VfkRadio` | `<fluent-radio-group>` / `<fluent-radio>` | `@yysubs/vue-fluent-kit/radio` | [src/components/radio/README.md](src/components/radio/README.md) |
@@ -81,7 +82,7 @@
 
 以下为待按需实现的控件参考规格；每完成一个控件后，将其详细规格迁入对应 `src/components/<name>/README.md` 并更新上方「已实现控件」索引表。
 
-`Table`、`NavDrawer` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker`、`VfkToast`、`VfkPopover` 的 Light DOM 写法）。
+`Table` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker`、`VfkToast`、`VfkPopover` 的 Light DOM 写法）。
 
 ---
 
@@ -98,13 +99,6 @@
 - **排序表头（`TableHeaderCell`）**：
   - 可排序列内嵌占满表头的按钮（最小高 `32px`），悬停底色 `colorSubtleBackgroundHover`。
   - 点击切换 `ascending` / `descending`，在表头设置 `aria-sort` 并展示方向箭头图标。
-
-### NavDrawer（侧栏导航）
-
-参照 `@fluentui/react-nav`，官方 v3 未提供 `<fluent-nav>` 自定义元素，需基于 `VfkDrawer`（`inline` 类型）与 `VfkTree` 组合自研。
-
-- **尺寸**：默认宽 `260px`，底色 `colorNeutralBackground4`。
-- **导航项（`NavItem`）**：圆角 `borderRadiusMedium`，内边距 `spacingVerticalMNudge spacingHorizontalS spacingVerticalMNudge spacingHorizontalMNudge`，排版 `body1`，悬停底色 `colorNeutralBackground4Hover`，选中项左侧带 `4×20px` 的品牌色竖条。
 
 ---
 

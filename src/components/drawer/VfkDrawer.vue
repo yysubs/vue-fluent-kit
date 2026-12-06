@@ -32,6 +32,7 @@ defineSlots<{
 const el = ref<FluentDrawerElement | null>(null)
 const titleId = ref<string | undefined>()
 const isOpen = ref(false)
+let showToken = 0
 
 provide(DRAWER_CONTEXT_KEY, {
   setTitleId: (id) => {
@@ -45,14 +46,61 @@ const rootStyle = computed<StyleValue>(() =>
   props.width ? { '--drawer-width': props.width } : undefined,
 )
 
+/**
+ * 非模态与内嵌抽屉调用官方 show() 时，浏览器会把焦点移到首个可聚焦子元素并滚动页面。
+ * 内容没有显式 [autofocus] 时，恢复打开前的焦点与滚动位置，避免页面跳动。
+ */
+function showNonModal(node: FluentDrawerElement) {
+  const token = ++showToken
+  const active = document.activeElement as HTMLElement | null
+  const scrollX = window.scrollX
+  const scrollY = window.scrollY
+  node.show()
+  if (node.querySelector('[autofocus]')) return
+
+  const restore = () => {
+    if (token !== showToken || !node.isConnected) return
+    const current = document.activeElement as HTMLElement | null
+    // 只有焦点确实被 show() 移入抽屉时才恢复，避免覆盖用户在下一帧前的新焦点
+    if (current !== node && (!current || !node.contains(current))) return
+    if (active && active !== document.body && active.isConnected) {
+      active.focus({ preventScroll: true })
+    } else {
+      current?.blur?.()
+    }
+    if (window.scrollX !== scrollX || window.scrollY !== scrollY) {
+      window.scrollTo({ left: scrollX, top: scrollY, behavior: 'auto' })
+    }
+  }
+
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(restore)
+  } else {
+    setTimeout(restore, 0)
+  }
+}
+
 /** 将受控 modelValue 同步到底层 fluent-drawer 的打开状态 */
-function applyOpen(open: boolean) {
+async function applyOpen(open: boolean) {
   const node = el.value
   if (!node || open === isOpen.value) return
   isOpen.value = open
+  const token = ++showToken
   if (open) {
-    node.show()
-  } else {
+    // 页面首次渲染时自定义元素可能尚未升级，等定义完成后再调用官方方法
+    if (typeof node.show !== 'function' && typeof customElements !== 'undefined') {
+      await customElements.whenDefined('fluent-drawer')
+      if (token !== showToken || !isOpen.value || !el.value) return
+      customElements.upgrade(el.value)
+    }
+    const drawer = el.value
+    if (!drawer || typeof drawer.show !== 'function') return
+    if (props.type === 'modal') {
+      drawer.show()
+    } else {
+      showNonModal(drawer)
+    }
+  } else if (typeof node.hide === 'function') {
     node.hide()
   }
 }
@@ -63,6 +111,7 @@ function handleToggle(event: Event) {
   const detail = (event as CustomEvent<{ newState?: string }>).detail
   const open = detail?.newState === 'open'
   if (open === isOpen.value) return
+  if (!open) showToken += 1
   isOpen.value = open
   emit('update:modelValue', open)
   emit('open-change', open, event)
@@ -72,8 +121,8 @@ onMounted(() => applyOpen(Boolean(props.modelValue)))
 watch(() => props.modelValue, (next) => applyOpen(Boolean(next)), { flush: 'post' })
 
 onBeforeUnmount(() => {
-  if (isOpen.value) {
-    el.value?.hide()
+  if (isOpen.value && typeof el.value?.hide === 'function') {
+    el.value.hide()
   }
 })
 
@@ -81,11 +130,22 @@ defineExpose({
   el,
   /** 命令式打开，由底层 toggle 事件回写 v-model */
   show: () => {
-    if (!isOpen.value) el.value?.show()
+    const node = el.value
+    if (isOpen.value || !node || typeof node.show !== 'function') return
+    showToken += 1
+    if (props.type === 'modal') {
+      node.show()
+    } else {
+      showNonModal(node)
+    }
   },
   /** 命令式关闭，由底层 toggle 事件回写 v-model */
   hide: () => {
-    if (isOpen.value) el.value?.hide()
+    if (!isOpen.value) return
+    showToken += 1
+    if (typeof el.value?.hide === 'function') {
+      el.value.hide()
+    }
   },
 })
 </script>

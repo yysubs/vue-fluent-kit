@@ -600,6 +600,43 @@ export interface DemoControlsMessages {
     apiSlots: string
     apiBody: string
   }
+  navDrawer: {
+    desc: string
+    catalogDesc: string
+    secBasic: string
+    secNested: string
+    sampleTitle: string
+    sampleFooter: string
+    headerActionLabel: string
+    itemOverview: string
+    itemComponents: string
+    itemTokens: string
+    itemSettings: string
+    itemProfile: string
+    itemSecurity: string
+    groupResources: string
+    itemDocs: string
+    itemChangelog: string
+    stateLabel: string
+    stateNone: string
+    cardBasicTitle: string
+    cardBasicDesc: string
+    cardNestedTitle: string
+    cardNestedDesc: string
+    apiModelValue: string
+    apiTitle: string
+    apiWidth: string
+    apiAriaLabel: string
+    apiUpdate: string
+    apiChange: string
+    apiSlots: string
+    apiItemValue: string
+    apiItemLabel: string
+    apiItemSelectable: string
+    apiItemExpanded: string
+    apiItemSlots: string
+    apiItemSelect: string
+  }
   badge: {
     desc: string
     catalogDesc: string
@@ -1694,6 +1731,43 @@ export const controlsZhCN: DemoControlsMessages = {
     apiOpenChange: '打开状态变化时触发，附带原生事件对象',
     apiSlots: '默认插槽：抽屉内容（放置 VfkDrawerBody）',
     apiBody: 'VfkDrawerBody 支持 title、closable、closeLabel 以及 title / close / footer / default 插槽',
+  },
+  navDrawer: {
+    desc: '基于 VfkDrawer（inline）与 VfkTree 组合的侧栏导航，支持受控选中、可展开分组、头部与底部区域。',
+    catalogDesc: '内嵌侧栏、v-model 选中与可展开分组',
+    secBasic: '受控选中与头部区域',
+    secNested: '可展开分组与底部区域',
+    sampleTitle: 'Fluent 示例',
+    sampleFooter: 'Fluent 2 · 组件库',
+    headerActionLabel: '新建',
+    itemOverview: '概览',
+    itemComponents: '组件',
+    itemTokens: '设计变量',
+    itemSettings: '设置',
+    itemProfile: '个人资料',
+    itemSecurity: '安全',
+    groupResources: '资源',
+    itemDocs: '文档',
+    itemChangelog: '更新记录',
+    stateLabel: '当前选中',
+    stateNone: '未选择',
+    cardBasicTitle: '默认宽度与受控选中',
+    cardBasicDesc: 'drawer 默认为 260px 内嵌布局，点击导航项同步 v-model 并显示左侧品牌色竖条。',
+    cardNestedTitle: '分组与底部区域',
+    cardNestedDesc: '分组项设置 selectable=false 只负责展开收起，子级导航项参与选中；底部区域放置版本号或操作入口。',
+    apiModelValue: '当前选中导航项的值，用于 v-model 双向绑定',
+    apiTitle: '头部标题文案，未传 #header 插槽时生效',
+    apiWidth: '抽屉宽度，默认 260px',
+    apiAriaLabel: '导航区无障碍名称，默认「主导航」',
+    apiUpdate: '选中项变化时同步更新 v-model',
+    apiChange: '选中项变化时触发，附带原生事件对象',
+    apiSlots: 'header、header-actions、default 与 footer 插槽',
+    apiItemValue: '导航项唯一标识，与 VfkNavDrawer 的 modelValue 对应',
+    apiItemLabel: '导航项文案，未传默认插槽时生效',
+    apiItemSelectable: '是否参与选中；设为 false 时点击仅切换展开收起',
+    apiItemExpanded: '是否展开子级导航项，支持 v-model:expanded',
+    apiItemSlots: 'start、end、aside、items 与 chevron 插槽；items 放置子级导航项',
+    apiItemSelect: '导航项选中状态变化时触发，附带原生事件对象',
   },
   badge: {
     desc: '薄封装官方 <fluent-badge>，支持 filled / tint / outline / ghost 四种外观、八种语义颜色、六档尺寸（tiny 与 extra-small 为纯圆点）与三种形状。',
@@ -2790,6 +2864,43 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSlots: '預設插槽：抽屜內容（放置 VfkDrawerBody）',
     apiBody: 'VfkDrawerBody 支援 title、closable、closeLabel 以及 title / close / footer / default 插槽',
   },
+  navDrawer: {
+    desc: '基於 VfkDrawer（inline）與 VfkTree 組合的側欄導覽，支援受控選取、可展開分組、頭部與底部區域。',
+    catalogDesc: '內嵌側欄、v-model 選取與可展開分組',
+    secBasic: '受控選取與頭部區域',
+    secNested: '可展開分組與底部區域',
+    sampleTitle: 'Fluent 範例',
+    sampleFooter: 'Fluent 2 · 元件庫',
+    headerActionLabel: '新增',
+    itemOverview: '概覽',
+    itemComponents: '元件',
+    itemTokens: '設計變數',
+    itemSettings: '設定',
+    itemProfile: '個人資料',
+    itemSecurity: '安全性',
+    groupResources: '資源',
+    itemDocs: '文件',
+    itemChangelog: '更新記錄',
+    stateLabel: '目前選取',
+    stateNone: '未選取',
+    cardBasicTitle: '預設寬度與受控選取',
+    cardBasicDesc: 'drawer 預設為 260px 內嵌版面，點擊導覽項同步 v-model 並顯示左側品牌色直條。',
+    cardNestedTitle: '分組與底部區域',
+    cardNestedDesc: '分組項設定 selectable=false 僅負責展開收合，子層導覽項參與選取；底部區域放置版本號或操作入口。',
+    apiModelValue: '目前選取導覽項的值，用於 v-model 雙向綁定',
+    apiTitle: '頭部標題文案，未傳 #header 插槽時生效',
+    apiWidth: '抽屜寬度，預設 260px',
+    apiAriaLabel: '導覽區無障礙名稱，預設「主导航」',
+    apiUpdate: '選取項變化時同步更新 v-model',
+    apiChange: '選取項變化時觸發，附帶原生事件物件',
+    apiSlots: 'header、header-actions、default 與 footer 插槽',
+    apiItemValue: '導覽項唯一識別，與 VfkNavDrawer 的 modelValue 對應',
+    apiItemLabel: '導覽項文案，未傳預設插槽時生效',
+    apiItemSelectable: '是否參與選取；設為 false 時點擊僅切換展開收合',
+    apiItemExpanded: '是否展開子層導覽項，支援 v-model:expanded',
+    apiItemSlots: 'start、end、aside、items 與 chevron 插槽；items 放置子層導覽項',
+    apiItemSelect: '導覽項選取狀態變化時觸發，附帶原生事件物件',
+  },
   badge: {
     desc: '薄封裝官方 <fluent-badge>，支援 filled / tint / outline / ghost 四種外觀、八種語意顏色、六段尺寸（tiny 與 extra-small 為純圓點）與三種形狀。',
     catalogDesc: '四種外觀 × 八種顏色，六段尺寸與三種形狀',
@@ -3884,6 +3995,43 @@ export const controlsEnUS: DemoControlsMessages = {
     apiOpenChange: 'Emitted on open-state change with the native event',
     apiSlots: 'Default slot: drawer content (place VfkDrawerBody)',
     apiBody: 'VfkDrawerBody supports title, closable, closeLabel and title / close / footer / default slots',
+  },
+  navDrawer: {
+    desc: 'Side navigation composed from VfkDrawer (inline) and VfkTree, with controlled selection, expandable groups, and header / footer areas.',
+    catalogDesc: 'Inline sidebar, v-model selection, and expandable groups',
+    secBasic: 'Controlled selection and header',
+    secNested: 'Expandable groups and footer',
+    sampleTitle: 'Fluent example',
+    sampleFooter: 'Fluent 2 · Component library',
+    headerActionLabel: 'Create',
+    itemOverview: 'Overview',
+    itemComponents: 'Components',
+    itemTokens: 'Tokens',
+    itemSettings: 'Settings',
+    itemProfile: 'Profile',
+    itemSecurity: 'Security',
+    groupResources: 'Resources',
+    itemDocs: 'Docs',
+    itemChangelog: 'Changelog',
+    stateLabel: 'Selected',
+    stateNone: 'None',
+    cardBasicTitle: 'Default width and controlled selection',
+    cardBasicDesc: 'The drawer is an inline 260px panel; selecting an item updates v-model and shows the brand indicator bar.',
+    cardNestedTitle: 'Groups and footer',
+    cardNestedDesc: 'Set selectable=false on a group item so it only expands or collapses; child items participate in selection. Use the footer for version text or actions.',
+    apiModelValue: 'Selected nav item value for v-model',
+    apiTitle: 'Header title, used when no #header slot is provided',
+    apiWidth: 'Drawer width, 260px by default',
+    apiAriaLabel: 'Accessible name of the navigation area, defaults to 主导航',
+    apiUpdate: 'Updates v-model when the selected item changes',
+    apiChange: 'Fires when the selected item changes, with the native event',
+    apiSlots: 'header, header-actions, default, and footer slots',
+    apiItemValue: 'Unique nav item value, matched by VfkNavDrawer modelValue',
+    apiItemLabel: 'Nav item label, used when no default slot is provided',
+    apiItemSelectable: 'Whether the item participates in selection; false only toggles expansion',
+    apiItemExpanded: 'Whether child nav items are expanded; supports v-model:expanded',
+    apiItemSlots: 'start, end, aside, items, and chevron slots; put child nav items in items',
+    apiItemSelect: 'Fires when the nav item selection changes, with the native event',
   },
   badge: {
     desc: 'Thin Vue wrapper over official <fluent-badge> supporting filled / tint / outline / ghost appearances, eight semantic colors, six sizes (tiny and extra-small render as dots), and three shapes.',
