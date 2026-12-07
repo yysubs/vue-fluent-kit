@@ -174,6 +174,10 @@
       "types": "./dist/components/switch/index.d.ts",
       "import": "./dist/switch.js"
     },
+    "./table": {
+      "types": "./dist/components/table/index.d.ts",
+      "import": "./dist/table.js"
+    },
     "./tabs": {
       "types": "./dist/components/tabs/index.d.ts",
       "import": "./dist/tabs.js"
@@ -241,6 +245,7 @@
     "./dist/spinner*.js",
     "./dist/swatch-picker*.js",
     "./dist/switch*.js",
+    "./dist/table*.js",
     "./dist/tabs*.js",
     "./dist/tag*.js",
     "./dist/textarea*.js",

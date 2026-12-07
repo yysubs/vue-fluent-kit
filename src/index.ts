@@ -288,6 +288,18 @@ export {
 } from './components/switch'
 
 export {
+  VfkTable,
+  type TableAlign,
+  type TableColumn,
+  type TableKey,
+  type TableSelectedAppearance,
+  type TableSize,
+  type TableSort,
+  type TableSortDirection,
+  type VfkTableProps,
+} from './components/table'
+
+export {
   VfkTab,
   VfkTabList,
   type TabAppearance,
