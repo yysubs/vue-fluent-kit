@@ -162,7 +162,7 @@ const emptyCode = computed(() => `<VfkTable
 
 const stickyCode = computed(() => `<VfkTable
   sticky-header
-  style="max-height: 220px"
+  max-height="220px"
   :columns="columns"
   :items="longMembers"
   row-key="id"
@@ -234,6 +234,12 @@ const propRows = computed<ApiRow[]>(() => [
     type: 'boolean',
     defaultValue: 'false',
     description: messages.value.controls.table.apiStickyHeader,
+  },
+  {
+    name: 'maxHeight',
+    type: 'string',
+    defaultValue: 'undefined',
+    description: messages.value.controls.table.apiMaxHeight,
   },
   {
     name: 'emptyText',
@@ -451,6 +457,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
             <VfkTable
               class="demo-table-sticky"
               sticky-header
+              max-height="220px"
               :columns="columns"
               :items="longMembers"
               row-key="id"

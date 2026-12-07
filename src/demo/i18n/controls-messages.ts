@@ -552,6 +552,7 @@ export interface DemoControlsMessages {
     apiSelectedKeys: string
     apiSelectedAppearance: string
     apiStickyHeader: string
+    apiMaxHeight: string
     apiEmptyText: string
     apiAriaLabel: string
     apiCaption: string
@@ -1723,7 +1724,7 @@ export const controlsZhCN: DemoControlsMessages = {
     emptyDesc: 'items 为空时渲染整行占位，可用 emptyText 或 #empty 插槽自定义。',
     emptyText: '暂无成员',
     stickyTitle: '吸顶表头',
-    stickyDesc: 'stickyHeader 让表头固定在组件根节点内，需要直接在 VfkTable 根节点设置 max-height。',
+    stickyDesc: 'stickyHeader 配合 maxHeight 让表头固定在根滚动容器内；额外包一层滚动容器不会生效。',
     stickyHint: '在表格内滚动查看表头吸顶效果',
     cardSizesTitle: 'medium / small / extra-small',
     cardSizesDesc: '三档尺寸分别对应 44px、34px 与 24px 行高，extra-small 使用更小字号。',
@@ -1741,7 +1742,8 @@ export const controlsZhCN: DemoControlsMessages = {
     apiSortComparator: '自定义比较函数，接收两行数据与列定义',
     apiSelectedKeys: '以选中态展示的行键集合；当前版本不提供选择控件',
     apiSelectedAppearance: '选中行背景色（neutral / brand）',
-    apiStickyHeader: '表头是否吸顶，需要在 VfkTable 根节点设置 max-height',
+    apiStickyHeader: '表头是否吸顶，配合 maxHeight 使用',
+    apiMaxHeight: '根滚动容器的最大高度，配合 stickyHeader 使用',
     apiEmptyText: '空数据文案，默认「暂无数据」',
     apiAriaLabel: '表格无障碍名称，输出到 table 的 aria-label',
     apiCaption: '表格标题，输出为可见的 caption',
@@ -2913,7 +2915,7 @@ export const controlsZhTW: DemoControlsMessages = {
     emptyDesc: 'items 為空時顯示整列佔位，可用 emptyText 或 #empty 插槽自訂。',
     emptyText: '暫無成員',
     stickyTitle: '吸頂表頭',
-    stickyDesc: 'stickyHeader 讓表頭固定在元件根節點內，需要直接在 VfkTable 根節點設定 max-height。',
+    stickyDesc: 'stickyHeader 搭配 maxHeight 讓表頭固定在根捲動容器內；額外包一層捲動容器不會生效。',
     stickyHint: '在表格內捲動查看表頭吸頂效果',
     cardSizesTitle: 'medium / small / extra-small',
     cardSizesDesc: '三種尺寸分別對應 44px、34px 與 24px 列高，extra-small 使用較小字級。',
@@ -2931,7 +2933,8 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSortComparator: '自訂比較函式，接收兩列資料與欄位定義',
     apiSelectedKeys: '以選取態展示的列鍵集合；目前版本不提供選取控制項',
     apiSelectedAppearance: '選取列背景色（neutral / brand）',
-    apiStickyHeader: '表頭是否吸頂，需要在 VfkTable 根節點設定 max-height',
+    apiStickyHeader: '表頭是否吸頂，搭配 maxHeight 使用',
+    apiMaxHeight: '根捲動容器的最大高度，搭配 stickyHeader 使用',
     apiEmptyText: '空資料文案，預設「暫無資料」',
     apiAriaLabel: '表格無障礙名稱，輸出到 table 的 aria-label',
     apiCaption: '表格標題，輸出為可見的 caption',
@@ -4103,7 +4106,7 @@ export const controlsEnUS: DemoControlsMessages = {
     emptyDesc: 'Renders a full-width placeholder when items is empty; customize it with emptyText or the #empty slot.',
     emptyText: 'No members yet',
     stickyTitle: 'Sticky header',
-    stickyDesc: 'stickyHeader pins the header inside the component root; set max-height directly on the VfkTable root to enable scrolling.',
+    stickyDesc: 'Pair stickyHeader with maxHeight to pin the header inside the component root; an extra scroll wrapper will not work.',
     stickyHint: 'Scroll inside the table to see the sticky header',
     cardSizesTitle: 'medium / small / extra-small',
     cardSizesDesc: 'The three sizes map to 44px, 34px and 24px row heights; extra-small uses a smaller font size.',
@@ -4121,7 +4124,8 @@ export const controlsEnUS: DemoControlsMessages = {
     apiSortComparator: 'Custom comparator receiving two rows and the column definition',
     apiSelectedKeys: 'Row keys rendered as selected; this version has no selection controls',
     apiSelectedAppearance: 'Selected row background (neutral / brand)',
-    apiStickyHeader: 'Pins the header; requires max-height on the VfkTable root',
+    apiStickyHeader: 'Pins the header; use together with maxHeight',
+    apiMaxHeight: 'Maximum height of the root scroll container, used with stickyHeader',
     apiEmptyText: 'Empty state text, defaults to 暂无数据',
     apiAriaLabel: 'Accessible name passed to the table aria-label',
     apiCaption: 'Table caption rendered as a visible <caption>',

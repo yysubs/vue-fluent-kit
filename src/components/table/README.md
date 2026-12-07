@@ -15,7 +15,7 @@
 - **单元格**：左右内边距 `spacingHorizontalS`（`8px`），垂直居中，底部 `1px solid colorNeutralStroke2`；默认文字色 `colorNeutralForeground1`。
 - **行状态**：悬停底色 `colorSubtleBackgroundHover`，按下 `colorSubtleBackgroundPressed`；选中行按 `selectedAppearance` 使用 `colorSubtleBackgroundSelected`（`neutral`，默认）或 `colorBrandBackground2`（`brand`，悬停时 `colorBrandBackground2Hover`），同时输出 `data-selected="true"`。
 - **排序表头**：可排序列的 `<th>` 内嵌一个占满单元格的原生按钮，最小高度 `32px`；悬停底色 `colorSubtleBackgroundHover`，按下 `colorSubtleBackgroundPressed`，键盘焦点使用 `colorStrokeFocus2`。点击在 `ascending` / `descending` 之间切换，当前排序列的 `<th>` 设置 `aria-sort` 并展示方向箭头。
-- **吸顶表头（`stickyHeader`）**：表头 `position: sticky`；需要直接在 `VfkTable` 根节点（组件自带的外层滚动容器）设置 `max-height`，额外包一层滚动容器不会生效。
+- **吸顶表头（`stickyHeader`）**：表头 `position: sticky`；配合 `maxHeight` 给根滚动容器设置高度上限后生效，额外包一层滚动容器不会生效。
 - **横向滚动**：根节点是滚动容器，列总宽超出时横向滚动。
 - **空数据**：`items` 为空时渲染整行空状态，默认文案「暂无数据」，可用 `#empty` 插槽覆盖。
 - **动效与高对比度**：行与排序按钮的背景过渡遵循 `prefers-reduced-motion`；强制颜色模式下选中行使用 `Highlight` 描边。
@@ -35,7 +35,8 @@
   - `sortComparator?: (a: T, b: T, column: TableColumn<T>) => number`（自定义比较函数；缺省按数字、日期、字符串本地化规则比较）
   - `selectedKeys?: (string | number)[]`（以视觉选中态展示的行键；当前版本不提供选择控件与键盘网格导航）
   - `selectedAppearance?: 'neutral' | 'brand'`（默认 `'neutral'`）
-  - `stickyHeader?: boolean`（默认 `false`）
+  - `stickyHeader?: boolean`（默认 `false`；配合 `maxHeight` 使用）
+  - `maxHeight?: string`（根滚动容器的最大高度，如 `'320px'`；设置后表格在容器内纵向滚动）
   - `emptyText?: string`（默认 `'暂无数据'`）
   - `ariaLabel?: string`（表格无障碍名称，输出到 `<table aria-label>`）
   - `caption?: string`（表格标题，输出为可见的 `<caption>`）

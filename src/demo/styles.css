@@ -2040,8 +2040,6 @@ body {
 }
 
 .demo-table-sticky {
-  max-height: 220px;
-  overflow-y: auto;
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
   border-radius: var(--borderRadiusMedium);
 }

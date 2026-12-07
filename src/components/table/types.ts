@@ -60,8 +60,10 @@ export interface VfkTableProps<T extends object = Record<string, unknown>> {
   selectedKeys?: TableKey[]
   /** 选中行外观，默认 neutral */
   selectedAppearance?: TableSelectedAppearance
-  /** 表头是否吸顶 */
+  /** 表头是否吸顶；需要同时通过 maxHeight 约束根滚动容器高度 */
   stickyHeader?: boolean
+  /** 根滚动容器的最大高度，配合 stickyHeader 使用，如 `'320px'` */
+  maxHeight?: string
   /** 空数据文案 */
   emptyText?: string
   /** 表格无障碍名称 */
