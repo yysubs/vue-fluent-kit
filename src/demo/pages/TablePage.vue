@@ -160,9 +160,13 @@ const emptyCode = computed(() => `<VfkTable
   empty-text="${messages.value.controls.table.emptyText}"
 />`)
 
-const stickyCode = computed(() => `<div style="max-height: 220px; overflow-y: auto">
-  <VfkTable sticky-header :columns="columns" :items="members" row-key="id" />
-</div>`)
+const stickyCode = computed(() => `<VfkTable
+  sticky-header
+  style="max-height: 220px"
+  :columns="columns"
+  :items="longMembers"
+  row-key="id"
+/>`)
 
 const propRows = computed<ApiRow[]>(() => [
   {
@@ -444,9 +448,13 @@ const eventSlotRows = computed<ApiRow[]>(() => [
             :code="stickyCode"
             full
           >
-            <div class="demo-table-scroll">
-              <VfkTable sticky-header :columns="columns" :items="longMembers" row-key="id" />
-            </div>
+            <VfkTable
+              class="demo-table-sticky"
+              sticky-header
+              :columns="columns"
+              :items="longMembers"
+              row-key="id"
+            />
             <p class="demo-table-hint">{{ messages.controls.table.stickyHint }}</p>
           </DemoCard>
         </div>
