@@ -2045,7 +2045,7 @@ body {
 }
 
 .demo-table-hint {
-  margin: 0;
+  margin: var(--spacingVerticalS) 0 0;
   color: var(--colorNeutralForeground3);
   font-size: var(--fontSizeBase200);
   line-height: var(--lineHeightBase200);

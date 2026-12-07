@@ -1752,7 +1752,7 @@ fluent-textarea::part(root) {
 /* 表格：Light DOM 原生表格结构，列定义驱动渲染，排序表头使用原生按钮 */
 .vfk-table-scroll {
   width: 100%;
-  overflow-x: auto;
+  overflow: auto;
 }
 
 .vfk-table {

@@ -2,14 +2,16 @@
 import { computed, ref } from 'vue'
 import {
   VfkButton,
+  VfkCheckbox,
   VfkTable,
   type TableColumn,
   type TableKey,
+  type TableSelectedAppearance,
+  type TableSize,
   type TableSort,
 } from '../../index'
 import DemoApiTable, { type ApiRow } from '../components/DemoApiTable.vue'
 import DemoCard from '../components/DemoCard.vue'
-import DemoIcons from '../components/DemoIcons.vue'
 import DemoPlayground from '../components/DemoPlayground.vue'
 import DemoToc, { type TocItem } from '../components/DemoToc.vue'
 import { useDemoI18n } from '../i18n'
@@ -73,8 +75,37 @@ const columns = computed<TableColumn<Member>[]>(() => [
   },
 ])
 
-const sort = ref<TableSort | undefined>({ column: 'score', direction: 'descending' })
+const playgroundSort = ref<TableSort | undefined>({
+  column: 'score',
+  direction: 'descending',
+})
+const sortingSort = ref<TableSort | undefined>({
+  column: 'score',
+  direction: 'descending',
+})
 const selected = ref<TableKey[]>([2])
+const playgroundSize = ref<TableSize>('medium')
+const playgroundAppearance = ref<TableSelectedAppearance>('brand')
+const playgroundSticky = ref(false)
+
+const playgroundSizeModel = computed({
+  get: () => playgroundSize.value,
+  set: (value: string) => {
+    playgroundSize.value = value as TableSize
+  },
+})
+const playgroundAppearanceModel = computed({
+  get: () => playgroundAppearance.value,
+  set: (value: string) => {
+    playgroundAppearance.value = value as TableSelectedAppearance
+  },
+})
+const showSelected = computed({
+  get: () => selected.value.length > 0,
+  set: (value: boolean) => {
+    selected.value = value ? [2] : []
+  },
+})
 
 const sizes = computed(() => [
   { value: 'medium' as const, label: messages.value.controls.table.sizeMedium },
@@ -89,11 +120,12 @@ const longMembers = computed<Member[]>(() =>
   })),
 )
 
-const sortValue = computed(() =>
-  sort.value
-    ? `${sort.value.column} · ${sort.value.direction}`
-    : messages.value.controls.table.noneLabel,
-)
+function formatSort(sort: TableSort | undefined) {
+  return sort ? `${sort.column} · ${sort.direction}` : messages.value.controls.table.noneLabel
+}
+
+const playgroundSortValue = computed(() => formatSort(playgroundSort.value))
+const sortingSortValue = computed(() => formatSort(sortingSort.value))
 
 const selectedNames = computed(() => {
   const names = members.value
@@ -101,10 +133,6 @@ const selectedNames = computed(() => {
     .map((member) => member.name)
   return names.length ? names.join(', ') : messages.value.controls.table.noneLabel
 })
-
-function toggleSelected() {
-  selected.value = selected.value.length ? [] : [2]
-}
 
 const tocItems = computed<TocItem[]>(() => [
   { id: 'table-playground', label: messages.value.controls.playground },
@@ -115,26 +143,37 @@ const tocItems = computed<TocItem[]>(() => [
   { id: 'table-api', label: 'API' },
 ])
 
-const playgroundCode = computed(() => `<VfkTable
-  v-model:sort="sort"
-  :columns="columns"
-  :items="members"
-  row-key="id"
-  :selected-keys="selected"
-  selected-appearance="brand"
->
-  <template #cell-score="{ value }">
-    <strong>{{ value }}</strong>
-  </template>
-</VfkTable>`)
+const playgroundCode = computed(() => {
+  const lines = [
+    '<VfkTable',
+    '  v-model:sort="playgroundSort"',
+    '  :columns="columns"',
+    `  :items="${playgroundSticky.value ? 'longMembers' : 'members'}"`,
+    '  row-key="id"',
+    `  size="${playgroundSize.value}"`,
+    '  :selected-keys="selected"',
+    `  selected-appearance="${playgroundAppearance.value}"`,
+  ]
+  if (playgroundSticky.value) {
+    lines.push('  sticky-header', '  max-height="220px"')
+  }
+  lines.push(
+    '>',
+    '  <template #cell-score="{ value }">',
+    '    <strong>{{ value }}</strong>',
+    '  </template>',
+    '</VfkTable>',
+  )
+  return lines.join('\n')
+})
 
 const sizesCode = computed(() => `<VfkTable size="medium" :columns="columns" :items="members" row-key="id" />
 <VfkTable size="small" :columns="columns" :items="members" row-key="id" />
 <VfkTable size="extra-small" :columns="columns" :items="members" row-key="id" />`)
 
-const sortingCode = computed(() => `<VfkTable v-model:sort="sort" :columns="columns" :items="members" row-key="id" />
+const sortingCode = computed(() => `<VfkTable v-model:sort="sortingSort" :columns="columns" :items="members" row-key="id" />
 
-<VfkButton appearance="secondary" :disabled="!sort" @click="sort = undefined">
+<VfkButton appearance="secondary" :disabled="!sortingSort" @click="sortingSort = undefined">
   ${messages.value.controls.table.resetSort}
 </VfkButton>`)
 
@@ -313,18 +352,16 @@ const eventSlotRows = computed<ApiRow[]>(() => [
         <DemoPlayground :code="playgroundCode">
           <template #stage>
             <div class="demo-table-stage">
-              <div class="demo-row">
-                <VfkButton appearance="secondary" @click="toggleSelected">
-                  {{ messages.controls.table.toggleSelected }}
-                </VfkButton>
-              </div>
               <VfkTable
-                v-model:sort="sort"
+                v-model:sort="playgroundSort"
                 :columns="columns"
-                :items="members"
+                :items="playgroundSticky ? longMembers : members"
                 row-key="id"
+                :size="playgroundSize"
                 :selected-keys="selected"
-                selected-appearance="brand"
+                :selected-appearance="playgroundAppearance"
+                :sticky-header="playgroundSticky"
+                :max-height="playgroundSticky ? '220px' : undefined"
               >
                 <template #cell-score="{ value }">
                   <strong>{{ value }}</strong>
@@ -333,9 +370,39 @@ const eventSlotRows = computed<ApiRow[]>(() => [
             </div>
           </template>
 
+          <template #controls>
+            <div class="demo-control-field">
+              <label class="demo-control-field__label" for="table-size">size</label>
+              <select id="table-size" v-model="playgroundSizeModel" class="demo-native-select">
+                <option v-for="size in sizes" :key="size.value" :value="size.value">
+                  {{ size.label }}
+                </option>
+              </select>
+            </div>
+
+            <div class="demo-control-field">
+              <label class="demo-control-field__label" for="table-appearance">
+                selectedAppearance
+              </label>
+              <select
+                id="table-appearance"
+                v-model="playgroundAppearanceModel"
+                class="demo-native-select"
+              >
+                <option value="brand">{{ messages.controls.table.brandLabel }}</option>
+                <option value="neutral">{{ messages.controls.table.neutralLabel }}</option>
+              </select>
+            </div>
+
+            <div class="demo-control-checks">
+              <VfkCheckbox v-model="playgroundSticky" :label="messages.controls.table.stickyTitle" />
+              <VfkCheckbox v-model="showSelected" :label="messages.controls.table.toggleSelected" />
+            </div>
+          </template>
+
           <template #readout>
             <span>{{ messages.controls.table.sortLabel }}:</span>
-            <code class="demo-inline-code">{{ sortValue }}</code>
+            <code class="demo-inline-code">{{ playgroundSortValue }}</code>
             <span>{{ messages.controls.table.selectedLabel }}:</span>
             <code class="demo-inline-code">{{ selectedNames }}</code>
           </template>
@@ -375,15 +442,19 @@ const eventSlotRows = computed<ApiRow[]>(() => [
         >
           <div class="demo-table-stage">
             <div class="demo-row">
-              <VfkButton appearance="secondary" :disabled="!sort" @click="sort = undefined">
+              <VfkButton
+                appearance="secondary"
+                :disabled="!sortingSort"
+                @click="sortingSort = undefined"
+              >
                 {{ messages.controls.table.resetSort }}
               </VfkButton>
               <span class="demo-table-readout">
                 {{ messages.controls.table.sortLabel }}
-                <code class="demo-inline-code">{{ sortValue }}</code>
+                <code class="demo-inline-code">{{ sortingSortValue }}</code>
               </span>
             </div>
-            <VfkTable v-model:sort="sort" :columns="columns" :items="members" row-key="id" />
+            <VfkTable v-model:sort="sortingSort" :columns="columns" :items="members" row-key="id" />
           </div>
         </DemoCard>
       </section>
