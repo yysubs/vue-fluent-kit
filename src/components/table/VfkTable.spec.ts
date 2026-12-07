@@ -175,6 +175,45 @@ describe('VfkTable', () => {
     expect(cellText(wrapper, 1)).toEqual(['98', '92', '88'])
   })
 
+  it('跨列切换排序时旧列恢复 aria-sort="none" 并隐藏箭头', async () => {
+    const sortableColumns: TableColumn<User>[] = [
+      { key: 'name', title: '姓名', sortable: true },
+      { key: 'score', title: '得分', sortable: true },
+    ]
+    const wrapper = mount(VfkTable, {
+      props: { columns: sortableColumns, items, rowKey: 'id' },
+    })
+    const nameHeader = wrapper.findAll('thead th')[0]
+    const scoreHeader = wrapper.findAll('thead th')[1]
+
+    await nameHeader.find('button').trigger('click')
+    expect(nameHeader.attributes('aria-sort')).toBe('ascending')
+    expect(nameHeader.find('.vfk-table__sort-icon').exists()).toBe(true)
+
+    await scoreHeader.find('button').trigger('click')
+    expect(scoreHeader.attributes('aria-sort')).toBe('ascending')
+    expect(scoreHeader.find('.vfk-table__sort-icon').exists()).toBe(true)
+    expect(nameHeader.attributes('aria-sort')).toBe('none')
+    expect(nameHeader.find('.vfk-table__sort-icon').exists()).toBe(false)
+  })
+
+  it('受控 sort 重置为 undefined 时清空排序状态并恢复原始顺序', async () => {
+    const wrapper = mount(VfkTable, {
+      props: { columns, items, rowKey: 'id' },
+    })
+    const scoreHeader = wrapper.findAll('thead th')[1]
+
+    await scoreHeader.find('button').trigger('click')
+    expect(cellText(wrapper, 1)).toEqual(['88', '92', '98'])
+
+    await wrapper.setProps({ sort: { column: 'score', direction: 'descending' } })
+    expect(cellText(wrapper, 1)).toEqual(['98', '92', '88'])
+
+    await wrapper.setProps({ sort: undefined })
+    expect(scoreHeader.attributes('aria-sort')).toBe('none')
+    expect(cellText(wrapper, 1)).toEqual(['92', '98', '88'])
+  })
+
   it('manualSort 只报告排序状态，不改动 items 顺序', async () => {
     const wrapper = mount(VfkTable, {
       props: {
@@ -226,6 +265,55 @@ describe('VfkTable', () => {
     expect(cellText(dateWrapper, 0)).toEqual(['Grace', 'Ada'])
   })
 
+  it('默认比较把 null、undefined、NaN 与无效日期按缺失值排序', () => {
+    interface ScoreRow {
+      id: number
+      name: string
+      score?: number | null
+    }
+    const scoreColumns: TableColumn<ScoreRow>[] = [
+      { key: 'name', title: '姓名' },
+      { key: 'score', title: '得分', sortable: true },
+    ]
+    const wrapper = mount(VfkTable, {
+      props: {
+        columns: scoreColumns,
+        items: [
+          { id: 1, name: 'NaN', score: Number.NaN },
+          { id: 2, name: 'Null', score: null },
+          { id: 3, name: 'Undefined' },
+          { id: 4, name: 'Two', score: 2 },
+          { id: 5, name: 'One', score: 1 },
+        ],
+        rowKey: 'id',
+        sort: { column: 'score', direction: 'ascending' },
+      },
+    })
+    expect(cellText(wrapper, 0)).toEqual(['NaN', 'Null', 'Undefined', 'One', 'Two'])
+
+    interface DateRow {
+      id: number
+      name: string
+      joined: Date
+    }
+    const dateColumns: TableColumn<DateRow>[] = [
+      { key: 'name', title: '姓名' },
+      { key: 'joined', title: '加入时间', sortable: true },
+    ]
+    const dateWrapper = mount(VfkTable, {
+      props: {
+        columns: dateColumns,
+        items: [
+          { id: 1, name: 'Invalid', joined: new Date('invalid') },
+          { id: 2, name: 'Valid', joined: new Date('2024-01-01') },
+        ],
+        rowKey: 'id',
+        sort: { column: 'joined', direction: 'ascending' },
+      },
+    })
+    expect(cellText(dateWrapper, 0)).toEqual(['Invalid', 'Valid'])
+  })
+
   it('selectedKeys 与 selectedAppearance 表达选中行外观', () => {
     const wrapper = mount(VfkTable, {
       props: {
@@ -241,8 +329,8 @@ describe('VfkTable', () => {
     expect(rows[1].classes()).toEqual(
       expect.arrayContaining(['vfk-table__row--selected', 'vfk-table__row--brand']),
     )
-    expect(rows[1].attributes('aria-selected')).toBe('true')
-    expect(rows[0].attributes('aria-selected')).toBeUndefined()
+    expect(rows[1].attributes('data-selected')).toBe('true')
+    expect(rows[0].attributes('data-selected')).toBeUndefined()
 
     const neutralWrapper = mount(VfkTable, {
       props: { columns, items, rowKey: (item: object) => (item as User).name, selectedKeys: ['Grace'] },

@@ -13,7 +13,7 @@
   - `extra-small`：行高 `24px`，字号 `fontSizeBase200`；表头保留 `32px` 最小高度以容纳排序按钮。
 - **表头**：底色 `colorNeutralBackground1`，文字 `colorNeutralForeground1`、`fontWeightSemibold`；底部描边 `1px solid colorNeutralStroke2`，与表体行一致。
 - **单元格**：左右内边距 `spacingHorizontalS`（`8px`），垂直居中，底部 `1px solid colorNeutralStroke2`；默认文字色 `colorNeutralForeground1`。
-- **行状态**：悬停底色 `colorSubtleBackgroundHover`，按下 `colorSubtleBackgroundPressed`；选中行按 `selectedAppearance` 使用 `colorSubtleBackgroundSelected`（`neutral`，默认）或 `colorBrandBackground2`（`brand`，悬停时 `colorBrandBackground2Hover`）。
+- **行状态**：悬停底色 `colorSubtleBackgroundHover`，按下 `colorSubtleBackgroundPressed`；选中行按 `selectedAppearance` 使用 `colorSubtleBackgroundSelected`（`neutral`，默认）或 `colorBrandBackground2`（`brand`，悬停时 `colorBrandBackground2Hover`），同时输出 `data-selected="true"`。
 - **排序表头**：可排序列的 `<th>` 内嵌一个占满单元格的原生按钮，最小高度 `32px`；悬停底色 `colorSubtleBackgroundHover`，按下 `colorSubtleBackgroundPressed`，键盘焦点使用 `colorStrokeFocus2`。点击在 `ascending` / `descending` 之间切换，当前排序列的 `<th>` 设置 `aria-sort` 并展示方向箭头。
 - **吸顶表头（`stickyHeader`）**：表头 `position: sticky`；需要给根节点设置 `max-height` 等纵向滚动条件后才会在容器内吸顶。
 - **横向滚动**：根节点是滚动容器，列总宽超出时横向滚动。
@@ -73,7 +73,7 @@ interface TableSort {
 - 点击可排序表头时，从未排序进入 `ascending`；同一列再次点击在 `ascending` / `descending` 之间切换，不回到未排序状态。
 - 未传 `sort` 时为非受控模式，排序状态由组件内部维护；传入 `sort` 后为受控模式，点击只派发 `update:sort` 与 `sort-change`，显示顺序由父级传入的 `sort` 与 `items` 决定。
 - 默认对 `items` 做稳定排序；服务端排序或父级已自行排序时开启 `manualSort`，组件只报告状态。
-- 默认比较规则：数字按数值、`Date` 按时间、其余按 `String().localeCompare` 的数字感知规则；空值参与比较，升序时排在前面。
+- 默认比较规则：数字按数值、`Date` 按时间、其余按 `String().localeCompare` 的数字感知规则；空值（`null`、`undefined`、`NaN` 与无效 `Date`）统一按缺失值比较，升序时排在前面。
 
 ## 组合示例
 
@@ -110,4 +110,4 @@ const sort = ref<TableSort>({ column: 'score', direction: 'descending' })
 - 使用原生 `<table>`、`<thead>`、`<tbody>`、`<th scope="col">` 与 `<td>` 结构，保留表格语义。
 - 可排序表头在 `<th>` 上输出 `aria-sort`（当前排序列为 `ascending` / `descending`，其余可排序列为 `none`）；排序按钮为原生 `<button>`，可用 `Enter` / `Space` 触发。
 - 通过 `ariaLabel` 或 `caption` 提供表格名称；`caption` 会同时作为可见标题显示。
-- 选中行通过 `aria-selected` 与背景色共同表达；当前版本不提供多选控件与方向键网格导航。
+- 选中行通过背景色与 `data-selected="true"` 表达；当前版本不在原生表格行上声明 `aria-selected`，多选控件与方向键网格导航在后续版本补充。

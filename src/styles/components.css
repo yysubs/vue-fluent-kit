@@ -1758,7 +1758,8 @@ fluent-textarea::part(root) {
 .vfk-table {
   --vfk-table-row-height: 44px;
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   color: var(--colorNeutralForeground1);
   font-family: var(--fontFamilyBase);
   text-align: start;
@@ -1814,31 +1815,31 @@ fluent-textarea::part(root) {
   line-height: var(--lineHeightBase200);
 }
 
-.vfk-table tbody tr {
+.vfk-table tbody tr.vfk-table__row {
   transition: background-color var(--durationFaster) var(--curveEasyEase);
 }
 
-.vfk-table tbody tr:hover {
+.vfk-table tbody tr.vfk-table__row:hover {
   background-color: var(--colorSubtleBackgroundHover);
 }
 
-.vfk-table tbody tr:active {
+.vfk-table tbody tr.vfk-table__row:active {
   background-color: var(--colorSubtleBackgroundPressed);
 }
 
-.vfk-table tbody tr.vfk-table__row--neutral {
+.vfk-table tbody tr.vfk-table__row.vfk-table__row--neutral {
   background-color: var(--colorSubtleBackgroundSelected);
 }
 
-.vfk-table tbody tr.vfk-table__row--neutral:hover {
+.vfk-table tbody tr.vfk-table__row.vfk-table__row--neutral:hover {
   background-color: var(--colorSubtleBackgroundSelected);
 }
 
-.vfk-table tbody tr.vfk-table__row--brand {
+.vfk-table tbody tr.vfk-table__row.vfk-table__row--brand {
   background-color: var(--colorBrandBackground2);
 }
 
-.vfk-table tbody tr.vfk-table__row--brand:hover {
+.vfk-table tbody tr.vfk-table__row.vfk-table__row--brand:hover {
   background-color: var(--colorBrandBackground2Hover);
 }
 
@@ -1903,7 +1904,7 @@ fluent-textarea::part(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vfk-table tbody tr,
+  .vfk-table tbody tr.vfk-table__row,
   .vfk-table__sort {
     transition-duration: 0.01ms;
   }

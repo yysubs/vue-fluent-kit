@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends object">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type {
   TableColumn,
   TableKey,
@@ -61,6 +61,16 @@ const columnByKey = computed(
 )
 const selectedKeySet = computed(() => new Set(props.selectedKeys ?? []))
 
+/** 受控 sort 从有值重置为 undefined 时清空内部状态，避免回退到旧的内部排序 */
+watch(
+  () => props.sort,
+  (next, previous) => {
+    if (next === undefined && previous !== undefined) {
+      internalSort.value = undefined
+    }
+  },
+)
+
 const sortedItems = computed(() => {
   const sort = currentSort.value
   if (!sort || props.manualSort) return props.items
@@ -93,12 +103,22 @@ function resolveRowKey(item: T, index: number): TableKey {
   return index
 }
 
+/** 空值、NaN 与无效日期统一按缺失值处理，避免比较结果出现 NaN 破坏排序 */
+function isMissingValue(value: unknown): boolean {
+  if (value == null) return true
+  if (typeof value === 'number' && Number.isNaN(value)) return true
+  if (value instanceof Date && Number.isNaN(value.getTime())) return true
+  return false
+}
+
 function defaultComparator(left: T, right: T, column: TableColumn<T>): number {
   const leftValue = getCellValue(left, column.key)
   const rightValue = getCellValue(right, column.key)
-  if (leftValue == null && rightValue == null) return 0
-  if (leftValue == null) return -1
-  if (rightValue == null) return 1
+  const leftMissing = isMissingValue(leftValue)
+  const rightMissing = isMissingValue(rightValue)
+  if (leftMissing && rightMissing) return 0
+  if (leftMissing) return -1
+  if (rightMissing) return 1
   if (typeof leftValue === 'number' && typeof rightValue === 'number') {
     return leftValue - rightValue
   }
@@ -141,13 +161,14 @@ function toggleSort(column: TableColumn<T>, event: MouseEvent) {
   emit('sort-change', next, event)
 }
 
-function isSelected(item: T, index: number): boolean {
-  if (!selectedKeySet.value.size) return false
-  return selectedKeySet.value.has(resolveRowKey(item, index))
-}
+const rows = computed(() =>
+  sortedItems.value.map((item, index) => {
+    const key = resolveRowKey(item, index)
+    return { item, index, key, selected: selectedKeySet.value.has(key) }
+  }),
+)
 
-function rowClass(item: T, index: number) {
-  const selected = isSelected(item, index)
+function rowClass(selected: boolean) {
   return {
     'vfk-table__row--selected': selected,
     'vfk-table__row--brand': selected && props.selectedAppearance === 'brand',
@@ -228,11 +249,11 @@ defineExpose({
       </thead>
       <tbody>
         <tr
-          v-for="(item, index) in sortedItems"
-          :key="resolveRowKey(item, index)"
+          v-for="row in rows"
+          :key="row.key"
           class="vfk-table__row"
-          :class="rowClass(item, index)"
-          :aria-selected="isSelected(item, index) ? 'true' : undefined"
+          :class="rowClass(row.selected)"
+          :data-selected="row.selected ? 'true' : undefined"
         >
           <td
             v-for="column in columns"
@@ -242,16 +263,16 @@ defineExpose({
           >
             <slot
               :name="`cell-${column.key}`"
-              :item="item"
-              :index="index"
+              :item="row.item"
+              :index="row.index"
               :column="column"
-              :value="getCellValue(item, column.key)"
+              :value="getCellValue(row.item, column.key)"
             >
-              {{ getCellText(column, item, index) }}
+              {{ getCellText(column, row.item, row.index) }}
             </slot>
           </td>
         </tr>
-        <tr v-if="!sortedItems.length" class="vfk-table__empty-row">
+        <tr v-if="!rows.length" class="vfk-table__empty-row">
           <td class="vfk-table__empty-cell" :colspan="Math.max(1, columns.length)">
             <slot name="empty" :columns="columns">{{ emptyText }}</slot>
           </td>
