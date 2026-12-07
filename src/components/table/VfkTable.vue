@@ -18,6 +18,7 @@ const props = withDefaults(defineProps<VfkTableProps<T>>(), {
   selectedKeys: undefined,
   selectedAppearance: 'neutral',
   stickyHeader: false,
+  maxHeight: undefined,
   emptyText: '暂无数据',
   ariaLabel: undefined,
   caption: undefined,
@@ -197,7 +198,7 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="el" class="vfk-table-scroll">
+  <div ref="el" class="vfk-table-scroll" :style="{ maxHeight }">
     <table
       ref="tableEl"
       class="vfk-table"

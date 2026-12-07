@@ -37,6 +37,7 @@ describe('VfkTable', () => {
         ariaLabel: '成员列表',
         size: 'small',
         stickyHeader: true,
+        maxHeight: '320px',
       },
       attrs: { class: 'custom-table' },
     })
@@ -47,6 +48,7 @@ describe('VfkTable', () => {
       expect.arrayContaining(['vfk-table', 'vfk-table--small', 'vfk-table--sticky']),
     )
     expect(table.attributes('aria-label')).toBe('成员列表')
+    expect(wrapper.attributes('style')).toContain('max-height: 320px')
     expect(wrapper.find('caption').text()).toBe('成员')
 
     const headers = wrapper.findAll('thead th')

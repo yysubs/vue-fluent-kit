@@ -40,6 +40,7 @@ import SpinnerPage from './pages/SpinnerPage.vue'
 import SwatchPickerPage from './pages/SwatchPickerPage.vue'
 import SwitchPage from './pages/SwitchPage.vue'
 import TabsPage from './pages/TabsPage.vue'
+import TablePage from './pages/TablePage.vue'
 import TagPage from './pages/TagPage.vue'
 import TextareaPage from './pages/TextareaPage.vue'
 import ToggleButtonPage from './pages/ToggleButtonPage.vue'
@@ -421,6 +422,16 @@ const navItems = computed<NavItem[]>(() => [
     keywords: 'tab tabs tablist vfktab vfktablist fluent-tablist 标签页 分頁列 选项卡 選項卡',
   },
   {
+    id: 'table',
+    title: 'Table',
+    sub: messages.value.shell.navTableSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'table',
+    keywords:
+      'table datatable vfktable columns rows sort sticky header 表格 数据表 資料表 排序 列 表头 表頭',
+  },
+  {
     id: 'tag',
     title: 'Tag',
     sub: messages.value.shell.navTagSub,
@@ -514,6 +525,7 @@ const validPageIds = new Set<DemoPageId>([
   'swatch-picker',
   'switch',
   'tabs',
+  'table',
   'tag',
   'textarea',
   'toast',
@@ -923,6 +935,7 @@ onUnmounted(() => {
         <SwatchPickerPage v-else-if="currentPage === 'swatch-picker'" />
         <SwitchPage v-else-if="currentPage === 'switch'" />
         <TabsPage v-else-if="currentPage === 'tabs'" />
+        <TablePage v-else-if="currentPage === 'table'" />
         <TagPage v-else-if="currentPage === 'tag'" />
         <TextareaPage v-else-if="currentPage === 'textarea'" />
         <ToastPage v-else-if="currentPage === 'toast'" />
