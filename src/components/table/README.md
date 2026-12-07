@@ -111,3 +111,7 @@ const sort = ref<TableSort>({ column: 'score', direction: 'descending' })
 - 可排序表头在 `<th>` 上输出 `aria-sort`（当前排序列为 `ascending` / `descending`，其余可排序列为 `none`）；排序按钮为原生 `<button>`，可用 `Enter` / `Space` 触发。
 - 通过 `ariaLabel` 或 `caption` 提供表格名称；`caption` 会同时作为可见标题显示。
 - 选中行通过背景色与 `data-selected="true"` 表达；当前版本不在原生表格行上声明 `aria-selected`，多选控件与方向键网格导航在后续版本补充。
+
+## 手动验证
+
+- 预览页覆盖 `medium` / `small` / `extra-small` 三档尺寸、点击表头排序与重置、`brand` / `neutral` 选中行、空状态与吸顶表头，并检查浅色/深色主题、品牌色切换、高对比度与降级动效。

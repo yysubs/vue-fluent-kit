@@ -94,6 +94,7 @@ export interface DemoMessages {
     navPopoverSub: string
     navProgressBarSub: string
     navTabsSub: string
+    navTableSub: string
     navTagSub: string
     navTextareaSub: string
     navToastSub: string
@@ -194,6 +195,7 @@ export interface DemoMessages {
         | 'swatch-picker'
         | 'switch'
         | 'tabs'
+        | 'table'
         | 'tag'
         | 'textarea'
         | 'toast'
@@ -312,6 +314,7 @@ const zhCN: DemoMessages = {
     navPopoverSub: '气泡卡片',
     navProgressBarSub: '进度条',
     navTabsSub: '标签页',
+    navTableSub: '表格',
     navTagSub: '标签与筛选',
     navTextareaSub: '多行文本',
     navToastSub: '消息提示',
@@ -390,7 +393,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片与侧栏导航（39 组组件）已完成，后续按需扩充其余浮层与反馈控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片与侧栏导航、表格（40 组组件）已完成，后续按需扩充其余控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -626,9 +629,16 @@ const zhCN: DemoMessages = {
         page: 'nav-drawer',
       },
       {
-        name: '浮层与反馈控件',
-        tag: '自研',
-        desc: 'Table 官方 v3 无自定义元素，按 Fluent 2 视觉自行实现',
+        name: 'VfkTable',
+        tag: 'Light DOM',
+        desc: '配置式基础表格，支持三档尺寸、受控/非受控排序、选中行外观、吸顶表头与空状态',
+        status: 'done',
+        page: 'table',
+      },
+      {
+        name: 'VfkTable 多选与键盘导航',
+        tag: '后续',
+        desc: '行多选、全选 / 半选与方向键网格导航',
         status: 'planned',
       },
     ],
@@ -791,6 +801,7 @@ const zhTW: DemoMessages = {
     navPopoverSub: '氣泡卡片',
     navProgressBarSub: '進度條',
     navTabsSub: '分頁列',
+    navTableSub: '表格',
     navTagSub: '標籤與篩選',
     navTextareaSub: '多行文字',
     navToastSub: '訊息提示',
@@ -869,7 +880,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片與側欄導覽（39 組元件）已完成，後續按需擴充其餘浮層與回饋元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片與側欄導覽、表格（40 組元件）已完成，後續按需擴充其餘元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1105,9 +1116,16 @@ const zhTW: DemoMessages = {
         page: 'nav-drawer',
       },
       {
-        name: '浮層與回饋元件',
-        tag: '自研',
-        desc: 'Table 官方 v3 無自訂元素，依 Fluent 2 視覺自行實作',
+        name: 'VfkTable',
+        tag: 'Light DOM',
+        desc: '設定式基礎表格，支援三種尺寸、受控/非受控排序、選取列外觀、吸頂表頭與空狀態',
+        status: 'done',
+        page: 'table',
+      },
+      {
+        name: 'VfkTable 多選與鍵盤導覽',
+        tag: '後續',
+        desc: '列多選、全選 / 半選與方向鍵格線導覽',
         status: 'planned',
       },
     ],
@@ -1270,6 +1288,7 @@ const enUS: DemoMessages = {
     navPopoverSub: 'Popover',
     navProgressBarSub: 'Progress',
     navTabsSub: 'TabList',
+    navTableSub: 'Table',
     navTagSub: 'Tag & Filter',
     navTextareaSub: 'Multiline',
     navToastSub: 'Toast',
@@ -1348,7 +1367,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, and NavDrawer (39 component suites) are implemented; overlays and feedback controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, and Table (40 component suites) are implemented; remaining controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1577,9 +1596,16 @@ const enUS: DemoMessages = {
         page: 'nav-drawer',
       },
       {
-        name: 'Overlays & Feedback',
-        tag: 'Custom',
-        desc: 'Table has no v3 custom element and must be built to the Fluent 2 spec',
+        name: 'VfkTable',
+        tag: 'Light DOM',
+        desc: 'Configuration-driven table with three sizes, controlled or uncontrolled sorting, selected rows, a sticky header, and an empty state',
+        status: 'done',
+        page: 'table',
+      },
+      {
+        name: 'VfkTable multi-select & keyboard navigation',
+        tag: 'Upcoming',
+        desc: 'Row multi-select, select-all / indeterminate states, and arrow-key grid navigation',
         status: 'planned',
       },
     ],

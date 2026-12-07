@@ -1998,3 +1998,65 @@ body {
   width: 100%;
   max-width: 360px;
 }
+
+/* 表格演示：尺寸堆叠、双列选中外观与吸顶滚动容器 */
+.demo-table-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+  width: 100%;
+}
+
+.demo-table-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalL);
+  width: 100%;
+}
+
+.demo-table-sample {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+  min-width: 0;
+}
+
+.demo-table-sample__label {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.demo-table-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacingHorizontalL);
+}
+
+@media (max-width: 720px) {
+  .demo-table-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.demo-table-scroll {
+  max-height: 220px;
+  overflow-y: auto;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+}
+
+.demo-table-hint {
+  margin: 0;
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.demo-table-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase300);
+}

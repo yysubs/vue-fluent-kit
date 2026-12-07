@@ -504,6 +504,64 @@ export interface DemoControlsMessages {
     apiChange: string
     apiTabProps: string
   }
+  table: {
+    desc: string
+    catalogDesc: string
+    secSizes: string
+    secSorting: string
+    secSelection: string
+    secStates: string
+    colName: string
+    colRole: string
+    colScore: string
+    colJoined: string
+    roleDesign: string
+    roleEngineering: string
+    roleResearch: string
+    roleOperations: string
+    sizeMedium: string
+    sizeSmall: string
+    sizeExtraSmall: string
+    sortLabel: string
+    selectedLabel: string
+    noneLabel: string
+    resetSort: string
+    toggleSelected: string
+    brandLabel: string
+    neutralLabel: string
+    emptyTitle: string
+    emptyDesc: string
+    emptyText: string
+    stickyTitle: string
+    stickyDesc: string
+    stickyHint: string
+    cardSizesTitle: string
+    cardSizesDesc: string
+    cardSortingTitle: string
+    cardSortingDesc: string
+    cardSelectionTitle: string
+    cardSelectionDesc: string
+    apiColumns: string
+    apiItems: string
+    apiRowKey: string
+    apiSize: string
+    apiSort: string
+    apiDefaultSort: string
+    apiManualSort: string
+    apiSortComparator: string
+    apiSelectedKeys: string
+    apiSelectedAppearance: string
+    apiStickyHeader: string
+    apiEmptyText: string
+    apiAriaLabel: string
+    apiCaption: string
+    apiUpdateSort: string
+    apiSortChange: string
+    apiCellSlot: string
+    apiHeaderSlot: string
+    apiEmptySlot: string
+  }
+
   tag: {
     desc: string
     variantTag: string
@@ -1636,6 +1694,64 @@ export const controlsZhCN: DemoControlsMessages = {
     apiChange: '选中标签变化时触发，附带原生事件对象',
     apiTabProps: 'VfkTab 支持 value、label、disabled、id 以及 default / start / end 插槽',
   },
+  table: {
+    desc: '基于原生 <table> 与 Fluent 2 Design Tokens 自研的配置式表格，支持三档尺寸、受控与非受控排序、选中行外观、吸顶表头与空状态。',
+    catalogDesc: '配置式基础表格，支持三档尺寸、排序、选中外观与空状态',
+    secSizes: '三档尺寸',
+    secSorting: '受控排序与重置',
+    secSelection: '选中行外观',
+    secStates: '空状态与吸顶表头',
+    colName: '姓名',
+    colRole: '角色',
+    colScore: '得分',
+    colJoined: '加入时间',
+    roleDesign: '设计',
+    roleEngineering: '工程',
+    roleResearch: '研究',
+    roleOperations: '运营',
+    sizeMedium: 'medium · 44px',
+    sizeSmall: 'small · 34px',
+    sizeExtraSmall: 'extra-small · 24px',
+    sortLabel: '当前排序',
+    selectedLabel: '选中行',
+    noneLabel: '无',
+    resetSort: '重置排序',
+    toggleSelected: '切换选中行',
+    brandLabel: 'brand 外观',
+    neutralLabel: 'neutral 外观',
+    emptyTitle: '空状态',
+    emptyDesc: 'items 为空时渲染整行占位，可用 emptyText 或 #empty 插槽自定义。',
+    emptyText: '暂无成员',
+    stickyTitle: '吸顶表头',
+    stickyDesc: 'stickyHeader 让表头固定在滚动容器顶部，需要给根节点设置纵向滚动高度。',
+    stickyHint: '在下方容器内滚动查看表头吸顶效果',
+    cardSizesTitle: 'medium / small / extra-small',
+    cardSizesDesc: '三档尺寸分别对应 44px、34px 与 24px 行高，extra-small 使用更小字号。',
+    cardSortingTitle: '点击表头排序',
+    cardSortingDesc: '未传 sort 时由组件内部维护排序状态；传入 sort 后为受控模式，点击只派发 update:sort 与 sort-change。',
+    cardSelectionTitle: 'brand 与 neutral',
+    cardSelectionDesc: 'selectedKeys 标记选中行，selectedAppearance 控制背景色；当前版本不提供选择控件。',
+    apiColumns: '列定义数组，包含 key、title、width、align、sortable 与 formatter',
+    apiItems: '行数据数组',
+    apiRowKey: '行唯一键，字段名或取值函数；未传时依次尝试字段 id 与行索引',
+    apiSize: '表格尺寸（medium / small / extra-small）',
+    apiSort: '受控排序状态，配合 v-model:sort 使用',
+    apiDefaultSort: '非受控模式的初始排序状态',
+    apiManualSort: '开启后只派发排序事件，不自动排序 items',
+    apiSortComparator: '自定义比较函数，接收两行数据与列定义',
+    apiSelectedKeys: '以选中态展示的行键集合；当前版本不提供选择控件',
+    apiSelectedAppearance: '选中行背景色（neutral / brand）',
+    apiStickyHeader: '表头是否吸顶，需要滚动容器配合',
+    apiEmptyText: '空数据文案，默认「暂无数据」',
+    apiAriaLabel: '表格无障碍名称，输出到 table 的 aria-label',
+    apiCaption: '表格标题，输出为可见的 caption',
+    apiUpdateSort: '排序状态变化时触发，用于 v-model:sort',
+    apiSortChange: '点击可排序表头时触发，返回排序状态与原生事件',
+    apiCellSlot: '自定义单元格内容，插槽名 cell-<key>，参数为 item、index、column、value',
+    apiHeaderSlot: '自定义表头内容，插槽名 header-<key>，参数为 column',
+    apiEmptySlot: '自定义空状态内容，参数为 columns',
+  },
+
   tag: {
     desc: '参照 Fluent 2 Tag 规范实现的标签与可交互标签，使用 Light DOM 语义结构，支持三种外观、三档尺寸、两种形状、选中态与独立关闭按钮。',
     variantTag: 'Tag（展示 / 可关闭）',
@@ -2768,6 +2884,64 @@ export const controlsZhTW: DemoControlsMessages = {
     apiChange: '選取分頁變化時觸發，附帶原生事件物件',
     apiTabProps: 'VfkTab 支援 value、label、disabled、id 以及 default / start / end 插槽',
   },
+  table: {
+    desc: '基於原生 <table> 與 Fluent 2 Design Tokens 自研的設定式表格，支援三種尺寸、受控與非受控排序、選取列外觀、吸頂表頭與空狀態。',
+    catalogDesc: '設定式基礎表格，支援三種尺寸、排序、選取外觀與空狀態',
+    secSizes: '三種尺寸',
+    secSorting: '受控排序與重設',
+    secSelection: '選取列外觀',
+    secStates: '空狀態與吸頂表頭',
+    colName: '姓名',
+    colRole: '角色',
+    colScore: '得分',
+    colJoined: '加入時間',
+    roleDesign: '設計',
+    roleEngineering: '工程',
+    roleResearch: '研究',
+    roleOperations: '營運',
+    sizeMedium: 'medium · 44px',
+    sizeSmall: 'small · 34px',
+    sizeExtraSmall: 'extra-small · 24px',
+    sortLabel: '目前排序',
+    selectedLabel: '選取列',
+    noneLabel: '無',
+    resetSort: '重設排序',
+    toggleSelected: '切換選取列',
+    brandLabel: 'brand 外觀',
+    neutralLabel: 'neutral 外觀',
+    emptyTitle: '空狀態',
+    emptyDesc: 'items 為空時顯示整列佔位，可用 emptyText 或 #empty 插槽自訂。',
+    emptyText: '暫無成員',
+    stickyTitle: '吸頂表頭',
+    stickyDesc: 'stickyHeader 讓表頭固定在捲動容器頂部，需要為根節點設定縱向捲動高度。',
+    stickyHint: '在下方容器內捲動查看表頭吸頂效果',
+    cardSizesTitle: 'medium / small / extra-small',
+    cardSizesDesc: '三種尺寸分別對應 44px、34px 與 24px 列高，extra-small 使用較小字級。',
+    cardSortingTitle: '點擊表頭排序',
+    cardSortingDesc: '未傳 sort 時由元件內部維護排序狀態；傳入 sort 後為受控模式，點擊只派發 update:sort 與 sort-change。',
+    cardSelectionTitle: 'brand 與 neutral',
+    cardSelectionDesc: 'selectedKeys 標記選取列，selectedAppearance 控制背景色；目前版本不提供選取控制項。',
+    apiColumns: '欄位定義陣列，包含 key、title、width、align、sortable 與 formatter',
+    apiItems: '列資料陣列',
+    apiRowKey: '列唯一鍵，欄位名稱或取值函式；未傳時依序嘗試欄位 id 與列索引',
+    apiSize: '表格尺寸（medium / small / extra-small）',
+    apiSort: '受控排序狀態，搭配 v-model:sort 使用',
+    apiDefaultSort: '非受控模式的初始排序狀態',
+    apiManualSort: '開啟後只派發排序事件，不自動排序 items',
+    apiSortComparator: '自訂比較函式，接收兩列資料與欄位定義',
+    apiSelectedKeys: '以選取態展示的列鍵集合；目前版本不提供選取控制項',
+    apiSelectedAppearance: '選取列背景色（neutral / brand）',
+    apiStickyHeader: '表頭是否吸頂，需要捲動容器配合',
+    apiEmptyText: '空資料文案，預設「暫無資料」',
+    apiAriaLabel: '表格無障礙名稱，輸出到 table 的 aria-label',
+    apiCaption: '表格標題，輸出為可見的 caption',
+    apiUpdateSort: '排序狀態變化時觸發，用於 v-model:sort',
+    apiSortChange: '點擊可排序表頭時觸發，回傳排序狀態與原生事件',
+    apiCellSlot: '自訂儲存格內容，插槽名 cell-<key>，參數為 item、index、column、value',
+    apiHeaderSlot: '自訂表頭內容，插槽名 header-<key>，參數為 column',
+    apiEmptySlot: '自訂空狀態內容，參數為 columns',
+  },
+
   tag: {
     desc: '參照 Fluent 2 Tag 規範實作的標籤與可互動標籤，使用 Light DOM 語意結構，支援三種外觀、三檔尺寸、兩種形狀、選取態與獨立關閉按鈕。',
     variantTag: 'Tag（展示 / 可關閉）',
@@ -3900,6 +4074,64 @@ export const controlsEnUS: DemoControlsMessages = {
     apiChange: 'Emitted on tab change with native event',
     apiTabProps: 'VfkTab supports value, label, disabled, id and default / start / end slots',
   },
+  table: {
+    desc: 'A configuration-driven table built on native <table> and Fluent 2 design tokens, with three sizes, controlled or uncontrolled sorting, selected row styles, a sticky header and an empty state.',
+    catalogDesc: 'Configuration-driven table with three sizes, sorting, selected rows and an empty state',
+    secSizes: 'Sizes',
+    secSorting: 'Controlled sorting and reset',
+    secSelection: 'Selected row appearance',
+    secStates: 'Empty state and sticky header',
+    colName: 'Name',
+    colRole: 'Role',
+    colScore: 'Score',
+    colJoined: 'Joined',
+    roleDesign: 'Design',
+    roleEngineering: 'Engineering',
+    roleResearch: 'Research',
+    roleOperations: 'Operations',
+    sizeMedium: 'medium · 44px',
+    sizeSmall: 'small · 34px',
+    sizeExtraSmall: 'extra-small · 24px',
+    sortLabel: 'Current sort',
+    selectedLabel: 'Selected row',
+    noneLabel: 'None',
+    resetSort: 'Reset sort',
+    toggleSelected: 'Toggle selected row',
+    brandLabel: 'brand',
+    neutralLabel: 'neutral',
+    emptyTitle: 'Empty state',
+    emptyDesc: 'Renders a full-width placeholder when items is empty; customize it with emptyText or the #empty slot.',
+    emptyText: 'No members yet',
+    stickyTitle: 'Sticky header',
+    stickyDesc: 'stickyHeader pins the header inside a vertical scroll container; give the root a max height to enable scrolling.',
+    stickyHint: 'Scroll inside the container below to see the sticky header',
+    cardSizesTitle: 'medium / small / extra-small',
+    cardSizesDesc: 'The three sizes map to 44px, 34px and 24px row heights; extra-small uses a smaller font size.',
+    cardSortingTitle: 'Sort by clicking a header',
+    cardSortingDesc: 'Without sort, the table keeps sorting state internally; with sort, it is controlled and only emits update:sort and sort-change.',
+    cardSelectionTitle: 'brand and neutral',
+    cardSelectionDesc: 'selectedKeys marks selected rows and selectedAppearance controls the background; this version has no selection controls.',
+    apiColumns: 'Column definitions with key, title, width, align, sortable and formatter',
+    apiItems: 'Row data array',
+    apiRowKey: 'Row key as a field name or getter; falls back to id and then the row index',
+    apiSize: 'Table size (medium / small / extra-small)',
+    apiSort: 'Controlled sort state used with v-model:sort',
+    apiDefaultSort: 'Initial sort state in uncontrolled mode',
+    apiManualSort: 'Only emits sort events without sorting items',
+    apiSortComparator: 'Custom comparator receiving two rows and the column definition',
+    apiSelectedKeys: 'Row keys rendered as selected; this version has no selection controls',
+    apiSelectedAppearance: 'Selected row background (neutral / brand)',
+    apiStickyHeader: 'Pins the header; requires a scroll container',
+    apiEmptyText: 'Empty state text, defaults to 暂无数据',
+    apiAriaLabel: 'Accessible name passed to the table aria-label',
+    apiCaption: 'Table caption rendered as a visible <caption>',
+    apiUpdateSort: 'Emitted when sort state changes, for v-model:sort',
+    apiSortChange: 'Emitted when a sortable header is clicked, with sort state and the native event',
+    apiCellSlot: 'Custom cell content via cell-<key> with item, index, column and value',
+    apiHeaderSlot: 'Custom header content via header-<key> with column',
+    apiEmptySlot: 'Custom empty state content with columns',
+  },
+
   tag: {
     desc: 'Fluent 2 tags built with Light DOM semantics: static or dismissible tags, clickable selection tags, three appearances, three sizes, two shapes, and independent dismiss buttons.',
     variantTag: 'Tag (display / dismissible)',

@@ -48,6 +48,7 @@ import {
   VfkSwitch,
   VfkTab,
   VfkTabList,
+  VfkTable,
   VfkTag,
   VfkTextarea,
   VfkThemeProvider,
@@ -64,6 +65,7 @@ import DemoLogo from '../components/DemoLogo.vue'
 import DemoToc, { type TocItem } from '../components/DemoToc.vue'
 import { useDemoI18n } from '../i18n'
 import { demoLandscapeSrc } from '../sample-images'
+import type { TableColumn } from '../../index'
 
 export type DemoPageId =
   | 'overview'
@@ -100,6 +102,7 @@ export type DemoPageId =
   | 'swatch-picker'
   | 'switch'
   | 'tabs'
+  | 'table'
   | 'tag'
   | 'textarea'
   | 'toast'
@@ -136,6 +139,21 @@ const miniField = ref('vue-fluent-kit')
 const miniTab = ref('overview')
 const miniTextarea = ref('')
 const miniTree = ref('tree-a')
+
+interface MiniTableRow {
+  id: number
+  name: string
+  score: number
+}
+
+const miniTableRows: MiniTableRow[] = [
+  { id: 1, name: 'Ada', score: 92 },
+  { id: 2, name: 'Grace', score: 98 },
+]
+const miniTableColumns = computed<TableColumn<MiniTableRow>[]>(() => [
+  { key: 'name', title: messages.value.controls.table.colName },
+  { key: 'score', title: messages.value.controls.table.colScore, align: 'end', width: '64px' },
+])
 const cardDialogOpen = ref(false)
 const cardDrawerOpen = ref(false)
 const cardPopoverOpen = ref(false)
@@ -954,6 +972,29 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.tabs.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'tabs')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <VfkTable
+                :columns="miniTableColumns"
+                :items="miniTableRows"
+                row-key="id"
+                size="extra-small"
+                :selected-keys="[2]"
+                selected-appearance="brand"
+              />
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkTable</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.table.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'table')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>
