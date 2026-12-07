@@ -59,6 +59,7 @@ export default defineConfig({
         spinner: fileURLToPath(new URL('./src/components/spinner/index.ts', import.meta.url)),
         'swatch-picker': fileURLToPath(new URL('./src/components/swatch-picker/index.ts', import.meta.url)),
         switch: fileURLToPath(new URL('./src/components/switch/index.ts', import.meta.url)),
+        table: fileURLToPath(new URL('./src/components/table/index.ts', import.meta.url)),
         tabs: fileURLToPath(new URL('./src/components/tabs/index.ts', import.meta.url)),
         tag: fileURLToPath(new URL('./src/components/tag/index.ts', import.meta.url)),
         textarea: fileURLToPath(new URL('./src/components/textarea/index.ts', import.meta.url)),

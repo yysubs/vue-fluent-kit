@@ -55,6 +55,7 @@
 | `VfkSpinner` | `<fluent-spinner>` | `@yysubs/vue-fluent-kit/spinner` | [src/components/spinner/README.md](src/components/spinner/README.md) |
 | `VfkSwatchPicker` / `VfkColorSwatch` | Light DOM（`role="radiogroup"` / `role="radio"`） | `@yysubs/vue-fluent-kit/swatch-picker` | [src/components/swatch-picker/README.md](src/components/swatch-picker/README.md) |
 | `VfkSwitch` | `<fluent-switch>` | `@yysubs/vue-fluent-kit/switch` | [src/components/switch/README.md](src/components/switch/README.md) |
+| `VfkTable` | Light DOM（原生 `<table>` 结构） | `@yysubs/vue-fluent-kit/table` | [src/components/table/README.md](src/components/table/README.md) |
 | `VfkTabList` / `VfkTab` | `<fluent-tablist>` / `<fluent-tab>` | `@yysubs/vue-fluent-kit/tabs` | [src/components/tabs/README.md](src/components/tabs/README.md) |
 | `VfkTag` / `VfkInteractionTag` | Light DOM（标签 + 可交互标签） | `@yysubs/vue-fluent-kit/tag` | [src/components/tag/README.md](src/components/tag/README.md) |
 | `VfkTextarea` | `<fluent-textarea>` | `@yysubs/vue-fluent-kit/textarea` | [src/components/textarea/README.md](src/components/textarea/README.md) |
@@ -78,34 +79,10 @@
 
 ---
 
-## 组合与反馈控件（计划中）
-
-以下为待按需实现的控件参考规格；每完成一个控件后，将其详细规格迁入对应 `src/components/<name>/README.md` 并更新上方「已实现控件」索引表。
-
-`Table` 在 `@fluentui/web-components` v3 包中只有 React 实现，没有对应的自定义元素，需要按 Fluent 2 视觉自行实现（可参考 `VfkSwatchPicker`、`VfkToast`、`VfkPopover` 的 Light DOM 写法）。
-
----
-
-## 数据展示与布局控件
-
-### Table 与 DataGrid（表格）
-
-参照 `@fluentui/react-table`。
-
-- **尺寸（`size`）**：`medium`（默认，行最小高 `44px`，字号 `fontSizeBase300`）、`small`（行最小高 `34px`）、`extra-small`（行最小高 `24px`，字号 `fontSizeBase200`）。
-- **单元格与行**：
-  - 单元格左右内边距 `spacingHorizontalS`（`8px`），行底边 `1px solid colorNeutralStroke2`。
-  - 交互行悬停底色 `colorSubtleBackgroundHover`，按下 `colorSubtleBackgroundPressed`；选中行支持 `brand`（`colorBrandBackground2`）或 `neutral`（`colorSubtleBackgroundSelected`）。
-- **排序表头（`TableHeaderCell`）**：
-  - 可排序列内嵌占满表头的按钮（最小高 `32px`），悬停底色 `colorSubtleBackgroundHover`。
-  - 点击切换 `ascending` / `descending`，在表头设置 `aria-sort` 并展示方向箭头图标。
-
----
-
 ## 其它官方组件与项目边界
 
 - **按需补充的官方组件**：`@fluentui/web-components` v3 已提供的自定义元素均已封装完成，后续官方新增元素时直接按官方规格排入开发。
-- **官方 v3 未提供的组件**：`Breadcrumb`（面包屑）、`Toolbar`（工具栏）、`Table` / `DataGrid`（表格）在 web-components 包中没有对应元素，只有 React 实现，需要时按 Fluent 2 视觉自行实现。
+- **官方 v3 未提供的组件**：`Breadcrumb`（面包屑）、`Toolbar`（工具栏）在 web-components 包中没有对应元素，只有 React 实现，需要时按 Fluent 2 视觉自行实现；`Table` 已按 Fluent 2 视觉自研，规格见 [src/components/table/README.md](src/components/table/README.md)。
 - **图表**：折线图等数据可视化在官方仓库独立于 `@fluentui/react-components`，位于 `@fluentui/react-charts`，配色取自 `colorPalette*` 与 `colorBrand*`，不混入基础控件包。
 - **不进控件库的应用层逻辑**：
   - 业务视图组件、页面级顶栏与固定吸顶计算、浏览器全屏 API 调用、隐藏文件框拖放上传层。

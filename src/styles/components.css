@@ -1748,3 +1748,171 @@ fluent-textarea::part(root) {
     outline: var(--strokeWidthThin) solid Highlight;
   }
 }
+
+/* 表格：Light DOM 原生表格结构，列定义驱动渲染，排序表头使用原生按钮 */
+.vfk-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vfk-table {
+  --vfk-table-row-height: 44px;
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  text-align: start;
+}
+
+.vfk-table--small {
+  --vfk-table-row-height: 34px;
+}
+
+.vfk-table--extra-small {
+  --vfk-table-row-height: 24px;
+}
+
+.vfk-table__caption {
+  padding-block: var(--spacingVerticalS);
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+  text-align: start;
+}
+
+.vfk-table th,
+.vfk-table td {
+  box-sizing: border-box;
+  height: var(--vfk-table-row-height);
+  padding: 0 var(--spacingHorizontalS);
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  vertical-align: middle;
+}
+
+.vfk-table thead th {
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+  white-space: nowrap;
+}
+
+.vfk-table--extra-small thead th {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.vfk-table tbody td {
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.vfk-table--extra-small tbody td {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.vfk-table tbody tr {
+  transition: background-color var(--durationFaster) var(--curveEasyEase);
+}
+
+.vfk-table tbody tr:hover {
+  background-color: var(--colorSubtleBackgroundHover);
+}
+
+.vfk-table tbody tr:active {
+  background-color: var(--colorSubtleBackgroundPressed);
+}
+
+.vfk-table tbody tr.vfk-table__row--neutral {
+  background-color: var(--colorSubtleBackgroundSelected);
+}
+
+.vfk-table tbody tr.vfk-table__row--neutral:hover {
+  background-color: var(--colorSubtleBackgroundSelected);
+}
+
+.vfk-table tbody tr.vfk-table__row--brand {
+  background-color: var(--colorBrandBackground2);
+}
+
+.vfk-table tbody tr.vfk-table__row--brand:hover {
+  background-color: var(--colorBrandBackground2Hover);
+}
+
+/* 可排序列的按钮占满整个表头单元格，由按钮自身提供内边距与焦点环 */
+.vfk-table th.vfk-table__header-cell--sortable {
+  padding: 0;
+}
+
+.vfk-table__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  width: 100%;
+  min-height: max(32px, var(--vfk-table-row-height));
+  padding: 0 var(--spacingHorizontalS);
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  transition: background-color var(--durationFaster) var(--curveEasyEase);
+}
+
+.vfk-table__sort:hover {
+  background-color: var(--colorSubtleBackgroundHover);
+}
+
+.vfk-table__sort:active {
+  background-color: var(--colorSubtleBackgroundPressed);
+}
+
+.vfk-table__sort:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: calc(var(--strokeWidthThick) * -1);
+}
+
+.vfk-table__sort-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vfk-table__sort-icon {
+  flex: none;
+  color: var(--colorNeutralForeground2);
+}
+
+.vfk-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--zIndexContent);
+}
+
+.vfk-table__empty-cell {
+  padding-block: var(--spacingVerticalXXL);
+  color: var(--colorNeutralForeground3);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfk-table tbody tr,
+  .vfk-table__sort {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .vfk-table tbody tr.vfk-table__row--neutral,
+  .vfk-table tbody tr.vfk-table__row--brand {
+    outline: var(--strokeWidthThin) solid Highlight;
+    outline-offset: calc(var(--strokeWidthThin) * -1);
+  }
+}
