@@ -8,6 +8,8 @@
 | --- | --- |
 | [components.md](./components.md) | 组件清单、薄封装通用约定、导出入口与项目边界 |
 | [design-tokens.md](./design-tokens.md) | Fluent 2 Design Tokens 契约、样式四层结构、运行时主题控制与颜色完整取值 |
+| [coding-and-copy-standards.md](./coding-and-copy-standards.md) | 代码、注释、三语文案规范及全仓审查自查清单与扫描命令 |
+| [design/README.md](./design/README.md) | Demo 站点改版设计规范、静态 HTML 原型与插画资源归档 |
 
 ## 关联文档
 
