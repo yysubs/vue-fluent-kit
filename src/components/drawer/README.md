@@ -1,6 +1,6 @@
 # VfkDrawer / VfkDrawerBody（抽屉）
 
-参照 Fluent 2 抽屉规范，薄封装 `@fluentui/web-components` 的 `<fluent-drawer>` 与 `<fluent-drawer-body>`。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 抽屉规范，薄封装 `@fluentui/web-components` 的 `<fluent-drawer>` 与 `<fluent-drawer-body>`。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **底层自定义元素**：`<fluent-drawer>`、`<fluent-drawer-body>`
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/drawer`

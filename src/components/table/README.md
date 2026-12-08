@@ -1,6 +1,6 @@
 # VfkTable（表格）
 
-参照 Fluent 2 Table 的视觉规范，在 `@fluentui/web-components` v3 未提供表格自定义元素的前提下，使用原生 `<table>` 语义与库内 Design Tokens 自研。当前版本为配置式基础表格：列定义驱动表头与单元格，支持三档尺寸、排序、行悬停与选中外观；多选与键盘网格导航后续补充。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 Table 的视觉规范，在 `@fluentui/web-components` v3 未提供表格自定义元素的前提下，使用原生 `<table>` 语义与库内 Design Tokens 自研。当前版本为配置式基础表格：列定义驱动表头与单元格，支持三档尺寸、排序、行悬停与选中外观；多选与键盘网格导航后续补充。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **实现方式**：Light DOM 自研，`VfkTable` 根据 `columns` 与 `items` 渲染原生表格结构
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/table`

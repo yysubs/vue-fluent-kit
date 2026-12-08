@@ -7,8 +7,9 @@
 
 - npm 包：<https://www.npmjs.com/package/@yysubs/vue-fluent-kit>
 - 在线预览：<https://vfk.yysubs.com>
-- 控件规格：[CONTROLS.md](CONTROLS.md)
-- 变量契约：[TOKENS.md](TOKENS.md)
+- 文档索引：[docs/README.md](docs/README.md)
+- 组件清单：[docs/components.md](docs/components.md)
+- 变量契约：[docs/design-tokens.md](docs/design-tokens.md)
 - 代码规范：[docs/coding-and-copy-standards.md](docs/coding-and-copy-standards.md)
 
 ## 安装与接入
@@ -97,7 +98,7 @@ setTheme('system')
 
 ## 导出入口
 
-根入口、`style.css`、`theme`、`custom-elements` 与各控件的子路径统一列在 [CONTROLS.md 的「导出入口」](CONTROLS.md#导出入口)。
+根入口、`style.css`、`theme`、`custom-elements` 与各组件的子路径统一列在 [docs/components.md 的「导出入口」](docs/components.md#导出入口)。
 
 ## 本地开发
 
@@ -120,6 +121,7 @@ pnpm test       # 单元测试
   - `components.css`：薄封装组件的外层轻量布局样式
 - `src/custom-elements.ts`：导出 `isFluentCustomElement`，用于 Vite `compilerOptions.isCustomElement`
 - `src/demo/`：开发与在线预览页面，不进入库构建
+- `docs/design/`：Demo 站点改版设计规范、静态原型与插画资源（不进入库构建与 npm 发布）
 
 ## 主题与样式覆盖规范
 

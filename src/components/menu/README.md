@@ -1,6 +1,6 @@
 # VfkMenu / VfkMenuList / VfkMenuItem / VfkMenuButton / VfkMenuDivider（浮层菜单）
 
-参照 Fluent 2 浮层菜单规范，薄封装 `@fluentui/web-components` 的 `<fluent-menu>`、`<fluent-menu-button>`、`<fluent-menu-list>` 与 `<fluent-menu-item>`，并提供轻量分隔线 `VfkMenuDivider`。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 浮层菜单规范，薄封装 `@fluentui/web-components` 的 `<fluent-menu>`、`<fluent-menu-button>`、`<fluent-menu-list>` 与 `<fluent-menu-item>`，并提供轻量分隔线 `VfkMenuDivider`。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **底层自定义元素**：`<fluent-menu>`、`<fluent-menu-button>`、`<fluent-menu-list>`、`<fluent-menu-item>`
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/menu`

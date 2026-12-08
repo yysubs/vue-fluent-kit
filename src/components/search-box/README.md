@@ -1,6 +1,6 @@
 # VfkSearchBox（搜索框）
 
-参照 Fluent 2 搜索框规范（`@fluentui/react-search`），基于 [`VfkInput`](../input/README.md) 扩展，内置前置搜索图标、聚焦或有值时的后置清除按钮，以及键盘 `Enter` 搜索与 `Escape` 清空交互。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 搜索框规范（`@fluentui/react-search`），基于 [`VfkInput`](../input/README.md) 扩展，内置前置搜索图标、聚焦或有值时的后置清除按钮，以及键盘 `Enter` 搜索与 `Escape` 清空交互。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **底层自定义元素**：`<fluent-text-input>`（经由 `VfkInput` 复用）
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/search-box`

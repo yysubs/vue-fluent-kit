@@ -1,8 +1,8 @@
 # Vue Fluent Kit 代码、注释与文案规范
 
-本规范面向人类开发者与 AI 编程助手，统一 **Vue Fluent Kit**（npm 包 `@yysubs/vue-fluent-kit`）的工程编码风格、薄封装架构红线、注释口径、面向用户的文案标准以及全仓代码审查与合并门禁。本文件与项目根目录 [README.md](../README.md)、[CONTROLS.md](../CONTROLS.md)、[TOKENS.md](../TOKENS.md) 及项目协作约束配套生效。
+本规范面向人类开发者与 AI 编程助手，统一 **Vue Fluent Kit**（npm 包 `@yysubs/vue-fluent-kit`）的工程编码风格、薄封装架构红线、注释口径、面向用户的文案标准以及全仓代码审查与合并门禁。本文件与项目根目录 [README.md](../README.md)、[components.md](./components.md)、[design-tokens.md](./design-tokens.md) 及项目协作约束配套生效。
 
-> **规则优先级（由高到低）**：开发者最新确认的产品或架构裁定 > 控件与变量契约文档（`CONTROLS.md`、`TOKENS.md`、各组件 `README.md`） > 本规范文档。后续对全仓开展代码审查与分批整改时，以本规范为唯一准绳，不以历史既有代码或旧注释习惯作为豁免依据。
+> **规则优先级（由高到低）**：开发者最新确认的产品或架构裁定 > 控件与变量契约文档（`docs/components.md`、`docs/design-tokens.md`、各组件 `README.md`） > 本规范文档。后续对全仓开展代码审查与分批整改时，以本规范为唯一准绳，不以历史既有代码或旧注释习惯作为豁免依据。
 
 ---
 
@@ -14,7 +14,7 @@
 | 主题与样式层 | `src/theme/`、`src/styles/`、`scripts/` | 全量遵循四层样式隔离、SSR/宿主防御、生命周期清理与注释规则 |
 | 单元测试 | `src/**/*.{test,spec}.ts`、`src/test-setup.ts` | 全量遵循测试隔离、断言准确性、资源清理与注释规则；默认无障碍文案与三语断言须与源码同步 |
 | 演示站点工程 | `src/demo/`、`index.html`、`vite.demo.config.ts`、`wrangler.jsonc` | 不进入库构建与 npm 发布，但全量遵循代码安全、三语文案、术语统一与注释规则 |
-| 活跃文档 | `README.md`、`CONTROLS.md`、`TOKENS.md`、`src/components/*/README.md`、`docs/*.md` | 随代码演进同步维护，严格对齐本规范术语与 `「」` 引号口径 |
+| 活跃文档 | `README.md`、`src/components/*/README.md`、`docs/*.md` | 随代码演进同步维护，严格对齐本规范术语与 `「」` 引号口径 |
 | 设计资产归档 | `docs/design/` | 归档 Demo 改版设计规范、静态原型与本地图片资源；文档说明遵循本规范口径，不参与库构建与 npm 发布 |
 | 构建产物 | `dist/`、`dist-demo/` | 自动生成且已在 `.gitignore` 忽略，严禁手工修改或提交 |
 
@@ -68,7 +68,7 @@
 2. **Shadow DOM 边界与零 `<style scoped>` 红线**：
    - 严禁在组件库源码中使用 `<style scoped>`。
    - 外层 Light DOM 辅助样式类统一使用 `vfk-` 前缀，避免与业务项目类名冲突。
-   - Shadow DOM 样式覆盖严格遵守两级优先级：优先通过 Design Tokens（CSS 自定义属性，变量名与取值以 `TOKENS.md` 为准），其次通过官方公开 `::part()` 选择器；**严禁通过脚本访问、查询或修改 `shadowRoot`，严禁依赖官方未公开的内部 DOM 结构或私有类名**。
+   - Shadow DOM 样式覆盖严格遵守两级优先级：优先通过 Design Tokens（CSS 自定义属性，变量名与取值以 `docs/design-tokens.md` 为准），其次通过官方公开 `::part()` 选择器；**严禁通过脚本访问、查询或修改 `shadowRoot`，严禁依赖官方未公开的内部 DOM 结构或私有类名**。
 3. **样式四层职责隔离（`src/styles/`）**：
    - `tokens.css`：由 `@fluentui/tokens` 生成的 Fluent 2 浅色/深色语义变量基线，严禁在其中混入业务组件样式或硬编码品牌覆盖。
    - `brand.css`：品牌色、圆角与字体覆写入口；库默认仅提供 Fluent 2 中性与官方蓝配置，业务品牌色由使用方按需覆盖，库内禁止硬编码特定业务品牌色。
@@ -127,7 +127,7 @@
 
 ### 3.1 只写两类注释、只写当前事实与设计原因
 
-源码注释仅写两类内容：**挂在公开声明上的 JSDoc（入参、Props 字段、Emits、返回值及导出 API 说明）**，以及**从函数名或代码结构中读不出的设计原因、关键边界与不变量**。模块级背景与使用说明统一写进对应文档（`src/components/<name>/README.md`、`CONTROLS.md`、`TOKENS.md`），不塞进源码文件头注释。
+源码注释仅写两类内容：**挂在公开声明上的 JSDoc（入参、Props 字段、Emits、返回值及导出 API 说明）**，以及**从函数名或代码结构中读不出的设计原因、关键边界与不变量**。模块级背景与使用说明统一写进对应文档（`src/components/<name>/README.md`、`docs/components.md`、`docs/design-tokens.md`），不塞进源码文件头注释。
 
 严禁把代码注释写成变更日志、联调流水账或历史对比：
 
@@ -165,8 +165,8 @@
 
 ### 3.4 文档先行与文档边界
 
-1. **文档先行原则**：修改或新增控件前先更新对应规格文档——已实现控件规格维护在 `src/components/<name>/README.md`，控件总索引与待实现路线维护在 `CONTROLS.md`，设计变量变更维护在 `TOKENS.md`，实现严格跟着文档走。
-2. **目录与排序同步**：每完成一个控件，同步补齐 `CONTROLS.md` 索引表与 `src/demo/` 对应演示页、三语词条与路线图状态，控件列表与演示导航按首字母排序。
+1. **文档先行原则**：修改或新增控件前先更新对应规格文档——已实现控件规格维护在 `src/components/<name>/README.md`，组件总索引与导出入口维护在 `docs/components.md`，设计变量变更维护在 `docs/design-tokens.md`，实现严格跟着文档走。
+2. **目录与排序同步**：每完成一个控件，同步补齐 `docs/components.md` 索引表与 `src/demo/` 对应演示页、三语词条与路线图状态，控件列表与演示导航按首字母排序。
 
 ### 3.5 注释与文档标点、引号规范
 
@@ -240,10 +240,10 @@
 
 1. **分范围只读审核**（只读不改代码，输出带精确文件路径与行号的量化问题清单及文案耦合测试映射表）：
    - **范围 1：组件库核心层**：`src/components/`、`src/index.ts`、`src/custom-elements.ts`（薄封装红线、`shadowRoot` / `<style scoped>` 扫描、`v-model` 与边界防御、无障碍与 `disabledFocusable`、导出与 `sideEffects` 对齐、JSDoc 事实一致性）。
-   - **范围 2：主题与样式四层**：`src/theme/`、`src/styles/`、`scripts/`（四层职责边界、`TOKENS.md` 对齐、SSR 宿主守卫、监听清理、媒体查询适配）。
+   - **范围 2：主题与样式四层**：`src/theme/`、`src/styles/`、`scripts/`（四层职责边界、`docs/design-tokens.md` 对齐、SSR 宿主守卫、监听清理、媒体查询适配）。
    - **范围 3：演示站与三语文案**：`src/demo/`、`index.html`（三语键对齐、繁简英纯度、术语与标点一致、DOM 注入安全、首字母排序、与设计稿口径一致）。
    - **范围 4：单测与工程配置**：`src/**/*.{test,spec}.ts`、`src/test-setup.ts`、`package.json`、`vite*.config.ts`、`tsconfig*.json`、`wrangler.jsonc`（用例清理与零泄漏、Vue 告警清零、断言真实性、配置一致性）。
-   - **范围 5：活跃文档**：`README.md`、`CONTROLS.md`、`TOKENS.md`、`src/components/*/README.md`、`docs/`（文档与源码事实一致、术语与引号统一、死链与过时描述清理）。
+   - **范围 5：活跃文档**：`README.md`、`src/components/*/README.md`、`docs/`（文档与源码事实一致、术语与引号统一、死链与过时描述清理）。
 2. **歧义收束与裁定**：将发现的破坏性改动、公共 API 调整、默认行为变更或大规模删除项收束为清晰的待裁定清单，交由开发者确认后再动代码。
 3. **按依赖自底向上分批整改**：按「工具与样式层 → 组件核心层 → 演示站与三语文案 → 测试与文档收口」拆分为职责单一的小 PR，每批均须全绿通过构建、单测与扫描后再送审。
 
@@ -331,13 +331,13 @@ rg -n "['\"].*/demo(/|['\"])" src/components/ src/theme/ src/styles/ src/index.t
 
 ```bash
 # 1. 检查全角弯引号与「」内嵌套加粗（排除本规范文档自身）
-rg -n "“|”|‘|’|「\*\*|\*\*」" src/ scripts/ README.md CONTROLS.md TOKENS.md docs/ -g '!docs/coding-and-copy-standards.md'
+rg -n "“|”|‘|’|「\*\*|\*\*」" src/ scripts/ README.md docs/ -g '!docs/coding-and-copy-standards.md'
 
 # 2. 检查中文场景误用英文省略号（需排除 TypeScript 展开运算符与英文文案）
-rg -n "[\u4e00-\u9fff]\.\.\." src/ README.md CONTROLS.md TOKENS.md docs/ -g '!docs/coding-and-copy-standards.md'
+rg -n "[\u4e00-\u9fff]\.\.\." src/ README.md docs/ -g '!docs/coding-and-copy-standards.md'
 
 # 3. 检查高频口语、行业黑话与易错字
-rg -n "落盘|缺省|兜底|顺手|顺便|没跑起来|灰着|冲掉|盖掉|拿不到|读不到|炸了|崩掉|撑爆|糊成一团|打脸|白跑|白丢|写死|手改|回包|稍候|不到 1 |还没有|其它" src/ scripts/ README.md CONTROLS.md TOKENS.md docs/ -g '!docs/coding-and-copy-standards.md'
+rg -n "落盘|缺省|兜底|顺手|顺便|没跑起来|灰着|冲掉|盖掉|拿不到|读不到|炸了|崩掉|撑爆|糊成一团|打脸|白跑|白丢|写死|手改|回包|稍候|不到 1 |还没有|其它" src/ scripts/ README.md docs/ -g '!docs/coding-and-copy-standards.md'
 
 # 4. 检查开发阶段代号与历史迁移叙事痕迹
 rg -n "Phase \d|Step \d|旧版|原方案|原来分|不再提|PR #\d+" src/ scripts/
