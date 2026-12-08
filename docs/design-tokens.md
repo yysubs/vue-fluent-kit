@@ -1,78 +1,78 @@
-# 设计 token 契约
+# Design Tokens 与主题样式契约
 
-本库的 Design Tokens 采用 Fluent 2 官方规范，来源为 `@fluentui/tokens`（当前运行时依赖 `1.0.0-alpha.25`）。基础语义变量表由 `webLightTheme` / `webDarkTheme` 生成，两套主题各 459 个 token。
+本库的 Design Tokens 遵循 Fluent 2 官方规范，来源为 `@fluentui/tokens`（当前运行时依赖 `1.0.0-alpha.25`）。基础主题变量由 `webLightTheme` 与 `webDarkTheme` 生成，共计 459 项（其中 315 项随浅色/深色主题变化，144 项在两套主题中取值相同），另含 8 项 `zIndex*` 层级变量。
 
-所有官方 token 以 CSS 自定义属性输出，变量名就是官方 token 名前面加 `--`，不加库前缀；本库新增的材质与品牌扩展变量使用 `--vfk*` 前缀，外层样式类统一使用 `vfk-` 前缀。CSS 变量天然穿透 `@fluentui/web-components` 的 Shadow DOM，因此修改任意作用域的 CSS 变量都会同步作用于对应的 Fluent 2 控件。
+所有官方 Token 以 CSS 自定义属性形式输出，变量名为官方名称前加 `--`，不附加库前缀；本库新增的品牌覆写入口与材质表面变量统一使用 `--vfkBrand*` 与 `--vfkSurface*` 前缀，外层 Light DOM 辅助类名统一使用 `vfk-` 前缀。CSS 自定义属性可自然穿透 `@fluentui/web-components` 的 Shadow DOM，在任意作用域覆写变量都会同步生效于其内部的 Fluent 2 组件。
 
-## 样式分层与构建产物
+## 样式四层结构与构建产物
 
-`src/styles/index.css` 按以下四层组织，库构建时由 `scripts/copy-style.mjs` 按顺序合并输出到 `dist/style.css`（对应导出 `@yysubs/vue-fluent-kit/style.css`）：
+`src/styles/index.css` 按以下四层顺序组织，库构建时由 `scripts/copy-style.mjs` 合并输出至 `dist/style.css`（对应导入路径 `@yysubs/vue-fluent-kit/style.css`）：
 
-1. `src/styles/tokens.css`：Fluent 2 浅色/深色 459 项官方变量与层级变量（不手改）。
+1. `src/styles/tokens.css`：Fluent 2 浅色/深色 459 项官方变量与 8 项 `zIndex*` 层级变量（由 `@fluentui/tokens` 生成，不手工修改）。
 2. `src/styles/brand.css`：品牌字体与圆角覆写入口（`--vfkBrandFontFamily`、`--vfkBrandRadiusMedium`）。
 3. `src/styles/surfaces.css`：Acrylic（亚克力）与 Mica（云母）材质变量及工具类。
-4. `src/styles/components.css`：薄封装组件的外层 Light DOM 轻量布局样式，样式落在宿主与插槽内容上；仅在隐藏官方内部指示器这类场景用官方公开的 `::part()`，不修改 `shadowRoot`。
+4. `src/styles/components.css`：薄封装组件的外层 Light DOM 轻量布局样式，样式作用于宿主与插槽内容；仅在隐藏官方内部指示器等场景使用官方公开 `::part()`，不通过脚本修改 `shadowRoot`。
 
-## 命名
+## 分类与命名规则
 
-token 分四类：
+Design Tokens 按职责分为四类：
 
-- 全局 token：圆角、间距、字号、行高、字重、字体、描边宽度、时长、曲线、阴影。名字是刻度或用途，例如 `borderRadiusMedium`、`spacingHorizontalM`、`fontSizeBase300`、`durationNormal`。
-- 语义颜色 token：`colorNeutral*`、`colorBrand*`、`colorStatus*`、`colorPalette*`。名字由「类别 + 用途 + 层级 + 状态」组成，例如 `colorNeutralBackground2Hover`、`colorBrandBackgroundPressed`、`colorStatusDangerBorder1`。
-- 层级 token：`zIndex*`，带默认值，不放进主题。
-- 扩展 token：`--vfkBrand*` 与 `--vfkSurface*`，用于品牌入口和 Acrylic / Mica 材质定制。
+- **全局 Token**：圆角、间距、字号、行高、字重、字体族、描边宽度、动效时长、缓动曲线与阴影。名称表示刻度或用途，如 `borderRadiusMedium`、`spacingHorizontalM`、`fontSizeBase300`、`durationNormal`。
+- **语义颜色 Token**：`colorNeutral*`、`colorBrand*`、`colorCompoundBrand*`、`colorStatus*`、`colorPalette*`。名称由「类别 + 用途 + 层级 + 状态」组成，如 `colorNeutralBackground2Hover`、`colorBrandBackgroundPressed`、`colorStatusDangerBorder1`。
+- **层级 Token**：`zIndex*`，以带默认值的变量引用方式提供，不随明暗主题变化。
+- **库扩展 Token**：`--vfkBrand*` 与 `--vfkSurface*`，用于品牌入口和 Acrylic / Mica 材质定制。
 
-颜色 token 有固定的层级和状态后缀：
+颜色 Token 遵循统一的层级与状态后缀：
 
-- Foreground 1–5、Background 1–8、Stroke 1–4，数字越大语义越弱或层级越靠后，具体按官方定义。
+- `Foreground 1–5`、`Background 1–8`、`Stroke 1–4`：数字越大表示视觉强调越弱或背景层级越靠后，具体含义以官方定义为准。
 - 状态后缀：`Hover`、`Pressed`、`Selected`、`Disabled`、`Inverted`、`OnBrand`、`Static`、`Alpha`、`Active`。
-- 状态色 success / warning / danger 各有 `Background1–3`、`Foreground1–3`、`ForegroundInverted`、`Border1/2/Active`；danger 的实心背景另有 `Background3Hover` / `Background3Pressed`。
-- 调色板 token 是 35 种共享颜色的深浅名，给图表、头像、标签这类需要固定色相的地方用，不表达语义。
+- 状态色 `Success`、`Warning`、`Danger` 均提供 `Background1–3`、`Foreground1–3`、`ForegroundInverted`、`Border1/2/Active`；`Danger` 实心背景另含 `Background3Hover` 与 `Background3Pressed`。
+- 调色板 Token（`colorPalette*`）涵盖 35 组固定色相的深浅色阶，用于头像、标签、图表等需要稳定色相的场景，不承载状态语义。
 
-## 主题与运行时控制
+## 主题切换与运行时控制
 
-`tokens.css` 静态输出两套主题变量，通过 `data-vfk-theme` 属性切换：
+`src/styles/tokens.css` 静态输出浅色与深色两套主题变量，通过 `data-vfk-theme` 属性切换：
 
 ```css
 :root,
 [data-vfk-theme='light'] {
   color-scheme: light;
-  /* webLightTheme 的 459 个 token */
+  /* webLightTheme 随明暗变化的 315 项变量 */
 }
 
 [data-vfk-theme='dark'] {
   color-scheme: dark;
-  /* webDarkTheme 的 459 个 token */
+  /* webDarkTheme 随明暗变化的 315 项变量 */
 }
 ```
 
-默认是浅色。项目要用深色，在 `html` 或任意容器上设置 `data-vfk-theme="dark"`；属性会往下继承，也能嵌套，深色区域里再放 `data-vfk-theme="light"` 就回到浅色。
+纯样式引入时默认为浅色主题。在 `html` 或任意容器节点设置 `data-vfk-theme="dark"` 即可切换为深色；该属性支持向下继承与局部嵌套（深色区域内再设置 `data-vfk-theme="light"` 可切回浅色）。
 
-运行时主题与品牌色控制由 `src/theme/` 提供（支持根入口或子路径 `@yysubs/vue-fluent-kit/theme` 导入）：
+运行时主题与品牌色控制由 `src/theme/` 提供（支持从 `@yysubs/vue-fluent-kit` 或 `@yysubs/vue-fluent-kit/theme` 导入）：
 
-- `useTheme()`：全局响应式主题控制器，默认模式为 `'system'`（跟随系统配色），支持 `'light' | 'dark' | 'system'` 切换并自动同步到 `document.documentElement`。
-- `setVfkTheme(mode, target?)`：设置全局或指定 DOM 节点的 `data-vfk-theme`。
-- `VfkThemeProvider`：局部主题与品牌色容器组件，支持 `theme`（`'light' | 'dark'`）、`brand`（`BrandVariants`）与 `as`（默认 `'div'`）；未传 `brand` 时自动沿用全局 `activeBrand` 并按局部明暗应用对应色阶。
-- `applyBrandTokens(brand, resolved?, target?)` / `resetBrandTokens(target?)`：调用 `@fluentui/tokens` 的 `createLightTheme(brand)` / `createDarkTheme(brand)` 生成整套品牌色变量（名称含 `Brand` 的 token）并写入节点行内样式，清除时恢复默认主题色。
+- `useTheme()`：全局响应式主题控制器，默认模式为 `'system'`（跟随系统配色），支持 `'light' | 'dark' | 'system'` 切换，自动监听系统配色变化并同步到 `document.documentElement`。
+- `setVfkTheme(next, target?)`：将浅色或深色主题属性写入全局根节点或指定 DOM 节点。
+- `VfkThemeProvider`：局部主题与品牌色容器组件，支持 `theme`（`'light' | 'dark'`）、`brand`（`BrandVariants`）与 `as`（默认 `'div'`）；未传入 `brand` 时自动沿用全局 `activeBrand`，并按局部明暗应用对应色阶。
+- `applyBrandTokens(brand, resolved?, target?)` / `resetBrandTokens(target?)`：调用 `@fluentui/tokens` 的 `createLightTheme(brand)` / `createDarkTheme(brand)` 生成整套名称含 `Brand` 的品牌色变量并写入目标节点行内样式；清除时移除已写入覆盖，恢复默认 Fluent 2 蓝主题色。
 
-覆盖方式：
+覆盖建议：
 
-- 单个 token 可在任意作用域重写，例如只给某个面板换底色。
-- 换品牌色时使用 `applyBrandTokens(brand)` 或按 `createLightTheme(brand)` / `createDarkTheme(brand)` 成套替换，避免只改 `colorBrandBackground` 导致 Hover/Pressed、前景与描边不匹配。
-- 高对比度依赖系统 `@media (forced-colors: active)`，不单独出高对比度主题。
+- 单个 Token 可在任意作用域通过 CSS 覆写，例如仅调整某个面板的底色。
+- 替换品牌色时应使用 `applyBrandTokens(brand)` 或 `VfkThemeProvider` 按 16 级 `BrandVariants` 成套生成并覆盖，避免只修改 `colorBrandBackground` 导致悬停、按下、前景与描边对比度失调。
+- 高对比度模式依赖系统 `@media (forced-colors: active)`，不额外维护独立高对比度主题表。
 
 ## 品牌与材质扩展变量
 
-### 品牌覆写入口（`brand.css`）
+### 品牌覆写入口（`src/styles/brand.css`）
 
 | CSS 变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `--vfkBrandFontFamily` | `var(--fontFamilyBase)` | 品牌默认字体入口 |
 | `--vfkBrandRadiusMedium` | `var(--borderRadiusMedium)` | 品牌默认中等圆角入口 |
 
-### Acrylic 与 Mica 材质（`surfaces.css`）
+### Acrylic 与 Mica 材质（`src/styles/surfaces.css`）
 
-| CSS 变量 | Light | Dark | 说明 |
+| CSS 变量 | 浅色 | 深色 | 说明 |
 | --- | --- | --- | --- |
 | `--vfkSurfaceAcrylicBg` | `rgba(252, 252, 252, 0.78)` | `rgba(36, 36, 36, 0.76)` | 亚克力半透明填充色 |
 | `--vfkSurfaceAcrylicBgFallback` | `var(--colorNeutralBackground1)` | `var(--colorNeutralBackground2)` | 不支持模糊或减少透明时的回退底色 |
@@ -85,39 +85,38 @@ token 分四类：
 
 配套样式类：
 
-- `.vfk-surface-acrylic`：应用亚克力背景、高光边框和 `backdrop-filter`，在不支持 `backdrop-filter` 或开启 `prefers-reduced-transparency: reduce` 时自动回退为 `--vfkSurfaceAcrylicBgFallback`。
-- `.vfk-surface-mica`：应用云母低饱和品牌染色画布。
-- `.vfk-surface-mica-card`：应用云母卡片背景与边框；在 `prefers-reduced-transparency: reduce` 下回退为 `--colorNeutralBackground1`。
+- `.vfk-surface-acrylic`：应用亚克力背景、高光边框与 `backdrop-filter`，在浏览器不支持 `backdrop-filter` 或用户开启 `prefers-reduced-transparency: reduce` 时自动回退为 `--vfkSurfaceAcrylicBgFallback`。
+- `.vfk-surface-mica`：应用云母低饱和品牌染色画布背景。
+- `.vfk-surface-mica-card`：应用云母卡片背景与边框；在 `prefers-reduced-transparency: reduce` 下自动回退为 `--colorNeutralBackground1`。
 
-## 颜色
+## 颜色体系
 
-官方颜色 token 分三块：184 个语义色、32 个状态色、150 个调色板色。完整取值在附录 A。
+官方颜色 Token 共 366 项，包括 184 项语义色、32 项状态色与 150 项调色板色，完整取值见「附录 A」。
 
 ### 中性色
 
-`colorNeutral*` 覆盖页面、面板、卡片、文字、边框、禁用态、反色和遮罩：
+`colorNeutral*` 覆盖页面、面板、卡片、文字、边框、禁用态、反色与遮罩：
 
-- Foreground 1–5：按强度递减的文字和图标颜色，1 最强，5 最弱。
-- Background 1–8：页面、卡片、次级面板、浮层。
-- Stroke 1–4：按强度递减的边框颜色，1 最强。
-- `colorNeutralCardBackground*` 是卡片专用底色，`colorNeutralStencil*` 是占位块。
-- `colorBackgroundOverlay`、`colorScrollbarOverlay` 是遮罩和滚动条。
-- `colorStrokeFocus1/2` 是焦点环的两层颜色。
+- `Foreground 1–5`：按强调程度递减的文字和图标前景色，`1` 最强，`5` 最弱。
+- `Background 1–8`：页面、卡片、次级面板与浮层底色。
+- `Stroke 1–4`：按对比度递减的边框与分隔线颜色，`1` 最强。
+- `colorNeutralCardBackground*` 为卡片专用背景色，`colorNeutralStencil*` 为骨架占位块颜色。
+- `colorBackgroundOverlay` 与 `colorScrollbarOverlay` 分别用于遮罩与滚动条。
+- `colorStrokeFocus1` 与 `colorStrokeFocus2` 用于双层键盘焦点环。
 
 ### 品牌色
 
-`colorBrand*`、`colorCompoundBrand*` 来自 16 级品牌色阶（`brandWeb`，10–160），覆盖前景、背景、描边和 Hover/Pressed/Selected。默认品牌色是 Fluent 的蓝。
+`colorBrand*` 与 `colorCompoundBrand*` 基于 16 级品牌色阶（`brandWeb`，`10–160`）派生，覆盖前景、背景、描边及 `Hover` / `Pressed` / `Selected` 状态。默认品牌色为 Fluent 2 官方蓝。
 
 ### 状态色
 
-- success 对应 green，warning 对应 orange，danger 对应 cranberry。
-- 填充用 `Background3`，浅底用 `Background1/2`，文字用 `Foreground1/2/3`，边框用 `Border1/2`，强调边框用 `BorderActive`。
-- `ForegroundInverted` 是状态色上的反白文字。
+- `Success` 对应绿色，`Warning` 对应橙色，`Danger` 对应蔓越莓红。
+- 实心填充使用 `Background3`，浅色底面使用 `Background1/2`，文字与图标使用 `Foreground1/2/3`，边框使用 `Border1/2`，强调边框使用 `BorderActive`。
+- `ForegroundInverted` 用于状态色实心背景上的反白文字。
 
 ### 调色板
 
-`colorPalette*` 是 35 种共享颜色的深浅名，例如 `colorPaletteRedBackground1`、`colorPaletteGreenForeground2`。它不表达语义，用在哪由使用方决定。
-
+`colorPalette*` 提供 35 组共享颜色的深浅色阶（如 `colorPaletteRedBackground1`、`colorPaletteGreenForeground2`），不预设业务语义，由使用方按需选用。
 
 ## 排版
 
@@ -131,7 +130,7 @@ token 分四类：
 
 ### 字号与行高
 
-| 字号 token | 字号 | 行高 token | 行高 |
+| 字号 Token | 字号 | 行高 Token | 行高 |
 | --- | --- | --- | --- |
 | `fontSizeBase100` | `10px` | `lineHeightBase100` | `14px` |
 | `fontSizeBase200` | `12px` | `lineHeightBase200` | `16px` |
@@ -153,11 +152,11 @@ token 分四类：
 | `fontWeightSemibold` | `600` |
 | `fontWeightBold` | `700` |
 
-### 组合样式
+### 官方排版组合参考（`typographyStyles`）
 
-官方 `typographyStyles` 有 17 个组合样式，字体族统一是 `fontFamilyBase`。本库把这些样式做成同名的类，值如下。
+Fluent 2 定义了 17 组常用排版组合，字体族统一采用 `var(--fontFamilyBase)`。本库不额外注入全局同名排版工具类，使用方在样式中组合引用对应的字号、行高与字重 CSS 变量即可：
 
-| 样式 | 字号 | 行高 | 字重 |
+| 组合名 | 字号 | 行高 | 字重 |
 | --- | --- | --- | --- |
 | `body1` | `14px` | `20px` | `400` |
 | `body1Strong` | `14px` | `20px` | `600` |
@@ -179,7 +178,7 @@ token 分四类：
 
 ## 圆角
 
-11 档，两套主题相同。按钮和输入框用 `borderRadiusMedium`，勾选框用 `borderRadiusSmall`，卡片按尺寸用 `borderRadiusSmall/Medium/Large`，对话框用 `borderRadiusXLarge`，具体按对应官方组件。
+共 11 档，浅色与深色主题取值一致。按钮与输入框通常使用 `borderRadiusMedium`，勾选框使用 `borderRadiusSmall`，卡片按尺寸选用 `borderRadiusSmall` / `Medium` / `Large`，对话框使用 `borderRadiusXLarge`，具体以各组件规格文档为准。
 
 | Token | 值 |
 | --- | --- |
@@ -206,9 +205,9 @@ token 分四类：
 
 ## 间距
 
-水平和垂直各 11 档，两套主题相同。组件内边距和间距用这些 token，不写死像素。
+水平与垂直方向各 11 档，浅色与深色主题取值一致。组件内边距与布局间距优先引用这些变量，避免硬编码像素值。
 
-| 档位 | 水平 token | 垂直 token | 值 |
+| 档位 | 水平 Token | 垂直 Token | 值 |
 | --- | --- | --- | --- |
 | `None` | `spacingHorizontalNone` | `spacingVerticalNone` | `0` |
 | `XXS` | `spacingHorizontalXXS` | `spacingVerticalXXS` | `2px` |
@@ -224,7 +223,7 @@ token 分四类：
 
 ## 动效
 
-时长 8 档，曲线 9 条，两套主题相同。
+时长共 8 档，缓动曲线共 9 条，浅色与深色主题取值一致。
 
 | Token | 值 |
 | --- | --- |
@@ -251,7 +250,7 @@ token 分四类：
 
 ## 阴影
 
-6 档高度加 6 个品牌变体。阴影颜色来自主题，所以深浅两套的值不同。
+共 6 档中性阴影与 6 档品牌变体阴影。中性阴影的透明度随明暗主题变化，品牌变体阴影在两套主题中取值相同。
 
 | Token | 浅色 | 深色 |
 | --- | --- | --- |
@@ -270,7 +269,7 @@ token 分四类：
 
 ## 层级
 
-官方把层级做成带默认值的 token，不放进主题：组件写 `var(--zIndexPopup, 2000)`，页面可以覆盖，不覆盖就用默认值。
+层级变量输出在 `:root` 中，组件内部以 `var(--zIndexPopup, 2000)` 形式引用；页面可按需覆写，未覆写时使用默认值。
 
 | Token | 默认值 |
 | --- | --- |
@@ -283,23 +282,20 @@ token 分四类：
 | `zIndexPriority` | `5000` |
 | `zIndexDebug` | `6000` |
 
-## 尺寸
+## 尺寸边界与业务扩展色
 
-官方不把控件尺寸做成 token。按钮、输入框、勾选框、对话框的宽高和内边距按官方组件的规格写在 [CONTROLS.md](CONTROLS.md)，用上面这些 token 拼出来。token 契约里不出现 32px 按钮、600px 对话框这类数字。
+- **组件尺寸**：Fluent 2 不将具体控件尺寸抽为全局 Token；按钮、输入框、对话框等宽高与内边距由各组件规格文档维护（索引见 [components.md](./components.md)），并基于上述间距与字体变量组合实现。
+- **业务扩展色**：业务项目专有的分类色、印章色或数据标记色由业务侧在应用样式中自行命名维护，不写入本库主题变量表。
 
-## 业务色
+## 与官方 React 方案的差异
 
-账号色 `--tone-0` 到 `--tone-7`、印章色 `--stamp` 属于项目自己的颜色，官方没有对应 token，由项目侧定义。库不引用这些名字，也不把它们写进主题。
+- **主题容器**：不使用 React 侧的 `FluentProvider`，而是通过 `data-vfk-theme` 属性、CSS 自定义属性公开接口以及轻量容器 `<VfkThemeProvider>` 实现全局与局部主题控制。
+- **内置主题范围**：静态内置 Web 浅色与深色两套主题，不预置 Teams 主题；高对比度依赖系统 `@media (forced-colors: active)`。
+- **动态品牌色**：支持通过 `applyBrandTokens` / `resetBrandTokens` 或 `<VfkThemeProvider :brand="...">` 在运行时按 16 级 `BrandVariants` 生成并覆写品牌色变量。
 
-## 和官方的差异
+## 附录 A：颜色 Token 完整取值
 
-- 没有 `FluentProvider`，主题用 `data-vfk-theme` 属性切换，CSS 变量是公开接口。
-- 只出 web 的浅色和深色两套，不出 Teams 主题和高对比度主题。
-- 换品牌色需要项目自己生成整套品牌 token，库不提供运行时主题生成。
-
-## 附录 A：颜色 token 完整取值
-
-共 366 个颜色 token：184 个语义色、32 个状态色、150 个调色板色。两列分别是 `webLightTheme` 和 `webDarkTheme` 的值。
+共 366 项颜色 Token：184 项语义色、32 项状态色、150 项调色板色。两列分别为 `webLightTheme`（浅色）与 `webDarkTheme`（深色）的取值。
 
 ### 中性前景（colorNeutralForeground）
 

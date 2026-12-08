@@ -1,6 +1,6 @@
 # VfkRatingDisplay（评分展示）
 
-参照 Fluent 2 RatingDisplay 规范，薄封装 `@fluentui/web-components` 的 `<fluent-rating-display>`，用于只读展示评分值与评价数量。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 RatingDisplay 规范，薄封装 `@fluentui/web-components` 的 `<fluent-rating-display>`，用于只读展示评分值与评价数量。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **底层自定义元素**：`<fluent-rating-display>`（`@fluentui/web-components/rating-display.js`）
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/rating-display`

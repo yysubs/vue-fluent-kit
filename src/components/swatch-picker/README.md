@@ -1,6 +1,6 @@
 # VfkSwatchPicker / VfkColorSwatch（色板单选）
 
-参照 Fluent 2 SwatchPicker 规范（`@fluentui/react-swatch-picker`）实现的色板单选组件，样式全部基于库内 Fluent 2 Design Tokens。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 SwatchPicker 规范（`@fluentui/react-swatch-picker`）实现的色板单选组件，样式全部基于库内 Fluent 2 Design Tokens。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **实现方式**：`@fluentui/web-components` v3 未提供色板元素，使用 Light DOM 语义结构（`role="radiogroup"` / `button[role="radio"]`）与 roving tabindex 实现
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/swatch-picker`

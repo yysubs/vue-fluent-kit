@@ -1,6 +1,6 @@
 # VfkCheckbox（勾选框）
 
-参照 Fluent 2 勾选框规范，薄封装 `@fluentui/web-components` 的 `<fluent-checkbox>`，在外层 `.vfk-checkbox` 中配对 `<label>` 与必填星号。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 勾选框规范，薄封装 `@fluentui/web-components` 的 `<fluent-checkbox>`，在外层 `.vfk-checkbox` 中配对 `<label>` 与必填星号。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **底层自定义元素**：`<fluent-checkbox>`（`@fluentui/web-components/checkbox.js`）
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/checkbox`

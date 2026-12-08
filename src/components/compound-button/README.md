@@ -1,6 +1,6 @@
 # VfkCompoundButton（复合按钮）
 
-参照 Fluent 2 CompoundButton 规范，薄封装 `@fluentui/web-components` 的 `<fluent-compound-button>`，在主文案下方附带一段说明文字。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 CompoundButton 规范，薄封装 `@fluentui/web-components` 的 `<fluent-compound-button>`，在主文案下方附带一段说明文字。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **底层自定义元素**：`<fluent-compound-button>`（`@fluentui/web-components/compound-button.js`）
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/compound-button`

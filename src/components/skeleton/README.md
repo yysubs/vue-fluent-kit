@@ -1,6 +1,6 @@
 # VfkSkeleton / VfkSkeletonItem（骨架屏）
 
-参照 Fluent 2 Skeleton 规范（`@fluentui/react-skeleton` 的 `Skeleton` 与 `SkeletonItem`）实现的骨架屏。`@fluentui/web-components` v3 未提供对应自定义元素，使用 Light DOM 结构与库内 Fluent 2 Design Tokens 自研。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 Skeleton 规范（`@fluentui/react-skeleton` 的 `Skeleton` 与 `SkeletonItem`）实现的骨架屏。`@fluentui/web-components` v3 未提供对应自定义元素，使用 Light DOM 结构与库内 Fluent 2 Design Tokens 自研。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **实现方式**：Light DOM 自研，`VfkSkeleton` 负责动画、外观与无障碍语义，`VfkSkeletonItem` 负责单个占位块
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/skeleton`

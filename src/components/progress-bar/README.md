@@ -1,6 +1,6 @@
 # VfkProgressBar（进度条）
 
-参照 Fluent 2 ProgressBar 规范，薄封装 `@fluentui/web-components` 的 `<fluent-progress-bar>`。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 ProgressBar 规范，薄封装 `@fluentui/web-components` 的 `<fluent-progress-bar>`。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **底层自定义元素**：`<fluent-progress-bar>`
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/progress-bar`
