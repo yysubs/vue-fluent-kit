@@ -120,6 +120,7 @@ pnpm test       # 单元测试
   - `components.css`：薄封装组件的外层轻量布局样式
 - `src/custom-elements.ts`：导出 `isFluentCustomElement`，用于 Vite `compilerOptions.isCustomElement`
 - `src/demo/`：开发与在线预览页面，不进入库构建
+- `docs/design/`：Demo 站点改版设计规范、静态原型与插画资源（不进入库构建与 npm 发布）
 
 ## 主题与样式覆盖规范
 
