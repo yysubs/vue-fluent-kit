@@ -1,6 +1,6 @@
 # VfkField（表单字段）
 
-参照 Fluent 2 表单字段规范，薄封装 `@fluentui/web-components` 的 `<fluent-field>`，组合标签、表单控件、校验状态图标与消息、辅助提示文字。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 表单字段规范，薄封装 `@fluentui/web-components` 的 `<fluent-field>`，组合标签、表单控件、校验状态图标与消息、辅助提示文字。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **底层自定义元素**：`<fluent-field>`（`@fluentui/web-components/field.js`）
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/field`

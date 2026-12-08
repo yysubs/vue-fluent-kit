@@ -1,6 +1,6 @@
 # VfkTag / VfkInteractionTag（标签与可交互标签）
 
-参照 Fluent 2 Tag 规范（`@fluentui/react-tags`）实现的标签组件，样式全部基于库内 Fluent 2 Design Tokens。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 Tag 规范（`@fluentui/react-tags`）实现的标签组件，样式全部基于库内 Fluent 2 Design Tokens。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **实现方式**：`@fluentui/web-components` v3 未提供标签元素，使用 Light DOM 语义结构实现；关闭按钮为原生 `<button>`。
 - **区分**：`VfkTag` 用于纯展示或带关闭按钮的标签；`VfkInteractionTag` 用于可点击切换选中的筛选标签。

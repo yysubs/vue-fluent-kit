@@ -1,6 +1,6 @@
 # VfkNavDrawer / VfkNavItem（侧栏导航）
 
-参照 Fluent 2 侧栏导航规范，使用 `VfkDrawer`（`inline` 类型）承载 `VfkTree` 导航列表，并按 Fluent 2 Design Tokens 自研导航项外观。官方 `@fluentui/web-components` v3 未提供 `<fluent-nav>` 自定义元素。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 侧栏导航规范，使用 `VfkDrawer`（`inline` 类型）承载 `VfkTree` 导航列表，并按 Fluent 2 Design Tokens 自研导航项外观。官方 `@fluentui/web-components` v3 未提供 `<fluent-nav>` 自定义元素。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **实现方式**：Light DOM 组合，`VfkNavDrawer` 负责内嵌抽屉外壳、选中值同步与头部/底部区域，`VfkNavItem` 基于 `VfkTreeItem` 提供导航项外观与插槽
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/nav-drawer`

@@ -7,8 +7,9 @@
 
 - npm 包：<https://www.npmjs.com/package/@yysubs/vue-fluent-kit>
 - 在线预览：<https://vfk.yysubs.com>
-- 控件规格：[CONTROLS.md](CONTROLS.md)
-- 变量契约：[TOKENS.md](TOKENS.md)
+- 文档索引：[docs/README.md](docs/README.md)
+- 组件清单：[docs/components.md](docs/components.md)
+- 变量契约：[docs/design-tokens.md](docs/design-tokens.md)
 
 ## 安装与接入
 
@@ -96,7 +97,7 @@ setTheme('system')
 
 ## 导出入口
 
-根入口、`style.css`、`theme`、`custom-elements` 与各控件的子路径统一列在 [CONTROLS.md 的「导出入口」](CONTROLS.md#导出入口)。
+根入口、`style.css`、`theme`、`custom-elements` 与各组件的子路径统一列在 [docs/components.md 的「导出入口」](docs/components.md#导出入口)。
 
 ## 本地开发
 

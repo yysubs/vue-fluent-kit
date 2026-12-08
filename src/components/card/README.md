@@ -1,6 +1,6 @@
 # VfkCard / VfkCardHeader / VfkCardPreview / VfkCardFooter（卡片）
 
-参照 Fluent 2 Card 规范（`@fluentui/react-card` 的 `Card`、`CardHeader`、`CardPreview`、`CardFooter`）实现的卡片容器。`@fluentui/web-components` v3 未提供对应自定义元素，使用 Light DOM 结构与库内 Fluent 2 Design Tokens 自研。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 Card 规范（`@fluentui/react-card` 的 `Card`、`CardHeader`、`CardPreview`、`CardFooter`）实现的卡片容器。`@fluentui/web-components` v3 未提供对应自定义元素，使用 Light DOM 结构与库内 Fluent 2 Design Tokens 自研。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **实现方式**：Light DOM 自研，`VfkCard` 负责外观、尺寸与交互状态，`VfkCardHeader`、`VfkCardPreview`、`VfkCardFooter` 负责内容分区
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/card`

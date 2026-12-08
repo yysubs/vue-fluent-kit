@@ -1,6 +1,6 @@
 # VfkTree / VfkTreeItem（树形控件）
 
-参照 Fluent 2 树形控件规范，薄封装 `@fluentui/web-components` 的 `<fluent-tree>` 与 `<fluent-tree-item>`。通用约定见 [CONTROLS.md](../../../CONTROLS.md)，变量契约见 [TOKENS.md](../../../TOKENS.md)。
+参照 Fluent 2 树形控件规范，薄封装 `@fluentui/web-components` 的 `<fluent-tree>` 与 `<fluent-tree-item>`。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **底层自定义元素**：`<fluent-tree>`、`<fluent-tree-item>`
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/tree`
