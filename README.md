@@ -9,6 +9,7 @@
 - 在线预览：<https://vfk.yysubs.com>
 - 控件规格：[CONTROLS.md](CONTROLS.md)
 - 变量契约：[TOKENS.md](TOKENS.md)
+- 代码规范：[docs/coding-and-copy-standards.md](docs/coding-and-copy-standards.md)
 
 ## 安装与接入
 
