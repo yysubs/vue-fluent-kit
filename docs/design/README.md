@@ -15,16 +15,16 @@
 
 > 原型页面依赖 Tailwind CDN 与 Google Fonts（`Inter`、`Cascadia Code`、`Material Symbols Outlined`），预览时需保持联网。
 
-## 图片与资源现状
+## 图片与资源清单
 
-原导出包中两份 HTML 均以内联 Base64 形式重复嵌入了 2 张特性卡片插画，整理时已提取到 `assets/` 目录并去重；另有 3 张图片在原始导出中仍指向需要登录 Google 账号才能访问的 Stitch 外链（`lh3.googleusercontent.com/aida/...`），暂在 HTML 中保留原链接，后续在 `src/demo/` 落地前需导出为本地图片并替换。
+原型页面用到的全部 5 张设计图均已整理到 `assets/` 目录并通过相对路径引用（`01`–`03` 保留原 `.jpg` 格式，避免无损转格式增大体积；`04`–`05` 从原型内联 Base64 提取并去重为 `.png`）：
 
-| 编号 / 名称 | 用途 | 当前状态 | 路径 / 备注 |
-| :---- | :---- | :---- | :---- |
-| `01-hero-banner-light` | 浅色主视觉横幅 | 待补齐本地文件 | 原型中保留 Stitch 外链，对应 `DESIGN.md` 中的 `01-hero-banner-light.jpg` |
-| `02-hero-banner-dark` | 深色主视觉横幅 | 待补齐本地文件 | 原型中保留 Stitch 外链，对应 `DESIGN.md` 中的 `02-hero-banner-dark.jpg` |
-| `03-feature-lightweight-vue3` | 「轻量 Vue 3 封装」插画 | 待补齐本地文件 | 原型中保留 Stitch 外链 |
-| `04-feature-fluent2-tokens.png` | 「Fluent 2 设计令牌」插画 | 已整理到本地 | [`assets/04-feature-fluent2-tokens.png`](./assets/04-feature-fluent2-tokens.png)（1024×1024） |
-| `05-feature-a11y-interop.png` | 「标准无障碍与互操作」插画 | 已整理到本地 | [`assets/05-feature-a11y-interop.png`](./assets/05-feature-a11y-interop.png)（1024×1024） |
+| 文件名 | 用途 | 规格 |
+| :---- | :---- | :---- |
+| [`assets/01-hero-banner-light.jpg`](./assets/01-hero-banner-light.jpg) | 浅色主视觉横幅 | 512×219 JPEG |
+| [`assets/02-hero-banner-dark.jpg`](./assets/02-hero-banner-dark.jpg) | 深色主视觉横幅 | 512×219 JPEG |
+| [`assets/03-feature-lightweight-vue3.jpg`](./assets/03-feature-lightweight-vue3.jpg) | 「轻量 Vue 3 封装」插画 | 512×512 JPEG |
+| [`assets/04-feature-fluent2-tokens.png`](./assets/04-feature-fluent2-tokens.png) | 「Fluent 2 设计令牌」插画 | 1024×1024 PNG |
+| [`assets/05-feature-a11y-interop.png`](./assets/05-feature-a11y-interop.png) | 「标准无障碍与互操作」插画 | 1024×1024 PNG |
 
 另外，`DESIGN.md` 中「Component Kit files」一节提到的 `components/*.html` 未包含在本次导出包内，若后续需要单独组件贴纸页可再补充。
