@@ -1,0 +1,715 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vue Fluent Kit — 简介</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F6CBD',
+        'primary-hover': '#115EA3',
+        'primary-pressed': '#0C3B5E',
+        'primary-tint': '#EBF3FC',
+        'brand-vue': '#42B883',
+        'brand-vue-deep': '#21704C',
+        'preset-teal': '#27A6AA',
+        'preset-violet': '#8D73D3',
+        'preset-forest': '#31A162',
+        'surface-canvas': '#FAFAFA',
+        'surface-card': '#FFFFFF',
+        'surface-sidebar': '#F5F5F5',
+        'surface-subtle-hover': '#F0F0F0',
+        'on-surface': '#242424',
+        'on-surface-secondary': '#616161',
+        'on-surface-muted': '#707070',
+        'stroke-neutral': '#E0E0E0',
+        'stroke-subtle': '#EBEBEB',
+        'stroke-focus': '#0F6CBD',
+        'status-do': '#107C10',
+        'status-do-bg': '#F1FAF1',
+        'status-dont': '#C50F1F',
+        'status-dont-bg': '#FDF3F4',
+        'dark-surface-canvas': '#1F1F1F',
+        'dark-surface-card': '#292929',
+        'dark-surface-sidebar': '#141414',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-secondary': '#D6D6D6',
+        'dark-stroke-neutral': '#3D3D3D',
+        'dark-primary': '#479EF5',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+        'sidebar-width': '256px',
+        'topbar-height': '48px',
+        'toc-width': '200px',
+        'content-max-width': '920px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"Cascadia Code"', 'monospace'],
+      },
+      fontSize: {
+        'headline-display': ['32px', { lineHeight: '1.25', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '1.3', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '1.35', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '1.4', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '1.35', fontWeight: '600' }],
+        'label-caps': ['12px', { lineHeight: '1.2', letterSpacing: '0.06em', fontWeight: '600' }],
+        'code-inline': ['13px', { lineHeight: '1.45', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cascadia+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface-canvas text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Fixed Sidebar (256px) -->
+    <aside class="w-sidebar-width shrink-0 min-h-[1024px] bg-surface-sidebar border-r border-stroke-neutral flex flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header (48px) -->
+        <div class="h-topbar-height px-md border-b border-stroke-neutral flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <path d="M3 4L10.5 20L14 12.5L9.5 4H3Z" class="fill-brand-vue-deep"></path>
+              <path d="M9.5 4L14 12.5L21 4H15.5L13 8.5L10.5 4H9.5Z" class="fill-brand-vue"></path>
+              <path d="M13 11.5H20L18.5 14.5H14.5L13 11.5Z" class="fill-primary"></path>
+            </svg>
+            <span class="font-headline text-label-md text-on-surface" data-design-text-token="label-md">Vue Fluent Kit</span>
+          </div>
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-primary-tint text-primary font-label text-body-sm shrink-0">
+            <span data-design-text-token="body-sm">v1.0.0</span>
+          </span>
+        </div>
+
+        <!-- Sidebar Search -->
+        <div class="p-md pb-sm">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center h-8 bg-surface-card border border-stroke-neutral rounded-sm px-sm focus-within:border-stroke-focus" onsubmit="return false;">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted mr-xs" aria-hidden="true">search</span>
+            <input id="sidebar-search" type="search" aria-label="搜索组件" placeholder="搜索组件..." class="w-full bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+            <kbd class="ml-xs px-xs py-0.5 rounded-sm bg-surface-sidebar border border-stroke-neutral text-body-sm text-on-surface-muted font-code">/</kbd>
+          </form>
+        </div>
+
+        <!-- Storybook Tree Navigation -->
+        <nav aria-label="文档导航" class="px-sm py-sm flex flex-col gap-md">
+          <!-- CONCEPTS -->
+          <div class="flex flex-col gap-xs">
+            <div class="px-sm py-xs flex items-center gap-xs text-on-surface-muted">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+              <span class="font-label text-label-caps uppercase" data-design-text-token="label-caps">概览与指南</span>
+            </div>
+            <ul class="flex flex-col gap-xs">
+              <li>
+                <a href="#introduction" class="relative flex items-center h-8 pl-md pr-sm rounded-sm bg-primary-tint text-primary font-label text-body-md">
+                  <span class="absolute left-0 top-1 bottom-1 w-1 rounded-full bg-primary" aria-hidden="true"></span>
+                  <span data-design-text-token="body-md">简介</span>
+                </a>
+              </li>
+              <li>
+                <a href="#getting-started" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+                  <span data-design-text-token="body-md">快速上手</span>
+                </a>
+              </li>
+              <li>
+                <a href="#installation" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+                  <span data-design-text-token="body-md">安装指南</span>
+                </a>
+              </li>
+              <li>
+                <a href="#design-tokens" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+                  <span data-design-text-token="body-md">设计令牌</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- COMPONENTS -->
+          <div class="flex flex-col gap-xs">
+            <div class="px-sm py-xs flex items-center gap-xs text-on-surface-muted">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+              <span class="font-label text-label-caps uppercase" data-design-text-token="label-caps">组件</span>
+            </div>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="#explore-components" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">组件总览</span></a></li>
+              <li><a href="#accordion" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Accordion</span></a></li>
+              <li><a href="#avatar" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Avatar</span></a></li>
+              <li><a href="#badge" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Badge</span></a></li>
+              <li><a href="#button" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Button</span></a></li>
+              <li><a href="#card" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Card</span></a></li>
+              <li><a href="#checkbox" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Checkbox</span></a></li>
+              <li><a href="#dialog" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Dialog</span></a></li>
+              <li><a href="#drawer" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Drawer</span></a></li>
+              <li><a href="#input" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Input</span></a></li>
+              <li><a href="#menu" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Menu</span></a></li>
+              <li><a href="#navdrawer" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">NavDrawer</span></a></li>
+              <li><a href="#select" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Select</span></a></li>
+              <li><a href="#switch" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Switch</span></a></li>
+              <li><a href="#table" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Table</span></a></li>
+              <li><a href="#tabs" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Tabs</span></a></li>
+              <li><a href="#toast" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Toast</span></a></li>
+              <li><a href="#tree" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">Tree</span></a></li>
+            </ul>
+          </div>
+
+          <!-- THEME -->
+          <div class="flex flex-col gap-xs">
+            <div class="px-sm py-xs flex items-center gap-xs text-on-surface-muted">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+              <span class="font-label text-label-caps uppercase" data-design-text-token="label-caps">主题与令牌</span>
+            </div>
+            <ul class="flex flex-col gap-xs">
+              <li><a href="#tokens" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">令牌规范</span></a></li>
+              <li><a href="#brand-presets" class="flex items-center h-8 pl-md pr-sm rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-md transition-colors duration-state-change"><span data-design-text-token="body-md">品牌色预设</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Pinned Sidebar Footer -->
+      <div class="px-md py-sm border-t border-stroke-neutral text-on-surface-muted font-body text-body-sm">
+        <span data-design-text-token="body-sm">v1.0.0 · Vue 3 · MIT</span>
+      </div>
+    </aside>
+
+    <!-- Right Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Utility Toolbar (48px) -->
+      <header class="h-topbar-height sticky top-0 z-20 bg-surface-card border-b border-stroke-neutral px-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-lg h-full">
+          <!-- Breadcrumb -->
+          <nav aria-label="面包屑导航" class="flex items-center gap-xs text-body-sm">
+            <span class="text-on-surface-secondary" data-design-text-token="body-sm">概览与指南</span>
+            <span class="text-on-surface-muted">/</span>
+            <span class="font-label text-on-surface" data-design-text-token="body-sm">简介</span>
+          </nav>
+
+          <!-- Top Tabs -->
+          <nav aria-label="主导航" class="flex items-center gap-md h-full">
+            <a href="#introduction" class="h-full inline-flex items-center border-b-2 border-primary font-label text-label-md text-primary">
+              <span data-design-text-token="label-md">文档</span>
+            </a>
+            <a href="#explore-components" class="h-full inline-flex items-center font-body text-body-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="body-md">组件</span>
+            </a>
+            <a href="#tokens" class="h-full inline-flex items-center font-body text-body-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="body-md">令牌</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Right Utility Controls -->
+        <div class="flex items-center gap-sm">
+          <!-- Segmented Language Switch -->
+          <div role="group" aria-label="语言切换" class="inline-flex items-center p-0.5 rounded-sm bg-surface-sidebar border border-stroke-neutral">
+            <button type="button" class="px-sm py-xs rounded-sm bg-surface-card text-on-surface font-label text-body-sm shadow-sm">简</button>
+            <button type="button" class="px-sm py-xs rounded-sm font-body text-body-sm text-on-surface-secondary hover:text-on-surface">繁</button>
+            <button type="button" class="px-sm py-xs rounded-sm font-body text-body-sm text-on-surface-secondary hover:text-on-surface">EN</button>
+          </div>
+
+          <!-- Segmented Theme Toggle -->
+          <div role="group" aria-label="主题模式" class="inline-flex items-center p-0.5 rounded-sm bg-surface-sidebar border border-stroke-neutral">
+            <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-card text-on-surface font-label text-body-sm shadow-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">light_mode</span>
+              <span>浅色</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm font-body text-body-sm text-on-surface-secondary hover:text-on-surface">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">dark_mode</span>
+              <span>深色</span>
+            </button>
+          </div>
+
+          <!-- Topbar Brand Preset Dropdown -->
+          <div class="relative">
+            <button id="brand-preset-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="brand-preset-menu" class="inline-flex items-center gap-xs h-8 px-sm rounded-sm bg-surface-sidebar border border-stroke-neutral text-on-surface font-label text-body-sm hover:bg-surface-subtle-hover transition-colors duration-state-change">
+              <span id="brand-preset-dot" class="w-3 h-3 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+              <span id="brand-preset-label">Fluent 蓝</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-secondary" aria-hidden="true">expand_more</span>
+            </button>
+
+            <ul id="brand-preset-menu" role="listbox" aria-label="品牌色预设列表" class="hidden absolute right-0 top-10 z-30 w-44 p-xs rounded-md bg-surface-card border border-stroke-neutral shadow-md flex flex-col gap-xs">
+              <li role="option" aria-selected="true">
+                <button type="button" data-dropdown-preset="primary" class="dropdown-preset-item w-full flex items-center justify-between px-sm py-xs rounded-sm bg-primary-tint text-on-surface font-label text-body-sm">
+                  <span class="inline-flex items-center gap-sm">
+                    <span class="w-3 h-3 rounded-full bg-primary" aria-hidden="true"></span>
+                    <span>Fluent 蓝</span>
+                  </span>
+                  <span class="dropdown-check material-symbols-outlined text-[14px] text-primary" aria-hidden="true">check</span>
+                </button>
+              </li>
+              <li role="option" aria-selected="false">
+                <button type="button" data-dropdown-preset="teal" class="dropdown-preset-item w-full flex items-center justify-between px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-sm">
+                  <span class="inline-flex items-center gap-sm">
+                    <span class="w-3 h-3 rounded-full bg-preset-teal" aria-hidden="true"></span>
+                    <span>Teal</span>
+                  </span>
+                  <span class="dropdown-check hidden material-symbols-outlined text-[14px] text-primary" aria-hidden="true">check</span>
+                </button>
+              </li>
+              <li role="option" aria-selected="false">
+                <button type="button" data-dropdown-preset="violet" class="dropdown-preset-item w-full flex items-center justify-between px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-sm">
+                  <span class="inline-flex items-center gap-sm">
+                    <span class="w-3 h-3 rounded-full bg-preset-violet" aria-hidden="true"></span>
+                    <span>Violet</span>
+                  </span>
+                  <span class="dropdown-check hidden material-symbols-outlined text-[14px] text-primary" aria-hidden="true">check</span>
+                </button>
+              </li>
+              <li role="option" aria-selected="false">
+                <button type="button" data-dropdown-preset="forest" class="dropdown-preset-item w-full flex items-center justify-between px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-sm">
+                  <span class="inline-flex items-center gap-sm">
+                    <span class="w-3 h-3 rounded-full bg-preset-forest" aria-hidden="true"></span>
+                    <span>Forest</span>
+                  </span>
+                  <span class="dropdown-check hidden material-symbols-outlined text-[14px] text-primary" aria-hidden="true">check</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- GitHub Link Button -->
+          <a href="#github" class="inline-flex items-center gap-xs h-8 px-md rounded-sm bg-surface-card text-on-surface border border-stroke-neutral font-label text-label-md hover:bg-surface-subtle-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">code</span>
+            <span data-design-text-token="label-md">GitHub</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Documentation Flow + Sticky Right Outline -->
+      <div class="flex-1 flex justify-center gap-xl px-xl py-xl">
+
+        <!-- Centered Documentation Column (max-w-920px) -->
+        <main class="w-full max-w-content-max-width flex flex-col gap-xxl">
+
+          <!-- Page Header -->
+          <section id="introduction" class="flex flex-col gap-sm">
+            <div class="flex items-center gap-sm flex-wrap">
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-display" class="font-headline text-headline-display text-on-surface text-balance">Vue Fluent Kit</h1>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-primary-tint text-primary font-label text-body-sm">
+                <span data-design-text-token="body-sm">v1.0.0</span>
+              </span>
+            </div>
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-secondary max-w-prose text-pretty">面向 Vue 3 的轻量级组件库，基于 @fluentui/web-components 封装，原生支持 v-model 与 Fluent 2 设计令牌。</p>
+          </section>
+
+          <!-- Hero Wide Banner -->
+          <section aria-label="主视觉横幅" class="relative rounded-lg bg-surface-card border border-stroke-neutral overflow-hidden shadow-sm min-h-[264px] flex items-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_B6m_8WMh_qpK3IRb6xRDzIZpemnYdIhYYkmPRgM4hNMrs8VfiXs0_osFdEfKFYK9o-QgoUQsfhbaBWFxFWWbxwouS7TUHjD75OSz-dgrayIA_D8hIp7yzFbI3fvZRY9r0CxyJ6kZLGuQt0KibXEfjOechY4hTIllVG0NmNpz2qdGRLeS9pUvQ3WafiUXdvpnPvqz-f0rcTUarCU1huJdcyByj_-Eh3soh9aAH8S09dixGNlgPR5bCSGktKTY" alt="Vue Fluent Kit 磨砂亚克力 3D 几何主视觉横幅" class="absolute inset-0 w-full h-full object-cover object-right">
+            <div class="absolute inset-0 bg-gradient-to-r from-surface-card via-surface-card/90 to-transparent" aria-hidden="true"></div>
+
+            <div class="relative z-10 p-xl max-w-md flex flex-col gap-md">
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                为 Vue 3 带来 Fluent 2 体验
+              </h2>
+              <p class="font-body text-body-md text-on-surface-secondary text-pretty" data-design-text-token="body-md">
+                借助 Microsoft Fluent 2 设计令牌、零冗余 Web Components 封装与完整 TypeScript 类型支持，快速构建高可访问性的企业级应用。
+              </p>
+              <div class="flex flex-wrap items-center gap-sm pt-xs">
+                <!-- COMPONENT: button-primary -->
+                <a href="#explore-components" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm h-8 px-md rounded-sm bg-primary text-surface-card font-label text-label-md hover:bg-primary-hover active:bg-primary-pressed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">浏览组件</span>
+                </a>
+                <!-- COMPONENT: button-secondary -->
+                <a href="#design-tokens" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm h-8 px-md rounded-sm bg-surface-card text-on-surface border border-stroke-neutral font-label text-label-md hover:bg-surface-subtle-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">设计令牌</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Floating Brand Preset Bar (Option A) -->
+          <section aria-label="品牌色预设切换" class="bg-surface-card border border-stroke-neutral rounded-md px-lg py-md shadow-sm flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-wrap items-center gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">品牌色预设</span>
+                <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">点击切换 4 套 16 阶 Fluent 2 主题色阶</span>
+              </div>
+              <div role="radiogroup" aria-label="选择品牌色预设" class="flex flex-wrap items-center gap-sm">
+                <button type="button" data-preset="primary" aria-checked="true" class="preset-btn inline-flex items-center gap-xs h-8 px-md rounded-full bg-primary-tint border border-primary text-on-surface font-label text-body-sm transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-primary" aria-hidden="true"></span>
+                  <span>Fluent 蓝</span>
+                </button>
+                <button type="button" data-preset="teal" aria-checked="false" class="preset-btn inline-flex items-center gap-xs h-8 px-md rounded-full bg-surface-sidebar border border-stroke-neutral text-on-surface-secondary hover:text-on-surface font-body text-body-sm transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-preset-teal" aria-hidden="true"></span>
+                  <span>Teal</span>
+                </button>
+                <button type="button" data-preset="violet" aria-checked="false" class="preset-btn inline-flex items-center gap-xs h-8 px-md rounded-full bg-surface-sidebar border border-stroke-neutral text-on-surface-secondary hover:text-on-surface font-body text-body-sm transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-preset-violet" aria-hidden="true"></span>
+                  <span>Violet</span>
+                </button>
+                <button type="button" data-preset="forest" aria-checked="false" class="preset-btn inline-flex items-center gap-xs h-8 px-md rounded-full bg-surface-sidebar border border-stroke-neutral text-on-surface-secondary hover:text-on-surface font-body text-body-sm transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-preset-forest" aria-hidden="true"></span>
+                  <span>Forest</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-sm">
+              <span id="preset-status-label" class="font-code text-code-inline text-on-surface-secondary">brand-primary</span>
+              <div class="flex items-center gap-xs" aria-hidden="true">
+                <span class="preset-ramp w-5 h-5 rounded-sm bg-primary/20"></span>
+                <span class="preset-ramp w-5 h-5 rounded-sm bg-primary/40"></span>
+                <span class="preset-ramp w-5 h-5 rounded-sm bg-primary/65"></span>
+                <span class="preset-ramp w-5 h-5 rounded-sm bg-primary/85"></span>
+                <span class="preset-ramp w-5 h-5 rounded-sm bg-primary"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- What's new in v1.0.0 -->
+          <section id="whats-new" class="flex flex-col gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">v1.0.0 核心特性</h2>
+              <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">
+                了解 v1.0.0 版本的核心架构亮点与设计能力。
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+              <!-- Card 1 -->
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-stroke-neutral rounded-md p-lg shadow-sm flex flex-col gap-md">
+                <div class="w-14 h-14 rounded-md bg-surface-canvas border border-stroke-subtle flex items-center justify-center overflow-hidden shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKIQ7I_Uml1uDwcdDkl3I5bcUILQKhLr09XGT7gEibe0EKICYT1R6RWUZdJR6a_7hgqntRuouhH3pg5AlP5QgU9qGRZ8BMze_NlAoHqWq6BxdRfJ8mai2uZpNwywWha2ZEpgmcu2MkKA1jPEANEkkBAATAidMGN2xNVBL7OzLPC5SbWdtrT55NWrorEjWas4NsWgqMC50Pe6FEJSvoBeem6no2daY57tfONUPtZVtByeAJolPnJA8KWqqpKBmi6nyM" alt="轻量 Vue 3 封装插画" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-headline text-body-lg font-semibold text-on-surface" data-design-text-token="body-lg">轻量 Vue 3 封装</h3>
+                  <p class="font-body text-body-md text-on-surface-secondary text-pretty" data-design-text-token="body-md">
+                    对 @fluentui/web-components 进行薄层封装，原生支持 v-model、强类型 Props 与 Tree-shaking。
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-stroke-neutral rounded-md p-lg shadow-sm flex flex-col gap-md">
+                <div class="w-14 h-14 rounded-md bg-surface-canvas border border-stroke-subtle flex items-center justify-center overflow-hidden shrink-0">
+                  <img src="../assets/04-feature-fluent2-tokens.png" alt="Fluent 2 设计令牌插画" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-headline text-body-lg font-semibold text-on-surface" data-design-text-token="body-lg">Fluent 2 设计令牌</h3>
+                  <p class="font-body text-body-md text-on-surface-secondary text-pretty" data-design-text-token="body-md">
+                    支持浅色、深色与跟随系统主题即时切换，并提供 4 套 16 阶品牌色预设。
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-stroke-neutral rounded-md p-lg shadow-sm flex flex-col gap-md">
+                <div class="w-14 h-14 rounded-md bg-surface-canvas border border-stroke-subtle flex items-center justify-center overflow-hidden shrink-0">
+                  <img src="../assets/05-feature-a11y-interop.png" alt="开箱即用互操作插画" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-headline text-body-lg font-semibold text-on-surface" data-design-text-token="body-lg">标准无障碍与互操作</h3>
+                  <p class="font-body text-body-md text-on-surface-secondary text-pretty" data-design-text-token="body-md">
+                    内置 WCAG 2.1 AA 无障碍规范、完整键盘导航以及简/繁/英三语文档支持。
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Explore Components Preview Grid -->
+          <section id="explore-components" class="flex flex-col gap-md">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">探索组件</h2>
+                <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">
+                  面向生产级 Vue 3 应用的 Fluent 2 交互组件库。
+                </p>
+              </div>
+
+              <!-- Filter Pill Row -->
+              <div role="tablist" aria-label="组件分类筛选" class="flex flex-wrap items-center gap-xs">
+                <button type="button" data-filter="all" class="filter-pill px-md py-xs rounded-full bg-primary text-surface-card font-label text-body-sm transition-colors duration-state-change">全部 (40)</button>
+                <button type="button" data-filter="inputs" class="filter-pill px-md py-xs rounded-full bg-surface-card border border-stroke-neutral text-on-surface-secondary hover:bg-surface-subtle-hover font-body text-body-sm transition-colors duration-state-change">输入</button>
+                <button type="button" data-filter="navigation" class="filter-pill px-md py-xs rounded-full bg-surface-card border border-stroke-neutral text-on-surface-secondary hover:bg-surface-subtle-hover font-body text-body-sm transition-colors duration-state-change">导航</button>
+                <button type="button" data-filter="overlays" class="filter-pill px-md py-xs rounded-full bg-surface-card border border-stroke-neutral text-on-surface-secondary hover:bg-surface-subtle-hover font-body text-body-sm transition-colors duration-state-change">浮层</button>
+                <button type="button" data-filter="feedback" class="filter-pill px-md py-xs rounded-full bg-surface-card border border-stroke-neutral text-on-surface-secondary hover:bg-surface-subtle-hover font-body text-body-sm transition-colors duration-state-change">反馈</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+              <!-- Component 1: Button -->
+              <a href="#button" data-category="inputs" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="catalog-card group h-full bg-surface-card border border-stroke-neutral rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+                <div class="h-[120px] bg-surface-canvas border-b border-stroke-subtle flex items-center justify-center gap-sm p-md">
+                  <span class="px-md py-xs rounded-sm bg-primary text-surface-card font-label text-body-sm">主要按钮</span>
+                  <span class="px-md py-xs rounded-sm bg-surface-card border border-stroke-neutral text-on-surface font-label text-body-sm">次要按钮</span>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-md">Button</h3>
+                  <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">提供主要、次要、轻量与图标操作按钮。</p>
+                </div>
+              </a>
+
+              <!-- Component 2: NavDrawer -->
+              <a href="#navdrawer" data-category="navigation" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="catalog-card group h-full bg-surface-card border border-stroke-neutral rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+                <div class="h-[120px] bg-surface-canvas border-b border-stroke-subtle flex items-center justify-center p-md">
+                  <div class="w-40 bg-surface-card border border-stroke-neutral rounded-sm p-xs flex flex-col gap-xs">
+                    <div class="h-5 px-sm rounded-sm bg-primary-tint text-primary font-label text-body-sm flex items-center">概览</div>
+                    <div class="h-5 px-sm rounded-sm text-on-surface-secondary font-body text-body-sm flex items-center">数据分析</div>
+                  </div>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-md">NavDrawer</h3>
+                  <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">支持折叠与选中指示条的侧边导航抽屉。</p>
+                </div>
+              </a>
+
+              <!-- Component 3: Dialog -->
+              <a href="#dialog" data-category="overlays" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="catalog-card group h-full bg-surface-card border border-stroke-neutral rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+                <div class="h-[120px] bg-surface-canvas border-b border-stroke-subtle flex items-center justify-center p-md">
+                  <div class="w-44 bg-surface-card border border-stroke-neutral rounded-md p-sm shadow-sm flex flex-col gap-xs">
+                    <span class="font-label text-body-sm text-on-surface">确认操作</span>
+                    <div class="flex justify-end gap-xs pt-xs">
+                      <span class="px-sm py-0.5 rounded-sm border border-stroke-neutral text-on-surface-secondary text-body-sm">取消</span>
+                      <span class="px-sm py-0.5 rounded-sm bg-primary text-surface-card text-body-sm">保存</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-md">Dialog</h3>
+                  <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">用于聚焦任务与二次确认的模态对话框。</p>
+                </div>
+              </a>
+
+              <!-- Component 4: Table -->
+              <a href="#table" data-category="navigation" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="catalog-card group h-full bg-surface-card border border-stroke-neutral rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+                <div class="h-[120px] bg-surface-canvas border-b border-stroke-subtle flex items-center justify-center p-md">
+                  <div class="w-48 bg-surface-card border border-stroke-neutral rounded-sm overflow-hidden text-body-sm">
+                    <div class="grid grid-cols-2 px-sm py-xs bg-surface-sidebar border-b border-stroke-neutral font-label text-on-surface">
+                      <span>名称</span><span>分类</span>
+                    </div>
+                    <div class="grid grid-cols-2 px-sm py-xs text-on-surface-secondary">
+                      <span>Button</span><span>输入</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-md">Table</h3>
+                  <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">支持排序与多选的结构化数据表格。</p>
+                </div>
+              </a>
+
+              <!-- Component 5: Switch -->
+              <a href="#switch" data-category="inputs" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="catalog-card group h-full bg-surface-card border border-stroke-neutral rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+                <div class="h-[120px] bg-surface-canvas border-b border-stroke-subtle flex items-center justify-center gap-md p-md">
+                  <span class="inline-flex items-center w-10 h-5 rounded-full bg-primary p-0.5 justify-end">
+                    <span class="w-4 h-4 rounded-full bg-surface-card"></span>
+                  </span>
+                  <span class="inline-flex items-center w-10 h-5 rounded-full bg-surface-card border border-stroke-neutral p-0.5 justify-start">
+                    <span class="w-4 h-4 rounded-full bg-on-surface-secondary"></span>
+                  </span>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-md">Switch</h3>
+                  <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">与 v-model 无缝绑定的即时状态开关。</p>
+                </div>
+              </a>
+
+              <!-- Component 6: Toast -->
+              <a href="#toast" data-category="feedback" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="catalog-card group h-full bg-surface-card border border-stroke-neutral rounded-md overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+                <div class="h-[120px] bg-surface-canvas border-b border-stroke-subtle flex items-center justify-center p-md">
+                  <div class="inline-flex items-center gap-sm px-md py-xs rounded-md bg-surface-card border border-stroke-neutral shadow-sm">
+                    <span class="material-symbols-outlined text-[16px] text-status-do" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-sm text-on-surface">令牌已更新</span>
+                  </div>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-md">Toast</h3>
+                  <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">非打断式的轻量状态通知与撤销提示。</p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Sticky Right Outline (200px) -->
+        <aside class="hidden xl:block w-toc-width shrink-0" aria-label="本页目录">
+          <div class="sticky top-20 flex flex-col gap-md">
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-muted">本页目录</span>
+              <ul class="flex flex-col border-l border-stroke-neutral">
+                <li>
+                  <a href="#introduction" class="block pl-md py-xs -ml-[1px] border-l-2 border-primary font-label text-body-sm text-primary">简介</a>
+                </li>
+                <li>
+                  <a href="#whats-new" class="block pl-md py-xs -ml-[1px] border-l-2 border-transparent font-body text-body-sm text-on-surface-secondary hover:text-on-surface">v1.0.0 核心特性</a>
+                </li>
+                <li>
+                  <a href="#explore-components" class="block pl-md py-xs -ml-[1px] border-l-2 border-transparent font-body text-body-sm text-on-surface-secondary hover:text-on-surface">探索组件</a>
+                </li>
+                <li>
+                  <a href="#design-tokens" class="block pl-md py-xs -ml-[1px] border-l-2 border-transparent font-body text-body-sm text-on-surface-secondary hover:text-on-surface">设计原则</a>
+                </li>
+                <li>
+                  <a href="#getting-started" class="block pl-md py-xs -ml-[1px] border-l-2 border-transparent font-body text-body-sm text-on-surface-secondary hover:text-on-surface">快速上手</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-md border-t border-stroke-subtle flex flex-col gap-xs">
+              <a href="#github-edit" class="font-body text-body-sm text-on-surface-secondary hover:text-primary transition-colors duration-state-change">在 GitHub 上编辑此页</a>
+              <a href="#github-issue" class="font-body text-body-sm text-on-surface-secondary hover:text-primary transition-colors duration-state-change">提交 Issue</a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var pills = document.querySelectorAll('.filter-pill');
+      var cards = document.querySelectorAll('.catalog-card');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var filter = pill.getAttribute('data-filter');
+          pills.forEach(function (p) {
+            p.classList.remove('bg-primary', 'text-surface-card', 'font-label');
+            p.classList.add('bg-surface-card', 'border', 'border-stroke-neutral', 'text-on-surface-secondary', 'font-body');
+          });
+          pill.classList.remove('bg-surface-card', 'border', 'border-stroke-neutral', 'text-on-surface-secondary', 'font-body');
+          pill.classList.add('bg-primary', 'text-surface-card', 'font-label');
+
+          cards.forEach(function (card) {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      var presetBtns = document.querySelectorAll('.preset-btn');
+      var presetRamps = document.querySelectorAll('.preset-ramp');
+      var presetStatus = document.getElementById('preset-status-label');
+      var presetTrigger = document.getElementById('brand-preset-trigger');
+      var presetMenu = document.getElementById('brand-preset-menu');
+      var presetDot = document.getElementById('brand-preset-dot');
+      var presetLabel = document.getElementById('brand-preset-label');
+      var dropdownItems = document.querySelectorAll('.dropdown-preset-item');
+
+      var presetMap = {
+        primary: { title: 'Fluent 蓝', dot: 'bg-primary', label: 'brand-primary', cls: ['bg-primary/20', 'bg-primary/40', 'bg-primary/65', 'bg-primary/85', 'bg-primary'], border: 'border-primary', bg: 'bg-primary-tint' },
+        teal: { title: 'Teal', dot: 'bg-preset-teal', label: 'brand-teal', cls: ['bg-preset-teal/20', 'bg-preset-teal/40', 'bg-preset-teal/65', 'bg-preset-teal/85', 'bg-preset-teal'], border: 'border-preset-teal', bg: 'bg-preset-teal/15' },
+        violet: { title: 'Violet', dot: 'bg-preset-violet', label: 'brand-violet', cls: ['bg-preset-violet/20', 'bg-preset-violet/40', 'bg-preset-violet/65', 'bg-preset-violet/85', 'bg-preset-violet'], border: 'border-preset-violet', bg: 'bg-preset-violet/15' },
+        forest: { title: 'Forest', dot: 'bg-preset-forest', label: 'brand-forest', cls: ['bg-preset-forest/20', 'bg-preset-forest/40', 'bg-preset-forest/65', 'bg-preset-forest/85', 'bg-preset-forest'], border: 'border-preset-forest', bg: 'bg-preset-forest/15' }
+      };
+
+      function applyPreset(key) {
+        var cfg = presetMap[key];
+        if (!cfg) return;
+
+        presetBtns.forEach(function (b) {
+          var active = b.getAttribute('data-preset') === key;
+          b.setAttribute('aria-checked', active ? 'true' : 'false');
+          b.className = active
+            ? 'preset-btn inline-flex items-center gap-xs h-8 px-md rounded-full ' + cfg.bg + ' border ' + cfg.border + ' text-on-surface font-label text-body-sm transition-colors duration-state-change'
+            : 'preset-btn inline-flex items-center gap-xs h-8 px-md rounded-full bg-surface-sidebar border border-stroke-neutral text-on-surface-secondary hover:text-on-surface font-body text-body-sm transition-colors duration-state-change';
+        });
+
+        if (presetStatus) presetStatus.textContent = cfg.label;
+        presetRamps.forEach(function (el, idx) {
+          el.className = 'preset-ramp w-5 h-5 rounded-sm ' + cfg.cls[idx];
+        });
+
+        if (presetLabel) presetLabel.textContent = cfg.title;
+        if (presetDot) presetDot.className = 'w-3 h-3 rounded-full shrink-0 ' + cfg.dot;
+
+        dropdownItems.forEach(function (el) {
+          var active = el.getAttribute('data-dropdown-preset') === key;
+          el.className = active
+            ? 'dropdown-preset-item w-full flex items-center justify-between px-sm py-xs rounded-sm bg-primary-tint text-on-surface font-label text-body-sm'
+            : 'dropdown-preset-item w-full flex items-center justify-between px-sm py-xs rounded-sm text-on-surface-secondary hover:bg-surface-subtle-hover hover:text-on-surface font-body text-body-sm';
+          var chk = el.querySelector('.dropdown-check');
+          if (chk) {
+            if (active) chk.classList.remove('hidden');
+            else chk.classList.add('hidden');
+          }
+        });
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyPreset(btn.getAttribute('data-preset'));
+        });
+      });
+
+      if (presetTrigger && presetMenu) {
+        presetTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = presetMenu.classList.contains('hidden');
+          presetMenu.classList.toggle('hidden');
+          presetTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        dropdownItems.forEach(function (item) {
+          item.addEventListener('click', function () {
+            applyPreset(item.getAttribute('data-dropdown-preset'));
+            presetMenu.classList.add('hidden');
+            presetTrigger.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.addEventListener('click', function () {
+          presetMenu.classList.add('hidden');
+          presetTrigger.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          var search = document.getElementById('sidebar-search');
+          if (search) search.focus();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
