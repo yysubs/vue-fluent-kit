@@ -20,6 +20,12 @@
   > svg {
   width: 20px;
   height: 20px;
+}
+
+/* 仅对未显式声明 fill 属性的图标补全 currentColor，避免覆盖 fill="none" 描边图标或自定义色图标 */
+:is(fluent-button, fluent-toggle-button, fluent-anchor-button, fluent-compound-button)[icon-only]
+  > .vfk-slot-inline
+  > svg:not([fill]) {
   fill: currentColor;
 }
 

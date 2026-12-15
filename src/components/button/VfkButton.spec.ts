@@ -1,6 +1,32 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { mount, type VueWrapper } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
 import { VfkButton } from './index'
+
+const componentsCss = readFileSync(resolve(process.cwd(), 'src/styles/components.css'), 'utf8')
+
+const ICON_ONLY_SVG_NO_FILL_SELECTOR =
+  ':is(fluent-button, fluent-toggle-button, fluent-anchor-button, fluent-compound-button)[icon-only] > .vfk-slot-inline > svg:not([fill])'
+
+const mountedWrappers: VueWrapper[] = []
+const injectedStyles: HTMLStyleElement[] = []
+
+function injectComponentsStyle(): void {
+  const style = document.createElement('style')
+  style.textContent = componentsCss
+  document.head.appendChild(style)
+  injectedStyles.push(style)
+}
+
+afterEach(() => {
+  while (mountedWrappers.length > 0) {
+    mountedWrappers.pop()?.unmount()
+  }
+  while (injectedStyles.length > 0) {
+    injectedStyles.pop()?.remove()
+  }
+})
 
 describe('VfkButton', () => {
   it('注册 fluent-button 并正确映射默认属性', () => {
@@ -77,5 +103,53 @@ describe('VfkButton', () => {
     expect(focusableDisabled.find('fluent-button').attributes('disabled-focusable')).toBe('')
     await focusableDisabled.find('fluent-button').trigger('click')
     expect(focusableDisabled.emitted('click')).toBeUndefined()
+  })
+
+  it('仅图标模式传入描边图标（fill="none"）时保留尺寸控制且不覆盖 fill 为 currentColor', async () => {
+    injectComponentsStyle()
+
+    const wrapper = mount(VfkButton, {
+      attachTo: document.body,
+      slots: {
+        start: '<svg fill="none" stroke="currentColor" viewBox="0 0 20 20"><path d="M4 10h12" /></svg>',
+      },
+    })
+    mountedWrappers.push(wrapper)
+
+    const button = wrapper.find('fluent-button')
+    expect(button.attributes('icon-only')).toBe('')
+
+    const svg = wrapper.find('svg').element as SVGElement
+    expect(svg.matches(ICON_ONLY_SVG_NO_FILL_SELECTOR)).toBe(false)
+    expect(getComputedStyle(svg).width).toBe('20px')
+    expect(getComputedStyle(svg).height).toBe('20px')
+    expect(getComputedStyle(svg).fill.toLowerCase()).not.toBe('currentcolor')
+
+    await wrapper.setProps({ size: 'large' })
+    expect(button.attributes('size')).toBe('large')
+    expect(getComputedStyle(svg).width).toBe('24px')
+    expect(getComputedStyle(svg).height).toBe('24px')
+    expect(getComputedStyle(svg).fill.toLowerCase()).not.toBe('currentcolor')
+  })
+
+  it('仅图标模式传入未声明 fill 的图标时仍赋予 currentColor 与 20px 尺寸', () => {
+    injectComponentsStyle()
+
+    const wrapper = mount(VfkButton, {
+      attachTo: document.body,
+      slots: {
+        start: '<svg viewBox="0 0 20 20"><path d="M4 10h12" /></svg>',
+      },
+    })
+    mountedWrappers.push(wrapper)
+
+    const button = wrapper.find('fluent-button')
+    expect(button.attributes('icon-only')).toBe('')
+
+    const svg = wrapper.find('svg').element as SVGElement
+    expect(svg.matches(ICON_ONLY_SVG_NO_FILL_SELECTOR)).toBe(true)
+    expect(getComputedStyle(svg).width).toBe('20px')
+    expect(getComputedStyle(svg).height).toBe('20px')
+    expect(getComputedStyle(svg).fill.toLowerCase()).toBe('currentcolor')
   })
 })
