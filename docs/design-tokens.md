@@ -31,18 +31,22 @@ Design Tokens 按职责分为四类：
 
 ## 主题切换与运行时控制
 
-`src/styles/tokens.css` 静态输出浅色与深色两套主题变量，通过 `data-vfk-theme` 属性切换：
+`src/styles/tokens.css` 声明级联层顺序 `@layer vfk-tokens, vfk-brand, vfk-brand-scope;`，并将静态生成的浅色与深色两套主题变量及层级变量整体包裹在 `@layer vfk-tokens` 中，通过 `data-vfk-theme` 属性切换：
 
 ```css
-:root,
-[data-vfk-theme='light'] {
-  color-scheme: light;
-  /* webLightTheme 随明暗变化的 315 项变量 */
-}
+@layer vfk-tokens, vfk-brand, vfk-brand-scope;
 
-[data-vfk-theme='dark'] {
-  color-scheme: dark;
-  /* webDarkTheme 随明暗变化的 315 项变量 */
+@layer vfk-tokens {
+  :root,
+  [data-vfk-theme='light'] {
+    color-scheme: light;
+    /* webLightTheme 随明暗变化的 315 项变量 */
+  }
+
+  [data-vfk-theme='dark'] {
+    color-scheme: dark;
+    /* webDarkTheme 随明暗变化的 315 项变量 */
+  }
 }
 ```
 
@@ -52,8 +56,10 @@ Design Tokens 按职责分为四类：
 
 - `useTheme()`：全局响应式主题控制器，默认模式为 `'system'`（跟随系统配色），支持 `'light' | 'dark' | 'system'` 切换，自动监听系统配色变化并同步到 `document.documentElement`。
 - `setVfkTheme(next, target?)`：将浅色或深色主题属性写入全局根节点或指定 DOM 节点。
-- `VfkThemeProvider`：局部主题与品牌色容器组件，支持 `theme`（`'light' | 'dark'`）、`brand`（`BrandVariants`）与 `as`（默认 `'div'`）；未传入 `brand` 时自动沿用全局 `activeBrand`，并按局部明暗应用对应色阶。
-- `applyBrandTokens(brand, resolved?, target?)` / `resetBrandTokens(target?)`：调用 `@fluentui/tokens` 的 `createLightTheme(brand)` / `createDarkTheme(brand)` 生成整套名称含 `Brand` 的品牌色变量并写入目标节点行内样式；清除时移除已写入覆盖，恢复默认 Fluent 2 蓝主题色。
+- `VfkThemeProvider`：局部主题与品牌色容器组件，支持 `theme`（`'light' | 'dark'`）、`brand`（`BrandVariants`）与 `as`（默认 `'div'`）；未传入 `brand` 时不创建局部品牌作用域，通过容器上的 `data-vfk-theme` 属性自动匹配并沿用全局品牌色层（`@layer vfk-brand`）；传入 `brand` 时通过 `data-vfk-brand-scope` 属性在局部作用域层（`@layer vfk-brand-scope`）按容器明暗覆盖对应品牌色阶，组件卸载或移除 `brand` 时完整清理。
+- `applyBrandTokens(brand, resolved?, target?)` / `resetBrandTokens(target?)`：调用 `@fluentui/tokens` 的 `createLightTheme(brand)` / `createDarkTheme(brand)` 生成整套名称含 `Brand` 的品牌色变量，通过向 `document.head` 注入或更新 `<style>` 节点及 CSS 级联层 `@layer vfk-tokens, vfk-brand, vfk-brand-scope` 生效，不向目标节点或 `document.documentElement` 写入行内样式：
+  - 全局路径（未传 `target` 或 `target === document.documentElement`）：维护 `<style data-vfk-brand-tokens="global">` 节点（始终插入在局部作用域样式节点之前），在 `@layer vfk-brand` 中输出 `:root`、`[data-vfk-theme='light']` 与 `[data-vfk-theme='dark']` 三套规则（其中 `:root` 随 `resolved` 或当前 `resolvedTheme` 同步）。由于级联顺序为 `@layer vfk-tokens < @layer vfk-brand < @layer vfk-brand-scope < 消费方未分层 CSS`，消费方未分层样式（含 `[data-vfk-theme='dark']`）可直接覆写品牌变量；调用 `resetBrandTokens()` 时移除该 `<style>` 节点，恢复默认 Fluent 2 蓝主题色。
+  - 局部路径（传入非根 `target`）：为目标元素设置 `data-vfk-brand-scope` 属性，并在单例 `<style data-vfk-brand-tokens="scoped">` 的 `@layer vfk-brand-scope` 中输出对应规则；调用 `resetBrandTokens(target)` 时移除该属性与对应规则条目，无残留局部作用域时移除 `<style>` 节点。
 
 覆盖建议：
 
@@ -291,7 +297,7 @@ Fluent 2 定义了 17 组常用排版组合，字体族统一采用 `var(--fontF
 
 - **主题容器**：不使用 React 侧的 `FluentProvider`，而是通过 `data-vfk-theme` 属性、CSS 自定义属性公开接口以及轻量容器 `<VfkThemeProvider>` 实现全局与局部主题控制。
 - **内置主题范围**：静态内置 Web 浅色与深色两套主题，不预置 Teams 主题；高对比度依赖系统 `@media (forced-colors: active)`。
-- **动态品牌色**：支持通过 `applyBrandTokens` / `resetBrandTokens` 或 `<VfkThemeProvider :brand="...">` 在运行时按 16 级 `BrandVariants` 生成并覆写品牌色变量。
+- **动态品牌色**：支持通过 `applyBrandTokens` / `resetBrandTokens` 或 `<VfkThemeProvider :brand="...">` 在运行时按 16 级 `BrandVariants` 生成品牌色变量，并通过 `<style>` 注入配合 `@layer vfk-tokens, vfk-brand, vfk-brand-scope` 级联机制覆写，不写入 `document.documentElement` 行内样式，消费方 CSS（含 `[data-vfk-theme='dark']`）可直接覆写。
 
 ## 附录 A：颜色 Token 完整取值
 
