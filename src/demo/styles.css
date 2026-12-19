@@ -335,8 +335,8 @@ body {
   padding: 0 var(--spacingHorizontalXXL);
   border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
   background-color: var(--vfkSurfaceAcrylicBg);
-  backdrop-filter: blur(var(--vfkSurfaceAcrylicBlur)) saturate(var(--vfkSurfaceAcrylicSaturate));
   -webkit-backdrop-filter: blur(var(--vfkSurfaceAcrylicBlur)) saturate(var(--vfkSurfaceAcrylicSaturate));
+  backdrop-filter: blur(var(--vfkSurfaceAcrylicBlur)) saturate(var(--vfkSurfaceAcrylicSaturate));
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -348,8 +348,8 @@ body {
 @media (prefers-reduced-transparency: reduce) {
   .demo-topbar {
     background-color: var(--vfkSurfaceAcrylicBgFallback);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -1929,8 +1929,8 @@ body {
   .demo-link-btn {
     background: Canvas;
     border-color: CanvasText;
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .demo-section,

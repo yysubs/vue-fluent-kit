@@ -34,8 +34,8 @@
 .vfk-surface-acrylic {
   background-color: var(--vfkSurfaceAcrylicBg);
   border: var(--strokeWidthThin) solid var(--vfkSurfaceAcrylicBorder);
-  backdrop-filter: blur(var(--vfkSurfaceAcrylicBlur)) saturate(var(--vfkSurfaceAcrylicSaturate));
   -webkit-backdrop-filter: blur(var(--vfkSurfaceAcrylicBlur)) saturate(var(--vfkSurfaceAcrylicSaturate));
+  backdrop-filter: blur(var(--vfkSurfaceAcrylicBlur)) saturate(var(--vfkSurfaceAcrylicSaturate));
 }
 
 .vfk-surface-mica {
@@ -56,8 +56,8 @@
 @media (prefers-reduced-transparency: reduce) {
   .vfk-surface-acrylic {
     background-color: var(--vfkSurfaceAcrylicBgFallback);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .vfk-surface-mica-card {
