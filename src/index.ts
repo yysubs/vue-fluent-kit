@@ -5,11 +5,18 @@ export const version: string = __VFK_VERSION__
 export { isFluentCustomElement } from './custom-elements'
 export {
   applyBrandTokens,
+  applyRadiusTokens,
   resetBrandTokens,
+  resetRadiusTokens,
+  resolveRadiusTokens,
   setVfkTheme,
   useTheme,
   VfkThemeProvider,
+  type BorderRadiusToken,
   type BrandVariants,
+  type RadiusConfig,
+  type RadiusOverrides,
+  type RadiusPreset,
   type ResolvedTheme,
   type ThemeMode,
   type VfkThemeProviderProps,
@@ -103,6 +110,13 @@ export {
   type CounterBadgeSize,
   type VfkCounterBadgeProps,
 } from './components/counter-badge'
+
+export {
+  VfkDatePicker,
+  type DatePickerFirstDayOfWeek,
+  type DatePickerWeekdayLabels,
+  type VfkDatePickerProps,
+} from './components/date-picker'
 
 export {
   VfkDialog,
@@ -262,6 +276,13 @@ export {
   type SliderSize,
   type VfkSliderProps,
 } from './components/slider'
+
+export {
+  VfkSpinButton,
+  type SpinButtonAppearance,
+  type SpinButtonSize,
+  type VfkSpinButtonProps,
+} from './components/spin-button'
 
 export {
   VfkSpinner,

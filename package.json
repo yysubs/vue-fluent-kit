@@ -86,6 +86,10 @@
       "types": "./dist/components/counter-badge/index.d.ts",
       "import": "./dist/counter-badge.js"
     },
+    "./date-picker": {
+      "types": "./dist/components/date-picker/index.d.ts",
+      "import": "./dist/date-picker.js"
+    },
     "./dialog": {
       "types": "./dist/components/dialog/index.d.ts",
       "import": "./dist/dialog.js"
@@ -162,6 +166,10 @@
       "types": "./dist/components/slider/index.d.ts",
       "import": "./dist/slider.js"
     },
+    "./spin-button": {
+      "types": "./dist/components/spin-button/index.d.ts",
+      "import": "./dist/spin-button.js"
+    },
     "./spinner": {
       "types": "./dist/components/spinner/index.d.ts",
       "import": "./dist/spinner.js"
@@ -222,6 +230,7 @@
     "./dist/combobox*.js",
     "./dist/compound-button*.js",
     "./dist/counter-badge*.js",
+    "./dist/date-picker*.js",
     "./dist/dialog*.js",
     "./dist/divider*.js",
     "./dist/drawer*.js",
@@ -242,6 +251,7 @@
     "./dist/select*.js",
     "./dist/skeleton*.js",
     "./dist/slider*.js",
+    "./dist/spin-button*.js",
     "./dist/spinner*.js",
     "./dist/swatch-picker*.js",
     "./dist/switch*.js",

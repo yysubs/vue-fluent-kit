@@ -1,18 +1,60 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { VfkSearchBox } from '../../index'
+import {
+  VfkButton,
+  VfkCheckbox,
+  VfkInput,
+  VfkSearchBox,
+  VfkSpinButton,
+  VfkThemeProvider,
+  resolveRadiusTokens,
+  useTheme,
+  type RadiusPreset,
+} from '../../index'
 import DemoIcons from '../components/DemoIcons.vue'
 import DemoLogo from '../components/DemoLogo.vue'
 import { useDemoI18n } from '../i18n'
+import {
+  RADIUS_TOKEN_KEYS,
+  demoRadiusPresets,
+  resolveActiveRadiusBasePx,
+  resolveActiveRadiusPresetId,
+} from '../radius-presets'
 
 type TokenTab = 'colors' | 'surfaces' | 'typography' | 'elevation' | 'spacing'
 
 const { messages } = useDemoI18n()
+const { activeRadius, applyRadiusTokens, resetRadiusTokens } = useTheme()
 
 const activeTab = ref<TokenTab>('colors')
 const keyword = ref('')
 const copiedToken = ref('')
 let copyTimer: ReturnType<typeof setTimeout> | null = null
+
+const activeRadiusPresetId = computed<RadiusPreset | null>(() =>
+  resolveActiveRadiusPresetId(activeRadius.value),
+)
+const activeRadiusBasePx = computed<number>(() => resolveActiveRadiusBasePx(activeRadius.value))
+const resolvedRadiusMap = computed(() =>
+  resolveRadiusTokens(activeRadius.value ?? 'medium'),
+)
+const compareRadiusPresets: Array<'none' | 'medium' | 'xlarge'> = ['none', 'medium', 'xlarge']
+const compareInput = ref('')
+const compareChecks = ref<Record<'none' | 'medium' | 'xlarge', boolean>>({
+  none: true,
+  medium: true,
+  xlarge: true,
+})
+
+function selectRadiusPreset(preset: RadiusPreset) {
+  applyRadiusTokens(preset)
+}
+
+function handleRadiusBaseChange(next: number | null) {
+  if (typeof next === 'number' && Number.isFinite(next)) {
+    applyRadiusTokens(next)
+  }
+}
 
 const colorGroupDefs: { key: 'background' | 'foregroundStroke' | 'brand' | 'status'; tokens: string[] }[] = [
   {
@@ -108,15 +150,12 @@ const typeScale = [
 
 const shadowTokenKeys = ['--shadow2', '--shadow4', '--shadow8', '--shadow16', '--shadow28', '--shadow64']
 
-const radiusTokens = [
-  { token: '--borderRadiusNone', px: '0' },
-  { token: '--borderRadiusSmall', px: '2px' },
-  { token: '--borderRadiusMedium', px: '4px' },
-  { token: '--borderRadiusLarge', px: '6px' },
-  { token: '--borderRadiusXLarge', px: '8px' },
-  { token: '--borderRadius2XLarge', px: '12px' },
-  { token: '--borderRadiusCircular', px: '10000px' },
-]
+const radiusTokens = computed(() =>
+  RADIUS_TOKEN_KEYS.map((key) => ({
+    token: `--${key}`,
+    px: resolvedRadiusMap.value[key],
+  })),
+)
 
 const spacingTokens = [
   { token: '--spacingHorizontalXXS', px: '2px' },
@@ -322,7 +361,7 @@ async function copyToken(token: string) {
           <h2 class="demo-section__title">{{ messages.tokens.surfaceListTitle }}</h2>
         </div>
         <div class="demo-type-list">
-          <div v-for="token in surfaceTokenKeys" :key="token" class="demo-type-row">
+          <div v-for="token in surfaceTokenKeys" :key="token" class="demo-type-row demo-type-row--tokens">
             <code class="demo-api-name">{{ token }}</code>
             <span class="demo-card__desc" style="margin: 0">
               {{ messages.tokens.surfaceNotes[token] }}
@@ -392,8 +431,57 @@ async function copyToken(token: string) {
 
       <section class="demo-section">
         <div class="demo-section__head">
-          <h2 class="demo-section__title">{{ messages.tokens.radiusTitle }}</h2>
+          <div>
+            <h2 class="demo-section__title">{{ messages.tokens.radiusTitle }}</h2>
+            <p class="demo-section__sub">{{ messages.tokens.radiusControlSub }}</p>
+          </div>
         </div>
+
+        <div class="demo-composite-card" style="margin-bottom: var(--spacingVerticalL)">
+          <div class="demo-radius-controls">
+            <div
+              class="demo-brand-pills"
+              role="group"
+              :aria-label="messages.overview.radiusGroupAriaLabel"
+            >
+              <button
+                v-for="preset in demoRadiusPresets"
+                :key="preset.id"
+                type="button"
+                class="demo-brand-pill"
+                :class="{ 'demo-brand-pill--active': activeRadiusPresetId === preset.id }"
+                :aria-pressed="activeRadiusPresetId === preset.id"
+                @click="selectRadiusPreset(preset.id)"
+              >
+                <span>{{ messages.radiusPresets[preset.id] }}</span>
+              </button>
+            </div>
+
+            <div class="demo-radius-spin-group">
+              <span class="demo-radius-spin-label">{{ messages.overview.radiusCustomLabel }}</span>
+              <VfkSpinButton
+                class="demo-radius-spin-input"
+                :model-value="activeRadiusBasePx"
+                :min="0"
+                :max="32"
+                :step="1"
+                :precision="0"
+                size="small"
+                :aria-label="messages.overview.radiusCustomLabel"
+                @update:model-value="handleRadiusBaseChange"
+              />
+              <VfkButton
+                appearance="subtle"
+                size="small"
+                :disabled="activeRadius === null"
+                @click="resetRadiusTokens()"
+              >
+                {{ messages.overview.radiusResetLabel }}
+              </VfkButton>
+            </div>
+          </div>
+        </div>
+
         <div class="demo-radius-grid">
           <button
             v-for="item in radiusTokens"
@@ -405,10 +493,50 @@ async function copyToken(token: string) {
           >
             <span class="demo-radius-box" :style="{ borderRadius: `var(${item.token})` }" />
             <code class="demo-swatch-card__var">{{ item.token }}</code>
-            <span class="demo-card__desc">
+            <span class="demo-card__desc demo-radius-value">
               {{ copiedToken === item.token ? messages.common.copied : item.px }}
             </span>
           </button>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="demo-section__head">
+          <div>
+            <h2 class="demo-section__title">{{ messages.tokens.radiusCompareTitle }}</h2>
+            <p class="demo-section__sub">{{ messages.tokens.radiusCompareSub }}</p>
+          </div>
+        </div>
+
+        <div class="demo-radius-compare-grid">
+          <VfkThemeProvider
+            v-for="preset in compareRadiusPresets"
+            :key="preset"
+            :radius="preset"
+            class="demo-radius-compare-pane"
+          >
+            <div class="demo-radius-compare-pane__head">
+              <h3 class="demo-radius-compare-pane__title">{{ messages.radiusPresets[preset] }}</h3>
+              <code class="demo-tag demo-tag--brand">:radius="'{{ preset }}'"</code>
+            </div>
+            <div class="demo-radius-compare-pane__sample">
+              <VfkInput
+                v-model="compareInput"
+                size="small"
+                :placeholder="messages.tokens.radiusCompareSampleInput"
+              />
+              <div class="demo-row" style="justify-content: space-between; align-items: center">
+                <VfkCheckbox
+                  v-model="compareChecks[preset]"
+                  size="small"
+                  :label="messages.tokens.radiusCompareSampleCheck"
+                />
+                <VfkButton appearance="primary" size="small">
+                  {{ messages.tokens.radiusCompareSampleButton }}
+                </VfkButton>
+              </div>
+            </div>
+          </VfkThemeProvider>
         </div>
       </section>
     </template>
@@ -416,7 +544,7 @@ async function copyToken(token: string) {
     <!-- 间距刻度 -->
     <section v-else class="demo-section demo-section--first">
       <div class="demo-type-list">
-        <div v-for="item in spacingTokens" :key="item.token" class="demo-type-row">
+        <div v-for="item in spacingTokens" :key="item.token" class="demo-type-row demo-type-row--tokens">
           <code class="demo-api-name">{{ item.token }}</code>
           <div style="display: flex; align-items: center; gap: 12px">
             <span

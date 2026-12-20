@@ -56,6 +56,8 @@ export type DemoIconName =
   | 'rating-display'
   | 'image'
   | 'skeleton'
+  | 'date-picker'
+  | 'spin-button'
 
 withDefaults(
   defineProps<{
@@ -370,6 +372,19 @@ withDefaults(
       <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2" stroke="currentColor" stroke-width="1.5" />
       <circle cx="7" cy="7.75" r="1.25" fill="currentColor" />
       <path d="m3.5 14.5 4.25-4.5 3 3 2.5-2.5 3.25 3.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </template>
+    <template v-else-if="name === 'date-picker'">
+      <rect x="2.75" y="4.25" width="14.5" height="12.5" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <path d="M2.75 8h14.5M6.5 2.75v3M13.5 2.75v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <circle cx="7" cy="11.5" r="0.9" fill="currentColor" />
+      <circle cx="10" cy="11.5" r="0.9" fill="currentColor" />
+      <circle cx="13" cy="11.5" r="0.9" fill="currentColor" />
+      <circle cx="7" cy="14" r="0.9" fill="currentColor" />
+      <circle cx="10" cy="14" r="0.9" fill="currentColor" />
+    </template>
+    <template v-else-if="name === 'spin-button'">
+      <rect x="2.5" y="5" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
+      <path d="M5.5 10h4.5M12.5 8.5 14 7l1.5 1.5M12.5 11.5 14 13l1.5-1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
     </template>
   </svg>
 </template>

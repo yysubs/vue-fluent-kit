@@ -82,6 +82,7 @@ export interface DemoMessages {
     navCheckboxSub: string
     navComboboxSub: string
     navCounterBadgeSub: string
+    navDatePickerSub: string
     navDialogSub: string
     navDrawerSub: string
     navDividerSub: string
@@ -100,6 +101,7 @@ export interface DemoMessages {
     navToastSub: string
     navTooltipSub: string
     navTreeSub: string
+    navSpinButtonSub: string
     navTokensTitle: string
     navTokensSub: string
   }
@@ -109,6 +111,14 @@ export interface DemoMessages {
     teal: string
     violet: string
     forest: string
+  }
+  radiusPresets: {
+    none: string
+    small: string
+    medium: string
+    large: string
+    xlarge: string
+    '2xlarge': string
   }
   overview: {
     tocHighlights: string
@@ -139,6 +149,10 @@ export interface DemoMessages {
     themingSubMid: string
     themingSubSuffix: string
     brandGroupAriaLabel: string
+    radiusGroupAriaLabel: string
+    radiusCustomLabel: string
+    radiusResetLabel: string
+    radiusResolvedLabel: string
     scopedLightTag: string
     scopedDarkTag: string
     scopedAcrylicTitle: string
@@ -172,6 +186,7 @@ export interface DemoMessages {
         | 'combobox'
         | 'compound-button'
         | 'counter-badge'
+        | 'date-picker'
         | 'dialog'
         | 'divider'
         | 'drawer'
@@ -191,6 +206,7 @@ export interface DemoMessages {
         | 'select'
         | 'skeleton'
         | 'slider'
+        | 'spin-button'
         | 'spinner'
         | 'swatch-picker'
         | 'switch'
@@ -239,6 +255,12 @@ export interface DemoMessages {
     shadowsTitle: string
     shadowNotes: Record<string, string>
     radiusTitle: string
+    radiusControlSub: string
+    radiusCompareTitle: string
+    radiusCompareSub: string
+    radiusCompareSampleInput: string
+    radiusCompareSampleCheck: string
+    radiusCompareSampleButton: string
   }
 }
 
@@ -302,6 +324,7 @@ const zhCN: DemoMessages = {
     navCheckboxSub: '复选框',
     navComboboxSub: '可输入下拉框',
     navCounterBadgeSub: '计数徽标',
+    navDatePickerSub: '日期选择',
     navDialogSub: '对话框',
     navDrawerSub: '抽屉',
     navDividerSub: '分隔线',
@@ -320,6 +343,7 @@ const zhCN: DemoMessages = {
     navToastSub: '消息提示',
     navTooltipSub: '文字提示',
     navTreeSub: '树形控件',
+    navSpinButtonSub: '步进输入框',
     navTokensTitle: 'Design Tokens',
     navTokensSub: '变量与材质',
   },
@@ -329,6 +353,14 @@ const zhCN: DemoMessages = {
     teal: 'Teal 青碧',
     violet: 'Violet 堇紫',
     forest: 'Forest 森绿',
+  },
+  radiusPresets: {
+    none: '直角 0px',
+    small: '紧凑 2px',
+    medium: '默认 4px',
+    large: '柔和 6px',
+    xlarge: '圆润 8px',
+    '2xlarge': '大圆角 12px',
   },
   overview: {
     tocHighlights: '核心架构',
@@ -356,9 +388,13 @@ const zhCN: DemoMessages = {
     },
     themingTitle: '主题、品牌色与材质',
     themingSubPrefix: '当前解析主题：',
-    themingSubMid: '。切换品牌色阶可实时覆盖全站强调色，下方同时演示 ',
+    themingSubMid: '。切换品牌色阶或圆角基准值可实时覆盖全站样式，下方同时演示 ',
     themingSubSuffix: ' 局部反色与 Acrylic 浮层材质。',
     brandGroupAriaLabel: '选择品牌色',
+    radiusGroupAriaLabel: '选择全站圆角预设',
+    radiusCustomLabel: '自定义基准 (px)',
+    radiusResetLabel: '重置默认',
+    radiusResolvedLabel: '当前解析圆角',
     scopedLightTag: '浅色区域',
     scopedDarkTag: '深色区域',
     scopedAcrylicTitle: 'Acrylic 浮层 + Mica 底板',
@@ -393,7 +429,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片与侧栏导航、表格（40 组组件）已完成，后续按需扩充其余控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、日期选择、步进输入框、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片与侧栏导航、表格（42 组组件）已完成，后续按需扩充其余控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -636,6 +672,20 @@ const zhCN: DemoMessages = {
         page: 'table',
       },
       {
+        name: 'VfkDatePicker',
+        tag: 'VfkInput + VfkPopover',
+        desc: '单日选择器，支持本地整数日期校验、min / max 范围限制、清空、每周起始日与完整键盘导航',
+        status: 'done',
+        page: 'date-picker',
+      },
+      {
+        name: 'VfkSpinButton',
+        tag: 'VfkInput',
+        desc: '步进输入框，支持小数精度舍入、边界裁剪、翻页步进、隐藏按钮与完整键盘导航',
+        status: 'done',
+        page: 'spin-button',
+      },
+      {
         name: 'VfkTable 多选与键盘导航',
         tag: '后续',
         desc: '行多选、全选 / 半选与方向键网格导航',
@@ -726,6 +776,12 @@ const zhCN: DemoMessages = {
       '--shadow64': '模态对话框',
     },
     radiusTitle: '圆角刻度（Border Radius）',
+    radiusControlSub: '切换全站圆角预设或输入自定义 px 基准值，下方 11 档刻度会实时重新计算。',
+    radiusCompareTitle: '局部圆角覆盖对比（VfkThemeProvider）',
+    radiusCompareSub: '通过 :radius 属性为局部容器单独设置圆角档位，不影响外部全局样式。',
+    radiusCompareSampleInput: '输入示例文本',
+    radiusCompareSampleCheck: '记住选择',
+    radiusCompareSampleButton: '确定',
   },
 }
 
@@ -789,6 +845,7 @@ const zhTW: DemoMessages = {
     navCheckboxSub: '核取方塊',
     navComboboxSub: '可輸入下拉框',
     navCounterBadgeSub: '計數徽章',
+    navDatePickerSub: '日期選擇',
     navDialogSub: '對話方塊',
     navDrawerSub: '抽屜',
     navDividerSub: '分隔線',
@@ -807,6 +864,7 @@ const zhTW: DemoMessages = {
     navToastSub: '訊息提示',
     navTooltipSub: '文字提示',
     navTreeSub: '樹狀元件',
+    navSpinButtonSub: '步進輸入框',
     navTokensTitle: 'Design Tokens',
     navTokensSub: '變數與材質',
   },
@@ -816,6 +874,14 @@ const zhTW: DemoMessages = {
     teal: 'Teal 青碧',
     violet: 'Violet 堇紫',
     forest: 'Forest 森綠',
+  },
+  radiusPresets: {
+    none: '直角 0px',
+    small: '緊湊 2px',
+    medium: '預設 4px',
+    large: '柔和 6px',
+    xlarge: '圓潤 8px',
+    '2xlarge': '大圓角 12px',
   },
   overview: {
     tocHighlights: '核心架構',
@@ -843,9 +909,13 @@ const zhTW: DemoMessages = {
     },
     themingTitle: '主題、品牌色與材質',
     themingSubPrefix: '目前解析主題：',
-    themingSubMid: '。切換品牌色階可即時覆寫全站強調色，下方同時示範 ',
+    themingSubMid: '。切換品牌色階或圓角基準值可即時覆寫全站樣式，下方同時示範 ',
     themingSubSuffix: ' 局部反色與 Acrylic 浮層材質。',
     brandGroupAriaLabel: '選擇品牌色',
+    radiusGroupAriaLabel: '選擇全站圓角預設',
+    radiusCustomLabel: '自訂基準 (px)',
+    radiusResetLabel: '重設預設',
+    radiusResolvedLabel: '目前解析圓角',
     scopedLightTag: '淺色區域',
     scopedDarkTag: '深色區域',
     scopedAcrylicTitle: 'Acrylic 浮層 + Mica 底板',
@@ -880,7 +950,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片與側欄導覽、表格（40 組元件）已完成，後續按需擴充其餘元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、日期選擇、步進輸入框、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片與側欄導覽、表格（42 組元件）已完成，後續按需擴充其餘元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1123,6 +1193,20 @@ const zhTW: DemoMessages = {
         page: 'table',
       },
       {
+        name: 'VfkDatePicker',
+        tag: 'VfkInput + VfkPopover',
+        desc: '單日選擇器，支援本地整數日期校驗、min / max 範圍限制、清除、每週起始日與完整鍵盤導覽',
+        status: 'done',
+        page: 'date-picker',
+      },
+      {
+        name: 'VfkSpinButton',
+        tag: 'VfkInput',
+        desc: '步進輸入框，支援小數精度捨入、邊界裁剪、翻頁步進、隱藏按鈕與完整鍵盤導覽',
+        status: 'done',
+        page: 'spin-button',
+      },
+      {
         name: 'VfkTable 多選與鍵盤導覽',
         tag: '後續',
         desc: '列多選、全選 / 半選與方向鍵格線導覽',
@@ -1213,6 +1297,12 @@ const zhTW: DemoMessages = {
       '--shadow64': '模態對話框',
     },
     radiusTitle: '圓角刻度（Border Radius）',
+    radiusControlSub: '切換全站圓角預設或輸入自訂 px 基準值，下方 11 檔刻度會即時重新計算。',
+    radiusCompareTitle: '局部圓角覆蓋對比（VfkThemeProvider）',
+    radiusCompareSub: '透過 :radius 屬性為局部容器單獨設定圓角檔位，不影響外部全域樣式。',
+    radiusCompareSampleInput: '輸入範例文字',
+    radiusCompareSampleCheck: '記住選擇',
+    radiusCompareSampleButton: '確定',
   },
 }
 
@@ -1276,6 +1366,7 @@ const enUS: DemoMessages = {
     navCheckboxSub: 'Tri-state',
     navComboboxSub: 'Autocomplete',
     navCounterBadgeSub: 'Count',
+    navDatePickerSub: 'Date picker',
     navDialogSub: 'Modal',
     navDrawerSub: 'Side Panel',
     navDividerSub: 'Divider',
@@ -1294,6 +1385,7 @@ const enUS: DemoMessages = {
     navToastSub: 'Toast',
     navTooltipSub: 'Hint',
     navTreeSub: 'Hierarchy',
+    navSpinButtonSub: 'Spin button',
     navTokensTitle: 'Design Tokens',
     navTokensSub: 'Tokens & Surfaces',
   },
@@ -1303,6 +1395,14 @@ const enUS: DemoMessages = {
     teal: 'Teal',
     violet: 'Violet',
     forest: 'Forest',
+  },
+  radiusPresets: {
+    none: 'None 0px',
+    small: 'Small 2px',
+    medium: 'Medium 4px',
+    large: 'Large 6px',
+    xlarge: 'XLarge 8px',
+    '2xlarge': '2XLarge 12px',
   },
   overview: {
     tocHighlights: 'Architecture',
@@ -1330,9 +1430,13 @@ const enUS: DemoMessages = {
     },
     themingTitle: 'Theming, Brand & Surfaces',
     themingSubPrefix: 'Resolved theme: ',
-    themingSubMid: '. Pick a brand ramp to tint the entire UI, and preview ',
+    themingSubMid: '. Pick a brand ramp or radius base value to update styles globally, and preview ',
     themingSubSuffix: ' scoped nesting with Acrylic & Mica surfaces below.',
     brandGroupAriaLabel: 'Select brand color',
+    radiusGroupAriaLabel: 'Select global border radius preset',
+    radiusCustomLabel: 'Custom base (px)',
+    radiusResetLabel: 'Reset default',
+    radiusResolvedLabel: 'Resolved radii',
     scopedLightTag: 'Light Scope',
     scopedDarkTag: 'Dark Scope',
     scopedAcrylicTitle: 'Acrylic Panel + Mica Canvas',
@@ -1367,7 +1471,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, and Table (40 component suites) are implemented; remaining controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, DatePicker, SpinButton, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, and Table (42 component suites) are implemented; remaining controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1384,6 +1488,13 @@ const enUS: DemoMessages = {
         desc: 'Controlled text input and dropdown select with v-model, prefix/suffix, and rich options',
         status: 'done',
         page: 'select',
+      },
+      {
+        name: 'VfkCombobox',
+        tag: '<fluent-dropdown type="combobox">',
+        desc: 'Editable combobox with live prefix filtering, freeform input, and keyboard navigation',
+        status: 'done',
+        page: 'combobox',
       },
       {
         name: 'VfkSearchBox',
@@ -1603,6 +1714,20 @@ const enUS: DemoMessages = {
         page: 'table',
       },
       {
+        name: 'VfkDatePicker',
+        tag: 'VfkInput + VfkPopover',
+        desc: 'Single-day date picker with local integer date validation, min / max bounds, clearable state, firstDayOfWeek toggle, and full keyboard navigation',
+        status: 'done',
+        page: 'date-picker',
+      },
+      {
+        name: 'VfkSpinButton',
+        tag: 'VfkInput',
+        desc: 'Numeric stepper input with decimal precision rounding, min / max clamping, stepPage support, hideControls, and keyboard navigation',
+        status: 'done',
+        page: 'spin-button',
+      },
+      {
         name: 'VfkTable multi-select & keyboard navigation',
         tag: 'Upcoming',
         desc: 'Row multi-select, select-all / indeterminate states, and arrow-key grid navigation',
@@ -1693,6 +1818,12 @@ const enUS: DemoMessages = {
       '--shadow64': 'Modal dialog',
     },
     radiusTitle: 'Border Radius',
+    radiusControlSub: 'Pick a global radius preset or enter a custom px base value to recalculate all 11 tiers live.',
+    radiusCompareTitle: 'Scoped radius override (VfkThemeProvider)',
+    radiusCompareSub: 'Use the :radius prop on a local container without affecting global styles.',
+    radiusCompareSampleInput: 'Sample input',
+    radiusCompareSampleCheck: 'Remember choice',
+    radiusCompareSampleButton: 'Confirm',
   },
 }
 

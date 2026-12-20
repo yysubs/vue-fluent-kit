@@ -58,8 +58,9 @@ const tristateCode = `<VfkCheckbox :model-value="allState" label="Select all" @u
 <VfkCheckbox v-model="options[1]" label="Option B" />
 <VfkCheckbox v-model="options[2]" label="Option C" />`
 
-const variantCode = `<VfkCheckbox :model-value="true" size="medium" label="Medium" />
-<VfkCheckbox :model-value="true" size="large" label="Large" />
+const variantCode = `<VfkCheckbox :model-value="true" size="small" label="Small (14px)" />
+<VfkCheckbox :model-value="true" size="medium" label="Medium (16px)" />
+<VfkCheckbox :model-value="true" size="large" label="Large (20px)" />
 <VfkCheckbox :model-value="true" shape="circular" label="Circular" />
 <VfkCheckbox :model-value="true" label-position="before" label="Label Before" />`
 
@@ -78,7 +79,7 @@ const propRows = computed<ApiRow[]>(() => [
   },
   {
     name: 'size',
-    type: "'medium' | 'large'",
+    type: "'small' | 'medium' | 'large'",
     defaultValue: "'medium'",
     description: messages.value.controls.checkbox.apiSize,
   },
@@ -159,6 +160,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
             <div class="demo-control-field">
               <label class="demo-control-field__label" for="cb-size">size</label>
               <select id="cb-size" v-model="size" class="demo-native-select">
+                <option value="small">small</option>
                 <option value="medium">medium</option>
                 <option value="large">large</option>
               </select>
@@ -221,6 +223,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
         <div class="demo-cards-grid">
           <DemoCard :title="messages.controls.checkbox.cardSizesShapesTitle" :code="variantCode">
             <div class="demo-stack">
+              <VfkCheckbox :model-value="true" size="small" label="Small (14px)" />
               <VfkCheckbox :model-value="true" size="medium" label="Medium (16px)" />
               <VfkCheckbox :model-value="true" size="large" label="Large (20px)" />
               <VfkCheckbox :model-value="true" shape="circular" label="Circular" />

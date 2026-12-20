@@ -1,12 +1,35 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { enableAutoUnmount, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { VfkCombobox, VfkOption } from './index'
 
-type OptionEl = HTMLElement & { selected: boolean; disabled: boolean; text: string; value: string }
+enableAutoUnmount(afterEach)
+
+type OptionEl = HTMLElement & {
+  selected: boolean
+  disabled: boolean
+  text: string
+  value: string
+  freeform?: boolean
+}
+
+type DropdownEl = HTMLElement & {
+  value: string | null
+  listbox?: HTMLElement
+  enabledOptions?: OptionEl[]
+  selectOption?: (index?: number, shouldEmit?: boolean) => void
+}
 
 function mockOptionProps(option: HTMLElement, text: string) {
   Object.defineProperty(option, 'text', { configurable: true, get: () => text })
+}
+
+function replaceControlInput(dropdown: HTMLElement) {
+  dropdown.querySelectorAll('input[slot="control"]').forEach((node) => node.remove())
+  const input = document.createElement('input')
+  input.setAttribute('slot', 'control')
+  dropdown.appendChild(input)
+  return input
 }
 
 describe('VfkCombobox', () => {
@@ -212,5 +235,249 @@ describe('VfkCombobox', () => {
 
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     expect(wrapper.emitted('change')).toBeUndefined()
+  })
+
+  it('freeform 模式输入与选项前缀冲突时失焦保留自由输入文本并同步选项与输入框', async () => {
+    const wrapper = mount(VfkCombobox, {
+      props: {
+        freeform: true,
+        modelValue: '',
+        'onUpdate:modelValue': (val: string) => {
+          void wrapper.setProps({ modelValue: val })
+        },
+      },
+      slots: {
+        default: () => [
+          h(VfkOption, { value: 'vue' }, () => 'Vue'),
+          h(VfkOption, { value: 'vite' }, () => 'Vite'),
+        ],
+      },
+    })
+
+    const dropdown = wrapper.find('fluent-dropdown').element as DropdownEl
+    const listbox = wrapper.find('fluent-listbox').element
+    const options = wrapper.findAll('fluent-option').map((o) => o.element as OptionEl)
+    const freeformOption = options[0]
+    freeformOption.freeform = true
+    const selectOption = vi.fn()
+    Object.defineProperty(dropdown, 'listbox', { configurable: true, get: () => listbox })
+    Object.defineProperty(dropdown, 'enabledOptions', { configurable: true, get: () => options })
+    Object.defineProperty(dropdown, 'selectOption', { configurable: true, value: selectOption })
+    Object.defineProperty(dropdown, 'value', { configurable: true, get: () => null })
+
+    const input = replaceControlInput(dropdown)
+    input.value = 'v'
+    dropdown.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    await nextTick()
+
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['v'])
+    expect(wrapper.emitted('change')?.[0]?.[0]).toBe('v')
+    expect(freeformOption.value).toBe('v')
+    expect(freeformOption.hidden).toBe(false)
+    expect(freeformOption.querySelector('output')?.textContent).toBe('v')
+    expect(input.value).toBe('v')
+    expect(selectOption).toHaveBeenCalledWith(0, false)
+  })
+
+  it('freeform 模式在初始挂载及异步挂接 listbox 与 control 后正确回填初始值', async () => {
+    // 场景 1：无 listbox 降级分支，异步挂接 control 后同步回填 freeform 选项与输入框
+    const fallbackWrapper = mount(VfkCombobox, {
+      props: {
+        freeform: true,
+        modelValue: '自定义初始值',
+      },
+      slots: {
+        default: () => [h(VfkOption, { value: 'vue' }, () => 'Vue')],
+      },
+    })
+
+    const fallbackDropdown = fallbackWrapper.find('fluent-dropdown').element as DropdownEl
+    const fallbackFreeform = fallbackWrapper.find('fluent-option[freeform]').element as OptionEl
+    expect(fallbackFreeform.value).toBe('自定义初始值')
+    expect(fallbackFreeform.hidden).toBe(false)
+    expect(fallbackFreeform.querySelector('output')?.textContent).toBe('自定义初始值')
+    expect(fallbackFreeform.selected).toBe(true)
+
+    const fallbackInput = replaceControlInput(fallbackDropdown)
+    await nextTick()
+    await Promise.resolve()
+    expect(fallbackInput.value).toBe('自定义初始值')
+
+    // 场景 2：异步挂接 listbox 与 control 后重新执行 syncSelectedValue
+    const asyncWrapper = mount(VfkCombobox, {
+      props: {
+        freeform: true,
+        modelValue: '异步回填文本',
+      },
+      slots: {
+        default: () => [h(VfkOption, { value: 'vue' }, () => 'Vue')],
+      },
+    })
+
+    const asyncDropdown = asyncWrapper.find('fluent-dropdown').element as DropdownEl
+    const asyncListbox = asyncWrapper.find('fluent-listbox').element
+    const asyncOptions = asyncWrapper.findAll('fluent-option').map((o) => o.element as OptionEl)
+    const asyncFreeform = asyncOptions[0]
+    asyncFreeform.freeform = true
+    const selectOption = vi.fn()
+    Object.defineProperty(asyncDropdown, 'listbox', { configurable: true, get: () => asyncListbox })
+    Object.defineProperty(asyncDropdown, 'enabledOptions', {
+      configurable: true,
+      get: () => asyncOptions,
+    })
+    Object.defineProperty(asyncDropdown, 'selectOption', {
+      configurable: true,
+      value: selectOption,
+    })
+
+    const asyncInput = replaceControlInput(asyncDropdown)
+    await nextTick()
+    await Promise.resolve()
+
+    expect(asyncFreeform.value).toBe('异步回填文本')
+    expect(asyncFreeform.hidden).toBe(false)
+    expect(asyncFreeform.querySelector('output')?.textContent).toBe('异步回填文本')
+    expect(asyncInput.value).toBe('异步回填文本')
+    expect(selectOption).toHaveBeenCalledWith(0, false)
+  })
+
+  it('中文输入法组合态按 Enter / Escape / ArrowDown / ArrowUp 仅阻止冒泡且保留默认行为', async () => {
+    const wrapper = mount(VfkCombobox, {
+      props: { modelValue: '' },
+      slots: {
+        default: () => [h(VfkOption, { value: 'vue' }, () => 'Vue')],
+      },
+    })
+
+    const dropdown = wrapper.find('fluent-dropdown').element as HTMLElement
+    const hostKeydown = vi.fn()
+    dropdown.addEventListener('keydown', hostKeydown)
+
+    const input = replaceControlInput(dropdown)
+    await nextTick()
+    await Promise.resolve()
+
+    // compositionstart ~ compositionend 期间
+    input.dispatchEvent(new Event('compositionstart'))
+    for (const key of ['Enter', 'Escape', 'ArrowDown', 'ArrowUp']) {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+      input.dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(false)
+    }
+    expect(hostKeydown).not.toHaveBeenCalled()
+    input.dispatchEvent(new Event('compositionend'))
+
+    // event.isComposing 为 true
+    const composingEnter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+      isComposing: true,
+    })
+    input.dispatchEvent(composingEnter)
+    expect(composingEnter.defaultPrevented).toBe(false)
+    expect(hostKeydown).not.toHaveBeenCalled()
+
+    // keyCode 为 229
+    const keyCodeEnter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+    })
+    Object.defineProperty(keyCodeEnter, 'keyCode', { value: 229 })
+    input.dispatchEvent(keyCodeEnter)
+    expect(keyCodeEnter.defaultPrevented).toBe(false)
+    expect(hostKeydown).not.toHaveBeenCalled()
+
+    // 组合态结束后普通方向键正常冒泡
+    const arrowDown = new KeyboardEvent('keydown', {
+      key: 'ArrowDown',
+      bubbles: true,
+      cancelable: true,
+    })
+    input.dispatchEvent(arrowDown)
+    expect(arrowDown.defaultPrevented).toBe(false)
+    expect(hostKeydown).toHaveBeenCalledTimes(1)
+  })
+
+  it('删空文本直接按 Enter 不误选首项并清空选中值，先按方向键导航后再按 Enter 正常放行', async () => {
+    const wrapper = mount(VfkCombobox, {
+      props: {
+        modelValue: 'vue',
+        'onUpdate:modelValue': (val: string) => {
+          void wrapper.setProps({ modelValue: val })
+        },
+      },
+      slots: {
+        default: () => [
+          h(VfkOption, { value: 'vue' }, () => 'Vue'),
+          h(VfkOption, { value: 'react' }, () => 'React'),
+        ],
+      },
+    })
+
+    const dropdown = wrapper.find('fluent-dropdown').element as DropdownEl
+    const listbox = wrapper.find('fluent-listbox').element
+    const options = wrapper.findAll('fluent-option').map((o) => o.element as OptionEl)
+    options.forEach((option) => mockOptionProps(option, option.textContent?.trim() ?? ''))
+    const selectOption = vi.fn()
+    Object.defineProperty(dropdown, 'listbox', { configurable: true, get: () => listbox })
+    Object.defineProperty(dropdown, 'enabledOptions', { configurable: true, get: () => options })
+    Object.defineProperty(dropdown, 'selectOption', { configurable: true, value: selectOption })
+
+    const hostKeydown = vi.fn()
+    dropdown.addEventListener('keydown', hostKeydown)
+
+    const input = replaceControlInput(dropdown)
+    await nextTick()
+    await Promise.resolve()
+
+    // 模拟先按方向键再删空，input 变更会重置导航标志
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+    hostKeydown.mockClear()
+    selectOption.mockClear()
+
+    input.value = ''
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    await nextTick()
+
+    const blockedEnter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+    })
+    input.dispatchEvent(blockedEnter)
+    await nextTick()
+
+    expect(blockedEnter.defaultPrevented).toBe(true)
+    expect(hostKeydown).not.toHaveBeenCalled()
+    expect(selectOption).toHaveBeenCalledWith(-1, false)
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([''])
+    expect(wrapper.emitted('change')?.[0]?.[0]).toBe('')
+
+    // 已为空值时再按 Enter 仍拦截但不重复派发清空事件
+    const repeatEnter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+    })
+    input.dispatchEvent(repeatEnter)
+    await nextTick()
+    expect(repeatEnter.defaultPrevented).toBe(true)
+    expect(hostKeydown).not.toHaveBeenCalled()
+    expect(wrapper.emitted('update:modelValue')).toHaveLength(1)
+
+    // 先按 ArrowDown 导航后再按 Enter 应放行给宿主 fluent-dropdown
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+    const allowedEnter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+    })
+    input.dispatchEvent(allowedEnter)
+    expect(allowedEnter.defaultPrevented).toBe(false)
+    expect(hostKeydown).toHaveBeenCalledTimes(2)
+    expect(hostKeydown.mock.calls[1][0].key).toBe('Enter')
   })
 })

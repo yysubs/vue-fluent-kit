@@ -2,9 +2,12 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   applyBrandTokens,
+  applyRadiusTokens,
   resetBrandTokens,
+  resetRadiusTokens,
   useTheme,
   type BrandVariants,
+  type RadiusConfig,
   type ResolvedTheme,
 } from './index'
 
@@ -13,6 +16,8 @@ export interface VfkThemeProviderProps {
   theme?: ResolvedTheme
   /** 仅作用于当前容器的自定义品牌色阶 */
   brand?: BrandVariants
+  /** 仅作用于当前容器的自定义圆角配置 */
+  radius?: RadiusConfig
   /** 容器渲染的 HTML 标签名 */
   as?: string
 }
@@ -20,6 +25,7 @@ export interface VfkThemeProviderProps {
 const props = withDefaults(defineProps<VfkThemeProviderProps>(), {
   theme: undefined,
   brand: undefined,
+  radius: undefined,
   as: 'div',
 })
 
@@ -40,19 +46,38 @@ function syncBrand() {
   }
 }
 
-onMounted(syncBrand)
+/** 仅在传入 radius 时管理局部圆角作用域；未传时清理局部覆盖并沿用全局圆角层 */
+function syncRadius() {
+  if (!containerRef.value) {
+    return
+  }
+  if (props.radius !== undefined) {
+    applyRadiusTokens(props.radius, containerRef.value)
+  } else {
+    resetRadiusTokens(containerRef.value)
+  }
+}
+
+onMounted(() => {
+  syncBrand()
+  syncRadius()
+})
 watch([() => props.brand, effectiveTheme], syncBrand)
+watch(() => props.radius, syncRadius, { deep: true })
 watch(containerRef, (nextEl, prevEl) => {
   if (prevEl && prevEl !== nextEl) {
     resetBrandTokens(prevEl)
+    resetRadiusTokens(prevEl)
   }
   if (prevEl && nextEl) {
     syncBrand()
+    syncRadius()
   }
 })
 onBeforeUnmount(() => {
   if (containerRef.value) {
     resetBrandTokens(containerRef.value)
+    resetRadiusTokens(containerRef.value)
   }
 })
 </script>

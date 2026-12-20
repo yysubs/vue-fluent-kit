@@ -31,10 +31,10 @@ Design Tokens 按职责分为四类：
 
 ## 主题切换与运行时控制
 
-`src/styles/tokens.css` 声明级联层顺序 `@layer vfk-tokens, vfk-brand, vfk-brand-scope;`，并将静态生成的浅色与深色两套主题变量及层级变量整体包裹在 `@layer vfk-tokens` 中，通过 `data-vfk-theme` 属性切换：
+`src/styles/tokens.css` 声明级联层顺序 `@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope;`，并将静态生成的浅色与深色两套主题变量及层级变量整体包裹在 `@layer vfk-tokens` 中，通过 `data-vfk-theme` 属性切换：
 
 ```css
-@layer vfk-tokens, vfk-brand, vfk-brand-scope;
+@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope;
 
 @layer vfk-tokens {
   :root,
@@ -52,19 +52,23 @@ Design Tokens 按职责分为四类：
 
 纯样式引入时默认为浅色主题。在 `html` 或任意容器节点设置 `data-vfk-theme="dark"` 即可切换为深色；该属性支持向下继承与局部嵌套（深色区域内再设置 `data-vfk-theme="light"` 可切回浅色）。
 
-运行时主题与品牌色控制由 `src/theme/` 提供（支持从 `@yysubs/vue-fluent-kit` 或 `@yysubs/vue-fluent-kit/theme` 导入）：
+运行时主题、品牌色与圆角控制由 `src/theme/` 提供（支持从 `@yysubs/vue-fluent-kit` 或 `@yysubs/vue-fluent-kit/theme` 导入）：
 
-- `useTheme()`：全局响应式主题控制器，默认模式为 `'system'`（跟随系统配色），支持 `'light' | 'dark' | 'system'` 切换，自动监听系统配色变化并同步到 `document.documentElement`。
+- `useTheme()`：全局响应式主题控制器，默认模式为 `'system'`（跟随系统配色），支持 `'light' | 'dark' | 'system'` 切换，自动监听系统配色变化并同步到 `document.documentElement`；同时返回 `activeBrand`、`applyBrandTokens`、`resetBrandTokens` 以及 `activeRadius`、`applyRadiusTokens`、`resetRadiusTokens`。
 - `setVfkTheme(next, target?)`：将浅色或深色主题属性写入全局根节点或指定 DOM 节点。
-- `VfkThemeProvider`：局部主题与品牌色容器组件，支持 `theme`（`'light' | 'dark'`）、`brand`（`BrandVariants`）与 `as`（默认 `'div'`）；未传入 `brand` 时不创建局部品牌作用域，通过容器上的 `data-vfk-theme` 属性自动匹配并沿用全局品牌色层（`@layer vfk-brand`）；传入 `brand` 时通过 `data-vfk-brand-scope` 属性在局部作用域层（`@layer vfk-brand-scope`）按容器明暗覆盖对应品牌色阶，组件卸载或移除 `brand` 时完整清理。
-- `applyBrandTokens(brand, resolved?, target?)` / `resetBrandTokens(target?)`：调用 `@fluentui/tokens` 的 `createLightTheme(brand)` / `createDarkTheme(brand)` 生成整套名称含 `Brand` 的品牌色变量，通过向 `document.head` 注入或更新 `<style>` 节点及 CSS 级联层 `@layer vfk-tokens, vfk-brand, vfk-brand-scope` 生效，不向目标节点或 `document.documentElement` 写入行内样式：
-  - 全局路径（未传 `target` 或 `target === document.documentElement`）：维护 `<style data-vfk-brand-tokens="global">` 节点（始终插入在局部作用域样式节点之前），在 `@layer vfk-brand` 中输出 `:root`、`[data-vfk-theme='light']` 与 `[data-vfk-theme='dark']` 三套规则（其中 `:root` 随 `resolved` 或当前 `resolvedTheme` 同步）。由于级联顺序为 `@layer vfk-tokens < @layer vfk-brand < @layer vfk-brand-scope < 消费方未分层 CSS`，消费方未分层样式（含 `[data-vfk-theme='dark']`）可直接覆写品牌变量；调用 `resetBrandTokens()` 时移除该 `<style>` 节点，恢复默认 Fluent 2 蓝主题色。
+- `VfkThemeProvider`：局部主题、品牌色与圆角容器组件，支持 `theme`（`'light' | 'dark'`）、`brand`（`BrandVariants`）、`radius`（`RadiusConfig`）与 `as`（默认 `'div'`）；未传入 `brand` 时不创建局部品牌作用域，通过容器上的 `data-vfk-theme` 属性自动匹配并沿用全局品牌色层（`@layer vfk-brand`）；传入 `brand` 时通过 `data-vfk-brand-scope` 属性在局部作用域层（`@layer vfk-brand-scope`）按容器明暗覆盖对应品牌色阶；未传入 `radius` 时沿用全局圆角层（`@layer vfk-radius`）；传入 `radius`（含 `0`）时通过 `data-vfk-radius-scope` 属性在局部圆角层（`@layer vfk-radius-scope`）覆写 11 档圆角变量。品牌与圆角各自独立管理，组件卸载或移除对应 prop 时完整清理。
+- `applyBrandTokens(brand, resolved?, target?)` / `resetBrandTokens(target?)`：调用 `@fluentui/tokens` 的 `createLightTheme(brand)` / `createDarkTheme(brand)` 生成整套名称含 `Brand` 的品牌色变量，通过向 `document.head` 注入或更新 `<style>` 节点及 CSS 级联层 `@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope` 生效，不向目标节点或 `document.documentElement` 写入行内样式：
+  - 全局路径（未传 `target` 或 `target === document.documentElement`）：维护 `<style data-vfk-brand-tokens="global">` 节点（始终插入在局部作用域样式节点之前），在 `@layer vfk-brand` 中输出 `:root`、`[data-vfk-theme='light']` 与 `[data-vfk-theme='dark']` 三套规则（其中 `:root` 随 `resolved` 或当前 `resolvedTheme` 同步）。由于级联顺序为 `@layer vfk-tokens < @layer vfk-brand < @layer vfk-radius < @layer vfk-brand-scope < @layer vfk-radius-scope < 消费方未分层 CSS`，消费方未分层样式（含 `[data-vfk-theme='dark']`）可直接覆写品牌与圆角变量；调用 `resetBrandTokens()` 时移除该 `<style>` 节点，恢复默认 Fluent 2 蓝主题色。
   - 局部路径（传入非根 `target`）：为目标元素设置 `data-vfk-brand-scope` 属性，并在单例 `<style data-vfk-brand-tokens="scoped">` 的 `@layer vfk-brand-scope` 中输出对应规则；调用 `resetBrandTokens(target)` 时移除该属性与对应规则条目，无残留局部作用域时移除 `<style>` 节点。
+- `resolveRadiusTokens(config)` / `applyRadiusTokens(radius, target?)` / `resetRadiusTokens(target?)`：按 Fluent 2 基准比例将预设名、像素数值、CSS 长度字符串或逐档覆写对象解析为完整的 11 档 `--borderRadius*` 变量，通过独立 `<style>` 节点与 `@layer vfk-radius` / `@layer vfk-radius-scope` 生效，不写入行内样式，与品牌色样式节点互不干扰：
+  - 全局路径（未传 `target` 或 `target === document.documentElement`）：维护 `<style data-vfk-radius-tokens="global">` 节点（始终位于 `style[data-vfk-radius-tokens="scoped"]` 之前），在 `@layer vfk-radius` 中输出 `:root` 规则；仅省略 `target` 时记录 `activeRadius`；调用 `resetRadiusTokens()` 时移除该节点并清空 `activeRadius`。
+  - 局部路径（传入非根 `target`）：为目标元素分配 `data-vfk-radius-scope` 属性，并在单例 `<style data-vfk-radius-tokens="scoped">` 的 `@layer vfk-radius-scope` 中输出对应规则；调用 `resetRadiusTokens(target)` 时移除该属性与对应条目，无残留局部作用域时移除 `<style>` 节点。
 
 覆盖建议：
 
 - 单个 Token 可在任意作用域通过 CSS 覆写，例如仅调整某个面板的底色。
 - 替换品牌色时应使用 `applyBrandTokens(brand)` 或 `VfkThemeProvider` 按 16 级 `BrandVariants` 成套生成并覆盖，避免只修改 `colorBrandBackground` 导致悬停、按下、前景与描边对比度失调。
+- 调整全站或局部圆角时优先使用 `applyRadiusTokens(radius)` 或 `<VfkThemeProvider :radius="...">` 按比例联动，避免只改单个档位造成嵌套组件与对话框圆角层次失调。
 - 高对比度模式依赖系统 `@media (forced-colors: active)`，不额外维护独立高对比度主题表。
 
 ## 品牌与材质扩展变量
@@ -186,19 +190,63 @@ Fluent 2 定义了 17 组常用排版组合，字体族统一采用 `var(--fontF
 
 共 11 档，浅色与深色主题取值一致。按钮与输入框通常使用 `borderRadiusMedium`，勾选框使用 `borderRadiusSmall`，卡片按尺寸选用 `borderRadiusSmall` / `Medium` / `Large`，对话框使用 `borderRadiusXLarge`，具体以各组件规格文档为准。
 
-| Token | 值 |
-| --- | --- |
-| `borderRadiusNone` | `0` |
-| `borderRadiusSmall` | `2px` |
-| `borderRadiusMedium` | `4px` |
-| `borderRadiusLarge` | `6px` |
-| `borderRadiusXLarge` | `8px` |
-| `borderRadius2XLarge` | `12px` |
-| `borderRadius3XLarge` | `16px` |
-| `borderRadius4XLarge` | `24px` |
-| `borderRadius5XLarge` | `32px` |
-| `borderRadius6XLarge` | `40px` |
-| `borderRadiusCircular` | `10000px` |
+| Token | 默认值 | 相对 `Medium`（`4px`）比例 |
+| --- | --- | --- |
+| `borderRadiusNone` | `0` | 固定为 `0`（除非通过 `RadiusOverrides` 显式覆写） |
+| `borderRadiusSmall` | `2px` | `0.5` |
+| `borderRadiusMedium` | `4px` | `1` |
+| `borderRadiusLarge` | `6px` | `1.5` |
+| `borderRadiusXLarge` | `8px` | `2` |
+| `borderRadius2XLarge` | `12px` | `3` |
+| `borderRadius3XLarge` | `16px` | `4` |
+| `borderRadius4XLarge` | `24px` | `6` |
+| `borderRadius5XLarge` | `32px` | `8` |
+| `borderRadius6XLarge` | `40px` | `10` |
+| `borderRadiusCircular` | `10000px` | 固定为 `10000px`（除非通过 `RadiusOverrides` 显式覆写） |
+
+### 全站与局部圆角配置契约
+
+`src/theme/` 导出类型 `BorderRadiusToken`、`RadiusPreset`、`RadiusOverrides`、`RadiusConfig` 及函数 `resolveRadiusTokens`、`applyRadiusTokens`、`resetRadiusTokens`，`VfkThemeProvider` 同步支持 `radius?: RadiusConfig`：
+
+1. **预设名（`RadiusPreset`）**：不区分大小写，映射到 `borderRadiusMedium` 基准像素值：
+
+| 预设名 | `Medium` 基准值 | `Small`..`6XLarge` 结果 |
+| --- | --- | --- |
+| `'none'` | `0` | 全部 `'0'` |
+| `'small'` | `2px` | `1 / 2 / 3 / 4 / 6 / 8 / 12 / 16 / 20px` |
+| `'medium'` | `4px` | `2 / 4 / 6 / 8 / 12 / 16 / 24 / 32 / 40px`（与默认一致） |
+| `'large'` | `6px` | `3 / 6 / 9 / 12 / 18 / 24 / 36 / 48 / 60px` |
+| `'xlarge'` | `8px` | `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80px` |
+| `'2xlarge'` | `12px` | `6 / 12 / 18 / 24 / 36 / 48 / 72 / 96 / 120px` |
+
+2. **数值（`number`）**：非有限值（如 `NaN`、`Infinity`）回退默认 `4px` 基准；负数钳制为 `0`；基准为 `0` 时 `Small`..`6XLarge` 全为 `'0'`，大于 `0` 时按 `Math.max(1, Math.round(basePx * ratio)) + 'px'` 计算。
+3. **字符串（`string`）**：去除首尾空白后优先匹配预设名（不区分大小写）或 `px` / 纯数字格式（`/^(\d+(?:\.\d+)?)\s*(?:px)?$/i`）；其余 CSS 长度值经安全字符清理后生成 `calc(<val> * <ratio>)`（若清理后为空串则回退 `4px` 基准；`'0'`、`0px` 等效零值同样输出 `'0'`）。
+4. **逐档覆写对象（`RadiusOverrides`）**：以 Fluent 2 默认 11 档为底合并，有限正数转为 `${v}px`，`0` 或负数转为 `'0'`，非有限值忽略；字符串经安全字符清理且非空时写入。只有使用对象显式覆写时，`borderRadiusNone` 与 `borderRadiusCircular` 才会改变。
+
+```ts
+import {
+  applyRadiusTokens,
+  resetRadiusTokens,
+  resolveRadiusTokens,
+  useTheme,
+} from '@yysubs/vue-fluent-kit/theme'
+
+// 解析为完整 11 档映射，不修改 DOM
+const tokens = resolveRadiusTokens('large')
+
+// 全站切换到自定义 8px 基准（Small 4px .. 6XLarge 80px）
+applyRadiusTokens(8)
+
+// 或通过 CSS 长度单位按比例联动
+applyRadiusTokens('0.5rem')
+
+// 或仅覆盖个别档位
+applyRadiusTokens({ borderRadiusMedium: '10px', borderRadiusCircular: '8px' })
+
+// 局部容器通过 target 或 <VfkThemeProvider :radius="0"> 覆盖，与品牌色互不干扰
+const { activeRadius } = useTheme()
+resetRadiusTokens()
+```
 
 ## 描边宽度
 
@@ -297,7 +345,8 @@ Fluent 2 定义了 17 组常用排版组合，字体族统一采用 `var(--fontF
 
 - **主题容器**：不使用 React 侧的 `FluentProvider`，而是通过 `data-vfk-theme` 属性、CSS 自定义属性公开接口以及轻量容器 `<VfkThemeProvider>` 实现全局与局部主题控制。
 - **内置主题范围**：静态内置 Web 浅色与深色两套主题，不预置 Teams 主题；高对比度依赖系统 `@media (forced-colors: active)`。
-- **动态品牌色**：支持通过 `applyBrandTokens` / `resetBrandTokens` 或 `<VfkThemeProvider :brand="...">` 在运行时按 16 级 `BrandVariants` 生成品牌色变量，并通过 `<style>` 注入配合 `@layer vfk-tokens, vfk-brand, vfk-brand-scope` 级联机制覆写，不写入 `document.documentElement` 行内样式，消费方 CSS（含 `[data-vfk-theme='dark']`）可直接覆写。
+- **动态品牌色**：支持通过 `applyBrandTokens` / `resetBrandTokens` 或 `<VfkThemeProvider :brand="...">` 在运行时按 16 级 `BrandVariants` 生成品牌色变量，并通过 `<style>` 注入配合 `@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope` 级联机制覆写，不写入 `document.documentElement` 行内样式，消费方 CSS（含 `[data-vfk-theme='dark']`）可直接覆写。
+- **动态圆角**：支持通过 `resolveRadiusTokens` / `applyRadiusTokens` / `resetRadiusTokens` 或 `<VfkThemeProvider :radius="...">` 在运行时按预设档位、基准像素、CSS 长度或逐档覆写生成 11 档圆角变量，通过独立 `<style>` 节点注入到 `vfk-radius` / `vfk-radius-scope` 级联层，与品牌色互不干扰且不写入行内样式。
 
 ## 附录 A：颜色 Token 完整取值
 

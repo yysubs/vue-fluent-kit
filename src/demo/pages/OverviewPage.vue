@@ -16,6 +16,7 @@ import {
   VfkCombobox,
   VfkCompoundButton,
   VfkCounterBadge,
+  VfkDatePicker,
   VfkDialog,
   VfkDialogBody,
   VfkDrawer,
@@ -43,6 +44,7 @@ import {
   VfkSkeleton,
   VfkSkeletonItem,
   VfkSlider,
+  VfkSpinButton,
   VfkSpinner,
   VfkSwatchPicker,
   VfkSwitch,
@@ -56,14 +58,22 @@ import {
   VfkTooltip,
   VfkTree,
   VfkTreeItem,
+  resolveRadiusTokens,
   useTheme,
   version,
+  type RadiusPreset,
 } from '../../index'
 import { demoBrandPresets, type BrandPreset } from '../brand-presets'
 import DemoIcons from '../components/DemoIcons.vue'
 import DemoLogo from '../components/DemoLogo.vue'
 import DemoToc, { type TocItem } from '../components/DemoToc.vue'
 import { useDemoI18n } from '../i18n'
+import {
+  RADIUS_PREVIEW_KEYS,
+  demoRadiusPresets,
+  resolveActiveRadiusBasePx,
+  resolveActiveRadiusPresetId,
+} from '../radius-presets'
 import { demoLandscapeSrc } from '../sample-images'
 import type { TableColumn } from '../../index'
 
@@ -79,6 +89,7 @@ export type DemoPageId =
   | 'combobox'
   | 'compound-button'
   | 'counter-badge'
+  | 'date-picker'
   | 'dialog'
   | 'divider'
   | 'drawer'
@@ -98,6 +109,7 @@ export type DemoPageId =
   | 'select'
   | 'skeleton'
   | 'slider'
+  | 'spin-button'
   | 'spinner'
   | 'swatch-picker'
   | 'switch'
@@ -115,7 +127,15 @@ const emit = defineEmits<{
   navigate: [page: DemoPageId]
 }>()
 
-const { resolvedTheme, activeBrand, applyBrandTokens, resetBrandTokens } = useTheme()
+const {
+  resolvedTheme,
+  activeBrand,
+  activeRadius,
+  applyBrandTokens,
+  resetBrandTokens,
+  applyRadiusTokens,
+  resetRadiusTokens,
+} = useTheme()
 const { messages } = useDemoI18n()
 const activePresetId = computed<BrandPreset['id']>(() => {
   const current = activeBrand.value
@@ -125,7 +145,21 @@ const activePresetId = computed<BrandPreset['id']>(() => {
     'default'
   )
 })
+const activeRadiusPresetId = computed<RadiusPreset | null>(() =>
+  resolveActiveRadiusPresetId(activeRadius.value),
+)
+const activeRadiusBasePx = computed<number>(() => resolveActiveRadiusBasePx(activeRadius.value))
+const resolvedRadiusPreview = computed(() => {
+  const resolved = resolveRadiusTokens(activeRadius.value ?? 'medium')
+  return RADIUS_PREVIEW_KEYS.map((key) => ({
+    key,
+    label: key.replace('borderRadius', ''),
+    value: resolved[key],
+  }))
+})
 
+const miniDate = ref('2026-12-20')
+const miniSpin = ref<number | null>(4)
 const miniToggle = ref(true)
 const miniInput = ref('')
 const miniCombobox = ref('vue')
@@ -175,6 +209,16 @@ function selectBrand(preset: BrandPreset) {
     applyBrandTokens(preset.brand)
   } else {
     resetBrandTokens()
+  }
+}
+
+function selectRadiusPreset(preset: RadiusPreset) {
+  applyRadiusTokens(preset)
+}
+
+function handleRadiusBaseChange(next: number | null) {
+  if (typeof next === 'number' && Number.isFinite(next)) {
+    applyRadiusTokens(next)
   }
 }
 
@@ -488,6 +532,29 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.counterBadge.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'counter-badge')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div style="width: 100%; max-width: 220px">
+                <VfkDatePicker
+                  v-model="miniDate"
+                  clearable
+                  :open-calendar-label="messages.controls.datePicker.openBtnLabel"
+                  :clear-label="messages.controls.datePicker.clearBtnLabel"
+                />
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkDatePicker</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.datePicker.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'date-picker')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>
@@ -896,6 +963,30 @@ function scrollToSection(id: string) {
 
           <article class="demo-catalog-card">
             <div class="demo-catalog-card__preview">
+              <div style="width: 100%; max-width: 180px">
+                <VfkSpinButton
+                  v-model="miniSpin"
+                  :min="0"
+                  :max="32"
+                  :increment-label="messages.controls.spinButton.labelIncrement"
+                  :decrement-label="messages.controls.spinButton.labelDecrement"
+                />
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkSpinButton</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.spinButton.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'spin-button')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
               <div class="demo-row">
                 <VfkSpinner size="small" :aria-label="messages.controls.spinner.labelLoading" />
                 <VfkSpinner size="medium" :aria-label="messages.controls.spinner.labelLoading" />
@@ -1152,6 +1243,61 @@ function scrollToSection(id: string) {
                 <span class="demo-brand-pill__dot" :style="{ background: preset.swatch }" />
                 <span>{{ messages.brands[preset.id] }}</span>
               </button>
+            </div>
+
+            <div class="demo-radius-controls">
+              <div
+                class="demo-brand-pills"
+                role="group"
+                :aria-label="messages.overview.radiusGroupAriaLabel"
+              >
+                <button
+                  v-for="preset in demoRadiusPresets"
+                  :key="preset.id"
+                  type="button"
+                  class="demo-brand-pill"
+                  :class="{ 'demo-brand-pill--active': activeRadiusPresetId === preset.id }"
+                  :aria-pressed="activeRadiusPresetId === preset.id"
+                  @click="selectRadiusPreset(preset.id)"
+                >
+                  <span>{{ messages.radiusPresets[preset.id] }}</span>
+                </button>
+              </div>
+
+              <div class="demo-radius-spin-group">
+                <span class="demo-radius-spin-label">{{ messages.overview.radiusCustomLabel }}</span>
+                <VfkSpinButton
+                  class="demo-radius-spin-input"
+                  :model-value="activeRadiusBasePx"
+                  :min="0"
+                  :max="32"
+                  :step="1"
+                  :precision="0"
+                  size="small"
+                  :aria-label="messages.overview.radiusCustomLabel"
+                  @update:model-value="handleRadiusBaseChange"
+                />
+                <VfkButton
+                  appearance="subtle"
+                  size="small"
+                  :disabled="activeRadius === null"
+                  @click="resetRadiusTokens()"
+                >
+                  {{ messages.overview.radiusResetLabel }}
+                </VfkButton>
+              </div>
+            </div>
+
+            <div class="demo-radius-readout">
+              <span>{{ messages.overview.radiusResolvedLabel }}:</span>
+              <span
+                v-for="item in resolvedRadiusPreview"
+                :key="item.key"
+                class="demo-radius-readout__item"
+              >
+                <span>{{ item.label }}</span>
+                <span class="demo-radius-readout__value">{{ item.value }}</span>
+              </span>
             </div>
 
             <div class="demo-theme-split">
