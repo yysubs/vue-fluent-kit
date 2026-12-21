@@ -24,6 +24,7 @@ interface FluentOptionElement extends HTMLElement {
 
 interface FluentDropdownElement extends HTMLElement {
   value: string | null
+  open?: boolean
   listbox?: HTMLElement
   enabledOptions?: FluentOptionElement[]
   selectOption: (index?: number, shouldEmit?: boolean) => void
@@ -81,6 +82,7 @@ let boundControl: HTMLInputElement | null = null
 let hostObserver: MutationObserver | null = null
 let isComposing = false
 let hasKeyboardNavigated = false
+let pendingControlText: string | null = null
 let isUnmounted = false
 
 /** 与官方 combobox 一致的前缀匹配规则：忽略大小写与重音 */
@@ -132,6 +134,15 @@ function applyFilter(query: string) {
     option.toggleAttribute(FILTERED_ATTR, hide)
     option.hidden = hide
     option.disabled = hide || option.hasAttribute('disabled') || props.disabled
+  }
+}
+
+/** 仅清除被过滤隐藏选项的选中态，避免底层 selectOption 漏清 disabled 项导致值拼接 */
+function clearFilteredSelection() {
+  for (const option of getOptions()) {
+    if (option.hasAttribute(FILTERED_ATTR) && option.selected) {
+      option.selected = false
+    }
   }
 }
 
@@ -223,6 +234,12 @@ function handleControlKeydown(event: KeyboardEvent) {
       emit('update:modelValue', '')
       emit('change', '', event)
     }
+    return
+  }
+
+  if ((event.key === 'Enter' || event.key === 'Tab') && !props.disabled && el.value?.open) {
+    pendingControlText = boundControl?.value ?? null
+    clearFilteredSelection()
   }
 }
 
@@ -303,8 +320,35 @@ function handleInputCapture(event: Event) {
     return
   }
   hasKeyboardNavigated = false
+  pendingControlText = null
   applyFilter(control.value)
   emit('input', control.value, event)
+}
+
+/** 捕获阶段先于官方 clickHandler 执行，点击可见选项前清除被过滤隐藏项的选中态 */
+function handleClickCapture(event: Event) {
+  if (props.disabled || !el.value?.open) {
+    return
+  }
+  const target = event.target
+  const option = target instanceof Element ? target.closest('fluent-option') : null
+  if (!option || !el.value.contains(option) || (option as FluentOptionElement).disabled) {
+    return
+  }
+  clearFilteredSelection()
+}
+
+/** 捕获阶段先于官方 changeHandler 执行，失焦提交前记录输入文本并清除被过滤隐藏项的选中态 */
+function handleChangeCapture(event: Event) {
+  if (props.disabled || !el.value || event.target === el.value) {
+    return
+  }
+  const control = getControl()
+  if (!control || event.target !== control) {
+    return
+  }
+  pendingControlText = control.value
+  clearFilteredSelection()
 }
 
 function handleToggle(event: Event) {
@@ -312,6 +356,7 @@ function handleToggle(event: Event) {
     return
   }
   hasKeyboardNavigated = false
+  pendingControlText = null
   applyFilter('')
   if (!props.freeform) {
     syncSelectedValue()
@@ -324,7 +369,9 @@ function handleChange(event: Event) {
     return
   }
   const next = el.value.value
-  const text = getControl()?.value ?? ''
+  const capturedText = pendingControlText
+  pendingControlText = null
+  const text = capturedText ?? getControl()?.value ?? ''
   applyFilter('')
 
   if (props.disabled || (next === null && text !== '' && !props.freeform)) {
@@ -361,6 +408,8 @@ defineExpose({
     :required.attr="required ? '' : undefined"
     :name.attr="name"
     @input.capture="handleInputCapture"
+    @click.capture="handleClickCapture"
+    @change.capture="handleChangeCapture"
     @change="handleChange"
   >
     <fluent-listbox @toggle="handleToggle">

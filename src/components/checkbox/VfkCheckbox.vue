@@ -105,12 +105,17 @@ defineExpose({
       :value.attr="value"
       @change="handleChange"
     >
-      <span v-if="$slots.checkedIndicator" slot="checked-indicator" class="vfk-slot-inline">
+      <span
+        v-if="$slots.checkedIndicator && modelValue === true"
+        slot="checked-indicator"
+        class="vfk-slot-inline"
+      >
         <slot name="checkedIndicator" />
       </span>
       <svg
-        v-else-if="size === 'small'"
+        v-else-if="size === 'small' && modelValue === true"
         slot="checked-indicator"
+        class="vfk-checkbox__checked-indicator"
         viewBox="-1 -1 14 14"
         width="12"
         height="12"

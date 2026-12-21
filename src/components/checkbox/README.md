@@ -7,7 +7,7 @@
 
 ## 尺寸与形状
 
-- **尺寸（`size`）**：`small`、`medium`（默认）、`large`。`small` 通过外层 `.vfk-checkbox--small` 将框宽收窄至 `14px` 并适配紧凑字号，底层 `<fluent-checkbox>` 映射为 `size="medium"`，未传 `checkedIndicator` 插槽时默认提供 `12px` 盒宽的小号对勾 SVG（留白后视觉呈现 `10px`）。
+- **尺寸（`size`）**：`small`、`medium`（默认）、`large`。`small` 通过外层 `.vfk-checkbox--small` 将框宽收窄至 `14px` 并适配紧凑字号，底层 `<fluent-checkbox>` 映射为 `size="medium"`，未传 `checkedIndicator` 插槽时默认在选中态（`modelValue === true`）提供 `12px` 盒宽的小号对勾 SVG（留白后视觉呈现 `10px`，颜色与官方一致为 `colorNeutralForegroundInverted`，禁用态为 `colorNeutralStrokeDisabled`）。自定义 `checkedIndicator` 插槽同样仅在选中态渲染，避免底层组件未隐藏 slotted 元素导致未选中或半选态误显。
 - **形状（`shape`）**：`square`（默认）、`circular`。
 
 ## Vue 接口

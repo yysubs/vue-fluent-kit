@@ -85,6 +85,24 @@
   color: var(--colorNeutralForegroundDisabled);
 }
 
+.vfk-checkbox__checked-indicator {
+  color: var(--colorNeutralForegroundInverted);
+}
+
+.vfk-checkbox--disabled .vfk-checkbox__checked-indicator {
+  color: var(--colorNeutralStrokeDisabled);
+}
+
+@media (forced-colors: active) {
+  .vfk-checkbox__checked-indicator {
+    color: HighlightText;
+  }
+
+  .vfk-checkbox--disabled .vfk-checkbox__checked-indicator {
+    color: GrayText;
+  }
+}
+
 .vfk-switch,
 .vfk-radio {
   display: inline-flex;
