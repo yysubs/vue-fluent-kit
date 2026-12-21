@@ -107,10 +107,10 @@ describe('VfkCheckbox', () => {
     expect(indicator.attributes('aria-hidden')).toBe('true')
   })
 
-  it('size="small" 时自定义 checkedIndicator 插槽优先于默认图标', () => {
+  it('size="small" 时自定义 checkedIndicator 插槽优先于默认图标且仅在选中态渲染', async () => {
     const wrapper = mount(VfkCheckbox, {
       props: {
-        modelValue: true,
+        modelValue: false,
         size: 'small',
         label: '自定义勾选图标',
       },
@@ -120,9 +120,39 @@ describe('VfkCheckbox', () => {
     })
 
     const checkbox = wrapper.find('fluent-checkbox')
+    expect(checkbox.find('[slot="checked-indicator"]').exists()).toBe(false)
+
+    await wrapper.setProps({ modelValue: 'mixed' as const })
+    expect(checkbox.find('[slot="checked-indicator"]').exists()).toBe(false)
+
+    await wrapper.setProps({ modelValue: true })
     expect(checkbox.find('svg[slot="checked-indicator"]').exists()).toBe(false)
     const slotted = checkbox.find('[slot="checked-indicator"]')
     expect(slotted.exists()).toBe(true)
     expect(slotted.find('.custom-check').exists()).toBe(true)
+  })
+
+  it('size="small" 时默认小号勾选图标仅在选中态渲染，未选中与半选态不渲染', async () => {
+    const wrapper = mount(VfkCheckbox, {
+      props: {
+        modelValue: false,
+        size: 'small',
+        label: '紧凑选项',
+      },
+    })
+
+    const checkbox = wrapper.find('fluent-checkbox')
+    expect(checkbox.find('svg[slot="checked-indicator"]').exists()).toBe(false)
+
+    await wrapper.setProps({ modelValue: 'mixed' as const })
+    expect(checkbox.find('svg[slot="checked-indicator"]').exists()).toBe(false)
+
+    await wrapper.setProps({ modelValue: true })
+    const indicator = checkbox.find('svg[slot="checked-indicator"]')
+    expect(indicator.exists()).toBe(true)
+    expect(indicator.classes()).toContain('vfk-checkbox__checked-indicator')
+
+    await wrapper.setProps({ modelValue: false })
+    expect(checkbox.find('svg[slot="checked-indicator"]').exists()).toBe(false)
   })
 })

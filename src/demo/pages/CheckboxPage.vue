@@ -58,7 +58,8 @@ const tristateCode = `<VfkCheckbox :model-value="allState" label="Select all" @u
 <VfkCheckbox v-model="options[1]" label="Option B" />
 <VfkCheckbox v-model="options[2]" label="Option C" />`
 
-const variantCode = `<VfkCheckbox :model-value="true" size="small" label="Small (14px)" />
+const variantCode = `<VfkCheckbox :model-value="false" size="small" label="Small Unchecked (14px)" />
+<VfkCheckbox :model-value="true" size="small" label="Small (14px)" />
 <VfkCheckbox :model-value="true" size="medium" label="Medium (16px)" />
 <VfkCheckbox :model-value="true" size="large" label="Large (20px)" />
 <VfkCheckbox :model-value="true" shape="circular" label="Circular" />
@@ -223,6 +224,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
         <div class="demo-cards-grid">
           <DemoCard :title="messages.controls.checkbox.cardSizesShapesTitle" :code="variantCode">
             <div class="demo-stack">
+              <VfkCheckbox :model-value="false" size="small" label="Small Unchecked (14px)" />
               <VfkCheckbox :model-value="true" size="small" label="Small (14px)" />
               <VfkCheckbox :model-value="true" size="medium" label="Medium (16px)" />
               <VfkCheckbox :model-value="true" size="large" label="Large (20px)" />

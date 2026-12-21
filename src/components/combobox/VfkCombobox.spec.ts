@@ -15,6 +15,7 @@ type OptionEl = HTMLElement & {
 
 type DropdownEl = HTMLElement & {
   value: string | null
+  open?: boolean
   listbox?: HTMLElement
   enabledOptions?: OptionEl[]
   selectOption?: (index?: number, shouldEmit?: boolean) => void
@@ -479,5 +480,207 @@ describe('VfkCombobox', () => {
     expect(allowedEnter.defaultPrevented).toBe(false)
     expect(hostKeydown).toHaveBeenCalledTimes(2)
     expect(hostKeydown.mock.calls[1][0].key).toBe('Enter')
+  })
+
+  it('freeform + filter 下已有预设值替换为自定义文本（Enter / 点击 / 失焦）不与旧预设拼接', async () => {
+    const createHarness = (initialValue: string, freeform = true) => {
+      const wrapper = mount(VfkCombobox, {
+        props: {
+          freeform,
+          filter: true,
+          modelValue: initialValue,
+          'onUpdate:modelValue': (val: string) => {
+            void wrapper.setProps({ modelValue: val })
+          },
+        },
+        slots: {
+          default: () => [
+            h(VfkOption, { value: '召唤', text: '召唤' }, () => '召唤'),
+            h(VfkOption, { value: '心缘积分', text: '心缘积分' }, () => '心缘积分'),
+            h(VfkOption, { value: '神眷', text: '神眷' }, () => '神眷'),
+          ],
+        },
+      })
+
+      const dropdown = wrapper.find('fluent-dropdown').element as DropdownEl
+      const listbox = wrapper.find('fluent-listbox').element
+      const options = wrapper.findAll('fluent-option').map((o) => o.element as OptionEl)
+      const freeformOption = freeform ? options[0] : null
+      if (freeformOption) {
+        freeformOption.freeform = true
+        Object.defineProperty(freeformOption, 'text', {
+          configurable: true,
+          get: () => freeformOption.value.replace(/\s+/g, ' ').trim(),
+        })
+      }
+      for (const option of options) {
+        if (option !== freeformOption) {
+          mockOptionProps(option, option.getAttribute('text') ?? option.textContent?.trim() ?? '')
+        }
+      }
+
+      const input = replaceControlInput(dropdown)
+      const getEnabledOptions = () => options.filter((o) => !o.disabled)
+      const formatDisplayValue = () =>
+        options
+          .filter((o) => o.selected)
+          .map((o) => o.text)
+          .join('、')
+
+      const nativeSelectOption = (index = -1, shouldEmit = false) => {
+        const enabled = getEnabledOptions()
+        enabled.forEach((item, i) => {
+          item.selected = i === index
+        })
+        input.value = formatDisplayValue()
+        if (freeformOption) {
+          const text = input.value
+          const hasMatch = getEnabledOptions().some(
+            (o) => !o.freeform && o.text.startsWith(text) && text !== '',
+          )
+          if (text === '' || hasMatch) {
+            freeformOption.value = ''
+            freeformOption.selected = false
+            freeformOption.hidden = true
+          } else {
+            freeformOption.value = text
+            freeformOption.hidden = false
+          }
+        }
+        if (shouldEmit) {
+          dropdown.dispatchEvent(new Event('change', { bubbles: true }))
+        }
+      }
+
+      Object.defineProperty(dropdown, 'listbox', { configurable: true, get: () => listbox })
+      Object.defineProperty(dropdown, 'open', { configurable: true, value: true, writable: true })
+      Object.defineProperty(dropdown, 'enabledOptions', {
+        configurable: true,
+        get: getEnabledOptions,
+      })
+      Object.defineProperty(dropdown, 'selectOption', {
+        configurable: true,
+        value: nativeSelectOption,
+      })
+      Object.defineProperty(dropdown, 'value', {
+        configurable: true,
+        get: () => getEnabledOptions().find((o) => o.selected)?.value ?? null,
+      })
+
+      const presetIndex = freeform ? 2 : 1
+      nativeSelectOption(presetIndex, false)
+
+      return { wrapper, dropdown, options, freeformOption, input, getEnabledOptions, nativeSelectOption }
+    }
+
+    // 场景 1：已有预设「心缘积分」，输入「百鬼夜行」按 Enter
+    const enterCase = createHarness('心缘积分')
+    await nextTick()
+    enterCase.dropdown.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && enterCase.dropdown.open) {
+        enterCase.nativeSelectOption(0, true)
+      }
+    })
+    enterCase.input.value = '百鬼夜行'
+    enterCase.input.dispatchEvent(new Event('input', { bubbles: true }))
+    enterCase.freeformOption!.value = '百鬼夜行'
+    enterCase.freeformOption!.hidden = false
+    enterCase.input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
+    )
+    await nextTick()
+    expect(enterCase.wrapper.props('modelValue')).toBe('百鬼夜行')
+    expect(enterCase.options[2].selected).toBe(false)
+    expect(enterCase.input.value).toBe('百鬼夜行')
+
+    // 场景 2：已有预设「心缘积分」，输入「百鬼夜行」点击 freeform 选项
+    const clickCase = createHarness('心缘积分')
+    await nextTick()
+    clickCase.dropdown.addEventListener('click', (event) => {
+      const target = (event.target as Element | null)?.closest('fluent-option') as OptionEl | null
+      if (target && !target.disabled && clickCase.dropdown.open) {
+        const idx = clickCase.getEnabledOptions().indexOf(target)
+        clickCase.nativeSelectOption(idx, true)
+      }
+    })
+    clickCase.input.value = '百鬼夜行'
+    clickCase.input.dispatchEvent(new Event('input', { bubbles: true }))
+    clickCase.freeformOption!.value = '百鬼夜行'
+    clickCase.freeformOption!.hidden = false
+    clickCase.freeformOption!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    await nextTick()
+    expect(clickCase.wrapper.props('modelValue')).toBe('百鬼夜行')
+    expect(clickCase.options[2].selected).toBe(false)
+
+    // 场景 3：已有预设「心缘积分」，输入「百鬼夜行」失焦提交
+    const blurCase = createHarness('心缘积分')
+    await nextTick()
+    blurCase.input.addEventListener('change', () => {
+      const enabled = blurCase.getEnabledOptions()
+      const idx = enabled.findIndex((o) => o.text === blurCase.input.value)
+      blurCase.nativeSelectOption(idx, true)
+    })
+    blurCase.input.value = '百鬼夜行'
+    blurCase.input.dispatchEvent(new Event('input', { bubbles: true }))
+    blurCase.freeformOption!.value = '百鬼夜行'
+    blurCase.freeformOption!.hidden = false
+    blurCase.input.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    expect(blurCase.wrapper.props('modelValue')).toBe('百鬼夜行')
+    expect(blurCase.options[2].selected).toBe(false)
+
+    // 场景 4：已有预设「心缘积分」，输入「神」过滤掉旧预设后按 Enter 选中「神眷」
+    const presetSwitchCase = createHarness('心缘积分')
+    await nextTick()
+    presetSwitchCase.dropdown.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && presetSwitchCase.dropdown.open) {
+        const enabled = presetSwitchCase.getEnabledOptions()
+        const idx = enabled.findIndex((o) => o.value === '神眷')
+        presetSwitchCase.nativeSelectOption(idx, true)
+      }
+    })
+    presetSwitchCase.input.value = '神'
+    presetSwitchCase.input.dispatchEvent(new Event('input', { bubbles: true }))
+    presetSwitchCase.input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
+    )
+    await nextTick()
+    expect(presetSwitchCase.wrapper.props('modelValue')).toBe('神眷')
+    expect(presetSwitchCase.options[2].selected).toBe(false)
+    expect(presetSwitchCase.options[3].selected).toBe(true)
+
+    // 场景 5：已有自定义值「百鬼夜行」，清空输入新自定义值「活动限定」按 Enter
+    const customReplaceCase = createHarness('百鬼夜行')
+    await nextTick()
+    customReplaceCase.dropdown.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && customReplaceCase.dropdown.open) {
+        customReplaceCase.nativeSelectOption(0, true)
+      }
+    })
+    customReplaceCase.input.value = '活动限定'
+    customReplaceCase.input.dispatchEvent(new Event('input', { bubbles: true }))
+    customReplaceCase.freeformOption!.value = '活动限定'
+    customReplaceCase.freeformOption!.hidden = false
+    customReplaceCase.input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
+    )
+    await nextTick()
+    expect(customReplaceCase.wrapper.props('modelValue')).toBe('活动限定')
+
+    // 场景 6：非 freeform 模式输入不匹配文本后失焦，保留原预设值且不清空
+    const nonFreeformCase = createHarness('心缘积分', false)
+    await nextTick()
+    nonFreeformCase.input.addEventListener('change', () => {
+      const enabled = nonFreeformCase.getEnabledOptions()
+      const idx = enabled.findIndex((o) => o.text === nonFreeformCase.input.value)
+      nonFreeformCase.nativeSelectOption(idx, true)
+    })
+    nonFreeformCase.input.value = '不存在的选项'
+    nonFreeformCase.input.dispatchEvent(new Event('input', { bubbles: true }))
+    nonFreeformCase.input.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    expect(nonFreeformCase.wrapper.props('modelValue')).toBe('心缘积分')
+    expect(nonFreeformCase.wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(nonFreeformCase.options[1].selected).toBe(true)
   })
 })
