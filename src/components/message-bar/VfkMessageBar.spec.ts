@@ -1,6 +1,6 @@
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import { VfkMessageBar } from './index'
 
 const mountedWrappers: VueWrapper[] = []
@@ -71,7 +71,7 @@ describe('VfkMessageBar', () => {
 
   it('默认不渲染关闭按钮，渲染 actions 插槽', () => {
     const wrapper = mount(VfkMessageBar, {
-      slots: { default: '提示', actions: '<fluent-button class="retry">重试</fluent-button>' },
+      slots: { default: '提示', actions: () => h('fluent-button', { class: 'retry' }, '重试') },
     })
 
     expect(wrapper.find('[slot="dismiss"]').exists()).toBe(false)
