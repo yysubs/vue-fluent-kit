@@ -1186,6 +1186,92 @@ export interface DemoControlsMessages {
     cardIconTitle: string
     apiSlots: string
   }
+  datePicker: {
+    desc: string
+    catalogDesc: string
+    secRangeClear: string
+    secWeekStart: string
+    secAppearancesSizes: string
+    secStatesI18n: string
+    sampleLabel: string
+    cardRangeTitle: string
+    cardRangeDesc: string
+    cardClearableTitle: string
+    cardClearableDesc: string
+    cardWeekMondayTitle: string
+    cardWeekSundayTitle: string
+    cardAppearancesTitle: string
+    cardSizesTitle: string
+    cardStatesTitle: string
+    cardI18nTitle: string
+    cardI18nDesc: string
+    labelDisabled: string
+    labelReadonly: string
+    labelRequired: string
+    todayEnLabel: string
+    placeholderEn: string
+    clearBtnLabel: string
+    openBtnLabel: string
+    prevMonthEn: string
+    nextMonthEn: string
+    prevYearEn: string
+    nextYearEn: string
+    apiModelValue: string
+    apiMinMax: string
+    apiAppearance: string
+    apiSize: string
+    apiPlaceholder: string
+    apiClearable: string
+    apiFirstDayOfWeek: string
+    apiFlags: string
+    apiName: string
+    apiLocaleLabels: string
+    apiWeekdayLabels: string
+    apiFormatMonthTitle: string
+    apiUpdate: string
+    apiChange: string
+    apiOpenChange: string
+    apiExpose: string
+  }
+  spinButton: {
+    desc: string
+    catalogDesc: string
+    secAppearancesSizes: string
+    secPrecisionBounds: string
+    secStates: string
+    cardAppearancesTitle: string
+    cardSizesTitle: string
+    cardPrecisionTitle: string
+    cardPrecisionDesc: string
+    cardBoundsTitle: string
+    cardBoundsDesc: string
+    cardHideControlsTitle: string
+    cardStatesTitle: string
+    labelDecimal: string
+    labelBounds: string
+    labelNoControls: string
+    labelDisabled: string
+    labelReadonly: string
+    labelIncrement: string
+    labelDecrement: string
+    apiModelValue: string
+    apiMinMax: string
+    apiStep: string
+    apiStepPage: string
+    apiPrecision: string
+    apiAppearance: string
+    apiSize: string
+    apiPlaceholder: string
+    apiHideControls: string
+    apiFlags: string
+    apiName: string
+    apiAriaLabels: string
+    apiUpdate: string
+    apiChange: string
+    apiInput: string
+    apiSlots: string
+    apiExpose: string
+  }
 }
 
 export const controlsZhCN: DemoControlsMessages = {
@@ -1269,7 +1355,7 @@ export const controlsZhCN: DemoControlsMessages = {
     catalogDesc: '支持 boolean / mixed 三态、自动 label 关联与圆角形状',
     apiModelValue: '当前勾选状态，支持 true / false / "mixed"',
     apiShape: '指示器形状',
-    apiSize: '指示器尺寸',
+    apiSize: '指示器尺寸（small 14px / medium 16px / large 20px）',
     apiLabel: '标签文本（未传默认插槽时生效）',
     apiLabelPosition: '标签相对勾选框的位置',
     apiFlags: '禁用与必填状态（开启 required 时显示星号）',
@@ -2377,6 +2463,92 @@ export const controlsZhCN: DemoControlsMessages = {
     cardIconTitle: '前后置图标与仅图标模式',
     apiSlots: '主文案、说明文字（映射 slot="description"）及前后置图标插槽（映射 slot="start" / "end"）',
   },
+  datePicker: {
+    desc: '参照 Fluent 2 DatePicker 规范，基于 VfkInput 与 VfkPopover 组合封装的单日选择器，支持本地整数日期校验、范围限制、清空、每周起始日与完整键盘导航。',
+    catalogDesc: '单日选择器，支持范围限制、清空、周起始日与键盘导航',
+    secRangeClear: '范围限制与清空',
+    secWeekStart: '每周起始日',
+    secAppearancesSizes: '外观与尺寸',
+    secStatesI18n: '禁用、只读与自定义文案',
+    sampleLabel: '选择日期',
+    cardRangeTitle: 'min / max 可选范围限制',
+    cardRangeDesc: '限制仅可选择 2026-12-05 至 2026-12-25 之间的日期，超出范围的格点会置灰禁用。',
+    cardClearableTitle: '可清空与手动输入校验',
+    cardClearableDesc: '支持 clearable 清空按钮；手动输入非法日期（如 2026-02-29）失焦后自动恢复上次有效值。',
+    cardWeekMondayTitle: '周一为首列（默认 firstDayOfWeek="1"）',
+    cardWeekSundayTitle: '周日为首列（firstDayOfWeek="0"）',
+    cardAppearancesTitle: '四种视觉外观（appearance）',
+    cardSizesTitle: '三档控件尺寸（size）',
+    cardStatesTitle: '禁用与只读状态',
+    cardI18nTitle: '自定义星期表头、年月标题与操作文案',
+    cardI18nDesc: '通过 weekdayLabels、formatMonthTitle 与各类无障碍文案 prop 覆写默认简体中文。',
+    labelDisabled: '禁用状态',
+    labelReadonly: '只读状态',
+    labelRequired: '必填日期',
+    todayEnLabel: 'Today',
+    placeholderEn: 'Select a date',
+    clearBtnLabel: '清除日期',
+    openBtnLabel: '打开日历',
+    prevMonthEn: 'Previous month',
+    nextMonthEn: 'Next month',
+    prevYearEn: 'Previous year',
+    nextYearEn: 'Next year',
+    apiModelValue: '选中日期，标准 "YYYY-MM-DD" 字符串或空串；不传时为非受控模式',
+    apiMinMax: '最小 / 最大可选日期（"YYYY-MM-DD" 字符串）',
+    apiAppearance: '输入框视觉外观（复用 VfkInput）',
+    apiSize: '控件尺寸（复用 VfkInput）',
+    apiPlaceholder: '占位提示文字',
+    apiClearable: '存在有效值且未禁用 / 只读时显示清除按钮',
+    apiFirstDayOfWeek: '每周起始日，0 为周日、1 为周一',
+    apiFlags: '禁用、只读与必填状态',
+    apiName: '表单字段名',
+    apiLocaleLabels: '日历按钮、清除、「今天」及翻月 / 翻年按钮的无障碍与显示文案',
+    apiWeekdayLabels: '按周日到周六排列的 7 项星期表头文案',
+    apiFormatMonthTitle: '自定义日历头部年月标题格式化函数',
+    apiUpdate: '日期选中、提交或清空时同步更新 v-model',
+    apiChange: '日期变更提交时触发',
+    apiOpenChange: '日历浮层展开或收起时触发',
+    apiExpose: '暴露实例引用与 focus / blur / open / close / clear 方法',
+  },
+  spinButton: {
+    desc: '参照 Fluent 2 SpinButton 规范，基于 VfkInput 组合封装的步进输入框，支持小数精度舍入、边界裁剪、翻页步进、隐藏按钮与键盘导航。',
+    catalogDesc: '数值步进输入框，支持小数精度、边界裁剪与键盘导航',
+    secAppearancesSizes: '外观与尺寸',
+    secPrecisionBounds: '小数精度与边界限制',
+    secStates: '隐藏按钮与状态',
+    cardAppearancesTitle: '四种视觉外观（appearance）',
+    cardSizesTitle: '三档控件尺寸（size）',
+    cardPrecisionTitle: '小数 step 与 precision 精度舍入',
+    cardPrecisionDesc: '通过十进制舍入消除浮点误差（如 0.1 + 0.2 精确显示为 0.30）。',
+    cardBoundsTitle: 'min / max 边界与 stepPage 翻页步进',
+    cardBoundsDesc: '聚焦后可用 ArrowUp / ArrowDown 步进，PageUp / PageDown 按 stepPage 增减，Home / End 跳至边界。',
+    cardHideControlsTitle: '隐藏右侧步进按钮（hideControls）',
+    cardStatesTitle: '禁用与只读状态',
+    labelDecimal: '小数步进（step 0.1，precision 2）',
+    labelBounds: '边界限制（0–100，stepPage 20）',
+    labelNoControls: '仅键盘 / 输入模式',
+    labelDisabled: '禁用状态',
+    labelReadonly: '只读状态',
+    labelIncrement: '增加',
+    labelDecrement: '减少',
+    apiModelValue: '当前数值，用于 v-model 双向绑定；清空提交时为 null',
+    apiMinMax: '允许的最小值 / 最大值（非法或 min > max 时忽略）',
+    apiStep: '单次步进增量，非法值回退为 1',
+    apiStepPage: 'PageUp / PageDown 翻页步进增量，默认 step × 10',
+    apiPrecision: '显示与舍入的小数位数（0–100 非负整数）',
+    apiAppearance: '输入框视觉外观（与 VfkInput 一致）',
+    apiSize: '控件尺寸（与 VfkInput 一致）',
+    apiPlaceholder: '占位提示文字',
+    apiHideControls: '是否隐藏右侧上下步进按钮',
+    apiFlags: '禁用、只读与必填状态',
+    apiName: '表单字段名',
+    apiAriaLabels: '增加与减少按钮的无障碍名称（aria-label）',
+    apiUpdate: '步进、键盘跳转或提交后数值变化时触发',
+    apiChange: '数值变更提交时触发，附带原生事件',
+    apiInput: '输入为空串或合法完整数字时触发',
+    apiSlots: '内置标签与前置内容插槽（透传至 VfkInput）',
+    apiExpose: '暴露实例引用与 focus / blur / select / stepUp / stepDown 方法',
+  },
 }
 
 export const controlsZhTW: DemoControlsMessages = {
@@ -2460,7 +2632,7 @@ export const controlsZhTW: DemoControlsMessages = {
     catalogDesc: '支援 boolean / mixed 三態、自動 label 關聯與圓角形狀',
     apiModelValue: '目前勾選狀態，支援 true / false / "mixed"',
     apiShape: '指示器形狀',
-    apiSize: '指示器尺寸',
+    apiSize: '指示器尺寸（small 14px / medium 16px / large 20px）',
     apiLabel: '標籤文字（未傳預設插槽時生效）',
     apiLabelPosition: '標籤相對核取方塊的位置',
     apiFlags: '停用與必填狀態（開啟 required 時顯示星號）',
@@ -3568,6 +3740,92 @@ export const controlsZhTW: DemoControlsMessages = {
     cardIconTitle: '前後置圖示與僅圖示模式',
     apiSlots: '主文案、說明文字（對應 slot="description"）及前後置圖示插槽（對應 slot="start" / "end"）',
   },
+  datePicker: {
+    desc: '參照 Fluent 2 DatePicker 規範，基於 VfkInput 與 VfkPopover 組合封裝的單日選擇器，支援本地整數日期校驗、範圍限制、清除、每週起始日與完整鍵盤導覽。',
+    catalogDesc: '單日選擇器，支援範圍限制、清除、週起始日與鍵盤導覽',
+    secRangeClear: '範圍限制與清除',
+    secWeekStart: '每週起始日',
+    secAppearancesSizes: '外觀與尺寸',
+    secStatesI18n: '停用、唯讀與自訂文案',
+    sampleLabel: '選擇日期',
+    cardRangeTitle: 'min / max 可選範圍限制',
+    cardRangeDesc: '限制僅可選擇 2026-12-05 至 2026-12-25 之間的日期，超出範圍的格點會置灰停用。',
+    cardClearableTitle: '可清除與手動輸入校驗',
+    cardClearableDesc: '支援 clearable 清除按鈕；手動輸入非法日期（如 2026-02-29）失焦後自動還原上次有效值。',
+    cardWeekMondayTitle: '週一為首列（預設 firstDayOfWeek="1"）',
+    cardWeekSundayTitle: '週日為首列（firstDayOfWeek="0"）',
+    cardAppearancesTitle: '四種視覺外觀（appearance）',
+    cardSizesTitle: '三檔元件尺寸（size）',
+    cardStatesTitle: '停用與唯讀狀態',
+    cardI18nTitle: '自訂星期表頭、年月標題與操作文案',
+    cardI18nDesc: '透過 weekdayLabels、formatMonthTitle 與各類無障礙文案 prop 覆寫預設簡體中文。',
+    labelDisabled: '停用狀態',
+    labelReadonly: '唯讀狀態',
+    labelRequired: '必填日期',
+    todayEnLabel: 'Today',
+    placeholderEn: 'Select a date',
+    clearBtnLabel: '清除日期',
+    openBtnLabel: '開啟日曆',
+    prevMonthEn: 'Previous month',
+    nextMonthEn: 'Next month',
+    prevYearEn: 'Previous year',
+    nextYearEn: 'Next year',
+    apiModelValue: '選取日期，標準 "YYYY-MM-DD" 字串或空字串；不傳時為非受控模式',
+    apiMinMax: '最小 / 最大可選日期（"YYYY-MM-DD" 字串）',
+    apiAppearance: '輸入框視覺外觀（沿用 VfkInput）',
+    apiSize: '元件尺寸（沿用 VfkInput）',
+    apiPlaceholder: '佔位提示文字',
+    apiClearable: '存在有效值且未停用 / 唯讀時顯示清除按鈕',
+    apiFirstDayOfWeek: '每週起始日，0 為週日、1 為週一',
+    apiFlags: '停用、唯讀與必填狀態',
+    apiName: '表單欄位名稱',
+    apiLocaleLabels: '日曆按鈕、清除、「今天」及翻月 / 翻年按鈕的無障礙與顯示文案',
+    apiWeekdayLabels: '按週日到週六排列的 7 項星期表頭文案',
+    apiFormatMonthTitle: '自訂日曆標頭年月標題格式化函式',
+    apiUpdate: '日期選取、提交或清除時同步更新 v-model',
+    apiChange: '日期變更提交時觸發',
+    apiOpenChange: '日曆浮層展開或收合時觸發',
+    apiExpose: '暴露實例參照與 focus / blur / open / close / clear 方法',
+  },
+  spinButton: {
+    desc: '參照 Fluent 2 SpinButton 規範，基於 VfkInput 組合封裝的步進輸入框，支援小數精度捨入、邊界裁剪、翻頁步進、隱藏按鈕與鍵盤導覽。',
+    catalogDesc: '數值步進輸入框，支援小數精度、邊界裁剪與鍵盤導覽',
+    secAppearancesSizes: '外觀與尺寸',
+    secPrecisionBounds: '小數精度與邊界限制',
+    secStates: '隱藏按鈕與狀態',
+    cardAppearancesTitle: '四種視覺外觀（appearance）',
+    cardSizesTitle: '三檔元件尺寸（size）',
+    cardPrecisionTitle: '小數 step 與 precision 精度捨入',
+    cardPrecisionDesc: '透過十進位捨入消除浮點誤差（如 0.1 + 0.2 精確顯示為 0.30）。',
+    cardBoundsTitle: 'min / max 邊界與 stepPage 翻頁步進',
+    cardBoundsDesc: '聚焦後可用 ArrowUp / ArrowDown 步進，PageUp / PageDown 按 stepPage 增減，Home / End 跳至邊界。',
+    cardHideControlsTitle: '隱藏右側步進按鈕（hideControls）',
+    cardStatesTitle: '停用與唯讀狀態',
+    labelDecimal: '小數步進（step 0.1，precision 2）',
+    labelBounds: '邊界限制（0–100，stepPage 20）',
+    labelNoControls: '僅鍵盤 / 輸入模式',
+    labelDisabled: '停用狀態',
+    labelReadonly: '唯讀狀態',
+    labelIncrement: '增加',
+    labelDecrement: '減少',
+    apiModelValue: '目前數值，用於 v-model 雙向繫結；清空提交時為 null',
+    apiMinMax: '允許的最小值 / 最大值（非法或 min > max 時忽略）',
+    apiStep: '單次步進增量，非法值回退為 1',
+    apiStepPage: 'PageUp / PageDown 翻頁步進增量，預設 step × 10',
+    apiPrecision: '顯示與捨入的小數位數（0–100 非負整數）',
+    apiAppearance: '輸入框視覺外觀（與 VfkInput 一致）',
+    apiSize: '元件尺寸（與 VfkInput 一致）',
+    apiPlaceholder: '佔位提示文字',
+    apiHideControls: '是否隱藏右側上下步進按鈕',
+    apiFlags: '停用、唯讀與必填狀態',
+    apiName: '表單欄位名稱',
+    apiAriaLabels: '增加與減少按鈕的無障礙名稱（aria-label）',
+    apiUpdate: '步進、鍵盤跳轉或提交後數值變化時觸發',
+    apiChange: '數值變更提交時觸發，附帶原生事件',
+    apiInput: '輸入為空字串或合法完整數字時觸發',
+    apiSlots: '內建標籤與前置內容插槽（透傳至 VfkInput）',
+    apiExpose: '暴露實例參照與 focus / blur / select / stepUp / stepDown 方法',
+  },
 }
 
 export const controlsEnUS: DemoControlsMessages = {
@@ -3651,7 +3909,7 @@ export const controlsEnUS: DemoControlsMessages = {
     catalogDesc: 'Boolean & mixed tri-state v-model, accessible label & shapes',
     apiModelValue: 'Checked state: true, false, or "mixed"',
     apiShape: 'Indicator shape',
-    apiSize: 'Indicator size',
+    apiSize: 'Indicator size (small 14px / medium 16px / large 20px)',
     apiLabel: 'Label text (used when default slot is omitted)',
     apiLabelPosition: 'Label position relative to checkbox',
     apiFlags: 'Disabled and required states (shows asterisk when required)',
@@ -4758,5 +5016,91 @@ export const controlsEnUS: DemoControlsMessages = {
     cardVariantsTitle: 'Three Sizes & Shapes',
     cardIconTitle: 'Start / End Icons & Icon-only',
     apiSlots: 'Main label, description (mapped to slot="description"), and start / end icon slots (mapped to slot="start" / "end")',
+  },
+  datePicker: {
+    desc: 'Single-day date picker modeled after Fluent 2 DatePicker and composed from VfkInput and VfkPopover, with local integer date validation, min / max bounds, clearable state, firstDayOfWeek toggle, and full keyboard navigation.',
+    catalogDesc: 'Single-day picker with bounds, clear button, week start & keyboard nav',
+    secRangeClear: 'Bounds & clearable',
+    secWeekStart: 'First day of week',
+    secAppearancesSizes: 'Appearances & sizes',
+    secStatesI18n: 'States & custom localization',
+    sampleLabel: 'Select date',
+    cardRangeTitle: 'min / max date bounds',
+    cardRangeDesc: 'Restricts selection to 2026-12-05 through 2026-12-25. Out-of-range days are disabled.',
+    cardClearableTitle: 'Clearable & manual input validation',
+    cardClearableDesc: 'Shows a clear button when clearable is set. Invalid manual input (such as 2026-02-29) reverts on blur.',
+    cardWeekMondayTitle: 'Monday first (default firstDayOfWeek="1")',
+    cardWeekSundayTitle: 'Sunday first (firstDayOfWeek="0")',
+    cardAppearancesTitle: 'Four appearances',
+    cardSizesTitle: 'Three sizes',
+    cardStatesTitle: 'Disabled & readonly states',
+    cardI18nTitle: 'Custom weekday headers, month title & labels',
+    cardI18nDesc: 'Override the built-in Simplified Chinese copy with weekdayLabels, formatMonthTitle, and accessibility label props.',
+    labelDisabled: 'Disabled state',
+    labelReadonly: 'Readonly state',
+    labelRequired: 'Required date',
+    todayEnLabel: 'Today',
+    placeholderEn: 'Select a date',
+    clearBtnLabel: 'Clear date',
+    openBtnLabel: 'Open calendar',
+    prevMonthEn: 'Previous month',
+    nextMonthEn: 'Next month',
+    prevYearEn: 'Previous year',
+    nextYearEn: 'Next year',
+    apiModelValue: 'Selected date as "YYYY-MM-DD" or empty string; uncontrolled when omitted',
+    apiMinMax: 'Minimum / maximum selectable dates ("YYYY-MM-DD")',
+    apiAppearance: 'Input visual appearance (shared with VfkInput)',
+    apiSize: 'Control size (shared with VfkInput)',
+    apiPlaceholder: 'Input placeholder text',
+    apiClearable: 'Show clear button when a value exists and not disabled / readonly',
+    apiFirstDayOfWeek: 'First day of week: 0 for Sunday, 1 for Monday',
+    apiFlags: 'Disabled, readonly, and required flags',
+    apiName: 'Form field name',
+    apiLocaleLabels: 'Labels and aria-labels for calendar trigger, clear, today, and navigation buttons',
+    apiWeekdayLabels: 'Seven weekday labels ordered Sunday through Saturday',
+    apiFormatMonthTitle: 'Formatter function for the calendar month/year heading',
+    apiUpdate: 'Emitted when the date is picked, committed, or cleared',
+    apiChange: 'Emitted when a date change is committed',
+    apiOpenChange: 'Emitted when the calendar popover opens or closes',
+    apiExpose: 'Exposes element refs and focus / blur / open / close / clear methods',
+  },
+  spinButton: {
+    desc: 'Numeric stepper input modeled after Fluent 2 SpinButton and built on VfkInput, featuring decimal precision rounding, min / max clamping, page stepping, optional hidden controls, and keyboard navigation.',
+    catalogDesc: 'Numeric stepper with decimal precision, bounds & keyboard nav',
+    secAppearancesSizes: 'Appearances & sizes',
+    secPrecisionBounds: 'Decimal precision & bounds',
+    secStates: 'Hidden controls & states',
+    cardAppearancesTitle: 'Four appearances',
+    cardSizesTitle: 'Three sizes',
+    cardPrecisionTitle: 'Decimal step & precision rounding',
+    cardPrecisionDesc: 'Uses decimal rounding to avoid floating-point drift (for example, 0.1 + 0.2 displays cleanly as 0.30).',
+    cardBoundsTitle: 'min / max bounds & stepPage',
+    cardBoundsDesc: 'Use ArrowUp / ArrowDown to step, PageUp / PageDown for stepPage, and Home / End to jump to bounds.',
+    cardHideControlsTitle: 'Hidden stepper buttons (hideControls)',
+    cardStatesTitle: 'Disabled & readonly states',
+    labelDecimal: 'Decimal step (step 0.1, precision 2)',
+    labelBounds: 'Bounds (0–100, stepPage 20)',
+    labelNoControls: 'Keyboard / input only',
+    labelDisabled: 'Disabled state',
+    labelReadonly: 'Readonly state',
+    labelIncrement: 'Increment',
+    labelDecrement: 'Decrement',
+    apiModelValue: 'Current numeric value for v-model; null when cleared and committed',
+    apiMinMax: 'Allowed min / max bounds (ignored when non-finite or min > max)',
+    apiStep: 'Step increment; invalid values fall back to 1',
+    apiStepPage: 'PageUp / PageDown increment; defaults to step × 10',
+    apiPrecision: 'Decimal places for rounding and display (integer 0–100)',
+    apiAppearance: 'Input visual appearance (shared with VfkInput)',
+    apiSize: 'Control size (shared with VfkInput)',
+    apiPlaceholder: 'Input placeholder text',
+    apiHideControls: 'Hide the trailing increment / decrement buttons',
+    apiFlags: 'Disabled, readonly, and required flags',
+    apiName: 'Form field name',
+    apiAriaLabels: 'Accessible aria-label strings for increment and decrement buttons',
+    apiUpdate: 'Emitted when the value changes via step, key jump, or commit',
+    apiChange: 'Emitted on commit with the native event',
+    apiInput: 'Emitted when input is empty or a complete valid number',
+    apiSlots: 'Built-in label and leading slot forwarded to VfkInput',
+    apiExpose: 'Exposes refs and focus / blur / select / stepUp / stepDown methods',
   },
 }

@@ -5,7 +5,7 @@ export type CheckboxValue = boolean | 'mixed'
 export type CheckboxShape = 'square' | 'circular'
 
 /** 指示器尺寸 */
-export type CheckboxSize = 'medium' | 'large'
+export type CheckboxSize = 'small' | 'medium' | 'large'
 
 /** 标签相对勾选框的位置 */
 export type CheckboxLabelPosition = 'after' | 'before'

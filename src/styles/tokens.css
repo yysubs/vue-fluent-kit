@@ -1,6 +1,6 @@
 /* 由 @fluentui/tokens 1.0.0-alpha.24 的 webLightTheme / webDarkTheme 生成，不手改。 */
 
-@layer vfk-tokens, vfk-brand, vfk-brand-scope;
+@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope;
 
 @layer vfk-tokens {
   :root,

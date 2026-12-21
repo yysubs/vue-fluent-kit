@@ -84,6 +84,7 @@ defineExpose({
   <span
     class="vfk-checkbox"
     :class="[
+      `vfk-checkbox--${size}`,
       `vfk-checkbox--label-${labelPosition}`,
       { 'vfk-checkbox--disabled': disabled },
       rootClass,
@@ -97,14 +98,30 @@ defineExpose({
       :checked.prop="modelValue === true"
       :indeterminate.prop="modelValue === 'mixed'"
       :shape="shape"
-      :size="size"
+      :size="size === 'small' ? 'medium' : size"
       :disabled.attr="disabled ? '' : undefined"
       :required.attr="required ? '' : undefined"
       :name.attr="name"
       :value.attr="value"
       @change="handleChange"
     >
-      <slot v-if="$slots.checkedIndicator" name="checkedIndicator" slot="checked-indicator" />
+      <span v-if="$slots.checkedIndicator" slot="checked-indicator" class="vfk-slot-inline">
+        <slot name="checkedIndicator" />
+      </span>
+      <svg
+        v-else-if="size === 'small'"
+        slot="checked-indicator"
+        viewBox="-1 -1 14 14"
+        width="12"
+        height="12"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M9.76 3.2c.3.29.32.76.04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7L8.7 3.24a.75.75 0 0 1 1.06-.04Z"
+          fill="currentColor"
+        />
+      </svg>
       <slot
         v-if="$slots.indeterminateIndicator"
         name="indeterminateIndicator"

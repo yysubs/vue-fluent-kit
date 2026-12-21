@@ -1504,6 +1504,14 @@ body {
   border-bottom: none;
 }
 
+.demo-type-row--tokens {
+  grid-template-columns: minmax(260px, max-content) minmax(0, 1fr) auto;
+}
+
+.demo-type-row--tokens > .demo-api-name {
+  min-width: 0;
+}
+
 .demo-shadow-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
@@ -1802,6 +1810,15 @@ body {
   .demo-content {
     padding: 32px 32px 64px;
   }
+
+  .demo-type-row--tokens {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) auto;
+  }
+
+  .demo-type-row--tokens > .demo-api-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (max-width: 960px) {
@@ -1853,7 +1870,8 @@ body {
   .demo-catalog-grid,
   .demo-theme-split,
   .demo-spec-grid,
-  .demo-roadmap-grid {
+  .demo-roadmap-grid,
+  .demo-radius-compare-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1867,9 +1885,15 @@ body {
     border-top: var(--strokeWidthThin) solid var(--colorNeutralStrokeAlpha);
   }
 
-  .demo-type-row {
+  .demo-type-row,
+  .demo-type-row--tokens {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacingVerticalXS);
+  }
+
+  .demo-type-row--tokens > .demo-api-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -2178,4 +2202,114 @@ body {
   gap: var(--spacingHorizontalXS);
   color: var(--colorNeutralForeground2);
   font-size: var(--fontSizeBase300);
+}
+
+/* 全站圆角实时定制与局部对比 */
+.demo-radius-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacingVerticalS) var(--spacingHorizontalM);
+}
+
+.demo-radius-spin-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+}
+
+.demo-radius-spin-label {
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightMedium);
+  color: var(--colorNeutralForeground2);
+  white-space: nowrap;
+}
+
+.demo-radius-spin-input {
+  width: 112px;
+}
+
+.demo-radius-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingVerticalXS) var(--spacingHorizontalS);
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAlpha);
+  border-radius: var(--borderRadiusLarge);
+  background: var(--colorNeutralBackground2);
+  font-size: var(--fontSizeBase200);
+  color: var(--colorNeutralForeground3);
+}
+
+.demo-radius-readout__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXXS);
+  font-family: var(--fontFamilyMonospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--colorNeutralForeground2);
+}
+
+.demo-radius-readout__value {
+  color: var(--colorBrandForeground1);
+  font-weight: var(--fontWeightSemibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-radius-value {
+  font-family: var(--fontFamilyMonospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-radius-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacingHorizontalL);
+}
+
+.demo-radius-compare-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+  padding: var(--spacingVerticalL);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
+  border-radius: var(--borderRadius2XLarge);
+  background: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow4);
+}
+
+.demo-radius-compare-pane__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacingHorizontalS);
+}
+
+.demo-radius-compare-pane__title {
+  margin: 0;
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  color: var(--colorNeutralForeground1);
+}
+
+.demo-radius-compare-pane__sample {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+  padding: var(--spacingVerticalM);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
+  border-radius: var(--borderRadiusLarge);
+  background: var(--colorNeutralBackground2);
+}
+
+@media (forced-colors: active) {
+  .demo-radius-readout,
+  .demo-radius-compare-pane,
+  .demo-radius-compare-pane__sample {
+    background: Canvas;
+    border-color: CanvasText;
+  }
 }

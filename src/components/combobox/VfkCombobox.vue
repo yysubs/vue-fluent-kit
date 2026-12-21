@@ -2,7 +2,15 @@
 import '@fluentui/web-components/dropdown.js'
 import '@fluentui/web-components/listbox.js'
 import '@fluentui/web-components/option.js'
-import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  ref,
+  watch,
+} from 'vue'
 import { SELECT_CONTEXT_KEY } from '../select/context'
 import type { VfkComboboxProps } from './types'
 
@@ -24,6 +32,7 @@ interface FluentDropdownElement extends HTMLElement {
 }
 
 const FILTERED_ATTR = 'data-vfk-filtered'
+const IME_BLOCKED_KEYS = new Set(['Enter', 'Escape', 'ArrowDown', 'ArrowUp'])
 
 const props = withDefaults(defineProps<VfkComboboxProps>(), {
   modelValue: undefined,
@@ -68,6 +77,11 @@ provide(SELECT_CONTEXT_KEY, {
 })
 
 let collator: Intl.Collator | undefined
+let boundControl: HTMLInputElement | null = null
+let hostObserver: MutationObserver | null = null
+let isComposing = false
+let hasKeyboardNavigated = false
+let isUnmounted = false
 
 /** 与官方 combobox 一致的前缀匹配规则：忽略大小写与重音 */
 function matchesQuery(text: string, query: string) {
@@ -81,8 +95,23 @@ function getControl() {
 }
 
 function getOptions() {
-  if (!el.value) return []
+  if (!el.value) {
+    return []
+  }
   return Array.from(el.value.querySelectorAll('fluent-option')) as FluentOptionElement[]
+}
+
+function isFreeformOption(option: FluentOptionElement) {
+  return Boolean(option.freeform || option.hasAttribute('freeform'))
+}
+
+function syncFreeformOption(option: FluentOptionElement, value: string) {
+  option.value = value
+  option.hidden = false
+  const output = option.querySelector('output')
+  if (output) {
+    output.textContent = value
+  }
 }
 
 /**
@@ -92,60 +121,208 @@ function getOptions() {
 function applyFilter(query: string) {
   const active = props.filter && query !== ''
   for (const option of getOptions()) {
-    if (option.freeform) continue
+    if (isFreeformOption(option)) {
+      continue
+    }
     const hide = active && !matchesQuery(option.text, query)
     const wasHidden = option.hasAttribute(FILTERED_ATTR)
-    if (hide === wasHidden) continue
+    if (hide === wasHidden) {
+      continue
+    }
     option.toggleAttribute(FILTERED_ATTR, hide)
     option.hidden = hide
     option.disabled = hide || option.hasAttribute('disabled') || props.disabled
   }
 }
 
-/** 将底层选项选中态与当前值保持同步，同时刷新输入框显示文本 */
+/** 将底层选项选中态与当前值保持同步，同时刷新 freeform 选项文本与输入框显示值 */
 function syncSelectedValue() {
   const value = currentValue.value
-  if (value === undefined || !el.value) return
+  if (value === undefined || !el.value) {
+    return
+  }
   if (el.value.listbox) {
     const enabled = el.value.enabledOptions ?? []
-    let idx = enabled.findIndex((option) => !option.freeform && option.value === value)
+    let idx = enabled.findIndex((option) => !isFreeformOption(option) && option.value === value)
+    let matchedFreeform = false
     if (idx < 0 && props.freeform && value !== '') {
-      const freeformOption = enabled.find((option) => option.freeform)
+      const freeformOption = enabled.find((option) => isFreeformOption(option))
       if (freeformOption) {
-        freeformOption.value = value
-        freeformOption.hidden = false
+        syncFreeformOption(freeformOption, value)
         idx = enabled.indexOf(freeformOption)
+        matchedFreeform = true
       }
     }
     el.value.selectOption(idx, false)
+    if (matchedFreeform) {
+      const control = getControl()
+      if (control && control.value !== value) {
+        control.value = value
+      }
+    }
     return
   }
+  let matched = false
+  let freeformOption: FluentOptionElement | null = null
   for (const option of getOptions()) {
-    if (option.freeform) continue
-    option.selected = option.value === value
+    if (isFreeformOption(option)) {
+      freeformOption = option
+      continue
+    }
+    const isMatch = option.value === value
+    option.selected = isMatch
+    if (isMatch) {
+      matched = true
+    }
+  }
+  if (freeformOption) {
+    if (!matched && props.freeform && value !== '') {
+      syncFreeformOption(freeformOption, value)
+      freeformOption.selected = true
+      const control = getControl()
+      if (control && control.value !== value) {
+        control.value = value
+      }
+    } else {
+      freeformOption.selected = false
+    }
   }
 }
 
-onMounted(syncSelectedValue)
+function handleCompositionStart() {
+  isComposing = true
+}
+
+function handleCompositionEnd() {
+  isComposing = false
+}
+
+function handleControlKeydown(event: KeyboardEvent) {
+  const composing = isComposing || event.isComposing || event.keyCode === 229
+  if (composing) {
+    if (IME_BLOCKED_KEYS.has(event.key)) {
+      // 仅阻止冒泡避免触发宿主 fluent-dropdown 的键盘处理，保留输入法默认上屏行为
+      event.stopPropagation()
+    }
+    return
+  }
+
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    hasKeyboardNavigated = true
+    return
+  }
+
+  if (event.key === 'Enter' && boundControl && boundControl.value === '' && !hasKeyboardNavigated) {
+    event.preventDefault()
+    event.stopPropagation()
+    if (currentValue.value && !props.disabled) {
+      uncontrolledValue.value = ''
+      if (el.value?.listbox) {
+        el.value.selectOption(-1, false)
+      }
+      emit('update:modelValue', '')
+      emit('change', '', event)
+    }
+  }
+}
+
+function unbindControlListeners() {
+  if (!boundControl) {
+    return
+  }
+  boundControl.removeEventListener('compositionstart', handleCompositionStart)
+  boundControl.removeEventListener('compositionend', handleCompositionEnd)
+  boundControl.removeEventListener('keydown', handleControlKeydown)
+  boundControl = null
+  isComposing = false
+}
+
+function bindControlListeners() {
+  const control = getControl()
+  if (control === boundControl) {
+    return
+  }
+  unbindControlListeners()
+  if (!control) {
+    return
+  }
+  control.addEventListener('compositionstart', handleCompositionStart)
+  control.addEventListener('compositionend', handleCompositionEnd)
+  control.addEventListener('keydown', handleControlKeydown)
+  boundControl = control
+}
+
+function disconnectHostObserver() {
+  hostObserver?.disconnect()
+  hostObserver = null
+}
+
+function checkHostReady() {
+  if (isUnmounted || !el.value) {
+    return
+  }
+  bindControlListeners()
+  syncSelectedValue()
+  if (el.value.listbox && boundControl) {
+    disconnectHostObserver()
+  }
+}
+
+onMounted(() => {
+  bindControlListeners()
+  syncSelectedValue()
+  if (el.value && !(el.value.listbox && boundControl)) {
+    if (typeof MutationObserver !== 'undefined') {
+      hostObserver = new MutationObserver(checkHostReady)
+      hostObserver.observe(el.value, { childList: true })
+    }
+    if (typeof customElements !== 'undefined' && typeof customElements.whenDefined === 'function') {
+      void customElements.whenDefined('fluent-dropdown').then(() => {
+        if (isUnmounted) {
+          return
+        }
+        void nextTick(checkHostReady)
+      })
+    }
+  }
+})
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  disconnectHostObserver()
+  unbindControlListeners()
+})
+
 watch(currentValue, syncSelectedValue, { flush: 'post' })
 
 /** 捕获阶段先于官方 inputHandler 执行，保证官方计算活动项时已完成过滤 */
 function handleInputCapture(event: Event) {
+  bindControlListeners()
   const control = getControl()
-  if (!control || event.target !== control) return
+  if (!control || event.target !== control) {
+    return
+  }
+  hasKeyboardNavigated = false
   applyFilter(control.value)
   emit('input', control.value, event)
 }
 
 function handleToggle(event: Event) {
-  if ((event as ToggleEvent).newState !== 'closed') return
+  if ((event as ToggleEvent).newState !== 'closed') {
+    return
+  }
+  hasKeyboardNavigated = false
   applyFilter('')
-  if (!props.freeform) syncSelectedValue()
+  if (!props.freeform) {
+    syncSelectedValue()
+  }
 }
 
 function handleChange(event: Event) {
   // 输入框原生 change 事件也会冒泡到这里，只处理 fluent-dropdown 自身派发的 change
-  if (!el.value || event.target !== el.value) return
+  if (!el.value || event.target !== el.value) {
+    return
+  }
   const next = el.value.value
   const text = getControl()?.value ?? ''
   applyFilter('')
@@ -155,7 +332,7 @@ function handleChange(event: Event) {
     return
   }
 
-  const value = next ?? ''
+  const value = next ?? (props.freeform ? text : '')
   uncontrolledValue.value = value
   emit('update:modelValue', value)
   emit('change', value, event)

@@ -16,6 +16,7 @@ import CheckboxPage from './pages/CheckboxPage.vue'
 import ComboboxPage from './pages/ComboboxPage.vue'
 import CompoundButtonPage from './pages/CompoundButtonPage.vue'
 import CounterBadgePage from './pages/CounterBadgePage.vue'
+import DatePickerPage from './pages/DatePickerPage.vue'
 import DialogPage from './pages/DialogPage.vue'
 import DividerPage from './pages/DividerPage.vue'
 import DrawerPage from './pages/DrawerPage.vue'
@@ -36,6 +37,7 @@ import SearchBoxPage from './pages/SearchBoxPage.vue'
 import SelectPage from './pages/SelectPage.vue'
 import SkeletonPage from './pages/SkeletonPage.vue'
 import SliderPage from './pages/SliderPage.vue'
+import SpinButtonPage from './pages/SpinButtonPage.vue'
 import SpinnerPage from './pages/SpinnerPage.vue'
 import SwatchPickerPage from './pages/SwatchPickerPage.vue'
 import SwitchPage from './pages/SwitchPage.vue'
@@ -202,6 +204,15 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupComponents,
     icon: 'counter-badge',
     keywords: 'counter badge counterbadge vfkcounterbadge fluent-counter-badge count overflow dot 计数 計數 徽标 徽章 角标 角標',
+  },
+  {
+    id: 'date-picker',
+    title: 'DatePicker',
+    sub: messages.value.shell.navDatePickerSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'date-picker',
+    keywords: 'date picker datepicker vfkdatepicker calendar day month year range clearable 日期 日期选择 日期選擇 日历 日曆',
   },
   {
     id: 'dialog',
@@ -385,6 +396,15 @@ const navItems = computed<NavItem[]>(() => [
       'slider vfkslider fluent-slider range thumb track step vertical 滑块 滑桿 滑动条 滑動條 拖动 拖曳 步进 步進',
   },
   {
+    id: 'spin-button',
+    title: 'SpinButton',
+    sub: messages.value.shell.navSpinButtonSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'spin-button',
+    keywords: 'spin button spinbutton vfkspinbutton numeric number stepper step precision 步进 步進 步进输入框 步進輸入框 数字 數字',
+  },
+  {
     id: 'spinner',
     title: 'Spinner',
     sub: messages.value.shell.navSpinnerSub,
@@ -502,6 +522,7 @@ const validPageIds = new Set<DemoPageId>([
   'combobox',
   'compound-button',
   'counter-badge',
+  'date-picker',
   'dialog',
   'divider',
   'drawer',
@@ -521,6 +542,7 @@ const validPageIds = new Set<DemoPageId>([
   'select',
   'skeleton',
   'slider',
+  'spin-button',
   'spinner',
   'swatch-picker',
   'switch',
@@ -912,6 +934,7 @@ onUnmounted(() => {
         <ComboboxPage v-else-if="currentPage === 'combobox'" />
         <CompoundButtonPage v-else-if="currentPage === 'compound-button'" />
         <CounterBadgePage v-else-if="currentPage === 'counter-badge'" />
+        <DatePickerPage v-else-if="currentPage === 'date-picker'" />
         <DialogPage v-else-if="currentPage === 'dialog'" />
         <DividerPage v-else-if="currentPage === 'divider'" />
         <DrawerPage v-else-if="currentPage === 'drawer'" />
@@ -931,6 +954,7 @@ onUnmounted(() => {
         <SelectPage v-else-if="currentPage === 'select'" />
         <SkeletonPage v-else-if="currentPage === 'skeleton'" />
         <SliderPage v-else-if="currentPage === 'slider'" />
+        <SpinButtonPage v-else-if="currentPage === 'spin-button'" />
         <SpinnerPage v-else-if="currentPage === 'spinner'" />
         <SwatchPickerPage v-else-if="currentPage === 'swatch-picker'" />
         <SwitchPage v-else-if="currentPage === 'switch'" />

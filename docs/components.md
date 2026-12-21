@@ -19,7 +19,7 @@
 
 ## 已实现组件
 
-当前共实现 40 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
+当前共实现 42 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
 
 | 组件 | 底层实现 | 子路径导出 | 规格文档 |
 | --- | --- | --- | --- |
@@ -33,6 +33,7 @@
 | `VfkCombobox` / `VfkOption` | `<fluent-dropdown type="combobox">` / `<fluent-listbox>` / `<fluent-option>` | `@yysubs/vue-fluent-kit/combobox` | [src/components/combobox/README.md](../src/components/combobox/README.md) |
 | `VfkCompoundButton` | `<fluent-compound-button>` | `@yysubs/vue-fluent-kit/compound-button` | [src/components/compound-button/README.md](../src/components/compound-button/README.md) |
 | `VfkCounterBadge` | `<fluent-counter-badge>` | `@yysubs/vue-fluent-kit/counter-badge` | [src/components/counter-badge/README.md](../src/components/counter-badge/README.md) |
+| `VfkDatePicker` | 基于 `VfkInput` + `VfkPopover` | `@yysubs/vue-fluent-kit/date-picker` | [src/components/date-picker/README.md](../src/components/date-picker/README.md) |
 | `VfkDialog` / `VfkDialogBody` | `<fluent-dialog>` / `<fluent-dialog-body>` | `@yysubs/vue-fluent-kit/dialog` | [src/components/dialog/README.md](../src/components/dialog/README.md) |
 | `VfkDivider` | `<fluent-divider>` | `@yysubs/vue-fluent-kit/divider` | [src/components/divider/README.md](../src/components/divider/README.md) |
 | `VfkDrawer` / `VfkDrawerBody` | `<fluent-drawer>` / `<fluent-drawer-body>` | `@yysubs/vue-fluent-kit/drawer` | [src/components/drawer/README.md](../src/components/drawer/README.md) |
@@ -52,6 +53,7 @@
 | `VfkSelect` / `VfkOption` | `<fluent-dropdown>` / `<fluent-listbox>` / `<fluent-option>` | `@yysubs/vue-fluent-kit/select` | [src/components/select/README.md](../src/components/select/README.md) |
 | `VfkSkeleton` / `VfkSkeletonItem` | Light DOM（`role="status"` + 占位块） | `@yysubs/vue-fluent-kit/skeleton` | [src/components/skeleton/README.md](../src/components/skeleton/README.md) |
 | `VfkSlider` | `<fluent-slider>` | `@yysubs/vue-fluent-kit/slider` | [src/components/slider/README.md](../src/components/slider/README.md) |
+| `VfkSpinButton` | `<fluent-text-input>`（基于 `VfkInput`） | `@yysubs/vue-fluent-kit/spin-button` | [src/components/spin-button/README.md](../src/components/spin-button/README.md) |
 | `VfkSpinner` | `<fluent-spinner>` | `@yysubs/vue-fluent-kit/spinner` | [src/components/spinner/README.md](../src/components/spinner/README.md) |
 | `VfkSwatchPicker` / `VfkColorSwatch` | Light DOM（`role="radiogroup"` / `role="radio"`） | `@yysubs/vue-fluent-kit/swatch-picker` | [src/components/swatch-picker/README.md](../src/components/swatch-picker/README.md) |
 | `VfkSwitch` | `<fluent-switch>` | `@yysubs/vue-fluent-kit/switch` | [src/components/switch/README.md](../src/components/switch/README.md) |
@@ -72,7 +74,7 @@
 | --- | --- |
 | `@yysubs/vue-fluent-kit` | 根入口，汇总 `version`、主题控制、`isFluentCustomElement` 与全部已封装组件及类型 |
 | `@yysubs/vue-fluent-kit/style.css` | 合并后的 Design Tokens、品牌覆写入口、Acrylic / Mica 材质与外层轻量组件样式 |
-| `@yysubs/vue-fluent-kit/theme` | `useTheme`、`setVfkTheme`、`applyBrandTokens`、`resetBrandTokens`、`VfkThemeProvider` 及相关类型 |
+| `@yysubs/vue-fluent-kit/theme` | `useTheme`、`setVfkTheme`、`applyBrandTokens`、`resetBrandTokens`、`resolveRadiusTokens`、`applyRadiusTokens`、`resetRadiusTokens`、`VfkThemeProvider` 及相关类型 |
 | `@yysubs/vue-fluent-kit/custom-elements` | `isFluentCustomElement`（供业务项目 Vite `compilerOptions.isCustomElement` 使用） |
 
 各组件的子路径（如 `@yysubs/vue-fluent-kit/button`）见上方「已实现组件」表格的「子路径导出」列，按需导入时仅注册对应组件所需的自定义元素。新增或变更组件出口时，须同步维护 `src/index.ts`、`vite.config.ts` 以及 `package.json` 中的 `exports` 与 `sideEffects`。

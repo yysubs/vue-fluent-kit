@@ -14,16 +14,88 @@ export type ThemeMode = 'light' | 'dark' | 'system'
 /** 解析后的实际明暗主题 */
 export type ResolvedTheme = 'light' | 'dark'
 
+/** Fluent 2 官方 11 档圆角 Token 名称 */
+export type BorderRadiusToken =
+  | 'borderRadiusNone'
+  | 'borderRadiusSmall'
+  | 'borderRadiusMedium'
+  | 'borderRadiusLarge'
+  | 'borderRadiusXLarge'
+  | 'borderRadius2XLarge'
+  | 'borderRadius3XLarge'
+  | 'borderRadius4XLarge'
+  | 'borderRadius5XLarge'
+  | 'borderRadius6XLarge'
+  | 'borderRadiusCircular'
+
+/** 圆角预设档位，对应 `borderRadiusMedium` 的基准像素值 */
+export type RadiusPreset = 'none' | 'small' | 'medium' | 'large' | 'xlarge' | '2xlarge'
+
+/** 按单个圆角 Token 覆盖的配置映射 */
+export type RadiusOverrides = Partial<Record<BorderRadiusToken, string | number>>
+
+/** 全站或局部圆角配置：预设名、基准像素数值、CSS 长度字符串或逐档覆写对象 */
+export type RadiusConfig = RadiusPreset | number | string | RadiusOverrides
+
 const THEME_ATTR = 'data-vfk-theme'
 const BRAND_STYLE_ATTR = 'data-vfk-brand-tokens'
 const BRAND_SCOPE_ATTR = 'data-vfk-brand-scope'
 const GLOBAL_STYLE_SELECTOR = `style[${BRAND_STYLE_ATTR}="global"]`
 const SCOPED_STYLE_SELECTOR = `style[${BRAND_STYLE_ATTR}="scoped"]`
-const LAYER_DECLARATION = '@layer vfk-tokens, vfk-brand, vfk-brand-scope;'
+const RADIUS_STYLE_ATTR = 'data-vfk-radius-tokens'
+const RADIUS_SCOPE_ATTR = 'data-vfk-radius-scope'
+const GLOBAL_RADIUS_STYLE_SELECTOR = `style[${RADIUS_STYLE_ATTR}="global"]`
+const SCOPED_RADIUS_STYLE_SELECTOR = `style[${RADIUS_STYLE_ATTR}="scoped"]`
+const LAYER_DECLARATION =
+  '@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope;'
+
+const DEFAULT_RADIUS_BASE_PX = 4
+
+const DEFAULT_RADIUS_TOKENS: Record<BorderRadiusToken, string> = {
+  borderRadiusNone: '0',
+  borderRadiusSmall: '2px',
+  borderRadiusMedium: '4px',
+  borderRadiusLarge: '6px',
+  borderRadiusXLarge: '8px',
+  borderRadius2XLarge: '12px',
+  borderRadius3XLarge: '16px',
+  borderRadius4XLarge: '24px',
+  borderRadius5XLarge: '32px',
+  borderRadius6XLarge: '40px',
+  borderRadiusCircular: '10000px',
+}
+
+const RADIUS_PRESETS: Record<RadiusPreset, number> = {
+  none: 0,
+  small: 2,
+  medium: 4,
+  large: 6,
+  xlarge: 8,
+  '2xlarge': 12,
+}
+
+const SCALED_RADIUS_RATIOS: ReadonlyArray<readonly [BorderRadiusToken, number]> = [
+  ['borderRadiusSmall', 0.5],
+  ['borderRadiusMedium', 1],
+  ['borderRadiusLarge', 1.5],
+  ['borderRadiusXLarge', 2],
+  ['borderRadius2XLarge', 3],
+  ['borderRadius3XLarge', 4],
+  ['borderRadius4XLarge', 6],
+  ['borderRadius5XLarge', 8],
+  ['borderRadius6XLarge', 10],
+]
+
+const PX_LENGTH_RE = /^(\d+(?:\.\d+)?)\s*(?:px)?$/i
+const ZERO_CSS_LENGTH_RE = /^0+(?:\.0+)?(?:[a-z%]+)?$/i
 
 const scopedHostIds = new WeakMap<HTMLElement, string>()
 const scopedBrandRules = new Map<string, string>()
 let nextScopeId = 0
+
+const scopedRadiusHostIds = new WeakMap<HTMLElement, string>()
+const scopedRadiusRules = new Map<string, string>()
+let nextRadiusScopeId = 0
 
 function readSystemDark(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -35,6 +107,7 @@ function readSystemDark(): boolean {
 const mode = ref<ThemeMode>('system')
 const systemDark = ref<boolean>(readSystemDark())
 const activeBrand = shallowRef<BrandVariants | null>(null)
+const activeRadius = shallowRef<RadiusConfig | null>(null)
 
 let mediaQueryBound = false
 let effectInitialized = false
@@ -214,6 +287,206 @@ export function resetBrandTokens(target?: HTMLElement): void {
   syncScopedBrandStyle()
 }
 
+function resolveRadiusFromBasePx(rawPx: number): Record<BorderRadiusToken, string> {
+  const basePx = Number.isFinite(rawPx) ? Math.max(0, rawPx) : DEFAULT_RADIUS_BASE_PX
+  const tokens: Record<BorderRadiusToken, string> = { ...DEFAULT_RADIUS_TOKENS }
+  for (const [token, ratio] of SCALED_RADIUS_RATIOS) {
+    tokens[token] = basePx === 0 ? '0' : `${Math.max(1, Math.round(basePx * ratio))}px`
+  }
+  return tokens
+}
+
+/**
+ * 将圆角预设名、基准像素数值、CSS 长度字符串或逐档覆写对象解析为完整的 11 档圆角 Token 映射。
+ *
+ * @param config 圆角配置
+ * @returns 包含 11 档官方 `borderRadius*` 键名的取值对象
+ */
+export function resolveRadiusTokens(config: RadiusConfig): Record<BorderRadiusToken, string> {
+  if (typeof config === 'number') {
+    return resolveRadiusFromBasePx(config)
+  }
+
+  if (typeof config === 'string') {
+    const trimmed = config.trim()
+    const lower = trimmed.toLowerCase()
+    if (Object.prototype.hasOwnProperty.call(RADIUS_PRESETS, lower)) {
+      return resolveRadiusFromBasePx(RADIUS_PRESETS[lower as RadiusPreset])
+    }
+    const pxMatch = PX_LENGTH_RE.exec(trimmed)
+    if (pxMatch) {
+      return resolveRadiusFromBasePx(Number(pxMatch[1]))
+    }
+    const sanitized = sanitizeCssValue(trimmed).trim()
+    if (!sanitized) {
+      return resolveRadiusFromBasePx(DEFAULT_RADIUS_BASE_PX)
+    }
+    if (ZERO_CSS_LENGTH_RE.test(sanitized)) {
+      return resolveRadiusFromBasePx(0)
+    }
+    const tokens: Record<BorderRadiusToken, string> = { ...DEFAULT_RADIUS_TOKENS }
+    for (const [token, ratio] of SCALED_RADIUS_RATIOS) {
+      tokens[token] = `calc(${sanitized} * ${ratio})`
+    }
+    return tokens
+  }
+
+  const tokens: Record<BorderRadiusToken, string> = { ...DEFAULT_RADIUS_TOKENS }
+  for (const token of Object.keys(DEFAULT_RADIUS_TOKENS) as BorderRadiusToken[]) {
+    if (!Object.prototype.hasOwnProperty.call(config, token)) {
+      continue
+    }
+    const raw = config[token]
+    if (typeof raw === 'number') {
+      if (!Number.isFinite(raw)) {
+        continue
+      }
+      tokens[token] = raw <= 0 ? '0' : `${raw}px`
+    } else if (typeof raw === 'string') {
+      const cleaned = sanitizeCssValue(raw).trim()
+      if (cleaned) {
+        tokens[token] = cleaned
+      }
+    }
+  }
+  return tokens
+}
+
+function buildRadiusDeclarations(tokens: Record<BorderRadiusToken, string>): string {
+  const lines: string[] = []
+  for (const key of Object.keys(tokens) as BorderRadiusToken[]) {
+    lines.push(`    --${key}: ${sanitizeCssValue(tokens[key])};`)
+  }
+  return lines.join('\n')
+}
+
+function syncGlobalRadiusStyle(radius: RadiusConfig): void {
+  if (typeof document === 'undefined' || !document.head) {
+    return
+  }
+
+  const tokens = resolveRadiusTokens(radius)
+  const cssText = [
+    LAYER_DECLARATION,
+    '@layer vfk-radius {',
+    '  :root {',
+    buildRadiusDeclarations(tokens),
+    '  }',
+    '}',
+  ].join('\n')
+
+  const scopedStyle = document.head.querySelector<HTMLStyleElement>(SCOPED_RADIUS_STYLE_SELECTOR)
+  let globalStyle = document.head.querySelector<HTMLStyleElement>(GLOBAL_RADIUS_STYLE_SELECTOR)
+  if (!globalStyle) {
+    globalStyle = document.createElement('style')
+    globalStyle.setAttribute(RADIUS_STYLE_ATTR, 'global')
+    if (scopedStyle) {
+      document.head.insertBefore(globalStyle, scopedStyle)
+    } else {
+      document.head.appendChild(globalStyle)
+    }
+  } else if (
+    scopedStyle &&
+    Boolean(globalStyle.compareDocumentPosition(scopedStyle) & Node.DOCUMENT_POSITION_PRECEDING)
+  ) {
+    document.head.insertBefore(globalStyle, scopedStyle)
+  }
+
+  if (globalStyle.textContent !== cssText) {
+    globalStyle.textContent = cssText
+  }
+}
+
+function syncScopedRadiusStyle(): void {
+  if (typeof document === 'undefined' || !document.head) {
+    return
+  }
+
+  const existing = document.head.querySelector<HTMLStyleElement>(SCOPED_RADIUS_STYLE_SELECTOR)
+  if (scopedRadiusRules.size === 0) {
+    existing?.remove()
+    return
+  }
+
+  const rules: string[] = []
+  for (const [scopeId, decls] of scopedRadiusRules.entries()) {
+    rules.push(`  [${RADIUS_SCOPE_ATTR}='${scopeId}'] {\n${decls}\n  }`)
+  }
+
+  const cssText = [LAYER_DECLARATION, '@layer vfk-radius-scope {', ...rules, '}'].join('\n')
+
+  let scopedStyle = existing
+  if (!scopedStyle) {
+    scopedStyle = document.createElement('style')
+    scopedStyle.setAttribute(RADIUS_STYLE_ATTR, 'scoped')
+    document.head.appendChild(scopedStyle)
+  }
+
+  if (scopedStyle.textContent !== cssText) {
+    scopedStyle.textContent = cssText
+  }
+}
+
+/**
+ * 解析圆角配置并通过 `<style>` 节点与 CSS `@layer` 级联层应用到全局或指定容器，
+ * 不向目标节点写入行内样式，保留消费方未分层样式的覆写能力。
+ *
+ * @param radius 圆角预设名、基准像素数值、CSS 长度字符串或逐档覆写对象
+ * @param target 作用目标元素；省略或传入 `document.documentElement` 时写入全局圆角样式节点
+ */
+export function applyRadiusTokens(radius: RadiusConfig, target?: HTMLElement): void {
+  if (!target) {
+    activeRadius.value = radius
+  }
+  if (typeof document === 'undefined' || !document.head) {
+    return
+  }
+
+  if (!target || target === document.documentElement) {
+    syncGlobalRadiusStyle(radius)
+    return
+  }
+
+  let scopeId = scopedRadiusHostIds.get(target)
+  if (!scopeId) {
+    nextRadiusScopeId += 1
+    scopeId = String(nextRadiusScopeId)
+    scopedRadiusHostIds.set(target, scopeId)
+  }
+  target.setAttribute(RADIUS_SCOPE_ATTR, scopeId)
+
+  scopedRadiusRules.set(scopeId, buildRadiusDeclarations(resolveRadiusTokens(radius)))
+  syncScopedRadiusStyle()
+}
+
+/**
+ * 清除通过 `applyRadiusTokens` 注入的圆角样式规则，恢复默认 Fluent 2 圆角变量。
+ *
+ * @param target 作用目标元素；省略或传入 `document.documentElement` 时移除全局圆角样式节点
+ */
+export function resetRadiusTokens(target?: HTMLElement): void {
+  if (!target) {
+    activeRadius.value = null
+  }
+  if (typeof document === 'undefined') {
+    return
+  }
+
+  if (!target || target === document.documentElement) {
+    document.head?.querySelector<HTMLStyleElement>(GLOBAL_RADIUS_STYLE_SELECTOR)?.remove()
+    return
+  }
+
+  target.removeAttribute(RADIUS_SCOPE_ATTR)
+  const scopeId = scopedRadiusHostIds.get(target)
+  if (!scopeId) {
+    return
+  }
+  scopedRadiusHostIds.delete(target)
+  scopedRadiusRules.delete(scopeId)
+  syncScopedRadiusStyle()
+}
+
 /**
  * 将浅色或深色主题属性写入指定节点或全局根节点；全局切换且存在激活品牌色时同步刷新全局品牌样式。
  *
@@ -240,7 +513,7 @@ export function setVfkTheme(next: ThemeMode, target?: HTMLElement): void {
 /**
  * 全局响应式主题控制器，首次调用时自动监听系统主题并同步到文档根节点。
  *
- * @returns 包含当前模式、解析主题、全局品牌色及主题/品牌操作方法的控制器对象
+ * @returns 包含当前模式、解析主题、全局品牌色、全局圆角及主题/品牌/圆角操作方法的控制器对象
  */
 export function useTheme() {
   bindSystemThemeListener()
@@ -263,12 +536,16 @@ export function useTheme() {
     resolvedTheme,
     /** 当前全局生效的自定义品牌色阶，null 表示使用默认主题色 */
     activeBrand,
+    /** 当前全局生效的自定义圆角配置，null 表示使用默认圆角 */
+    activeRadius,
     setTheme: (next: ThemeMode) => setVfkTheme(next),
     toggleTheme: () => {
       setVfkTheme(resolvedTheme.value === 'dark' ? 'light' : 'dark')
     },
     applyBrandTokens,
     resetBrandTokens,
+    applyRadiusTokens,
+    resetRadiusTokens,
   }
 }
 

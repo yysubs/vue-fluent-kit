@@ -48,6 +48,16 @@
   line-height: var(--lineHeightBase300);
 }
 
+.vfk-checkbox--small {
+  gap: var(--spacingHorizontalXS);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.vfk-checkbox--small > fluent-checkbox {
+  --size: 14px;
+}
+
 .vfk-checkbox--label-before {
   flex-direction: row-reverse;
 }
@@ -1921,5 +1931,427 @@ fluent-textarea::part(root) {
   .vfk-table tbody tr.vfk-table__row--brand {
     outline: var(--strokeWidthThin) solid Highlight;
     outline-offset: calc(var(--strokeWidthThin) * -1);
+  }
+}
+
+/* 步进输入框：基于 VfkInput 组合，数字等宽对齐，右侧上下按钮垂直叠放 */
+.vfk-spin-button::part(control) {
+  font-variant-numeric: tabular-nums;
+}
+
+.vfk-spin-button__controls {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  margin-inline-end: calc(var(--spacingHorizontalXS) * -1);
+}
+
+.vfk-spin-button__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForeground3);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+
+.vfk-spin-button--small .vfk-spin-button__btn {
+  width: 18px;
+  height: 10px;
+}
+
+.vfk-spin-button--large .vfk-spin-button__btn {
+  width: 22px;
+  height: 16px;
+}
+
+.vfk-spin-button__btn:hover:not(:disabled) {
+  background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground2Hover);
+}
+
+.vfk-spin-button__btn:active:not(:disabled) {
+  background-color: var(--colorSubtleBackgroundPressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+.vfk-spin-button__btn:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+.vfk-spin-button__btn:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfk-spin-button__btn {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .vfk-spin-button__btn {
+    color: ButtonText;
+  }
+
+  .vfk-spin-button__btn:hover:not(:disabled),
+  .vfk-spin-button__btn:focus-visible {
+    outline: var(--strokeWidthThick) solid Highlight;
+  }
+
+  .vfk-spin-button__btn:disabled {
+    color: GrayText;
+  }
+}
+
+/* 日期选择：基于 VfkInput 与 VfkPopover 组合，日期与年月数字等宽对齐 */
+.vfk-date-picker {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.vfk-date-picker__input::part(control) {
+  font-variant-numeric: tabular-nums;
+}
+
+.vfk-date-picker__end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXXS);
+}
+
+.vfk-date-picker__clear,
+.vfk-date-picker__trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForeground3);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+
+.vfk-date-picker--small .vfk-date-picker__clear,
+.vfk-date-picker--small .vfk-date-picker__trigger-btn {
+  width: 20px;
+  height: 20px;
+}
+
+.vfk-date-picker--large .vfk-date-picker__clear,
+.vfk-date-picker--large .vfk-date-picker__trigger-btn {
+  width: 28px;
+  height: 28px;
+}
+
+.vfk-date-picker__clear:hover:not(:disabled),
+.vfk-date-picker__trigger-btn:hover:not(:disabled) {
+  background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground2Hover);
+}
+
+.vfk-date-picker__clear:active:not(:disabled),
+.vfk-date-picker__trigger-btn:active:not(:disabled) {
+  background-color: var(--colorSubtleBackgroundPressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+.vfk-date-picker__clear:focus-visible,
+.vfk-date-picker__trigger-btn:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+.vfk-date-picker__clear:disabled,
+.vfk-date-picker__trigger-btn:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.vfk-date-picker__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+  width: 236px;
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  user-select: none;
+}
+
+.vfk-date-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacingHorizontalXS);
+}
+
+.vfk-date-picker__nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXXS);
+}
+
+.vfk-date-picker__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForeground2);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+
+.vfk-date-picker__nav-btn:hover:not(:disabled) {
+  background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground2Hover);
+}
+
+.vfk-date-picker__nav-btn:active:not(:disabled) {
+  background-color: var(--colorSubtleBackgroundPressed);
+  color: var(--colorNeutralForeground2Pressed);
+}
+
+.vfk-date-picker__nav-btn:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+.vfk-date-picker__nav-btn:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.vfk-date-picker__month-title {
+  flex: 1 1 auto;
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.vfk-date-picker__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXXS);
+}
+
+.vfk-date-picker__weekdays,
+.vfk-date-picker__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--spacingHorizontalXXS);
+}
+
+.vfk-date-picker__weekday {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+}
+
+.vfk-date-picker__day {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+
+.vfk-date-picker__day:hover:not(.vfk-date-picker__day--disabled):not(.vfk-date-picker__day--selected) {
+  background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground1Hover);
+}
+
+.vfk-date-picker__day:active:not(.vfk-date-picker__day--disabled):not(.vfk-date-picker__day--selected) {
+  background-color: var(--colorSubtleBackgroundPressed);
+  color: var(--colorNeutralForeground1Pressed);
+}
+
+.vfk-date-picker__day:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+.vfk-date-picker__day--outside {
+  color: var(--colorNeutralForeground4);
+}
+
+.vfk-date-picker__day--today {
+  border-color: var(--colorBrandStroke1);
+  border-radius: var(--borderRadiusCircular);
+  color: var(--colorBrandForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.vfk-date-picker__day--selected {
+  border-color: var(--colorTransparentStroke);
+  background-color: var(--colorBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.vfk-date-picker__day--selected:hover:not(.vfk-date-picker__day--disabled) {
+  background-color: var(--colorBrandBackgroundHover);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.vfk-date-picker__day--selected:active:not(.vfk-date-picker__day--disabled) {
+  background-color: var(--colorBrandBackgroundPressed);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.vfk-date-picker__day--disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.vfk-date-picker__day--today.vfk-date-picker__day--disabled {
+  border-color: var(--colorNeutralStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+.vfk-date-picker__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: var(--spacingVerticalXS);
+  border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+.vfk-date-picker__today-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacingVerticalXXS) var(--spacingHorizontalS);
+  border: 0;
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorTransparentBackground);
+  color: var(--colorBrandForegroundLink);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase200);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+
+.vfk-date-picker__today-btn:hover:not(:disabled) {
+  background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorBrandForegroundLinkHover);
+}
+
+.vfk-date-picker__today-btn:active:not(:disabled) {
+  background-color: var(--colorSubtleBackgroundPressed);
+  color: var(--colorBrandForegroundLinkPressed);
+}
+
+.vfk-date-picker__today-btn:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+.vfk-date-picker__today-btn:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfk-date-picker__clear,
+  .vfk-date-picker__trigger-btn,
+  .vfk-date-picker__nav-btn,
+  .vfk-date-picker__day,
+  .vfk-date-picker__today-btn {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .vfk-date-picker__clear,
+  .vfk-date-picker__trigger-btn,
+  .vfk-date-picker__nav-btn,
+  .vfk-date-picker__today-btn {
+    color: ButtonText;
+  }
+
+  .vfk-date-picker__clear:hover:not(:disabled),
+  .vfk-date-picker__trigger-btn:hover:not(:disabled),
+  .vfk-date-picker__nav-btn:hover:not(:disabled),
+  .vfk-date-picker__today-btn:hover:not(:disabled),
+  .vfk-date-picker__clear:focus-visible,
+  .vfk-date-picker__trigger-btn:focus-visible,
+  .vfk-date-picker__nav-btn:focus-visible,
+  .vfk-date-picker__day:focus-visible,
+  .vfk-date-picker__today-btn:focus-visible {
+    outline: var(--strokeWidthThick) solid Highlight;
+  }
+
+  .vfk-date-picker__day--today {
+    border-color: Highlight;
+  }
+
+  .vfk-date-picker__day--selected {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  .vfk-date-picker__day--disabled,
+  .vfk-date-picker__clear:disabled,
+  .vfk-date-picker__trigger-btn:disabled,
+  .vfk-date-picker__nav-btn:disabled,
+  .vfk-date-picker__today-btn:disabled {
+    color: GrayText;
   }
 }

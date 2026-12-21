@@ -46,7 +46,6 @@ defineSlots<{
 
 const inputRef = ref<VfkInputExpose | null>(null)
 const internalValue = ref(props.modelValue ?? '')
-const isFocused = ref(false)
 
 watch(
   () => props.modelValue,
@@ -62,19 +61,25 @@ const currentValue = computed(() =>
 )
 
 const hasValue = computed(() => currentValue.value.length > 0)
-const showDismiss = computed(
-  () => !props.disabled && !props.readonly && (isFocused.value || hasValue.value),
-)
+const showDismiss = computed(() => !props.disabled && !props.readonly && hasValue.value)
 
 const iconSize = computed(() => {
-  if (props.size === 'small') return 14
-  if (props.size === 'large') return 18
+  if (props.size === 'small') {
+    return 14
+  }
+  if (props.size === 'large') {
+    return 18
+  }
   return 16
 })
 
 const dismissIconSize = computed(() => {
-  if (props.size === 'small') return 12
-  if (props.size === 'large') return 16
+  if (props.size === 'small') {
+    return 12
+  }
+  if (props.size === 'large') {
+    return 16
+  }
   return 14
 })
 
@@ -95,23 +100,11 @@ function handleChange(value: string, event: Event) {
   emit('change', value, event)
 }
 
-function handleFocusIn() {
-  if (props.disabled) return
-  isFocused.value = true
-}
-
-function handleFocusOut(event: FocusEvent) {
-  const host = inputRef.value?.el
-  const nextTarget = event.relatedTarget as Node | null
-  if (host && nextTarget && host.contains(nextTarget)) {
-    return
-  }
-  isFocused.value = false
-}
-
 /** 清空当前搜索文本并把焦点归还给输入框 */
 function clear(event?: Event) {
-  if (props.disabled || props.readonly) return
+  if (props.disabled || props.readonly) {
+    return
+  }
   const clearEvent = event ?? new Event('clear')
   internalValue.value = ''
   if (props.modelValue === undefined && inputRef.value?.el) {
@@ -127,9 +120,12 @@ function clear(event?: Event) {
 }
 
 function handleKeydown(event: KeyboardEvent) {
-  if (props.disabled) return
-  if (event.key === 'Escape' && !props.readonly && hasValue.value) {
+  if (props.disabled) {
+    return
+  }
+  if (event.key === 'Escape' && !event.isComposing && !props.readonly && hasValue.value) {
     event.preventDefault()
+    event.stopPropagation()
     clear(event)
     return
   }
@@ -168,8 +164,6 @@ defineExpose({
     @update:model-value="handleUpdateModelValue"
     @input="handleInput"
     @change="handleChange"
-    @focusin="handleFocusIn"
-    @focusout="handleFocusOut"
     @keydown="handleKeydown"
   >
     <template v-if="$slots.default" #default>
