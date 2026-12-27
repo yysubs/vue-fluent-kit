@@ -683,4 +683,91 @@ describe('VfkCombobox', () => {
     expect(nonFreeformCase.wrapper.emitted('update:modelValue')).toBeUndefined()
     expect(nonFreeformCase.options[1].selected).toBe(true)
   })
+
+  it('展开态按 Escape 阻止穿透外层弹窗，关闭态与 IME 组合态正常放行', async () => {
+    const outerContainerSpy = vi.fn()
+    const documentSpy = vi.fn()
+    document.addEventListener('keydown', documentSpy)
+
+    try {
+      const wrapper = mount(
+        defineComponent({
+          components: { VfkCombobox, VfkOption },
+          setup: () => ({ onOuterKeydown: outerContainerSpy }),
+          template: `
+            <div @keydown="onOuterKeydown">
+              <VfkCombobox placeholder="选择">
+                <VfkOption value="a">A</VfkOption>
+              </VfkCombobox>
+            </div>
+          `,
+        }),
+        { attachTo: document.body },
+      )
+      await nextTick()
+
+      const dropdown = wrapper.find('fluent-dropdown').element as HTMLElement & {
+        open?: boolean
+        listbox?: HTMLElement & { hidePopover?: () => void }
+      }
+      const listboxEl = wrapper.find('fluent-listbox').element as HTMLElement & {
+        hidePopover?: () => void
+      }
+      listboxEl.hidePopover = vi.fn(() => {
+        openState = false
+      })
+      dropdown.listbox = listboxEl
+      const input = document.createElement('input')
+      input.setAttribute('slot', 'control')
+      dropdown.appendChild(input)
+      await nextTick()
+
+      // 模拟底层 FAST keydownHandler 在冒泡阶段同步把 open 置为 false
+      let openState = true
+      Object.defineProperty(dropdown, 'open', {
+        configurable: true,
+        get: () => openState,
+        set: (val: boolean) => {
+          openState = val
+        },
+      })
+
+      const openEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      input.dispatchEvent(openEsc)
+      expect(openState).toBe(false)
+      expect(openEsc.defaultPrevented).toBe(true)
+      expect(outerContainerSpy).not.toHaveBeenCalled()
+      expect(documentSpy).not.toHaveBeenCalled()
+
+      // 关闭态正常放行
+      const closedEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      input.dispatchEvent(closedEsc)
+      expect(closedEsc.defaultPrevented).toBe(false)
+      expect(outerContainerSpy).toHaveBeenCalledTimes(1)
+      expect(documentSpy).toHaveBeenCalledTimes(1)
+
+      // IME 组合态（展开态下 keyCode: 229）不误调 preventDefault
+      openState = true
+      const imeEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      Object.defineProperty(imeEsc, 'keyCode', { value: 229 })
+      input.dispatchEvent(imeEsc)
+      expect(imeEsc.defaultPrevented).toBe(false)
+
+      wrapper.unmount()
+    } finally {
+      document.removeEventListener('keydown', documentSpy)
+    }
+  })
 })

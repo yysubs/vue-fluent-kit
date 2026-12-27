@@ -1,5 +1,5 @@
 import { mount, type VueWrapper } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
 import { VfkTooltip } from './index'
 
@@ -119,5 +119,64 @@ describe('VfkTooltip', () => {
     await nextTick()
 
     expect(trigger.getAttribute('aria-describedby')).toBeNull()
+  })
+
+  it('可见态按 Escape 调用 hidePopover 并阻止穿透外层弹窗，隐藏态正常放行', async () => {
+    const outerSpy = vi.fn()
+    document.addEventListener('keydown', outerSpy)
+
+    try {
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkTooltip },
+          template: `
+            <div>
+              <VfkTooltip text="提示信息">
+                <button class="trigger" type="button">触发</button>
+              </VfkTooltip>
+              <button class="other" type="button">其他按钮</button>
+            </div>
+          `,
+        }),
+      )
+      await nextTick()
+
+      const other = wrapper.find('.other').element as HTMLButtonElement
+      other.focus()
+      const tooltipEl = wrapper.find('fluent-tooltip').element as HTMLElement & {
+        hidePopover?: () => void
+      }
+      const hidePopover = vi.fn()
+      tooltipEl.hidePopover = hidePopover
+
+      // 模拟显示
+      tooltipEl.setAttribute('aria-hidden', 'false')
+      tooltipEl.dispatchEvent(Object.assign(new Event('beforetoggle'), { newState: 'open' }))
+      tooltipEl.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'open' }))
+
+      const firstEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      other.dispatchEvent(firstEsc)
+      expect(hidePopover).toHaveBeenCalledTimes(1)
+      expect(tooltipEl.getAttribute('aria-hidden')).toBe('true')
+      expect(firstEsc.defaultPrevented).toBe(true)
+      expect(document.activeElement).toBe(other)
+      expect(outerSpy).not.toHaveBeenCalled()
+
+      // 关闭后第二次按 Escape 正常放行
+      const secondEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      other.dispatchEvent(secondEsc)
+      expect(secondEsc.defaultPrevented).toBe(false)
+      expect(outerSpy).toHaveBeenCalledTimes(1)
+    } finally {
+      document.removeEventListener('keydown', outerSpy)
+    }
   })
 })

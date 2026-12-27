@@ -23,9 +23,9 @@
   - `default`：对话框内容（放置 `VfkDialogBody`）
 - **Expose**：`{ el, show, hide }`
 - **模态类型**：
-  - `modal`：带遮罩，焦点陷阱由原生 `<dialog>` 提供，点击遮罩或按 `Escape` 关闭。
-  - `non-modal`：无遮罩，不锁背景焦点，面板固定在视口内居中显示（不随页面滚动改变位置），按 `Escape` 关闭。
-  - `alert`：带遮罩，`role="alertdialog"`，点击遮罩不关闭，只能通过关闭按钮或显式确认关闭。
+  - `modal`：带遮罩，焦点陷阱由原生 `<dialog>` 提供，点击遮罩关闭；处于栈顶时按 `Escape` 仅关闭自身并阻止穿透底层自定义弹窗，内部有展开浮层时优先由浮层消费。
+  - `non-modal`：无遮罩，不锁背景焦点，面板固定在视口内居中显示（不随页面滚动改变位置）。
+  - `alert`：带遮罩，`role="alertdialog"`，点击遮罩与按 `Escape` 均不关闭，只能通过关闭按钮或显式确认关闭，且拦截 `Escape` 防止穿透外层弹窗。
 
 ### `VfkDialogBody`
 
@@ -43,5 +43,5 @@
 
 ## 可访问性与手动验证
 
-- **可访问性**：模态与警报对话框由原生 `<dialog>` 提供焦点陷阱、`Escape` 关闭与遮罩语义；`alert` 类型自动带 `role="alertdialog"`；打开后自动聚焦首个 `autofocus` 元素。关闭按钮放在官方 `close` 插槽中，点击后由 `fluent-dialog-body` 关闭父级对话框。
+- **可访问性**：`modal` 类型由原生 `<dialog>` 提供焦点陷阱、遮罩与 `Escape` 关闭，并在栈顶时阻止穿透底层自定义弹窗；`alert` 类型自动带 `role="alertdialog"`，提供焦点陷阱与遮罩，同时拦截 `Escape` 避免误关闭和穿透外层弹窗；打开后自动聚焦首个 `autofocus` 元素。关闭按钮放在官方 `close` 插槽中，点击后由 `fluent-dialog-body` 关闭父级对话框。
 - **手动验证**：预览页覆盖三种 `type`、内置与自定义关闭按钮、`action` 区按钮、自定义 `maxWidth`、`v-model` 受控开关、遮罩点击与 `Escape` 关闭，以及浅色/深色主题与品牌色切换。

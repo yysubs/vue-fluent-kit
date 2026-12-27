@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
+import { isComposingKeyEvent } from '../../utils/escape-stack'
 import VfkInput from '../input/VfkInput.vue'
 import VfkPopover from '../popover/VfkPopover.vue'
 import type { VfkDatePickerProps } from './types'
@@ -434,12 +435,14 @@ function togglePanel() {
   }
 }
 
-function handlePopoverOpenChange(next: boolean) {
+function handlePopoverOpenChange(next: boolean, event?: Event) {
   if (next === isOpen.value) {
     return
   }
   if (next) {
     openPanel()
+  } else if (event instanceof KeyboardEvent && event.key === 'Escape') {
+    closePanel({ restoreFocus: true })
   } else {
     closePanel()
   }
@@ -543,7 +546,7 @@ function handleInputKeydown(event: KeyboardEvent) {
   if (isInteractionBlocked.value) {
     return
   }
-  if (event.key === 'Escape' && isOpen.value) {
+  if (event.key === 'Escape' && isOpen.value && !isComposingKeyEvent(event)) {
     event.preventDefault()
     event.stopPropagation()
     closePanel({ restoreFocus: true })
@@ -557,14 +560,14 @@ function handleInputKeydown(event: KeyboardEvent) {
     void focusActiveCell()
     return
   }
-  if (event.key === 'Enter' && !event.isComposing) {
+  if (event.key === 'Enter' && !isComposingKeyEvent(event)) {
     event.preventDefault()
     commitDraft(event)
   }
 }
 
 function handlePanelKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && !isComposingKeyEvent(event)) {
     event.preventDefault()
     event.stopPropagation()
     closePanel({ restoreFocus: true })
@@ -669,7 +672,7 @@ defineExpose({
     placement="bottom-start"
     size="small"
     :close-on-outside-click="true"
-    :close-on-escape="false"
+    :close-on-escape="true"
     :aria-labelledby="monthHeadingId"
     @open-change="handlePopoverOpenChange"
   >

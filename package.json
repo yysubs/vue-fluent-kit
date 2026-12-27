@@ -225,6 +225,7 @@
     "./dist/avatar*.js",
     "./dist/badge*.js",
     "./dist/button*.js",
+    "./dist/VfkButton*.js",
     "./dist/card*.js",
     "./dist/checkbox*.js",
     "./dist/combobox*.js",
@@ -234,6 +235,7 @@
     "./dist/dialog*.js",
     "./dist/divider*.js",
     "./dist/drawer*.js",
+    "./dist/VfkDrawer*.js",
     "./dist/field*.js",
     "./dist/image*.js",
     "./dist/input*.js",
@@ -262,7 +264,8 @@
     "./dist/toast*.js",
     "./dist/toggle-button*.js",
     "./dist/tooltip*.js",
-    "./dist/tree*.js"
+    "./dist/tree*.js",
+    "./dist/VfkTreeItem*.js"
   ],
   "scripts": {
     "dev": "vite",

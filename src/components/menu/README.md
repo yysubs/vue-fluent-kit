@@ -60,5 +60,5 @@
 
 ## 可访问性与手动验证
 
-- **可访问性**：保留官方原生 Popover API、`role="menu"` / `role="menuitem"` / `role="menuitemcheckbox"` / `role="menuitemradio"`、`aria-haspopup`、`aria-expanded`、`focusgroup` 方向键导航（`ArrowUp` / `ArrowDown` 移动焦点，`ArrowRight` 展开子菜单，`ArrowLeft` / `Escape` 收起并回焦）。
+- **可访问性**：保留官方原生 Popover API、`role="menu"` / `role="menuitem"` / `role="menuitemcheckbox"` / `role="menuitemradio"`、`aria-haspopup`、`aria-expanded`、`focusgroup` 方向键导航（`ArrowUp` / `ArrowDown` 移动焦点，`ArrowRight` 展开子菜单，`ArrowLeft` / `Escape` 收起并回焦）。菜单展开态按 `Escape` 收起菜单并阻止事件穿透外层弹窗；关闭态下焦点在触发器上按 `Escape` 不拦截且不调用 `preventDefault()`，允许正常冒泡关闭外层弹窗。
 - **手动验证**：预览页覆盖基础下拉菜单、拆分按钮菜单、快捷键与图标插槽、多选/单选菜单项、多级子菜单、右键菜单（`openOnContext`）以及浅色/深色主题与品牌色切换。

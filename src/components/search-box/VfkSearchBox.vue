@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
+import { isComposingKeyEvent } from '../../utils/escape-stack'
 import VfkInput from '../input/VfkInput.vue'
 import type { VfkSearchBoxProps } from './types'
 
@@ -123,13 +124,13 @@ function handleKeydown(event: KeyboardEvent) {
   if (props.disabled) {
     return
   }
-  if (event.key === 'Escape' && !event.isComposing && !props.readonly && hasValue.value) {
+  if (event.key === 'Escape' && !isComposingKeyEvent(event) && !props.readonly && hasValue.value) {
     event.preventDefault()
     event.stopPropagation()
     clear(event)
     return
   }
-  if (event.key === 'Enter' && !event.isComposing) {
+  if (event.key === 'Enter' && !isComposingKeyEvent(event)) {
     emit('search', currentValue.value, event)
   }
 }

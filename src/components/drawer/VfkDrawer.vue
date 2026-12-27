@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import '@fluentui/web-components/drawer.js'
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch, type StyleValue } from 'vue'
+import {
+  isComposingKeyEvent,
+  isEscapeHandled,
+  markEscapeHandled,
+  registerEscapeLayer,
+  type EscapeLayerHandle,
+} from '../../utils/escape-stack'
 import { DRAWER_CONTEXT_KEY } from './context'
 import type { VfkDrawerProps } from './types'
 
@@ -33,6 +40,7 @@ const el = ref<FluentDrawerElement | null>(null)
 const titleId = ref<string | undefined>()
 const isOpen = ref(false)
 let showToken = 0
+let escapeHandle: EscapeLayerHandle | null = null
 
 provide(DRAWER_CONTEXT_KEY, {
   setTitleId: (id) => {
@@ -45,6 +53,45 @@ const labelledBy = computed(() => props.ariaLabelledby ?? titleId.value)
 const rootStyle = computed<StyleValue>(() =>
   props.width ? { '--drawer-width': props.width } : undefined,
 )
+
+function unregisterEscapeLayer() {
+  escapeHandle?.unregister()
+  escapeHandle = null
+}
+
+function consumeEscape(): boolean {
+  if (!isOpen.value || props.type !== 'modal') {
+    return false
+  }
+  // 不调 preventDefault()，以保留原生 <dialog> 的 Escape -> cancel 关闭流程
+  return true
+}
+
+function syncEscapeLayer() {
+  if (!isOpen.value || props.type !== 'modal') {
+    unregisterEscapeLayer()
+    return
+  }
+  if (escapeHandle) return
+  escapeHandle = registerEscapeLayer(consumeEscape)
+}
+
+function handleKeydown(event: KeyboardEvent) {
+  if (
+    !isOpen.value ||
+    !escapeHandle?.isTop() ||
+    event.key !== 'Escape' ||
+    event.defaultPrevented ||
+    isComposingKeyEvent(event) ||
+    isEscapeHandled(event)
+  ) {
+    return
+  }
+  if (consumeEscape()) {
+    event.stopPropagation()
+    markEscapeHandled(event)
+  }
+}
 
 /**
  * 非模态与内嵌抽屉调用官方 show() 时，浏览器会把焦点移到首个可聚焦子元素并滚动页面。
@@ -117,10 +164,12 @@ function handleToggle(event: Event) {
   emit('open-change', open, event)
 }
 
+watch([isOpen, () => props.type], syncEscapeLayer, { immediate: true })
 onMounted(() => applyOpen(Boolean(props.modelValue)))
 watch(() => props.modelValue, (next) => applyOpen(Boolean(next)), { flush: 'post' })
 
 onBeforeUnmount(() => {
+  unregisterEscapeLayer()
   if (isOpen.value && typeof el.value?.hide === 'function') {
     el.value.hide()
   }
@@ -159,6 +208,7 @@ defineExpose({
     :size.attr="size"
     :aria-labelledby.attr="labelledBy"
     :aria-describedby.attr="ariaDescribedby"
+    @keydown="handleKeydown"
     @toggle="handleToggle"
   >
     <slot />

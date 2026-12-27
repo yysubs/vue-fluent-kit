@@ -5,11 +5,18 @@ import {
   defineComponent,
   Fragment,
   h,
+  mergeProps,
+  onBeforeUnmount,
   ref,
   useId,
   type PropType,
   type VNode,
 } from 'vue'
+import {
+  matchesPopoverOpen,
+  registerEscapeLayer,
+  type EscapeLayerHandle,
+} from '../../utils/escape-stack'
 import type { TooltipPositioning, VfkTooltipProps } from './types'
 
 /** 给触发元素注入锚点 id，返回处理后的节点与被工具提示引用的 id */
@@ -62,6 +69,53 @@ export default defineComponent({
   setup(props: VfkTooltipProps, { slots, attrs, expose }) {
     const generatedId = useId()
     const el = ref<HTMLElement | null>(null)
+    let isVisible = false
+    let escapeHandle: EscapeLayerHandle | null = null
+
+    function unregisterEscape() {
+      escapeHandle?.unregister()
+      escapeHandle = null
+    }
+
+    function setVisible(visible: boolean) {
+      if (visible === isVisible) return
+      isVisible = visible
+      if (!visible) {
+        unregisterEscape()
+        return
+      }
+      if (escapeHandle) return
+      escapeHandle = registerEscapeLayer((event) => {
+        if (!isVisible) return false
+        const openState = matchesPopoverOpen(el.value)
+        if (openState === false) {
+          setVisible(false)
+          return false
+        }
+        event.preventDefault()
+        try {
+          el.value?.hidePopover?.()
+        } catch {
+          // 兼容环境不支持 Popover API 或元素当前已关闭的情况
+        }
+        el.value?.setAttribute('aria-hidden', 'true')
+        setVisible(false)
+        return true
+      })
+    }
+
+    function handleToggleState(event: Event) {
+      if (event.target !== el.value) return
+      const newState = (event as Event & { newState?: string }).newState
+      if (newState === 'open' || newState === 'closed') {
+        setVisible(newState === 'open')
+      }
+    }
+
+    onBeforeUnmount(() => {
+      isVisible = false
+      unregisterEscape()
+    })
 
     expose({ el })
 
@@ -80,14 +134,15 @@ export default defineComponent({
         ...nodes,
         h(
           'fluent-tooltip',
-          {
-            ...attrs,
+          mergeProps(attrs, {
             ref: el,
             // 官方元素的 anchor / positioning / delay 只从属性读取，不反射，渲染函数里用 ^ 前缀强制写属性
             '^anchor': anchorId,
             '^positioning': props.positioning,
             '^delay': props.delay,
-          },
+            onBeforetoggle: handleToggleState,
+            onToggle: handleToggleState,
+          }),
           slots.content ? slots.content() : props.text,
         ),
       ]

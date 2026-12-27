@@ -6,13 +6,19 @@ import {
   defineComponent,
   Fragment,
   h,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
   provide,
   ref,
   type StyleValue,
   type VNode,
 } from 'vue'
+import { isComposingKeyEvent, matchesPopoverOpen } from '../../utils/escape-stack'
 import { MENU_CONTEXT_KEY } from './context'
 import type { VfkMenuProps } from './types'
+
+type MenuKeydownHandler = (event: KeyboardEvent) => boolean | void
 
 interface FluentMenuElement extends HTMLElement {
   openMenu: (event?: Event) => void
@@ -20,6 +26,7 @@ interface FluentMenuElement extends HTMLElement {
   toggleMenu: () => void
   focusTrigger: () => void
   focusMenuList: () => void
+  menuKeydownHandler?: MenuKeydownHandler
 }
 
 function assignSlotToVNodes(vnodes: VNode[], slotName: string): VNode[] {
@@ -68,13 +75,90 @@ defineSlots<{
 }>()
 
 const el = ref<FluentMenuElement | null>(null)
+const rootListOpen = ref(false)
+const rootListEl = ref<HTMLElement | null>(null)
+let isUnmounted = false
+let patchedNode: FluentMenuElement | null = null
+let originalMenuKeydownHandler: MenuKeydownHandler | undefined
 
 const menuStyle = computed<StyleValue>(() =>
   props.maxHeight ? { '--menu-max-height': props.maxHeight } : undefined,
 )
 
+function isMenuOpen(): boolean {
+  const listNode = rootListEl.value ?? el.value?.querySelector('fluent-menu-list') ?? null
+  const popoverState = matchesPopoverOpen(listNode)
+  if (popoverState !== null) {
+    return popoverState
+  }
+  return (
+    rootListOpen.value ||
+    el.value?.querySelector('[slot="trigger"]')?.getAttribute('aria-expanded') === 'true'
+  )
+}
+
+function restoreKeydownHandler() {
+  if (patchedNode && originalMenuKeydownHandler) {
+    patchedNode.menuKeydownHandler = originalMenuKeydownHandler
+  }
+  patchedNode = null
+  originalMenuKeydownHandler = undefined
+}
+
+function installKeydownHandler() {
+  if (isUnmounted) return
+  const node = el.value
+  if (!node || typeof node.menuKeydownHandler !== 'function' || patchedNode === node) {
+    return
+  }
+  const original = node.menuKeydownHandler
+  patchedNode = node
+  originalMenuKeydownHandler = original
+  node.menuKeydownHandler = function wrappedMenuKeydownHandler(
+    this: FluentMenuElement,
+    event: KeyboardEvent,
+  ) {
+    if (event.key === 'Escape') {
+      // FAST 模板事件绑定中，返回值不为 true 会自动调用 preventDefault()，放行分支必须返回 true
+      if (isComposingKeyEvent(event) || event.defaultPrevented || !isMenuOpen()) {
+        return true
+      }
+      const result = original.call(this, event)
+      event.preventDefault()
+      event.stopPropagation()
+      return result
+    }
+    return original.call(this, event)
+  }
+}
+
+onMounted(() => {
+  installKeydownHandler()
+  if (
+    !patchedNode &&
+    typeof customElements !== 'undefined' &&
+    typeof customElements.whenDefined === 'function'
+  ) {
+    void customElements.whenDefined('fluent-menu').then(() => {
+      if (isUnmounted) return
+      void nextTick(installKeydownHandler)
+    })
+  }
+})
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  restoreKeydownHandler()
+})
+
 provide(MENU_CONTEXT_KEY, {
   notifyOpenChange: (open, event) => emit('open-change', open, event),
+  setRootListOpen: (open) => {
+    rootListOpen.value = open
+  },
+  registerRootList: (node) => {
+    rootListEl.value = node
+  },
 })
 
 defineExpose({

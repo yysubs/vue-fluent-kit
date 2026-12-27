@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { VfkOption, VfkSelect } from './index'
 
@@ -117,5 +117,84 @@ describe('VfkSelect / VfkOption', () => {
 
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     expect(wrapper.emitted('change')).toBeUndefined()
+  })
+
+  it('展开态按 Escape 阻止穿透外层弹窗，关闭态与 IME 组合态正常放行', async () => {
+    const outerContainerSpy = vi.fn()
+    const documentSpy = vi.fn()
+    document.addEventListener('keydown', documentSpy)
+
+    try {
+      const wrapper = mount(
+        defineComponent({
+          components: { VfkSelect, VfkOption },
+          setup: () => ({ onOuterKeydown: outerContainerSpy }),
+          template: `
+            <div @keydown="onOuterKeydown">
+              <VfkSelect placeholder="请选择">
+                <VfkOption value="a">A</VfkOption>
+              </VfkSelect>
+            </div>
+          `,
+        }),
+        { attachTo: document.body },
+      )
+      await nextTick()
+
+      const dropdown = wrapper.find('fluent-dropdown').element as HTMLElement & {
+        open?: boolean
+        listbox?: HTMLElement & { hidePopover?: () => void }
+      }
+      const listboxEl = wrapper.find('fluent-listbox').element as HTMLElement & {
+        hidePopover?: () => void
+      }
+      let openState = true
+      listboxEl.hidePopover = vi.fn(() => {
+        openState = false
+      })
+      dropdown.listbox = listboxEl
+      Object.defineProperty(dropdown, 'open', {
+        configurable: true,
+        get: () => openState,
+        set: (val: boolean) => {
+          openState = val
+        },
+      })
+
+      const openEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      dropdown.dispatchEvent(openEsc)
+      expect(openState).toBe(false)
+      expect(openEsc.defaultPrevented).toBe(true)
+      expect(outerContainerSpy).not.toHaveBeenCalled()
+      expect(documentSpy).not.toHaveBeenCalled()
+
+      const closedEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      dropdown.dispatchEvent(closedEsc)
+      expect(closedEsc.defaultPrevented).toBe(false)
+      expect(outerContainerSpy).toHaveBeenCalledTimes(1)
+      expect(documentSpy).toHaveBeenCalledTimes(1)
+
+      openState = true
+      const imeEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+        isComposing: true,
+      })
+      dropdown.dispatchEvent(imeEsc)
+      expect(imeEsc.defaultPrevented).toBe(false)
+
+      wrapper.unmount()
+    } finally {
+      document.removeEventListener('keydown', documentSpy)
+    }
   })
 })
