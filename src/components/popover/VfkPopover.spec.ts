@@ -2,6 +2,7 @@ import { mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
 import { VfkButton } from '../button'
+import { VfkSearchBox } from '../search-box'
 import { VfkPopover } from './index'
 
 const mountedWrappers: VueWrapper[] = []
@@ -424,5 +425,193 @@ describe('VfkPopover', () => {
     await settle()
 
     expect(wrapper.find('.vfk-popover__surface').exists()).toBe(false)
+  })
+
+  it('嵌套在先注册 document 冒泡监听的自定义弹窗内时，Escape 仅先关浮层', async () => {
+    const modalOpen = ref(true)
+    const onDocumentKeydown = vi.fn((event: KeyboardEvent) => {
+      if (!modalOpen.value || event.key !== 'Escape' || event.defaultPrevented) return
+      modalOpen.value = false
+    })
+    document.addEventListener('keydown', onDocumentKeydown)
+
+    try {
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkPopover },
+          setup: () => ({ modalOpen }),
+          template: `
+            <div v-if="modalOpen" role="dialog" class="outer-modal">
+              <VfkPopover aria-label="内部浮层">
+                <button class="trigger" type="button">打开浮层</button>
+                <template #content><button class="inside" type="button">内部按钮</button></template>
+              </VfkPopover>
+            </div>
+          `,
+        }),
+      )
+
+      await wrapper.find('.trigger').trigger('click')
+      await settle()
+      expect(wrapper.find('.vfk-popover__surface').exists()).toBe(true)
+
+      const firstEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      ;(wrapper.find('.inside').element as HTMLButtonElement).dispatchEvent(firstEsc)
+      await settle()
+
+      expect(wrapper.find('.vfk-popover__surface').exists()).toBe(false)
+      expect(modalOpen.value).toBe(true)
+      expect(firstEsc.defaultPrevented).toBe(true)
+      expect(onDocumentKeydown).not.toHaveBeenCalled()
+
+      // 第二次 Escape 正常关闭外层弹窗
+      ;(wrapper.find('.trigger').element as HTMLButtonElement).dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+      )
+      await settle()
+      expect(modalOpen.value).toBe(false)
+      expect(onDocumentKeydown).toHaveBeenCalledTimes(1)
+    } finally {
+      document.removeEventListener('keydown', onDocumentKeydown)
+    }
+  })
+
+  it('嵌套在容器级 keydown 弹窗内时，焦点在浮层内按 Escape 不穿透外层容器', async () => {
+    const outerKeydown = vi.fn()
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkPopover },
+        setup: () => ({ outerKeydown }),
+        template: `
+          <div class="outer-container" @keydown="outerKeydown">
+            <VfkPopover aria-label="内部浮层">
+              <button class="trigger" type="button">打开</button>
+              <template #content><button class="inside" type="button">内部按钮</button></template>
+            </VfkPopover>
+          </div>
+        `,
+      }),
+    )
+
+    await wrapper.find('.trigger').trigger('click')
+    await settle()
+    const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+    ;(wrapper.find('.inside').element as HTMLButtonElement).dispatchEvent(esc)
+    await settle()
+
+    expect(wrapper.find('.vfk-popover__surface').exists()).toBe(false)
+    expect(esc.defaultPrevented).toBe(true)
+    expect(outerKeydown).not.toHaveBeenCalled()
+  })
+
+  it('多层 VfkPopover（含 teleport）按后开先关顺序依次关闭', async () => {
+    const outerOpen = ref(false)
+    const innerOpen = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkPopover },
+        setup: () => ({ outerOpen, innerOpen }),
+        template: `
+          <VfkPopover v-model="outerOpen" aria-label="外层">
+            <button class="outer-trigger" type="button">外层</button>
+            <template #content>
+              <VfkPopover v-model="innerOpen" teleport aria-label="内层">
+                <button class="inner-trigger" type="button">内层</button>
+                <template #content><p class="inner-content">内层内容</p></template>
+              </VfkPopover>
+            </template>
+          </VfkPopover>
+        `,
+      }),
+    )
+
+    outerOpen.value = true
+    await settle()
+    innerOpen.value = true
+    await settle()
+    expect(document.body.querySelector('.inner-content')).not.toBeNull()
+
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+    )
+    await settle()
+    expect(innerOpen.value).toBe(false)
+    expect(outerOpen.value).toBe(true)
+
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+    )
+    await settle()
+    expect(outerOpen.value).toBe(false)
+    expect(wrapper.find('.vfk-popover__surface').exists()).toBe(false)
+  })
+
+  it('浮层内嵌有值的 VfkSearchBox 时按 Escape 仅清空搜索框，不关闭浮层', async () => {
+    const keyword = ref('abc')
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkPopover, VfkSearchBox },
+        setup: () => ({ keyword }),
+        template: `
+          <VfkPopover aria-label="搜索浮层">
+            <button class="trigger" type="button">搜索</button>
+            <template #content>
+              <VfkSearchBox v-model="keyword" class="search" />
+            </template>
+          </VfkPopover>
+        `,
+      }),
+    )
+
+    await wrapper.find('.trigger').trigger('click')
+    await settle()
+    const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+    wrapper.find('.search').element.dispatchEvent(esc)
+    await settle()
+
+    expect(keyword.value).toBe('')
+    expect(esc.defaultPrevented).toBe(true)
+    expect(wrapper.find('.vfk-popover__surface').exists()).toBe(true)
+  })
+
+  it('IME 组合态与已 preventDefault 的 Escape 不关闭浮层', async () => {
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkPopover },
+        template: `
+          <VfkPopover aria-label="浮层">
+            <button class="trigger" type="button">打开</button>
+            <template #content><button class="inside" type="button">内容</button></template>
+          </VfkPopover>
+        `,
+      }),
+    )
+
+    await wrapper.find('.trigger').trigger('click')
+    await settle()
+    const inside = wrapper.find('.inside').element as HTMLButtonElement
+
+    inside.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+        isComposing: true,
+      }),
+    )
+    const prevented = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    })
+    prevented.preventDefault()
+    inside.dispatchEvent(prevented)
+    await settle()
+
+    expect(wrapper.find('.vfk-popover__surface').exists()).toBe(true)
   })
 })

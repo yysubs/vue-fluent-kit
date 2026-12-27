@@ -599,4 +599,60 @@ describe('VfkDatePicker', () => {
     expect(cells.every((cell) => cell.attributes('aria-disabled') === 'true')).toBe(true)
     expect(wrapper.find('.vfk-date-picker__today-btn').attributes('disabled')).toBeDefined()
   })
+
+  it('外部焦点点击日历图标展开后按 Escape 关闭面板、回焦输入框并阻止穿透外层弹窗', async () => {
+    const outerSpy = vi.fn()
+    document.addEventListener('keydown', outerSpy)
+
+    try {
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkDatePicker },
+          setup() {
+            const date = ref('')
+            return { date }
+          },
+          template: `
+            <div>
+              <button class="outside" type="button">外部焦点</button>
+              <VfkDatePicker v-model="date" />
+            </div>
+          `,
+        }),
+      )
+
+      const outside = wrapper.find('.outside').element as HTMLButtonElement
+      outside.focus()
+      expect(document.activeElement).toBe(outside)
+
+      await wrapper.find('.vfk-date-picker__trigger-btn').trigger('click')
+      await settle()
+      expect(wrapper.find('.vfk-date-picker__panel').exists()).toBe(true)
+
+      const inputEl = wrapper.find('fluent-text-input').element as HTMLElement
+      const inputFocusSpy = vi.spyOn(inputEl, 'focus')
+
+      const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      outside.dispatchEvent(esc)
+      await settle()
+
+      expect(wrapper.find('.vfk-date-picker__panel').exists()).toBe(false)
+      expect(esc.defaultPrevented).toBe(true)
+      expect(outerSpy).not.toHaveBeenCalled()
+      expect(inputFocusSpy).toHaveBeenCalled()
+
+      // 面板关闭态焦点在输入框内按 Escape 正常放行
+      const closedEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      wrapper.find('fluent-text-input').element.dispatchEvent(closedEsc)
+      await settle()
+      expect(closedEsc.defaultPrevented).toBe(false)
+      expect(outerSpy).toHaveBeenCalledTimes(1)
+    } finally {
+      document.removeEventListener('keydown', outerSpy)
+    }
+  })
 })

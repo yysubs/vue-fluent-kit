@@ -11,6 +11,7 @@ import {
   ref,
   watch,
 } from 'vue'
+import { isComposingKeyEvent } from '../../utils/escape-stack'
 import { SELECT_CONTEXT_KEY } from '../select/context'
 import type { VfkComboboxProps } from './types'
 
@@ -81,6 +82,7 @@ let collator: Intl.Collator | undefined
 let boundControl: HTMLInputElement | null = null
 let hostObserver: MutationObserver | null = null
 let isComposing = false
+let escapeOpenEvent: KeyboardEvent | null = null
 let hasKeyboardNavigated = false
 let pendingControlText: string | null = null
 let isUnmounted = false
@@ -209,7 +211,7 @@ function handleCompositionEnd() {
 }
 
 function handleControlKeydown(event: KeyboardEvent) {
-  const composing = isComposing || event.isComposing || event.keyCode === 229
+  const composing = isComposingKeyEvent(event, isComposing)
   if (composing) {
     if (IME_BLOCKED_KEYS.has(event.key)) {
       // 仅阻止冒泡避免触发宿主 fluent-dropdown 的键盘处理，保留输入法默认上屏行为
@@ -325,6 +327,37 @@ function handleInputCapture(event: Event) {
   emit('input', control.value, event)
 }
 
+/** 捕获阶段记录当前 Escape 按下时下拉是否处于展开态，避免底层同步收起后误判 */
+function handleKeydownCapture(event: KeyboardEvent) {
+  if (
+    event.key === 'Escape' &&
+    !props.disabled &&
+    !isComposingKeyEvent(event, isComposing) &&
+    Boolean(el.value?.open)
+  ) {
+    escapeOpenEvent = event
+  }
+}
+
+function handleKeydown(event: KeyboardEvent) {
+  const openedOnEscape = escapeOpenEvent === event
+  if (openedOnEscape) {
+    escapeOpenEvent = null
+  }
+  if (
+    event.key !== 'Escape' ||
+    props.disabled ||
+    event.defaultPrevented ||
+    isComposingKeyEvent(event, isComposing)
+  ) {
+    return
+  }
+  if (openedOnEscape || Boolean(el.value?.open)) {
+    event.preventDefault()
+    event.stopPropagation()
+  }
+}
+
 /** 捕获阶段先于官方 clickHandler 执行，点击可见选项前清除被过滤隐藏项的选中态 */
 function handleClickCapture(event: Event) {
   if (props.disabled || !el.value?.open) {
@@ -407,6 +440,8 @@ defineExpose({
     :disabled.attr="disabled ? '' : undefined"
     :required.attr="required ? '' : undefined"
     :name.attr="name"
+    @keydown.capture="handleKeydownCapture"
+    @keydown="handleKeydown"
     @input.capture="handleInputCapture"
     @click.capture="handleClickCapture"
     @change.capture="handleChangeCapture"

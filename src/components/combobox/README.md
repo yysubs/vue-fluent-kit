@@ -59,6 +59,7 @@ const filteredItems = computed(() => {
 
 - **中文输入法组合输入保护**：处于输入法组合态时，在输入框内按下 `Enter`、`Escape`、`ArrowDown` 或 `ArrowUp` 仅阻止事件冒泡，不阻止原生默认行为，保证候选词正常上屏且不会误触发下拉选中、收起或导航。
 - **空值回车不误选**：输入框为空且用户未先按 `ArrowDown` / `ArrowUp` 导航列表时，按 `Enter` 不会误选首项（若当前存在选中值则清空并派发 `update:modelValue` 与 `change`）；先按方向键导航后再按 `Enter` 则正常选中目标项。
+- **浮层嵌套 `Escape` 行为**：列表展开态按非输入法组合态 `Escape` 会收起列表并调用 `preventDefault()` 与 `stopPropagation()` 阻止穿透外层弹窗；列表关闭态正常放行。
 
 ## Vue 接口
 

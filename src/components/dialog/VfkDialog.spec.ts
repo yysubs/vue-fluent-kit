@@ -1,6 +1,7 @@
 import { mount, type VueWrapper } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
+import { VfkPopover } from '../popover'
 import { VfkDialog, VfkDialogBody } from './index'
 
 const mountedWrappers: VueWrapper[] = []
@@ -222,5 +223,123 @@ describe('VfkDialog / VfkDialogBody', () => {
     await flushUpdates()
     expect(innerDialog(host)?.open).toBe(false)
     expect(open.value).toBe(false)
+  })
+
+  it('modal 叠加于自定义弹窗之上时按 Escape 阻止冒泡且不调用 preventDefault', async () => {
+    const outerSpy = vi.fn()
+    document.addEventListener('keydown', outerSpy)
+
+    try {
+      const open = ref(true)
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkDialog, VfkDialogBody },
+          setup: () => ({ open }),
+          template: `
+            <VfkDialog v-model="open" type="modal">
+              <VfkDialogBody title="模态">
+                <button class="inside" type="button">内部</button>
+              </VfkDialogBody>
+            </VfkDialog>
+          `,
+        }),
+      )
+      await flushUpdates()
+
+      const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      wrapper.find('.inside').element.dispatchEvent(esc)
+
+      expect(esc.defaultPrevented).toBe(false)
+      expect(outerSpy).not.toHaveBeenCalled()
+    } finally {
+      document.removeEventListener('keydown', outerSpy)
+    }
+  })
+
+  it('alert 类型按 Escape 同时调用 preventDefault 与 stopPropagation，不关闭也不穿透', async () => {
+    const outerSpy = vi.fn()
+    document.addEventListener('keydown', outerSpy)
+
+    try {
+      const open = ref(true)
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkDialog, VfkDialogBody },
+          setup: () => ({ open }),
+          template: `
+            <VfkDialog v-model="open" type="alert">
+              <VfkDialogBody title="警告">
+                <button class="inside" type="button">确认</button>
+              </VfkDialogBody>
+            </VfkDialog>
+          `,
+        }),
+      )
+      await flushUpdates()
+
+      const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      wrapper.find('.inside').element.dispatchEvent(esc)
+      await flushUpdates()
+
+      expect(esc.defaultPrevented).toBe(true)
+      expect(outerSpy).not.toHaveBeenCalled()
+      expect(open.value).toBe(true)
+      expect(innerDialog(wrapper.find('fluent-dialog').element as HTMLElement)?.open).toBe(true)
+    } finally {
+      document.removeEventListener('keydown', outerSpy)
+    }
+  })
+
+  it('内部打开 VfkPopover 时，第 1 次 Escape 仅关浮层，第 2 次才轮到 VfkDialog', async () => {
+    const outerSpy = vi.fn()
+    document.addEventListener('keydown', outerSpy)
+
+    try {
+      const dialogOpen = ref(true)
+      const popoverOpen = ref(false)
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkDialog, VfkDialogBody, VfkPopover },
+          setup: () => ({ dialogOpen, popoverOpen }),
+          template: `
+            <VfkDialog v-model="dialogOpen" type="modal">
+              <VfkDialogBody title="外层对话框">
+                <VfkPopover v-model="popoverOpen" aria-label="内层浮层">
+                  <button class="trigger" type="button">打开浮层</button>
+                  <template #content><button class="pop-btn" type="button">浮层按钮</button></template>
+                </VfkPopover>
+              </VfkDialogBody>
+            </VfkDialog>
+          `,
+        }),
+      )
+      await flushUpdates()
+      popoverOpen.value = true
+      await flushUpdates()
+
+      const firstEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      wrapper.find('.pop-btn').element.dispatchEvent(firstEsc)
+      await flushUpdates()
+
+      expect(popoverOpen.value).toBe(false)
+      expect(dialogOpen.value).toBe(true)
+      expect(firstEsc.defaultPrevented).toBe(true)
+      expect(outerSpy).not.toHaveBeenCalled()
+
+      const secondEsc = new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+        cancelable: true,
+      })
+      wrapper.find('.trigger').element.dispatchEvent(secondEsc)
+      expect(secondEsc.defaultPrevented).toBe(false)
+      expect(outerSpy).not.toHaveBeenCalled()
+    } finally {
+      document.removeEventListener('keydown', outerSpy)
+    }
   })
 })

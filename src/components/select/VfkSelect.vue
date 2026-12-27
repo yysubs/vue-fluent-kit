@@ -2,6 +2,7 @@
 import '@fluentui/web-components/dropdown.js'
 import '@fluentui/web-components/listbox.js'
 import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
+import { isComposingKeyEvent } from '../../utils/escape-stack'
 import { SELECT_CONTEXT_KEY } from './context'
 import type { VfkSelectProps } from './types'
 
@@ -13,6 +14,7 @@ interface FluentOptionElement extends HTMLElement {
 
 interface FluentDropdownElement extends HTMLElement {
   value: string | null
+  open?: boolean
   listbox?: HTMLElement
   enabledOptions?: FluentOptionElement[]
   selectOption: (index?: number, shouldEmit?: boolean) => void
@@ -71,6 +73,38 @@ function syncSelectedValue() {
 onMounted(syncSelectedValue)
 watch(() => props.modelValue, syncSelectedValue, { flush: 'post' })
 
+let escapeOpenEvent: KeyboardEvent | null = null
+
+function handleKeydownCapture(event: KeyboardEvent) {
+  if (
+    event.key === 'Escape' &&
+    !props.disabled &&
+    !isComposingKeyEvent(event) &&
+    Boolean(el.value?.open)
+  ) {
+    escapeOpenEvent = event
+  }
+}
+
+function handleKeydown(event: KeyboardEvent) {
+  const openedOnEscape = escapeOpenEvent === event
+  if (openedOnEscape) {
+    escapeOpenEvent = null
+  }
+  if (
+    event.key !== 'Escape' ||
+    props.disabled ||
+    event.defaultPrevented ||
+    isComposingKeyEvent(event)
+  ) {
+    return
+  }
+  if (openedOnEscape || Boolean(el.value?.open)) {
+    event.preventDefault()
+    event.stopPropagation()
+  }
+}
+
 function handleChange(event: Event) {
   if (props.disabled) {
     syncSelectedValue()
@@ -101,6 +135,8 @@ defineExpose({
     :disabled.attr="disabled ? '' : undefined"
     :required.attr="required ? '' : undefined"
     :name.attr="name"
+    @keydown.capture="handleKeydownCapture"
+    @keydown="handleKeydown"
     @change="handleChange"
   >
     <fluent-listbox>

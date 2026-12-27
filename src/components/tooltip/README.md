@@ -22,5 +22,5 @@
 
 ## 可访问性与手动验证
 
-- **可访问性**：保留官方 ARIA Tooltip 模式——锚点自动获得 `aria-describedby`，提示元素带 `role="tooltip"` 与 `aria-hidden` 切换；悬停与键盘聚焦均会触发，`Escape` 不拦截焦点。
+- **可访问性**：保留官方 ARIA Tooltip 模式——锚点自动获得 `aria-describedby`，提示元素带 `role="tooltip"` 与 `aria-hidden` 切换；悬停与键盘聚焦均会触发，提示可见态按 `Escape` 仅关闭自身并阻止事件穿透外层弹窗，且不移动焦点；隐藏态正常放行。
 - **手动验证**：预览页覆盖四个方向（`above` / `below` / `before` / `after`）与对齐变体、纯文字与富文本内容、自定义 `anchor` 与自动注入、`delay` 差异，以及浅色/深色主题与品牌色切换。

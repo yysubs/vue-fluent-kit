@@ -4,6 +4,7 @@ import {
   defineComponent,
   Fragment,
   h,
+  mergeProps,
   nextTick,
   onBeforeUnmount,
   ref,
@@ -13,6 +14,13 @@ import {
   type PropType,
   type VNode,
 } from 'vue'
+import {
+  isComposingKeyEvent,
+  isEscapeHandled,
+  markEscapeHandled,
+  registerEscapeLayer,
+  type EscapeLayerHandle,
+} from '../../utils/escape-stack'
 import type {
   PopoverAppearance,
   PopoverPlacement,
@@ -160,9 +168,29 @@ export default defineComponent({
     let openedByHover = false
     let hoverCloseTimer: number | undefined
     let resizeObserver: ResizeObserver | undefined
+    let escapeHandle: EscapeLayerHandle | null = null
 
     function syncCurrentOpen() {
       currentOpen.value = props.modelValue !== undefined ? props.modelValue : uncontrolledOpen.value
+    }
+
+    function unregisterEscapeLayer() {
+      escapeHandle?.unregister()
+      escapeHandle = null
+    }
+
+    function syncEscapeLayer() {
+      if (!currentOpen.value || !props.closeOnEscape) {
+        unregisterEscapeLayer()
+        return
+      }
+      if (escapeHandle) return
+      escapeHandle = registerEscapeLayer((event) => {
+        if (!currentOpen.value || !props.closeOnEscape) return false
+        event.preventDefault()
+        setOpen(false, event)
+        return true
+      })
     }
 
     function setOpen(next: boolean, event?: Event) {
@@ -187,7 +215,7 @@ export default defineComponent({
       if (!container) return
       const focusable =
         container.querySelector<HTMLElement>(
-          'button, [href], input, select, textarea, fluent-button, fluent-anchor-button, fluent-compound-button, fluent-toggle-button, fluent-menu-button, fluent-link, [tabindex]:not([tabindex="-1"])',
+          'button, [href], input, select, textarea, fluent-text-input, fluent-button, fluent-anchor-button, fluent-compound-button, fluent-toggle-button, fluent-menu-button, fluent-link, [tabindex]:not([tabindex="-1"])',
         ) ??
         (container.firstElementChild instanceof HTMLElement ? container.firstElementChild : null)
       focusable?.focus()
@@ -247,8 +275,19 @@ export default defineComponent({
       setOpen(false, event)
     }
 
-    function handleDocumentKeydown(event: KeyboardEvent) {
-      if (!props.closeOnEscape || event.key !== 'Escape') return
+    function handleLocalKeydown(event: KeyboardEvent) {
+      if (!currentOpen.value || !props.closeOnEscape || !escapeHandle?.isTop()) return
+      if (
+        event.key !== 'Escape' ||
+        event.defaultPrevented ||
+        isComposingKeyEvent(event) ||
+        isEscapeHandled(event)
+      ) {
+        return
+      }
+      event.preventDefault()
+      event.stopPropagation()
+      markEscapeHandled(event)
       setOpen(false, event)
     }
 
@@ -326,7 +365,7 @@ export default defineComponent({
     function attachListeners() {
       detachListeners()
       document.addEventListener('pointerdown', handleDocumentPointerDown, true)
-      document.addEventListener('keydown', handleDocumentKeydown)
+      syncEscapeLayer()
       window.addEventListener('resize', updatePosition)
       window.addEventListener('scroll', updatePosition, true)
       if (typeof ResizeObserver !== 'undefined') {
@@ -338,7 +377,7 @@ export default defineComponent({
 
     function detachListeners() {
       document.removeEventListener('pointerdown', handleDocumentPointerDown, true)
-      document.removeEventListener('keydown', handleDocumentKeydown)
+      unregisterEscapeLayer()
       window.removeEventListener('resize', updatePosition)
       window.removeEventListener('scroll', updatePosition, true)
       resizeObserver?.disconnect()
@@ -378,6 +417,14 @@ export default defineComponent({
         attachListeners()
       },
       { immediate: true },
+    )
+
+    watch(
+      () => props.closeOnEscape,
+      () => {
+        if (!currentOpen.value) return
+        syncEscapeLayer()
+      },
     )
 
     watch(
@@ -447,6 +494,7 @@ export default defineComponent({
               ],
               'data-placement': resolvedPlacement.value,
               style: surfaceStyle.value,
+              onKeydown: handleLocalKeydown,
               onMouseenter: handleSurfaceEnter,
               onMouseleave: handleSurfaceLeave,
               onFocusout: handleSurfaceFocusOut,
@@ -472,11 +520,11 @@ export default defineComponent({
 
       return h(
         'div',
-        {
-          ...attrs,
+        mergeProps(attrs, {
           ref: rootEl,
-          class: ['vfk-popover', (attrs as { class?: unknown }).class],
-        },
+          class: 'vfk-popover',
+          onKeydown: handleLocalKeydown,
+        }),
         [
           h(
             'span',
