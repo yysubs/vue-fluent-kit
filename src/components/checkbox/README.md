@@ -38,6 +38,6 @@
 
 ## 标签、可访问性与手动验证
 
-- **标签与必填标识**：默认插槽与 `label` 均未提供时不渲染 `<label>`（纯框场景由调用方传入 `aria-label`）；开启 `required` 且存在标签时渲染 `aria-hidden="true"` 的必填星号（颜色 `colorPaletteRedForeground3`，禁用态为 `colorNeutralForegroundDisabled`）。
+- **标签与必填标识**：默认插槽与 `label` 均未提供时不渲染 `<label>`（纯框场景由调用方传入 `aria-label`）；标签默认设置 `flex: 1 1 auto; min-width: 0`，在下拉菜单或整行列表项中自动撑满剩余宽度形成整行点击热区；开启 `required` 且存在标签时渲染 `aria-hidden="true"` 的必填星号（颜色 `colorPaletteRedForeground3`，禁用态为 `colorNeutralForegroundDisabled`）。
 - **可访问性**：保留 `<fluent-checkbox>` 键盘空格切换、焦点环与三态语义，标签通过 `for` 与 `id` 绑定。
 - **手动验证**：预览页覆盖未选中/选中/半选及全选联动、尺寸、形状、标签位置（在左/在右）、必填标识、无标签纯框和禁用态，并检查浅色/深色主题及键盘焦点。

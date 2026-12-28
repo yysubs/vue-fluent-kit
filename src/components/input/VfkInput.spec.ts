@@ -90,4 +90,21 @@ describe('VfkInput', () => {
     expect(el.attributes('readonly')).toBe('')
     expect(el.attributes('required')).toBe('')
   })
+
+  it('支持 invalid prop 并兼容直接透传 aria-invalid="true"', async () => {
+    const wrapper = mount(VfkInput, {
+      props: { invalid: true },
+    })
+
+    const el = wrapper.find('fluent-text-input')
+    expect(el.attributes('aria-invalid')).toBe('true')
+
+    await wrapper.setProps({ invalid: false })
+    expect(el.attributes('aria-invalid')).toBeUndefined()
+
+    const directWrapper = mount(VfkInput, {
+      attrs: { 'aria-invalid': 'true' },
+    })
+    expect(directWrapper.find('fluent-text-input').attributes('aria-invalid')).toBe('true')
+  })
 })

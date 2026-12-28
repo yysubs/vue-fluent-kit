@@ -163,6 +163,12 @@ const propRows = computed<ApiRow[]>(() => [
     description: messages.value.controls.datePicker.apiFlags,
   },
   {
+    name: 'invalid',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: messages.value.controls.datePicker.apiInvalid,
+  },
+  {
     name: 'name',
     type: 'string',
     defaultValue: 'undefined',

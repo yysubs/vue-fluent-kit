@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import '@fluentui/web-components/text-input.js'
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, useAttrs, watch } from 'vue'
 import type { VfkInputProps } from './types'
 
 interface FluentTextInputElement extends HTMLElement {
@@ -23,6 +23,7 @@ const props = withDefaults(defineProps<VfkInputProps>(), {
   autocomplete: undefined,
   maxlength: undefined,
   minlength: undefined,
+  invalid: false,
 })
 
 const emit = defineEmits<{
@@ -40,7 +41,9 @@ defineSlots<{
   end?: () => unknown
 }>()
 
+const attrs = useAttrs()
 const el = ref<FluentTextInputElement | null>(null)
+const ariaInvalid = computed(() => (props.invalid ? 'true' : (attrs['aria-invalid'] as string | undefined)))
 
 /** 受控模式下将底层元素 value 同步回 modelValue，防止父级未更新时界面偏离受控状态 */
 function syncControlledValue() {
@@ -101,6 +104,7 @@ defineExpose({
     :autocomplete.attr="autocomplete"
     :maxlength.attr="maxlength"
     :minlength.attr="minlength"
+    :aria-invalid="ariaInvalid"
     @input="handleInput"
     @change="handleChange"
   >

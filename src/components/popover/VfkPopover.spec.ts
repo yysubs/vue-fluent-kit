@@ -614,4 +614,42 @@ describe('VfkPopover', () => {
 
     expect(wrapper.find('.vfk-popover__surface').exists()).toBe(true)
   })
+
+  it('同级 VfkPopover 互斥关闭时不抢回原触发元素焦点', async () => {
+    const openA = ref(false)
+    const openB = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkPopover },
+        setup: () => ({ openA, openB }),
+        template: `
+          <div>
+            <VfkPopover v-model="openA" aria-label="浮层 A">
+              <button class="trigger-a" type="button">A</button>
+              <template #content><button class="inside-a" type="button">A 内容</button></template>
+            </VfkPopover>
+            <VfkPopover v-model="openB" aria-label="浮层 B">
+              <button class="trigger-b" type="button">B</button>
+              <template #content><p class="inside-b">B 内容</p></template>
+            </VfkPopover>
+          </div>
+        `,
+      }),
+    )
+
+    openA.value = true
+    await settle()
+    const insideA = wrapper.find('.inside-a').element as HTMLButtonElement
+    insideA.focus()
+    expect(document.activeElement).toBe(insideA)
+
+    const triggerB = wrapper.find('.trigger-b').element as HTMLButtonElement
+    triggerB.focus()
+    openB.value = true
+    await settle()
+
+    expect(openA.value).toBe(false)
+    expect(openB.value).toBe(true)
+    expect(document.activeElement).toBe(triggerB)
+  })
 })

@@ -24,6 +24,7 @@
   - `autocomplete?: string`
   - `maxlength?: number`
   - `minlength?: number`
+  - `invalid?: boolean`（是否处于校验错误状态，透传给内部 `VfkInput`，默认 `false`）
   - `dismissLabel?: string`（清除按钮的 `aria-label`，默认 `'清除'`）
 - **Emits**：
   - `update:modelValue: [value: string]`

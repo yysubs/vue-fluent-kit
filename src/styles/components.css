@@ -67,7 +67,13 @@
   cursor: not-allowed;
 }
 
+.vfk-checkbox > fluent-checkbox {
+  flex: none;
+}
+
 .vfk-checkbox__label {
+  flex: 1 1 auto;
+  min-width: 0;
   cursor: pointer;
   user-select: none;
 }
@@ -2034,10 +2040,82 @@ fluent-textarea::part(root) {
   }
 }
 
+/* 输入框：窄容器防撑破与独立错误态（兼容 invalid prop 与直接透传 aria-invalid="true"） */
+fluent-text-input {
+  min-width: 0;
+}
+
+fluent-text-input::part(root),
+fluent-text-input::part(control) {
+  min-width: 0;
+}
+
+fluent-text-input[aria-invalid='true']:not([disabled]) {
+  --colorNeutralStroke1: var(--colorStatusDangerBorderActive);
+  --colorNeutralStroke1Hover: var(--colorStatusDangerBorderActive);
+  --colorNeutralStroke1Pressed: var(--colorStatusDangerBorderActive);
+  --colorNeutralStrokeAccessible: var(--colorStatusDangerBorderActive);
+  --colorNeutralStrokeAccessibleHover: var(--colorStatusDangerBorderActive);
+  --colorNeutralStrokeAccessiblePressed: var(--colorStatusDangerBorderActive);
+  --colorCompoundBrandStroke: var(--colorStatusDangerBorderActive);
+  --colorCompoundBrandStrokePressed: var(--colorStatusDangerBorderActive);
+}
+
+fluent-text-input[aria-invalid='true'][appearance^='filled']:not([disabled]) {
+  --colorTransparentStroke: var(--colorStatusDangerBorderActive);
+  --colorTransparentStrokeInteractive: var(--colorStatusDangerBorderActive);
+}
+
+/* 下拉框：收敛官方 :focus-within 冗余外圈粗聚焦框，保留底部品牌聚焦线与选项键盘导航轮廓 */
+fluent-dropdown {
+  --colorStrokeFocus1: transparent;
+  --colorStrokeFocus2: transparent;
+}
+
+fluent-dropdown > [slot='control']:focus-visible {
+  outline: none;
+}
+
+fluent-dropdown > fluent-listbox {
+  --colorStrokeFocus1: #ffffff;
+  --colorStrokeFocus2: #000000;
+}
+
+[data-vfk-theme='dark'] fluent-dropdown > fluent-listbox {
+  --colorStrokeFocus1: #000000;
+  --colorStrokeFocus2: #ffffff;
+}
+
+[data-vfk-theme='dark'] [data-vfk-theme='light'] fluent-dropdown > fluent-listbox {
+  --colorStrokeFocus1: #ffffff;
+  --colorStrokeFocus2: #000000;
+}
+
+@media (forced-colors: active) {
+  fluent-dropdown,
+  fluent-dropdown > fluent-listbox {
+    --colorStrokeFocus1: Canvas;
+    --colorStrokeFocus2: Highlight;
+  }
+}
+
 /* 日期选择：基于 VfkInput 与 VfkPopover 组合，日期与年月数字等宽对齐 */
 .vfk-date-picker {
   display: inline-flex;
   max-width: 100%;
+  min-width: 0;
+}
+
+.vfk-date-picker > .vfk-popover__trigger {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.vfk-date-picker__input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
 }
 
 .vfk-date-picker__input::part(control) {

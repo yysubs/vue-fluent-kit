@@ -48,6 +48,7 @@ const props = withDefaults(defineProps<VfkDatePickerProps>(), {
   disabled: false,
   readonly: false,
   required: false,
+  invalid: false,
   clearable: false,
   firstDayOfWeek: 1,
   name: undefined,
@@ -688,6 +689,7 @@ defineExpose({
       :readonly="readonly"
       :required="required"
       :name="name"
+      :invalid="invalid"
       autocomplete="off"
       @click.stop
       @update:model-value="handleInputUpdate"

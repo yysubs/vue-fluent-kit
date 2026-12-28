@@ -117,6 +117,12 @@ const propRows = computed<ApiRow[]>(() => [
     defaultValue: 'false',
     description: messages.value.controls.searchBox.apiFlags,
   },
+  {
+    name: 'invalid',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: messages.value.controls.searchBox.apiInvalid,
+  },
 ])
 
 const eventSlotRows = computed<ApiRow[]>(() => [

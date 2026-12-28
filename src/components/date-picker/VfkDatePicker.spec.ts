@@ -655,4 +655,23 @@ describe('VfkDatePicker', () => {
       document.removeEventListener('keydown', outerSpy)
     }
   })
+
+  it('透传 invalid prop 为底层输入框 aria-invalid 属性', async () => {
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDatePicker },
+        setup() {
+          const invalid = ref(true)
+          return { invalid }
+        },
+        template: '<VfkDatePicker :invalid="invalid" />',
+      }),
+    )
+
+    expect(wrapper.find('fluent-text-input').attributes('aria-invalid')).toBe('true')
+
+    ;(wrapper.vm as unknown as { invalid: boolean }).invalid = false
+    await nextTick()
+    expect(wrapper.find('fluent-text-input').attributes('aria-invalid')).toBeUndefined()
+  })
 })

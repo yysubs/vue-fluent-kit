@@ -23,6 +23,7 @@ const props = withDefaults(defineProps<VfkSearchBoxProps>(), {
   autocomplete: undefined,
   maxlength: undefined,
   minlength: undefined,
+  invalid: false,
   dismissLabel: '清除',
 })
 
@@ -162,6 +163,7 @@ defineExpose({
     :autocomplete="autocomplete"
     :maxlength="maxlength"
     :minlength="minlength"
+    :invalid="invalid"
     @update:model-value="handleUpdateModelValue"
     @input="handleInput"
     @change="handleChange"

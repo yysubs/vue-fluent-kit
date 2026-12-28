@@ -280,6 +280,7 @@ export {
 export {
   VfkSpinButton,
   type SpinButtonAppearance,
+  type SpinButtonRejectReason,
   type SpinButtonSize,
   type VfkSpinButtonProps,
 } from './components/spin-button'

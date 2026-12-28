@@ -6,6 +6,9 @@ export type SpinButtonAppearance = InputAppearance
 /** 步进输入框尺寸（与 VfkInput 一致） */
 export type SpinButtonSize = InputSize
 
+/** 严格数值录入模式下触发 reject 事件的原因 */
+export type SpinButtonRejectReason = 'invalid' | 'min' | 'max'
+
 export interface VfkSpinButtonProps {
   /** 当前数值，用于 v-model 双向绑定 */
   modelValue?: number | null
@@ -31,6 +34,12 @@ export interface VfkSpinButtonProps {
   readonly?: boolean
   /** 是否必填 */
   required?: boolean
+  /** 是否处于校验错误状态 */
+  invalid?: boolean
+  /** 是否启用键盘步进键（ArrowUp/Down、PageUp/Down、Home/End），默认 true */
+  keyboardStep?: boolean
+  /** 是否开启严格数值录入模式，实时拦截非法字符与越界数值并派发 reject 事件 */
+  strict?: boolean
   /** 表单字段名 */
   name?: string
   /** 是否隐藏右侧上下步进按钮 */
