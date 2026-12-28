@@ -3,7 +3,30 @@ import { computed, ref, watch } from 'vue'
 import VfkButton from '../button/VfkButton.vue'
 import type { FileUploadRejectedItem, VfkFileUploadProps } from './types'
 
-const INTERACTIVE_SELECTOR = 'button, a, input, select, textarea, fluent-button'
+const INTERACTIVE_SELECTOR = [
+  'button',
+  'a',
+  'input',
+  'select',
+  'textarea',
+  'fluent-button',
+  'fluent-anchor-button',
+  'fluent-compound-button',
+  'fluent-toggle-button',
+  'fluent-menu-button',
+  'fluent-link',
+  'fluent-checkbox',
+  'fluent-switch',
+  'fluent-radio',
+  'fluent-text-input',
+  'fluent-textarea',
+  'fluent-dropdown',
+  'fluent-slider',
+  '[role="button"]',
+  '[role="link"]',
+  '[role="checkbox"]',
+  '[role="switch"]',
+].join(', ')
 
 const props = withDefaults(defineProps<VfkFileUploadProps>(), {
   variant: 'dropzone',
@@ -69,8 +92,6 @@ const effectiveMaxFiles = computed<number | undefined>(() => {
   return undefined
 })
 
-const resolvedAriaLabel = computed(() => props.ariaLabel || props.label)
-
 function setDragging(next: boolean) {
   if (isDragging.value === next) {
     return
@@ -85,9 +106,9 @@ function resetDragState() {
 }
 
 watch(
-  () => props.disabled,
-  (disabled) => {
-    if (disabled) {
+  () => [props.disabled, props.variant] as const,
+  ([disabled], prev) => {
+    if (disabled || (prev && prev[1] !== props.variant)) {
       resetDragState()
     }
   },
@@ -110,8 +131,11 @@ function matchesAccept(file: File): boolean {
     return true
   }
   const fileName = file.name.toLowerCase()
-  const mimeType = file.type.toLowerCase()
+  const mimeType = file.type.split(';')[0].trim().toLowerCase()
   for (const token of tokens) {
+    if (token === '*' || token === '*/*') {
+      return true
+    }
     if (token.startsWith('.')) {
       if (fileName.endsWith(token)) {
         return true
@@ -215,21 +239,33 @@ function handleDropzoneKeydown(event: KeyboardEvent) {
 }
 
 function handleDragEnter(event: DragEvent) {
-  if (props.disabled || !hasDraggedFiles(event)) {
+  if (!hasDraggedFiles(event)) {
     return
   }
   event.preventDefault()
+  if (props.disabled) {
+    return
+  }
   dragDepth += 1
   setDragging(true)
 }
 
 function handleDragOver(event: DragEvent) {
-  if (props.disabled || !hasDraggedFiles(event)) {
+  if (!hasDraggedFiles(event)) {
     return
   }
   event.preventDefault()
+  if (props.disabled) {
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'none'
+    }
+    return
+  }
   if (event.dataTransfer) {
     event.dataTransfer.dropEffect = 'copy'
+  }
+  if (dragDepth === 0) {
+    dragDepth = 1
   }
   if (!isDragging.value) {
     setDragging(true)
@@ -238,6 +274,11 @@ function handleDragOver(event: DragEvent) {
 
 function handleDragLeave(event: DragEvent) {
   if (props.disabled || !hasDraggedFiles(event)) {
+    return
+  }
+  const related = event.relatedTarget
+  if (related === null || (related instanceof Node && !el.value?.contains(related))) {
+    resetDragState()
     return
   }
   dragDepth = Math.max(0, dragDepth - 1)
@@ -373,7 +414,7 @@ defineExpose({
     }"
     :tabindex="disabled ? -1 : 0"
     :aria-disabled="disabled ? 'true' : undefined"
-    :aria-label="resolvedAriaLabel"
+    :aria-label="ariaLabel"
     @click="handleDropzoneClick"
     @keydown="handleDropzoneKeydown"
     @dragenter="handleDragEnter"

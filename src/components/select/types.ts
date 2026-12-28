@@ -5,13 +5,17 @@ export type SelectAppearance = 'outline' | 'transparent' | 'filled-darker' | 'fi
 export type SelectSize = 'small' | 'medium' | 'large'
 
 /** 下拉选择器绑定值：单选为字符串，多选为字符串数组 */
-export type SelectModelValue = string | string[]
+export type SelectModelValue<TMultiple extends boolean = boolean> = [TMultiple] extends [true]
+  ? string[]
+  : [TMultiple] extends [false]
+    ? string
+    : string | string[]
 
-export interface VfkSelectProps {
+export interface VfkSelectProps<TMultiple extends boolean = boolean> {
   /** 当前选中项的值，用于 v-model 双向绑定（单选为字符串，多选为字符串数组） */
-  modelValue?: SelectModelValue
+  modelValue?: SelectModelValue<TMultiple>
   /** 是否开启多选模式（复用原生 fluent-dropdown multiple） */
-  multiple?: boolean
+  multiple?: TMultiple
   /** 视觉外观 */
   appearance?: SelectAppearance
   /** 控件尺寸 */

@@ -76,10 +76,13 @@ describe('VfkSelect / VfkOption', () => {
   })
 
   it('底层派发 change 事件时更新 v-model 并触发 change', async () => {
+    const value = ref<SelectModelValue>('a')
     const wrapper = mount(VfkSelect, {
       props: {
-        modelValue: 'a',
-        'onUpdate:modelValue': (val: SelectModelValue) => wrapper.setProps({ modelValue: val }),
+        modelValue: value.value,
+        'onUpdate:modelValue': (val: SelectModelValue) => {
+          value.value = val
+        },
       },
       slots: {
         default: () => [
@@ -96,7 +99,7 @@ describe('VfkSelect / VfkOption', () => {
 
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['b'])
     expect(wrapper.emitted('change')?.[0]?.[0]).toBe('b')
-    expect(wrapper.props('modelValue')).toBe('b')
+    expect(value.value).toBe('b')
   })
 
   it('disabled 时忽略 change 事件并保持禁用属性', async () => {
@@ -321,11 +324,14 @@ describe('VfkSelect / VfkOption', () => {
   })
 
   it('multiple 模式派发数组 v-model / change，支持清空及受控回滚与禁用拦截', async () => {
+    const value = ref<SelectModelValue>(['a'])
     const wrapper = mount(VfkSelect, {
       props: {
         multiple: true,
-        modelValue: ['a'],
-        'onUpdate:modelValue': (val: SelectModelValue) => wrapper.setProps({ modelValue: val }),
+        modelValue: value.value,
+        'onUpdate:modelValue': (val: SelectModelValue) => {
+          value.value = val
+        },
       },
       slots: {
         default: () => [
@@ -348,7 +354,7 @@ describe('VfkSelect / VfkOption', () => {
     await nextTick()
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([['a', 'b']])
     expect(wrapper.emitted('change')?.at(-1)?.[0]).toEqual(['a', 'b'])
-    expect(wrapper.props('modelValue')).toEqual(['a', 'b'])
+    expect(value.value).toEqual(['a', 'b'])
 
     // 全部取消选中派发空数组
     optionEls.forEach((o) => {
@@ -357,7 +363,7 @@ describe('VfkSelect / VfkOption', () => {
     dropdown.dispatchEvent(new Event('change', { bubbles: true }))
     await nextTick()
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([[]])
-    expect(wrapper.props('modelValue')).toEqual([])
+    expect(value.value).toEqual([])
 
     // 受控模式父级未更新时在下一轮微任务恢复选项状态
     const controlled = mount(VfkSelect, {
@@ -409,5 +415,127 @@ describe('VfkSelect / VfkOption', () => {
     expect(disabledWrapper.emitted('update:modelValue')).toBeUndefined()
     expect(disabledWrapper.emitted('change')).toBeUndefined()
     expect(disabledOpts.map((o) => o.selected)).toEqual([true, false])
+  })
+
+  it('泛型 @change 分别按 string / string[] 推演，动态从 multiple 切回单选也会微任务复核', async () => {
+    type SingleProps = Parameters<typeof VfkSelect<false>>[0]
+    type MultiProps = Parameters<typeof VfkSelect<true>>[0]
+    const singlePropsCheck: Pick<SingleProps, 'modelValue' | 'onUpdate:modelValue' | 'onChange'> = {
+      modelValue: 'a',
+      'onUpdate:modelValue': (val: string) => {
+        void val
+      },
+      onChange: (val: string, event: Event) => {
+        void val
+        void event
+      },
+    }
+    const multiPropsCheck: Pick<MultiProps, 'multiple' | 'modelValue' | 'onUpdate:modelValue' | 'onChange'> = {
+      multiple: true,
+      modelValue: ['a'],
+      'onUpdate:modelValue': (val: string[]) => {
+        void val
+      },
+      onChange: (val: string[], event: Event) => {
+        void val
+        void event
+      },
+    }
+    expect(singlePropsCheck.modelValue).toBe('a')
+    expect(multiPropsCheck.modelValue).toEqual(['a'])
+
+    const singleChanges: SelectModelValue[] = []
+    const multiChanges: SelectModelValue[] = []
+    const singleWrapper = mount(VfkSelect, {
+      props: {
+        modelValue: 'a',
+        onChange: (val: SelectModelValue) => {
+          singleChanges.push(val)
+        },
+      },
+      slots: {
+        default: () => [h(VfkOption, { value: 'a' }, () => 'A'), h(VfkOption, { value: 'b' }, () => 'B')],
+      },
+    })
+    const singleEl = singleWrapper.find('fluent-dropdown').element as HTMLElement & {
+      value: string | null
+    }
+    Object.defineProperty(singleEl, 'value', { configurable: true, get: () => 'b' })
+    singleEl.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    expect(singleChanges).toEqual(['b'])
+
+    const multiWrapper = mount(VfkSelect, {
+      props: {
+        multiple: true,
+        modelValue: ['a'],
+        onChange: (val: SelectModelValue) => {
+          multiChanges.push(val)
+        },
+      },
+      slots: {
+        default: () => [h(VfkOption, { value: 'a' }, () => 'A'), h(VfkOption, { value: 'b' }, () => 'B')],
+      },
+    })
+    const multiOpts = multiWrapper.findAll('fluent-option').map(
+      (node) => node.element as HTMLElement & { value: string; selected: boolean },
+    )
+    multiOpts[1].selected = true
+    multiWrapper.find('fluent-dropdown').element.dispatchEvent(
+      new Event('change', { bubbles: true }),
+    )
+    await nextTick()
+    expect(multiChanges).toEqual([['a', 'b']])
+
+    // 动态将 multiple 从 true 切回 false 时，即便异步队列提前清空 selected，微任务复核后仍恢复受控单选值
+    const switchWrapper = mount(
+      defineComponent({
+        components: { VfkSelect, VfkOption },
+        props: {
+          multiple: Boolean,
+          modelValue: {
+            type: [String, Array] as unknown as () => string | string[],
+            default: 'beta',
+          },
+        },
+        template: `
+          <VfkSelect :multiple="multiple" :model-value="modelValue">
+            <VfkOption value="alpha">Alpha</VfkOption>
+            <VfkOption value="beta">Beta</VfkOption>
+          </VfkSelect>
+        `,
+      }),
+      {
+        props: { multiple: true, modelValue: ['alpha', 'beta'] },
+        attachTo: document.body,
+      },
+    )
+    await nextTick()
+    const dropdownEl = switchWrapper.find('fluent-dropdown').element as HTMLElement & {
+      control?: { value?: string }
+    }
+    if (!dropdownEl.control) {
+      dropdownEl.control = { value: '' }
+    }
+    const switchOpts = switchWrapper.findAll('fluent-option').map(
+      (node) => node.element as HTMLElement & { value: string; selected: boolean },
+    )
+    expect(switchOpts.map((o) => o.selected)).toEqual([true, true])
+
+    await switchWrapper.setProps({ multiple: false, modelValue: 'beta' })
+    // 模拟底层 listbox 在切换 multiple 后的首个 microtask 重置所有 option.selected
+    void Promise.resolve().then(() => {
+      for (const opt of switchOpts) {
+        opt.selected = false
+      }
+    })
+    await Promise.resolve()
+    await Promise.resolve()
+    await nextTick()
+    await Promise.resolve()
+    await Promise.resolve()
+
+    expect(switchOpts.map((o) => o.selected)).toEqual([false, true])
+    switchWrapper.unmount()
   })
 })

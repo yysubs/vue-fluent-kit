@@ -10,16 +10,26 @@ function makeFile(name: string, size: number, type: string): File {
   return new File([content], name, { type })
 }
 
-function createDragEvent(type: string, options: { types?: string[]; files?: File[] } = {}): Event {
+function createDragEvent(
+  type: string,
+  options: { types?: string[]; files?: File[]; relatedTarget?: EventTarget | null } = {},
+): Event {
   const event = new Event(type, { bubbles: true, cancelable: true })
+  const dt = {
+    types: options.types ?? [],
+    files: options.files ?? [],
+    dropEffect: 'none',
+  }
   Object.defineProperty(event, 'dataTransfer', {
     configurable: true,
-    value: {
-      types: options.types ?? [],
-      files: options.files ?? [],
-      dropEffect: 'none',
-    },
+    value: dt,
   })
+  if ('relatedTarget' in options) {
+    Object.defineProperty(event, 'relatedTarget', {
+      configurable: true,
+      value: options.relatedTarget,
+    })
+  }
   return event
 }
 
@@ -32,7 +42,7 @@ function dispatchInputChange(input: HTMLInputElement, files: File[]) {
 }
 
 describe('VfkFileUpload', () => {
-  it('dropzone 形态支持点击、Enter / Space 键盘激活，并忽略内部交互控件冒泡', async () => {
+  it('dropzone 形态支持点击、Enter / Space 键盘激活，仅在显式传入 ariaLabel 时绑定，并忽略内部交互控件冒泡', async () => {
     const wrapper = mount(VfkFileUpload, {
       props: {
         label: '上传备份文件',
@@ -46,9 +56,12 @@ describe('VfkFileUpload', () => {
 
     expect(root.attributes('role')).toBe('button')
     expect(root.attributes('tabindex')).toBe('0')
-    expect(root.attributes('aria-label')).toBe('上传备份文件')
+    expect(root.attributes('aria-label')).toBeUndefined()
     expect(root.text()).toContain('上传备份文件')
     expect(root.text()).toContain('仅支持 JSON 文件')
+
+    await wrapper.setProps({ ariaLabel: '自定义上传区' })
+    expect(root.attributes('aria-label')).toBe('自定义上传区')
 
     await root.trigger('click')
     expect(clickSpy).toHaveBeenCalledTimes(1)
@@ -57,7 +70,7 @@ describe('VfkFileUpload', () => {
     await root.trigger('keydown', { key: ' ' })
     expect(clickSpy).toHaveBeenCalledTimes(3)
 
-    // 自定义插槽内按钮点击不应再次触发外层 open()
+    // 自定义插槽内按钮、库内交互元素与 ARIA 角色控件点击不应再次触发外层 open()
     const slotWrapper = mount(
       defineComponent({
         components: { VfkFileUpload },
@@ -66,6 +79,9 @@ describe('VfkFileUpload', () => {
             <template #default="{ open }">
               <button class="inner-btn" type="button" @click="open">内层触发</button>
               <button class="other-btn" type="button">其他操作</button>
+              <fluent-link class="inner-link">查看说明</fluent-link>
+              <fluent-checkbox class="inner-checkbox">记住选项</fluent-checkbox>
+              <span class="inner-role-btn" role="button">自定义角色操作</span>
             </template>
           </VfkFileUpload>
         `,
@@ -75,6 +91,9 @@ describe('VfkFileUpload', () => {
     const slotClickSpy = vi.spyOn(slotInput, 'click').mockImplementation(() => {})
 
     await slotWrapper.find('.other-btn').trigger('click')
+    await slotWrapper.find('.inner-link').trigger('click')
+    await slotWrapper.find('.inner-checkbox').trigger('click')
+    await slotWrapper.find('.inner-role-btn').trigger('click')
     expect(slotClickSpy).not.toHaveBeenCalled()
 
     await slotWrapper.find('.inner-btn').trigger('click')
@@ -184,7 +203,84 @@ describe('VfkFileUpload', () => {
     expect(upload.emitted('select')?.[0]?.[0]).toEqual([file])
   })
 
-  it('校验 accept、maxSize 与 maxFiles，支持部分通过并同时派发 select 与 reject', () => {
+  it('处理拖放边界：禁用态阻止默认打开并置 dropEffect=none、dragover 同步 dragDepth、切换 variant 与 relatedTarget 离开重置', async () => {
+    const wrapper = mount(
+      defineComponent({
+        components: { VfkFileUpload },
+        props: {
+          disabled: Boolean,
+          variant: {
+            type: String as () => 'dropzone' | 'button' | 'overlay',
+            default: 'overlay',
+          },
+        },
+        template: `
+          <VfkFileUpload :variant="variant" :disabled="disabled" drag-overlay-label="松开导入">
+            <div class="card-body">
+              <span class="card-child">卡片内容</span>
+            </div>
+          </VfkFileUpload>
+        `,
+      }),
+      {
+        props: { disabled: true, variant: 'overlay' },
+        attachTo: document.body,
+      },
+    )
+
+    const upload = wrapper.findComponent(VfkFileUpload)
+    const root = wrapper.find('.vfk-file-upload').element
+    const child = wrapper.find('.card-child').element
+
+    // 禁用态 dragover 仍阻止默认打开文件，且 dropEffect 为 none
+    const disabledDragOver = createDragEvent('dragover', { types: ['Files'] }) as DragEvent
+    root.dispatchEvent(disabledDragOver)
+    expect(disabledDragOver.defaultPrevented).toBe(true)
+    expect(disabledDragOver.dataTransfer?.dropEffect).toBe('none')
+    expect(upload.emitted('drag-change')).toBeUndefined()
+
+    // 拖拽悬停期间从 disabled 切为启用，dragover 同步 dragDepth=1，内部切换不误关
+    await wrapper.setProps({ disabled: false })
+    const enabledDragOver = createDragEvent('dragover', { types: ['Files'] }) as DragEvent
+    root.dispatchEvent(enabledDragOver)
+    await nextTick()
+    expect(enabledDragOver.dataTransfer?.dropEffect).toBe('copy')
+    expect(wrapper.find('.vfk-file-upload__overlay').exists()).toBe(true)
+    expect(upload.emitted('drag-change')?.at(-1)).toEqual([true])
+
+    child.dispatchEvent(createDragEvent('dragenter', { types: ['Files'] }))
+    child.dispatchEvent(createDragEvent('dragleave', { types: ['Files'], relatedTarget: root }))
+    await nextTick()
+    expect(wrapper.find('.vfk-file-upload__overlay').exists()).toBe(true)
+
+    // relatedTarget 离开组件到外部节点时立即重置 dragDepth 并收起蒙层
+    child.dispatchEvent(createDragEvent('dragleave', { types: ['Files'], relatedTarget: document.body }))
+    await nextTick()
+    expect(wrapper.find('.vfk-file-upload__overlay').exists()).toBe(false)
+    expect(upload.emitted('drag-change')?.at(-1)).toEqual([false])
+
+    // relatedTarget 为 null（离开视口）时即使 dragDepth > 1 也立即收起
+    root.dispatchEvent(createDragEvent('dragenter', { types: ['Files'] }))
+    child.dispatchEvent(createDragEvent('dragenter', { types: ['Files'] }))
+    await nextTick()
+    expect(wrapper.find('.vfk-file-upload__overlay').exists()).toBe(true)
+
+    root.dispatchEvent(createDragEvent('dragleave', { types: ['Files'], relatedTarget: null }))
+    await nextTick()
+    expect(wrapper.find('.vfk-file-upload__overlay').exists()).toBe(false)
+
+    // 拖入态切换 variant 自动重置拖入态
+    root.dispatchEvent(createDragEvent('dragenter', { types: ['Files'] }))
+    await nextTick()
+    expect(wrapper.find('.vfk-file-upload__overlay').exists()).toBe(true)
+
+    await wrapper.setProps({ variant: 'dropzone' })
+    await nextTick()
+    expect(wrapper.find('.vfk-file-upload--dragging').exists()).toBe(false)
+    expect(upload.emitted('drag-change')?.at(-1)).toEqual([false])
+  })
+
+  it('校验 accept、maxSize 与 maxFiles，支持通配符 */*、* 及带参数 MIME，并支持部分通过同时派发 select 与 reject', () => {
     const wrapper = mount(VfkFileUpload, {
       props: {
         accept: '.json, image/*, text/csv',
@@ -213,6 +309,30 @@ describe('VfkFileUpload', () => {
     ])
     // 读完文件列表后自动清空 input.value，允许重复选择同一文件
     expect(input.value).toBe('')
+
+    // accept="*/*" 与 accept="*" 放行全部文件
+    for (const wildcard of ['*/*', '*']) {
+      const wildcardWrapper = mount(VfkFileUpload, {
+        props: {
+          accept: wildcard,
+          multiple: true,
+        },
+      })
+      const wildcardInput = wildcardWrapper.find('input[type="file"]').element as HTMLInputElement
+      dispatchInputChange(wildcardInput, [validJson, badType, validImg])
+      expect(wildcardWrapper.emitted('reject')).toBeUndefined()
+      expect(wildcardWrapper.emitted('select')?.[0]?.[0]).toEqual([validJson, badType, validImg])
+    }
+
+    // 带参数 MIME 忽略参数后精确匹配
+    const mimeParamWrapper = mount(VfkFileUpload, {
+      props: { accept: 'text/plain' },
+    })
+    const mimeParamInput = mimeParamWrapper.find('input[type="file"]').element as HTMLInputElement
+    const utf8Text = makeFile('note.log', 12, 'text/plain;charset=utf-8')
+    dispatchInputChange(mimeParamInput, [utf8Text])
+    expect(mimeParamWrapper.emitted('reject')).toBeUndefined()
+    expect(mimeParamWrapper.emitted('select')?.[0]?.[0]).toEqual([utf8Text])
 
     // 非法 maxSize / maxFiles 值被忽略
     const looseWrapper = mount(VfkFileUpload, {
