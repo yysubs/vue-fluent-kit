@@ -193,4 +193,16 @@ describe('VfkSearchBox', () => {
     expect(el.find('.custom-dismiss').exists()).toBe(true)
     expect(el.find('.custom-end').exists()).toBe(true)
   })
+
+  it('透传 invalid prop 为底层 aria-invalid 属性', async () => {
+    const wrapper = mount(VfkSearchBox, {
+      props: { invalid: true },
+    })
+
+    const el = wrapper.find('fluent-text-input')
+    expect(el.attributes('aria-invalid')).toBe('true')
+
+    await wrapper.setProps({ invalid: false })
+    expect(el.attributes('aria-invalid')).toBeUndefined()
+  })
 })

@@ -55,6 +55,7 @@
   - `disabled?: boolean`（是否禁用，默认 `false`）
   - `readonly?: boolean`（是否只读，默认 `false`）
   - `required?: boolean`（是否必填，默认 `false`）
+  - `invalid?: boolean`（是否处于校验错误状态，透传给内部 `VfkInput`，默认 `false`）
   - `clearable?: boolean`（是否显示清除按钮，默认 `false`）
   - `firstDayOfWeek?: 0 | 1`（每周起始日，`0` 为周日、`1` 为周一，默认 `1`）
   - `name?: string`（表单字段名）
@@ -76,5 +77,5 @@
 ## 样式与无障碍
 
 - **无障碍**：日历浮层具备 `role="dialog"` 与关联年月标题的 `aria-labelledby`；标题使用 `aria-live="polite"`；网格使用 `role="grid"`、`role="row"`、`role="columnheader"` 与 `role="gridcell"`，并正确维护 `aria-selected`、`aria-disabled` 与 `aria-current="date"`。内置无障碍文案默认简体中文，均支持通过对应 prop 覆写。
-- **样式**：外层类统一使用 `vfk-date-picker` 前缀，样式全部使用 Fluent 2 Design Tokens 与 `--borderRadius*` 圆角令牌；日期与年月数字启用 `font-variant-numeric: tabular-nums`，并适配 `forced-colors` 与 `prefers-reduced-motion`。
-- **手动验证**：预览页需覆盖基础选择、手动输入与非法值回退、闰年日期、`min` / `max` 范围限制、跨年翻页、「今天」与清除按钮、`firstDayOfWeek` 切换、键盘导航、禁用/只读态、自定义文案与浅色/深色主题。
+- **样式**：外层类统一使用 `vfk-date-picker` 前缀，内部 `.vfk-popover__trigger` 与 `.vfk-date-picker__input` 自动撑满外层容器宽度并支持 `min-width: 0` 收缩；样式全部使用 Fluent 2 Design Tokens 与 `--borderRadius*` 圆角令牌；日期与年月数字启用 `font-variant-numeric: tabular-nums`，并适配 `forced-colors` 与 `prefers-reduced-motion`。
+- **手动验证**：预览页需覆盖基础选择、手动输入与非法值回退、闰年日期、`min` / `max` 范围限制、跨年翻页、「今天」与清除按钮、`firstDayOfWeek` 切换、键盘导航、错误态、禁用/只读态、自定义文案与浅色/深色主题。

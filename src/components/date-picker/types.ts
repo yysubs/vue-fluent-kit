@@ -25,6 +25,8 @@ export interface VfkDatePickerProps {
   readonly?: boolean
   /** 是否必填 */
   required?: boolean
+  /** 是否处于校验错误状态 */
+  invalid?: boolean
   /** 是否显示清除按钮 */
   clearable?: boolean
   /** 每周起始日，0 为周日、1 为周一，默认 1 */

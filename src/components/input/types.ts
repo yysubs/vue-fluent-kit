@@ -32,4 +32,6 @@ export interface VfkInputProps {
   maxlength?: number
   /** 最小字符数 */
   minlength?: number
+  /** 是否处于校验错误状态 */
+  invalid?: boolean
 }

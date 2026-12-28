@@ -12,6 +12,7 @@ import {
   watch,
 } from 'vue'
 import { isComposingKeyEvent } from '../../utils/escape-stack'
+import { registerOpenOverlay, type OverlayMutexHandle } from '../../utils/overlay-mutex'
 import { SELECT_CONTEXT_KEY } from '../select/context'
 import type { VfkComboboxProps } from './types'
 
@@ -26,7 +27,7 @@ interface FluentOptionElement extends HTMLElement {
 interface FluentDropdownElement extends HTMLElement {
   value: string | null
   open?: boolean
-  listbox?: HTMLElement
+  listbox?: HTMLElement & { hidePopover?: () => void }
   enabledOptions?: FluentOptionElement[]
   selectOption: (index?: number, shouldEmit?: boolean) => void
   focus: () => void
@@ -81,6 +82,7 @@ provide(SELECT_CONTEXT_KEY, {
 let collator: Intl.Collator | undefined
 let boundControl: HTMLInputElement | null = null
 let hostObserver: MutationObserver | null = null
+let mutexHandle: OverlayMutexHandle | null = null
 let isComposing = false
 let escapeOpenEvent: KeyboardEvent | null = null
 let hasKeyboardNavigated = false
@@ -306,8 +308,32 @@ onMounted(() => {
   }
 })
 
+function unregisterMutex() {
+  mutexHandle?.unregister()
+  mutexHandle = null
+}
+
+function closeDropdown() {
+  const dropdown = el.value
+  if (!dropdown) {
+    return
+  }
+  const listbox = dropdown.listbox ?? dropdown.querySelector<HTMLElement>('fluent-listbox')
+  if (listbox && typeof listbox.hidePopover === 'function') {
+    try {
+      listbox.hidePopover()
+    } catch {
+      // 忽略原生 popover 已处于关闭态时抛出的异常
+    }
+  }
+  if (dropdown.open) {
+    dropdown.open = false
+  }
+}
+
 onBeforeUnmount(() => {
   isUnmounted = true
+  unregisterMutex()
   disconnectHostObserver()
   unbindControlListeners()
 })
@@ -385,9 +411,20 @@ function handleChangeCapture(event: Event) {
 }
 
 function handleToggle(event: Event) {
-  if ((event as ToggleEvent).newState !== 'closed') {
+  const state = (event as ToggleEvent).newState
+  if (state === 'open') {
+    unregisterMutex()
+    mutexHandle = registerOpenOverlay({
+      getAnchor: () => el.value,
+      getSurface: () => el.value?.listbox ?? el.value?.querySelector('fluent-listbox') ?? null,
+      close: closeDropdown,
+    })
     return
   }
+  if (state !== 'closed') {
+    return
+  }
+  unregisterMutex()
   hasKeyboardNavigated = false
   pendingControlText = null
   applyFilter('')

@@ -85,6 +85,11 @@ const filteredItems = computed(() => {
   - `freeform`：`freeform` 模式下自定义选项中输入文本前的提示文案
 - **Expose**：`{ el, focus, blur }`
 
+## 样式与浮层互斥
+
+- **聚焦样式收敛**：移除官方 `<fluent-dropdown>` 在 `:focus-within` 下与底部品牌聚焦线重叠的冗余外圈粗聚焦框（保留下拉选项键盘导航的 `active` 轮廓与 `@media (forced-colors: active)` 高对比度聚焦指示），与 `VfkInput` 视觉保持一致。
+- **顶层浮层互斥**：展开时自动关闭非祖先的已打开 `VfkPopover` 以及其他下拉浮层；嵌套在 `VfkPopover` 内部的可输入下拉框不会误关祖先浮层。
+
 ## 可访问性与手动验证
 
 - **可访问性**：保留官方 ARIA `combobox` / `listbox` / `option` 角色、上下方向键切换活动项、`Enter` 选中、`Escape` 收起与点击外部收起行为。

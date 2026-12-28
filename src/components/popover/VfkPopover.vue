@@ -21,6 +21,7 @@ import {
   registerEscapeLayer,
   type EscapeLayerHandle,
 } from '../../utils/escape-stack'
+import { registerOpenOverlay, type OverlayMutexHandle } from '../../utils/overlay-mutex'
 import type {
   PopoverAppearance,
   PopoverPlacement,
@@ -169,6 +170,13 @@ export default defineComponent({
     let hoverCloseTimer: number | undefined
     let resizeObserver: ResizeObserver | undefined
     let escapeHandle: EscapeLayerHandle | null = null
+    let mutexHandle: OverlayMutexHandle | null = null
+    let suppressFocusReturn = false
+
+    function unregisterMutex() {
+      mutexHandle?.unregister()
+      mutexHandle = null
+    }
 
     function syncCurrentOpen() {
       currentOpen.value = props.modelValue !== undefined ? props.modelValue : uncontrolledOpen.value
@@ -193,12 +201,24 @@ export default defineComponent({
       })
     }
 
-    function setOpen(next: boolean, event?: Event) {
+    function setOpen(
+      next: boolean,
+      event?: Event,
+      options?: { suppressFocusReturn?: boolean },
+    ) {
       if (next === currentOpen.value) return
+      suppressFocusReturn = !next && Boolean(options?.suppressFocusReturn)
       // 受控模式只发事件，等父级把 modelValue 写回后再切换浮层
       if (props.modelValue === undefined) {
         uncontrolledOpen.value = next
         currentOpen.value = next
+      } else if (!next && suppressFocusReturn) {
+        // 若受控父级阻止了本次互斥关闭，下一轮微任务复位标记，避免影响后续正常关闭的焦点归还
+        void nextTick(() => {
+          if (currentOpen.value) {
+            suppressFocusReturn = false
+          }
+        })
       }
       emit('update:modelValue', next)
       emit('open-change', next, event)
@@ -401,12 +421,15 @@ export default defineComponent({
         })
         if (!open) {
           const focusInside = surfaceEl.value?.contains(document.activeElement) ?? false
+          const skipFocusReturn = suppressFocusReturn
+          suppressFocusReturn = false
           openedByHover = false
           clearHoverClose()
+          unregisterMutex()
           detachListeners()
           surfaceStyle.value = { top: '0px', left: '0px', visibility: 'hidden' }
-          // 焦点原先在浮层内时归还给触发元素；受控父级未真正关闭时等下次关闭再还
-          if (focusInside) focusTrigger()
+          // 焦点原先在浮层内且非互斥关闭时归还给触发元素；受控父级未真正关闭时等下次关闭再还
+          if (focusInside && !skipFocusReturn) focusTrigger()
           return
         }
         if (typeof document === 'undefined') return
@@ -415,6 +438,14 @@ export default defineComponent({
         if (cancelled || !currentOpen.value) return
         updatePosition()
         attachListeners()
+        unregisterMutex()
+        mutexHandle = registerOpenOverlay({
+          getAnchor: () => rootEl.value,
+          getSurface: () => surfaceEl.value,
+          close: () => {
+            setOpen(false, undefined, { suppressFocusReturn: true })
+          },
+        })
       },
       { immediate: true },
     )
@@ -452,6 +483,7 @@ export default defineComponent({
     )
 
     onBeforeUnmount(() => {
+      unregisterMutex()
       detachListeners()
       clearHoverClose()
     })

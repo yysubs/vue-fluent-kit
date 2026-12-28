@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
+import { isComposingKeyEvent } from '../../utils/escape-stack'
 import VfkInput from '../input/VfkInput.vue'
-import type { VfkSpinButtonProps } from './types'
+import type { SpinButtonRejectReason, VfkSpinButtonProps } from './types'
 
 interface VfkInputExpose {
   el: (HTMLElement & { value: string }) | null
@@ -32,6 +33,9 @@ const props = withDefaults(defineProps<VfkSpinButtonProps>(), {
   disabled: false,
   readonly: false,
   required: false,
+  invalid: false,
+  keyboardStep: true,
+  strict: false,
   name: undefined,
   hideControls: false,
   incrementLabel: '增加',
@@ -42,6 +46,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: number | null]
   change: [value: number | null, event: Event]
   input: [value: number | null, raw: string, event: Event]
+  reject: [reason: SpinButtonRejectReason, raw: string, value: number | null, event: Event]
 }>()
 
 defineSlots<{
@@ -168,10 +173,153 @@ function normalizeValue(value: number, extraDecimals = 0): number {
   return clampValue(rounded)
 }
 
+function isStrictSyntaxValid(raw: string): boolean {
+  const allowDecimal = effectivePrecision.value !== 0
+  const allowNegative = effectiveBounds.value.min === undefined || effectiveBounds.value.min < 0
+  let pattern: RegExp
+  if (!allowNegative && !allowDecimal) {
+    pattern = /^\d+$/
+  } else if (allowNegative && !allowDecimal) {
+    pattern = /^-?\d*$/
+  } else if (!allowNegative && allowDecimal) {
+    pattern = /^\d*(?:\.\d*)?$/
+  } else {
+    pattern = /^-?\d*(?:\.\d*)?$/
+  }
+  if (!pattern.test(raw)) {
+    return false
+  }
+  if (allowDecimal && effectivePrecision.value !== undefined && effectivePrecision.value > 0) {
+    const dotIndex = raw.indexOf('.')
+    if (dotIndex !== -1 && raw.length - dotIndex - 1 > effectivePrecision.value) {
+      return false
+    }
+  }
+  return true
+}
+
+function rangeIntersectsBounds(
+  low: number,
+  high: number,
+  lowInclusive: boolean,
+  highInclusive: boolean,
+): boolean {
+  const { min, max } = effectiveBounds.value
+  if (max !== undefined && (low > max || (!lowInclusive && low === max))) {
+    return false
+  }
+  if (min !== undefined && (high < min || (!highInclusive && high === min))) {
+    return false
+  }
+  return true
+}
+
+function checkStrictBounds(raw: string, parsed: number, isCommit: boolean): 'min' | 'max' | null {
+  const { min, max } = effectiveBounds.value
+
+  if (isCommit) {
+    if (min !== undefined && parsed < min) {
+      return 'min'
+    }
+    if (max !== undefined && parsed > max) {
+      return 'max'
+    }
+    return null
+  }
+
+  if (isWithinBounds(parsed)) {
+    return null
+  }
+
+  const isNegative = raw.startsWith('-')
+  const dotIndex = raw.indexOf('.')
+  const hasDot = dotIndex !== -1
+  const precision = effectivePrecision.value
+  const allowDecimal = precision !== 0
+  let isReachable = false
+
+  if (hasDot) {
+    const k = raw.length - dotIndex - 1
+    if (precision === undefined || k < precision) {
+      const step = 10 ** -k
+      if (Number.isFinite(step) && step > 0) {
+        if (isNegative) {
+          const low = roundToDecimal(parsed - step, k)
+          isReachable = rangeIntersectsBounds(low, parsed, false, true)
+        } else {
+          const high = roundToDecimal(parsed + step, k)
+          isReachable = rangeIntersectsBounds(parsed, high, true, false)
+        }
+      }
+    }
+  } else {
+    if (allowDecimal) {
+      isReachable = isNegative
+        ? rangeIntersectsBounds(parsed - 1, parsed, false, true)
+        : rangeIntersectsBounds(parsed, parsed + 1, true, false)
+    }
+
+    if (!isReachable && parsed !== 0) {
+      if (!isNegative) {
+        if (max === undefined) {
+          isReachable = true
+        } else if (max >= 0) {
+          for (let factor = 10; parsed * factor <= max && Number.isFinite(factor); factor *= 10) {
+            const low = parsed * factor
+            const high = (parsed + 1) * factor
+            const hit = allowDecimal
+              ? rangeIntersectsBounds(low, high, true, false)
+              : rangeIntersectsBounds(low, high - 1, true, true)
+            if (hit) {
+              isReachable = true
+              break
+            }
+          }
+        }
+      } else {
+        const abs = -parsed
+        if (min === undefined) {
+          isReachable = true
+        } else if (min <= 0) {
+          for (let factor = 10; -abs * factor >= min && Number.isFinite(factor); factor *= 10) {
+            const high = -abs * factor
+            const low = -(abs + 1) * factor
+            const hit = allowDecimal
+              ? rangeIntersectsBounds(low, high, false, true)
+              : rangeIntersectsBounds(low + 1, high, true, true)
+            if (hit) {
+              isReachable = true
+              break
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (isReachable) {
+    return null
+  }
+  return min !== undefined && parsed < min ? 'min' : 'max'
+}
+
+function isWithinBounds(value: number): boolean {
+  const { min, max } = effectiveBounds.value
+  if (min !== undefined && value < min) {
+    return false
+  }
+  if (max !== undefined && value > max) {
+    return false
+  }
+  return true
+}
+
 const inputRef = ref<VfkInputExpose | null>(null)
 const internalValue = ref<number | null>(normalizeFiniteNumber(props.modelValue))
 const displayValue = ref(formatValue(internalValue.value))
 const isDirty = ref(false)
+let lastAcceptedDisplay = displayValue.value
+let isComposing = false
 
 const currentValue = computed<number | null>(() => {
   if (props.modelValue !== undefined) {
@@ -202,6 +350,18 @@ const iconSize = computed(() => {
 
 const el = computed(() => inputRef.value?.el ?? null)
 
+function syncDomDisplay(text: string) {
+  displayValue.value = text
+  if (inputRef.value?.el && inputRef.value.el.value !== text) {
+    inputRef.value.el.value = text
+  }
+  void nextTick(() => {
+    if (inputRef.value?.el && inputRef.value.el.value !== displayValue.value) {
+      inputRef.value.el.value = displayValue.value
+    }
+  })
+}
+
 watch(
   () => props.modelValue,
   (next) => {
@@ -209,21 +369,27 @@ watch(
       const normalized = normalizeFiniteNumber(next)
       internalValue.value = normalized
       isDirty.value = false
-      displayValue.value = formatValue(normalized)
+      const formatted = formatValue(normalized)
+      displayValue.value = formatted
+      lastAcceptedDisplay = formatted
     }
   },
 )
 
 watch(effectivePrecision, () => {
   if (!isDirty.value) {
-    displayValue.value = formatValue(currentValue.value)
+    const formatted = formatValue(currentValue.value)
+    displayValue.value = formatted
+    lastAcceptedDisplay = formatted
   }
 })
 
 /** 若受控父级未更新 modelValue，则在下个 tick 把显示文本同步回当前受控值 */
 function syncControlledDisplay() {
   if (props.modelValue !== undefined && !isDirty.value) {
-    displayValue.value = formatValue(currentValue.value)
+    const formatted = formatValue(currentValue.value)
+    displayValue.value = formatted
+    lastAcceptedDisplay = formatted
   }
 }
 
@@ -232,7 +398,9 @@ function commitValue(nextValue: number | null, event: Event) {
   const changed = nextValue !== prev
   internalValue.value = nextValue
   isDirty.value = false
-  displayValue.value = formatValue(nextValue)
+  const formatted = formatValue(nextValue)
+  displayValue.value = formatted
+  lastAcceptedDisplay = formatted
   if (changed) {
     emit('update:modelValue', nextValue)
     emit('change', nextValue, event)
@@ -248,9 +416,32 @@ function commitFromText(raw: string, event: Event) {
   }
   const parsed = parseCommittedNumber(trimmed)
   if (parsed === null) {
+    const fallback = formatValue(currentValue.value)
     isDirty.value = false
-    displayValue.value = formatValue(currentValue.value)
+    lastAcceptedDisplay = fallback
+    if (props.strict) {
+      syncDomDisplay(fallback)
+      const reason: SpinButtonRejectReason = COMMIT_NUMBER_RE.test(trimmed)
+        ? trimmed.startsWith('-')
+          ? 'min'
+          : 'max'
+        : 'invalid'
+      emit('reject', reason, raw, null, event)
+    } else {
+      displayValue.value = fallback
+    }
     return
+  }
+  if (props.strict) {
+    const reason = checkStrictBounds(trimmed, parsed, true)
+    if (reason !== null) {
+      const fallback = formatValue(currentValue.value)
+      isDirty.value = false
+      lastAcceptedDisplay = fallback
+      syncDomDisplay(fallback)
+      emit('reject', reason, raw, parsed, event)
+      return
+    }
   }
   commitValue(normalizeValue(parsed), event)
 }
@@ -313,8 +504,68 @@ function stepDown(event?: Event) {
   stepBy(-effectiveStep.value, event)
 }
 
+function processStrictInput(raw: string, event: Event) {
+  if (raw === '') {
+    lastAcceptedDisplay = ''
+    displayValue.value = ''
+    isDirty.value = true
+    emit('input', null, '', event)
+    return
+  }
+  if (!isStrictSyntaxValid(raw)) {
+    syncDomDisplay(lastAcceptedDisplay)
+    emit('reject', 'invalid', raw, null, event)
+    return
+  }
+  if (COMMIT_NUMBER_RE.test(raw)) {
+    const parsed = normalizeFiniteNumber(Number(raw))
+    if (parsed === null) {
+      syncDomDisplay(lastAcceptedDisplay)
+      emit('reject', raw.startsWith('-') ? 'min' : 'max', raw, null, event)
+      return
+    }
+    const reason = checkStrictBounds(raw, parsed, false)
+    if (reason !== null) {
+      syncDomDisplay(lastAcceptedDisplay)
+      emit('reject', reason, raw, parsed, event)
+      return
+    }
+    lastAcceptedDisplay = raw
+    displayValue.value = raw
+    isDirty.value = true
+    if (COMPLETE_NUMBER_RE.test(raw) && isWithinBounds(parsed)) {
+      emit('input', parsed, raw, event)
+    }
+    return
+  }
+  lastAcceptedDisplay = raw
+  displayValue.value = raw
+  isDirty.value = true
+}
+
+function handleCompositionStart() {
+  isComposing = true
+}
+
+function handleCompositionEnd(event: Event) {
+  isComposing = false
+  if (props.strict && !props.disabled && !props.readonly) {
+    const raw = inputRef.value?.el?.value ?? displayValue.value
+    processStrictInput(raw, event)
+  }
+}
+
 function handleInput(raw: string, event: Event) {
   if (props.disabled || props.readonly) {
+    return
+  }
+  if (props.strict) {
+    if (isComposing || (event as InputEvent).isComposing) {
+      displayValue.value = raw
+      isDirty.value = true
+      return
+    }
+    processStrictInput(raw, event)
     return
   }
   displayValue.value = raw
@@ -356,37 +607,39 @@ function handleKeydown(event: KeyboardEvent) {
   if (props.disabled || props.readonly) {
     return
   }
-  if (event.key === 'ArrowUp') {
-    event.preventDefault()
-    stepUp(event)
-    return
+  if (props.keyboardStep) {
+    if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      stepUp(event)
+      return
+    }
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      stepDown(event)
+      return
+    }
+    if (event.key === 'PageUp') {
+      event.preventDefault()
+      stepBy(effectiveStepPage.value, event)
+      return
+    }
+    if (event.key === 'PageDown') {
+      event.preventDefault()
+      stepBy(-effectiveStepPage.value, event)
+      return
+    }
+    if (event.key === 'Home' && effectiveBounds.value.min !== undefined) {
+      event.preventDefault()
+      commitValue(normalizeValue(effectiveBounds.value.min), event)
+      return
+    }
+    if (event.key === 'End' && effectiveBounds.value.max !== undefined) {
+      event.preventDefault()
+      commitValue(normalizeValue(effectiveBounds.value.max), event)
+      return
+    }
   }
-  if (event.key === 'ArrowDown') {
-    event.preventDefault()
-    stepDown(event)
-    return
-  }
-  if (event.key === 'PageUp') {
-    event.preventDefault()
-    stepBy(effectiveStepPage.value, event)
-    return
-  }
-  if (event.key === 'PageDown') {
-    event.preventDefault()
-    stepBy(-effectiveStepPage.value, event)
-    return
-  }
-  if (event.key === 'Home' && effectiveBounds.value.min !== undefined) {
-    event.preventDefault()
-    commitValue(normalizeValue(effectiveBounds.value.min), event)
-    return
-  }
-  if (event.key === 'End' && effectiveBounds.value.max !== undefined) {
-    event.preventDefault()
-    commitValue(normalizeValue(effectiveBounds.value.max), event)
-    return
-  }
-  if (event.key === 'Enter' && !event.isComposing) {
+  if (event.key === 'Enter' && !isComposingKeyEvent(event, isComposing)) {
     commitFromDisplay(event)
   }
 }
@@ -422,9 +675,12 @@ defineExpose({
     :disabled="disabled"
     :readonly="readonly"
     :required="required"
+    :invalid="invalid"
     :name="name"
     @input="handleInput"
     @change="handleChange"
+    @compositionstart="handleCompositionStart"
+    @compositionend="handleCompositionEnd"
     @focusout="handleFocusOut"
     @blur="handleFocusOut"
     @keydown="handleKeydown"

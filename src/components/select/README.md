@@ -48,6 +48,11 @@
   - `checkedIndicator`：自定义选中勾选图标（映射到 `slot="checked-indicator"`）
 - **Expose**：`{ el }`
 
+## 样式与浮层互斥
+
+- **聚焦样式收敛**：移除官方 `<fluent-dropdown>` 在 `:focus-within` 下与底部品牌聚焦线重叠的冗余外圈粗聚焦框（保留下拉选项键盘导航的 `active` 轮廓与 `@media (forced-colors: active)` 高对比度聚焦指示），与 `VfkInput` 视觉保持一致。
+- **顶层浮层互斥**：展开时自动关闭非祖先的已打开 `VfkPopover` 以及其他下拉浮层；嵌套在 `VfkPopover` 内部的下拉框不会误关祖先浮层。
+
 ## 可访问性与手动验证
 
 - **可访问性**：保留官方 ARIA `combobox` / `listbox` / `option` 角色、键盘上下键导航、字符快速定位、`Enter` 选中与 `Escape` 收起行为，深浅色主题下展开面板清晰可读。列表展开态按 `Escape` 收起列表并阻止穿透外层弹窗，关闭态正常放行。

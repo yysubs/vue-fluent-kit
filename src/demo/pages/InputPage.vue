@@ -31,6 +31,7 @@ const size = ref<InputSize>('medium')
 const type = ref<InputType>('text')
 const disabled = ref(false)
 const readonly = ref(false)
+const invalid = ref(false)
 const withLabel = ref(true)
 const withStart = ref(true)
 
@@ -47,6 +48,7 @@ const playgroundCode = computed(() => {
   if (appearance.value !== 'outline') attrs.push(`appearance="${appearance.value}"`)
   if (size.value !== 'medium') attrs.push(`size="${size.value}"`)
   if (type.value !== 'text') attrs.push(`type="${type.value}"`)
+  if (invalid.value) attrs.push('invalid')
   if (disabled.value) attrs.push('disabled')
   if (readonly.value) attrs.push('readonly')
   attrs.push(`placeholder="${messages.value.controls.input.placeholder}"`)
@@ -74,7 +76,8 @@ const slotsCode = `<VfkInput v-model="search" placeholder="Search...">
 </VfkInput>`
 
 const stateCode = `<VfkInput model-value="Read-only value" readonly />
-<VfkInput model-value="Disabled value" disabled />`
+<VfkInput model-value="Disabled value" disabled />
+<VfkInput model-value="Invalid value" invalid />`
 
 const propRows = computed<ApiRow[]>(() => [
   {
@@ -113,6 +116,12 @@ const propRows = computed<ApiRow[]>(() => [
     defaultValue: 'false',
     description: messages.value.controls.input.apiFlags,
   },
+  {
+    name: 'invalid',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: messages.value.controls.input.apiInvalid,
+  },
 ])
 
 const eventSlotRows = computed<ApiRow[]>(() => [
@@ -150,6 +159,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
               :appearance="appearance"
               :size="size"
               :type="type"
+              :invalid="invalid"
               :disabled="disabled"
               :readonly="readonly"
               :placeholder="messages.controls.input.placeholder"
@@ -191,6 +201,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
             <div class="demo-control-checks">
               <VfkCheckbox v-model="withLabel" label="#default (label)" />
               <VfkCheckbox v-model="withStart" label="#start" />
+              <VfkCheckbox v-model="invalid" label="invalid" />
               <VfkCheckbox v-model="disabled" label="disabled" />
               <VfkCheckbox v-model="readonly" label="readonly" />
             </div>
@@ -281,6 +292,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
           <div class="demo-field-grid">
             <VfkInput :model-value="messages.controls.input.readonlySample" readonly>Readonly</VfkInput>
             <VfkInput :model-value="messages.controls.input.disabledSample" disabled>Disabled</VfkInput>
+            <VfkInput :model-value="messages.controls.input.invalidSample" invalid>Invalid</VfkInput>
           </div>
         </DemoCard>
       </section>

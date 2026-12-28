@@ -29,6 +29,8 @@ export interface VfkSearchBoxProps {
   maxlength?: number
   /** 最小字符数 */
   minlength?: number
+  /** 是否处于校验错误状态 */
+  invalid?: boolean
   /** 清除按钮的无障碍名称（aria-label） */
   dismissLabel?: string
 }

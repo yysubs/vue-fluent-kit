@@ -43,6 +43,7 @@ export interface DemoControlsMessages {
     togglePasswordAria: string
     readonlySample: string
     disabledSample: string
+    invalidSample: string
     cardAppearancesTitle: string
     cardAppearancesDesc: string
     cardSizesTitle: string
@@ -55,6 +56,7 @@ export interface DemoControlsMessages {
     apiType: string
     apiPlaceholder: string
     apiFlags: string
+    apiInvalid: string
     apiUpdate: string
     apiChange: string
     apiSlotDefault: string
@@ -146,6 +148,7 @@ export interface DemoControlsMessages {
     apiPlaceholder: string
     apiDismissLabel: string
     apiFlags: string
+    apiInvalid: string
     apiUpdate: string
     apiSearch: string
     apiClear: string
@@ -1224,6 +1227,7 @@ export interface DemoControlsMessages {
     apiClearable: string
     apiFirstDayOfWeek: string
     apiFlags: string
+    apiInvalid: string
     apiName: string
     apiLocaleLabels: string
     apiWeekdayLabels: string
@@ -1246,9 +1250,14 @@ export interface DemoControlsMessages {
     cardBoundsTitle: string
     cardBoundsDesc: string
     cardHideControlsTitle: string
+    cardStrictTitle: string
+    cardStrictDesc: string
     cardStatesTitle: string
     labelDecimal: string
     labelBounds: string
+    labelStrict: string
+    labelLastReject: string
+    labelNoReject: string
     labelNoControls: string
     labelDisabled: string
     labelReadonly: string
@@ -1263,12 +1272,16 @@ export interface DemoControlsMessages {
     apiSize: string
     apiPlaceholder: string
     apiHideControls: string
+    apiInvalid: string
+    apiKeyboardStep: string
+    apiStrict: string
     apiFlags: string
     apiName: string
     apiAriaLabels: string
     apiUpdate: string
     apiChange: string
     apiInput: string
+    apiReject: string
     apiSlots: string
     apiExpose: string
   }
@@ -1319,6 +1332,7 @@ export const controlsZhCN: DemoControlsMessages = {
     togglePasswordAria: '切换密码可见性',
     readonlySample: '只读内容（可复制）',
     disabledSample: '禁用内容',
+    invalidSample: '错误内容',
     cardAppearancesTitle: '四种 Fluent 2 输入框外观',
     cardAppearancesDesc: '支持 outline、underline、filled-darker 与 filled-lighter。',
     cardSizesTitle: '尺寸映射（size → control-size）',
@@ -1331,6 +1345,7 @@ export const controlsZhCN: DemoControlsMessages = {
     apiType: '原生输入类型',
     apiPlaceholder: '占位提示文本',
     apiFlags: '禁用、只读、必填状态',
+    apiInvalid: '是否处于校验错误状态，对应 aria-invalid="true"',
     apiUpdate: '输入时同步更新 v-model',
     apiChange: '提交修改时触发',
     apiSlotDefault: '内置标签文本（有内容时自动展示）',
@@ -1422,6 +1437,7 @@ export const controlsZhCN: DemoControlsMessages = {
     apiPlaceholder: '空值时的占位提示文字',
     apiDismissLabel: '内置清除按钮的无障碍名称（aria-label）',
     apiFlags: '禁用、只读与必填表单状态',
+    apiInvalid: '是否处于校验错误状态（透传至 VfkInput）',
     apiUpdate: '输入或清空时触发，同步更新 v-model',
     apiSearch: '按下 Enter 键（非输入法组合态）时触发并附带当前关键词',
     apiClear: '点击清除按钮或按 Escape 清空时触发',
@@ -2501,6 +2517,7 @@ export const controlsZhCN: DemoControlsMessages = {
     apiClearable: '存在有效值且未禁用 / 只读时显示清除按钮',
     apiFirstDayOfWeek: '每周起始日，0 为周日、1 为周一',
     apiFlags: '禁用、只读与必填状态',
+    apiInvalid: '是否处于校验错误状态（透传至 VfkInput）',
     apiName: '表单字段名',
     apiLocaleLabels: '日历按钮、清除、「今天」及翻月 / 翻年按钮的无障碍与显示文案',
     apiWeekdayLabels: '按周日到周六排列的 7 项星期表头文案',
@@ -2523,9 +2540,14 @@ export const controlsZhCN: DemoControlsMessages = {
     cardBoundsTitle: 'min / max 边界与 stepPage 翻页步进',
     cardBoundsDesc: '聚焦后可用 ArrowUp / ArrowDown 步进，PageUp / PageDown 按 stepPage 增减，Home / End 跳至边界。',
     cardHideControlsTitle: '隐藏右侧步进按钮（hideControls）',
+    cardStrictTitle: '严格数值录入与拒绝反馈',
+    cardStrictDesc: '实时拦截非法字符、precision 为 0 时的小数点、min >= 0 时的负号、超位小数与不可达的越界数值。',
     cardStatesTitle: '禁用与只读状态',
     labelDecimal: '小数步进（step 0.1，precision 2）',
     labelBounds: '边界限制（0–100，stepPage 20）',
+    labelStrict: '严格整数（0–100，关闭 keyboardStep）',
+    labelLastReject: '最近拒绝',
+    labelNoReject: '无',
     labelNoControls: '仅键盘 / 输入模式',
     labelDisabled: '禁用状态',
     labelReadonly: '只读状态',
@@ -2540,12 +2562,16 @@ export const controlsZhCN: DemoControlsMessages = {
     apiSize: '控件尺寸（与 VfkInput 一致）',
     apiPlaceholder: '占位提示文字',
     apiHideControls: '是否隐藏右侧上下步进按钮',
+    apiInvalid: '是否处于校验错误状态（透传至 VfkInput）',
+    apiKeyboardStep: '是否启用 ArrowUp / Down、PageUp / Down、Home、End 键盘步进',
+    apiStrict: '是否开启严格数值录入，实时拦截非法字符与越界数值',
     apiFlags: '禁用、只读与必填状态',
     apiName: '表单字段名',
     apiAriaLabels: '增加与减少按钮的无障碍名称（aria-label）',
     apiUpdate: '步进、键盘跳转或提交后数值变化时触发',
     apiChange: '数值变更提交时触发，附带原生事件',
     apiInput: '输入为空串或合法完整数字时触发',
+    apiReject: '严格模式下输入或提交被拒绝时触发（原因：invalid / min / max）',
     apiSlots: '内置标签与前置内容插槽（透传至 VfkInput）',
     apiExpose: '暴露实例引用与 focus / blur / select / stepUp / stepDown 方法',
   },
@@ -2596,6 +2622,7 @@ export const controlsZhTW: DemoControlsMessages = {
     togglePasswordAria: '切換密碼顯示',
     readonlySample: '唯讀內容（可複製）',
     disabledSample: '停用內容',
+    invalidSample: '錯誤內容',
     cardAppearancesTitle: '四種 Fluent 2 輸入框外觀',
     cardAppearancesDesc: '支援 outline、underline、filled-darker 與 filled-lighter。',
     cardSizesTitle: '尺寸對應（size → control-size）',
@@ -2608,6 +2635,7 @@ export const controlsZhTW: DemoControlsMessages = {
     apiType: '原生輸入型別',
     apiPlaceholder: '佔位提示文字',
     apiFlags: '停用、唯讀、必填狀態',
+    apiInvalid: '是否處於驗證錯誤狀態，對應 aria-invalid="true"',
     apiUpdate: '輸入時同步更新 v-model',
     apiChange: '提交變更時觸發',
     apiSlotDefault: '內建標籤文字（有內容時自動顯示）',
@@ -2699,6 +2727,7 @@ export const controlsZhTW: DemoControlsMessages = {
     apiPlaceholder: '空值時的佔位提示文字',
     apiDismissLabel: '內建清除按鈕的無障礙名稱（aria-label）',
     apiFlags: '停用、唯讀與必填表單狀態',
+    apiInvalid: '是否處於驗證錯誤狀態（透傳至 VfkInput）',
     apiUpdate: '輸入或清空時觸發，同步更新 v-model',
     apiSearch: '按下 Enter 鍵（非輸入法組字態）時觸發並附帶目前關鍵字',
     apiClear: '點擊清除按鈕或按 Escape 清空時觸發',
@@ -3778,6 +3807,7 @@ export const controlsZhTW: DemoControlsMessages = {
     apiClearable: '存在有效值且未停用 / 唯讀時顯示清除按鈕',
     apiFirstDayOfWeek: '每週起始日，0 為週日、1 為週一',
     apiFlags: '停用、唯讀與必填狀態',
+    apiInvalid: '是否處於驗證錯誤狀態（透傳至 VfkInput）',
     apiName: '表單欄位名稱',
     apiLocaleLabels: '日曆按鈕、清除、「今天」及翻月 / 翻年按鈕的無障礙與顯示文案',
     apiWeekdayLabels: '按週日到週六排列的 7 項星期表頭文案',
@@ -3800,9 +3830,14 @@ export const controlsZhTW: DemoControlsMessages = {
     cardBoundsTitle: 'min / max 邊界與 stepPage 翻頁步進',
     cardBoundsDesc: '聚焦後可用 ArrowUp / ArrowDown 步進，PageUp / PageDown 按 stepPage 增減，Home / End 跳至邊界。',
     cardHideControlsTitle: '隱藏右側步進按鈕（hideControls）',
+    cardStrictTitle: '嚴格數值輸入與拒絕回饋',
+    cardStrictDesc: '即時攔截非法字元、precision 為 0 時的小數點、min >= 0 時的負號、超過位數的小數與不可達的越界數值。',
     cardStatesTitle: '停用與唯讀狀態',
     labelDecimal: '小數步進（step 0.1，precision 2）',
     labelBounds: '邊界限制（0–100，stepPage 20）',
+    labelStrict: '嚴格整數（0–100，關閉 keyboardStep）',
+    labelLastReject: '最近拒絕',
+    labelNoReject: '無',
     labelNoControls: '僅鍵盤 / 輸入模式',
     labelDisabled: '停用狀態',
     labelReadonly: '唯讀狀態',
@@ -3817,12 +3852,16 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSize: '元件尺寸（與 VfkInput 一致）',
     apiPlaceholder: '佔位提示文字',
     apiHideControls: '是否隱藏右側上下步進按鈕',
+    apiInvalid: '是否處於驗證錯誤狀態（透傳至 VfkInput）',
+    apiKeyboardStep: '是否啟用 ArrowUp / Down、PageUp / Down、Home、End 鍵盤步進',
+    apiStrict: '是否開啟嚴格數值輸入，即時攔截非法字元與越界數值',
     apiFlags: '停用、唯讀與必填狀態',
     apiName: '表單欄位名稱',
     apiAriaLabels: '增加與減少按鈕的無障礙名稱（aria-label）',
     apiUpdate: '步進、鍵盤跳轉或提交後數值變化時觸發',
     apiChange: '數值變更提交時觸發，附帶原生事件',
     apiInput: '輸入為空字串或合法完整數字時觸發',
+    apiReject: '嚴格模式下輸入或提交被拒絕時觸發（原因：invalid / min / max）',
     apiSlots: '內建標籤與前置內容插槽（透傳至 VfkInput）',
     apiExpose: '暴露實例參照與 focus / blur / select / stepUp / stepDown 方法',
   },
@@ -3873,6 +3912,7 @@ export const controlsEnUS: DemoControlsMessages = {
     togglePasswordAria: 'Toggle password visibility',
     readonlySample: 'Read-only value (copyable)',
     disabledSample: 'Disabled value',
+    invalidSample: 'Invalid value',
     cardAppearancesTitle: 'Four Fluent 2 Input Appearances',
     cardAppearancesDesc: 'Supports outline, underline, filled-darker, and filled-lighter.',
     cardSizesTitle: 'Size Mapping (size → control-size)',
@@ -3885,6 +3925,7 @@ export const controlsEnUS: DemoControlsMessages = {
     apiType: 'Native input type',
     apiPlaceholder: 'Placeholder hint text',
     apiFlags: 'Disabled, readonly, and required flags',
+    apiInvalid: 'Validation error state mapped to aria-invalid="true"',
     apiUpdate: 'Emitted on input to update v-model',
     apiChange: 'Emitted when value is committed',
     apiSlotDefault: 'Built-in label text (shown automatically when non-empty)',
@@ -3976,6 +4017,7 @@ export const controlsEnUS: DemoControlsMessages = {
     apiPlaceholder: 'Placeholder text when empty',
     apiDismissLabel: 'Accessible aria-label for the built-in clear button',
     apiFlags: 'Disabled, read-only, and required form states',
+    apiInvalid: 'Validation error state forwarded to VfkInput',
     apiUpdate: 'Emitted on typing or clearing to keep v-model in sync',
     apiSearch: 'Emitted when pressing Enter (non-IME composing) with the current query',
     apiClear: 'Emitted when cleared via the dismiss button or Escape key',
@@ -5055,6 +5097,7 @@ export const controlsEnUS: DemoControlsMessages = {
     apiClearable: 'Show clear button when a value exists and not disabled / readonly',
     apiFirstDayOfWeek: 'First day of week: 0 for Sunday, 1 for Monday',
     apiFlags: 'Disabled, readonly, and required flags',
+    apiInvalid: 'Validation error state forwarded to VfkInput',
     apiName: 'Form field name',
     apiLocaleLabels: 'Labels and aria-labels for calendar trigger, clear, today, and navigation buttons',
     apiWeekdayLabels: 'Seven weekday labels ordered Sunday through Saturday',
@@ -5077,9 +5120,14 @@ export const controlsEnUS: DemoControlsMessages = {
     cardBoundsTitle: 'min / max bounds & stepPage',
     cardBoundsDesc: 'Use ArrowUp / ArrowDown to step, PageUp / PageDown for stepPage, and Home / End to jump to bounds.',
     cardHideControlsTitle: 'Hidden stepper buttons (hideControls)',
+    cardStrictTitle: 'Strict numeric entry & reject feedback',
+    cardStrictDesc: 'Blocks invalid characters, decimals when precision is 0, negative signs when min >= 0, excess decimals, and unreachable out-of-range values immediately.',
     cardStatesTitle: 'Disabled & readonly states',
     labelDecimal: 'Decimal step (step 0.1, precision 2)',
     labelBounds: 'Bounds (0–100, stepPage 20)',
+    labelStrict: 'Strict integer (0–100, keyboardStep off)',
+    labelLastReject: 'Last reject',
+    labelNoReject: 'None',
     labelNoControls: 'Keyboard / input only',
     labelDisabled: 'Disabled state',
     labelReadonly: 'Readonly state',
@@ -5094,12 +5142,16 @@ export const controlsEnUS: DemoControlsMessages = {
     apiSize: 'Control size (shared with VfkInput)',
     apiPlaceholder: 'Input placeholder text',
     apiHideControls: 'Hide the trailing increment / decrement buttons',
+    apiInvalid: 'Validation error state forwarded to VfkInput',
+    apiKeyboardStep: 'Enable ArrowUp / Down, PageUp / Down, Home, and End stepping keys',
+    apiStrict: 'Reject invalid characters, excess decimals, and out-of-range input immediately',
     apiFlags: 'Disabled, readonly, and required flags',
     apiName: 'Form field name',
     apiAriaLabels: 'Accessible aria-label strings for increment and decrement buttons',
     apiUpdate: 'Emitted when the value changes via step, key jump, or commit',
     apiChange: 'Emitted on commit with the native event',
     apiInput: 'Emitted when input is empty or a complete valid number',
+    apiReject: 'Emitted in strict mode when input or commit is rejected (reason: invalid / min / max)',
     apiSlots: 'Built-in label and leading slot forwarded to VfkInput',
     apiExpose: 'Exposes refs and focus / blur / select / stepUp / stepDown methods',
   },

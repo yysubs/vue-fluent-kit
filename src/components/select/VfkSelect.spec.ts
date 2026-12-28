@@ -197,4 +197,93 @@ describe('VfkSelect / VfkOption', () => {
       document.removeEventListener('keydown', documentSpy)
     }
   })
+
+  it('与 VfkPopover 双向互斥且嵌套在 VfkPopover 内不误关祖先', async () => {
+    const { VfkPopover } = await import('../popover')
+    const popoverOpen = ref(true)
+    const wrapper = mount(
+      defineComponent({
+        components: { VfkSelect, VfkOption, VfkPopover },
+        setup: () => ({ popoverOpen }),
+        template: `
+          <div>
+            <VfkPopover v-model="popoverOpen" aria-label="同级浮层">
+              <button class="pop-trigger" type="button">浮层</button>
+              <template #content><p class="pop-content">内容</p></template>
+            </VfkPopover>
+            <VfkSelect class="sibling-select" placeholder="同级下拉">
+              <VfkOption value="a">A</VfkOption>
+            </VfkSelect>
+          </div>
+        `,
+      }),
+      { attachTo: document.body },
+    )
+    await nextTick()
+    await nextTick()
+    expect(popoverOpen.value).toBe(true)
+
+    const selectEl = wrapper.find('.sibling-select').element as HTMLElement & {
+      open?: boolean
+      listbox?: HTMLElement & { hidePopover?: () => void }
+    }
+    const listboxEl = selectEl.querySelector('fluent-listbox') as HTMLElement & {
+      hidePopover?: () => void
+    }
+    let selectOpen = true
+    listboxEl.hidePopover = vi.fn(() => {
+      selectOpen = false
+    })
+    selectEl.listbox = listboxEl
+    Object.defineProperty(selectEl, 'open', {
+      configurable: true,
+      get: () => selectOpen,
+      set: (val: boolean) => {
+        selectOpen = val
+      },
+    })
+
+    // 展开同级 VfkSelect 自动关闭 VfkPopover
+    listboxEl.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'open' }))
+    await nextTick()
+    expect(popoverOpen.value).toBe(false)
+
+    // 再打开 VfkPopover 自动关闭同级 VfkSelect
+    popoverOpen.value = true
+    await nextTick()
+    await nextTick()
+    expect(listboxEl.hidePopover).toHaveBeenCalledTimes(1)
+    expect(selectOpen).toBe(false)
+
+    wrapper.unmount()
+
+    // 嵌套在 VfkPopover 内的 VfkSelect 展开时不关闭祖先浮层
+    const nestedOpen = ref(true)
+    const nestedWrapper = mount(
+      defineComponent({
+        components: { VfkSelect, VfkOption, VfkPopover },
+        setup: () => ({ nestedOpen }),
+        template: `
+          <VfkPopover v-model="nestedOpen" aria-label="外层浮层">
+            <button class="outer-trigger" type="button">外层</button>
+            <template #content>
+              <VfkSelect class="inner-select" placeholder="内层下拉">
+                <VfkOption value="x">X</VfkOption>
+              </VfkSelect>
+            </template>
+          </VfkPopover>
+        `,
+      }),
+      { attachTo: document.body },
+    )
+    await nextTick()
+    await nextTick()
+    const innerListbox = nestedWrapper.find('.inner-select fluent-listbox').element
+    innerListbox.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'open' }))
+    await nextTick()
+    expect(nestedOpen.value).toBe(true)
+
+    innerListbox.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'closed' }))
+    nestedWrapper.unmount()
+  })
 })

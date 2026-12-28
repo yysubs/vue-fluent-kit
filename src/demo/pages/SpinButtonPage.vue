@@ -4,6 +4,7 @@ import {
   VfkCheckbox,
   VfkSpinButton,
   type SpinButtonAppearance,
+  type SpinButtonRejectReason,
   type SpinButtonSize,
 } from '../../index'
 import DemoApiTable, { type ApiRow } from '../components/DemoApiTable.vue'
@@ -31,12 +32,21 @@ const size = ref<SpinButtonSize>('medium')
 const step = ref(1)
 const precision = ref(0)
 const hideControls = ref(false)
+const invalid = ref(false)
+const keyboardStep = ref(true)
+const strict = ref(false)
 const disabled = ref(false)
 const readonly = ref(false)
 
 const decimalValue = ref<number | null>(0.1)
 const boundedValue = ref<number | null>(40)
+const strictValue = ref<number | null>(12)
+const lastReject = ref<string>('')
 const noControlsValue = ref<number | null>(24)
+
+function handleReject(reason: SpinButtonRejectReason, raw: string) {
+  lastReject.value = `${reason} ("${raw}")`
+}
 
 const playgroundCode = computed(() => {
   const attrs = ['v-model="value"']
@@ -46,6 +56,9 @@ const playgroundCode = computed(() => {
   if (step.value !== 1) attrs.push(`:step="${step.value}"`)
   if (precision.value !== 0) attrs.push(`:precision="${precision.value}"`)
   if (hideControls.value) attrs.push('hide-controls')
+  if (invalid.value) attrs.push('invalid')
+  if (!keyboardStep.value) attrs.push(':keyboard-step="false"')
+  if (strict.value) attrs.push('strict')
   if (disabled.value) attrs.push('disabled')
   if (readonly.value) attrs.push('readonly')
   return `<VfkSpinButton ${attrs.join(' ')} />`
@@ -71,6 +84,16 @@ const boundsCode = `<VfkSpinButton
 />`
 
 const hideControlsCode = `<VfkSpinButton v-model="value" hide-controls />`
+
+const strictCode = `<VfkSpinButton
+  v-model="strictValue"
+  :min="0"
+  :max="100"
+  :precision="0"
+  strict
+  :keyboard-step="false"
+  @reject="handleReject"
+/>`
 
 const stateCode = `<VfkSpinButton :model-value="10" disabled />
 <VfkSpinButton :model-value="10" readonly />`
@@ -131,6 +154,24 @@ const propRows = computed<ApiRow[]>(() => [
     description: messages.value.controls.spinButton.apiHideControls,
   },
   {
+    name: 'invalid',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: messages.value.controls.spinButton.apiInvalid,
+  },
+  {
+    name: 'keyboardStep',
+    type: 'boolean',
+    defaultValue: 'true',
+    description: messages.value.controls.spinButton.apiKeyboardStep,
+  },
+  {
+    name: 'strict',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: messages.value.controls.spinButton.apiStrict,
+  },
+  {
     name: 'disabled / readonly / required',
     type: 'boolean',
     defaultValue: 'false',
@@ -165,6 +206,11 @@ const eventRows = computed<ApiRow[]>(() => [
     name: '@input',
     type: '(value: number | null, raw: string, event: Event) => void',
     description: messages.value.controls.spinButton.apiInput,
+  },
+  {
+    name: '@reject',
+    type: "(reason: 'invalid' | 'min' | 'max', raw: string, value: number | null, event: Event) => void",
+    description: messages.value.controls.spinButton.apiReject,
   },
   {
     name: '#default / #start',
@@ -211,6 +257,9 @@ const eventRows = computed<ApiRow[]>(() => [
                 :step="step"
                 :precision="precision"
                 :hide-controls="hideControls"
+                :invalid="invalid"
+                :keyboard-step="keyboardStep"
+                :strict="strict"
                 :disabled="disabled"
                 :readonly="readonly"
                 :increment-label="messages.controls.spinButton.labelIncrement"
@@ -259,6 +308,9 @@ const eventRows = computed<ApiRow[]>(() => [
 
             <div class="demo-control-checks">
               <VfkCheckbox v-model="hideControls" label="hideControls" />
+              <VfkCheckbox v-model="invalid" label="invalid" />
+              <VfkCheckbox v-model="keyboardStep" label="keyboardStep" />
+              <VfkCheckbox v-model="strict" label="strict" />
               <VfkCheckbox v-model="disabled" label="disabled" />
               <VfkCheckbox v-model="readonly" label="readonly" />
             </div>
@@ -327,6 +379,29 @@ const eventRows = computed<ApiRow[]>(() => [
               />
               <span class="demo-card__desc">
                 <code class="demo-inline-code">{{ String(boundedValue) }}</code>
+              </span>
+            </div>
+          </DemoCard>
+
+          <DemoCard
+            :title="messages.controls.spinButton.cardStrictTitle"
+            :description="messages.controls.spinButton.cardStrictDesc"
+            :code="strictCode"
+          >
+            <div class="demo-field" style="max-width: 260px">
+              <span class="demo-field__label">{{ messages.controls.spinButton.labelStrict }}</span>
+              <VfkSpinButton
+                v-model="strictValue"
+                :min="0"
+                :max="100"
+                :precision="0"
+                strict
+                :keyboard-step="false"
+                @reject="handleReject"
+              />
+              <span class="demo-card__desc">
+                {{ messages.controls.spinButton.labelLastReject }}:
+                <code class="demo-inline-code">{{ lastReject || messages.controls.spinButton.labelNoReject }}</code>
               </span>
             </div>
           </DemoCard>

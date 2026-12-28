@@ -433,4 +433,346 @@ describe('VfkSpinButton', () => {
     await nextTick()
     expect(wrapper.props('modelValue')).toBe(4)
   })
+
+  it('透传 invalid prop 为底层 aria-invalid 属性', async () => {
+    const wrapper = mountSpinButton({
+      props: { modelValue: 5, invalid: true },
+    })
+
+    const el = wrapper.find('fluent-text-input')
+    expect(el.attributes('aria-invalid')).toBe('true')
+
+    await wrapper.setProps({ invalid: false })
+    expect(el.attributes('aria-invalid')).toBeUndefined()
+  })
+
+  it('keyboardStep 为 false 时禁用方向键等步进快捷键，保留 Enter 提交', async () => {
+    const wrapper = mountSpinButton({
+      props: {
+        modelValue: 10,
+        min: 0,
+        max: 50,
+        step: 2,
+        keyboardStep: false,
+        'onUpdate:modelValue': (val: number | null) => {
+          void wrapper.setProps({ modelValue: val })
+        },
+      },
+    })
+
+    const el = wrapper.find('fluent-text-input')
+    const dom = el.element as FluentInputDom
+
+    for (const key of ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End']) {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+      dom.dispatchEvent(event)
+      await nextTick()
+      expect(event.defaultPrevented).toBe(false)
+    }
+    expect(wrapper.props('modelValue')).toBe(10)
+
+    setInputValue(dom, '22')
+    await nextTick()
+    await el.trigger('keydown', { key: 'Enter', isComposing: false })
+    await nextTick()
+    expect(wrapper.props('modelValue')).toBe(22)
+  })
+
+  it('strict 模式实时拦截非法字符、precision 为 0 小数点、非负负号、超精度小数与越界数值', async () => {
+    const wrapper = mountSpinButton({
+      props: {
+        modelValue: 5,
+        min: 0,
+        max: 100,
+        precision: 0,
+        strict: true,
+        'onUpdate:modelValue': (val: number | null) => {
+          void wrapper.setProps({ modelValue: val })
+        },
+      },
+    })
+
+    const el = wrapper.find('fluent-text-input')
+    const dom = el.element as FluentInputDom
+
+    // 非法字符
+    setInputValue(dom, '5a')
+    await nextTick()
+    expect(dom.value).toBe('5')
+    expect(wrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['invalid', '5a', null])
+
+    // precision === 0 时禁止小数点
+    setInputValue(dom, '5.')
+    await nextTick()
+    expect(dom.value).toBe('5')
+    expect(wrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['invalid', '5.', null])
+
+    // min >= 0 时禁止负号
+    setInputValue(dom, '-')
+    await nextTick()
+    expect(dom.value).toBe('5')
+    expect(wrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['invalid', '-', null])
+
+    // 超出 max 即时拒绝并回写
+    setInputValue(dom, '101')
+    await nextTick()
+    expect(dom.value).toBe('5')
+    expect(wrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['max', '101', 101])
+
+    // 清空允许并派发 null
+    setInputValue(dom, '')
+    await nextTick()
+    expect(dom.value).toBe('')
+    expect(wrapper.emitted('input')?.at(-1)?.slice(0, 2)).toEqual([null, ''])
+
+    // 提交空串置 null
+    await el.trigger('focusout')
+    await nextTick()
+    expect(wrapper.props('modelValue')).toBeNull()
+
+    // 小数精度超位即时拒绝
+    const decWrapper = mountSpinButton({
+      props: {
+        modelValue: 1.2,
+        min: -10,
+        max: 10,
+        precision: 2,
+        strict: true,
+      },
+    })
+    const decDom = decWrapper.find('fluent-text-input').element as FluentInputDom
+    expect(decDom.value).toBe('1.20')
+
+    setInputValue(decDom, '1.234')
+    await nextTick()
+    expect(decDom.value).toBe('1.20')
+    expect(decWrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['invalid', '1.234', null])
+  })
+
+  it('strict 模式允许多位数下界可达前缀输入，失焦或回车提交时拒绝越界值', async () => {
+    const wrapper = mountSpinButton({
+      props: {
+        modelValue: 20,
+        min: 10,
+        max: 99,
+        precision: 0,
+        strict: true,
+        'onUpdate:modelValue': (val: number | null) => {
+          void wrapper.setProps({ modelValue: val })
+        },
+      },
+    })
+
+    const el = wrapper.find('fluent-text-input')
+    const dom = el.element as FluentInputDom
+
+    // 输入可达前缀「1」：暂不拒绝，但不派发越界的 input
+    setInputValue(dom, '1')
+    await nextTick()
+    expect(dom.value).toBe('1')
+    expect(wrapper.emitted('reject')).toBeUndefined()
+    expect(wrapper.emitted('input')).toBeUndefined()
+
+    // 失焦提交时仍低于 min，回退为 20 并派发 reject('min')
+    await el.trigger('focusout')
+    await nextTick()
+    expect(dom.value).toBe('20')
+    expect(wrapper.props('modelValue')).toBe(20)
+    expect(wrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['min', '1', 1])
+
+    // 再次输入「1」后继续键入「5」可正常提交
+    setInputValue(dom, '1')
+    await nextTick()
+    setInputValue(dom, '15')
+    await nextTick()
+    expect(dom.value).toBe('15')
+    expect(wrapper.emitted('input')?.at(-1)?.slice(0, 2)).toEqual([15, '15'])
+    await el.trigger('keydown', { key: 'Enter', isComposing: false })
+    await nextTick()
+    expect(wrapper.props('modelValue')).toBe(15)
+  })
+
+  it('strict 模式在 IME 组合输入期间暂缓改写，组合结束后再执行校验', async () => {
+    const wrapper = mountSpinButton({
+      props: {
+        modelValue: 8,
+        min: 0,
+        max: 100,
+        precision: 0,
+        strict: true,
+      },
+    })
+
+    const el = wrapper.find('fluent-text-input')
+    const dom = el.element as FluentInputDom
+
+    dom.dispatchEvent(new Event('compositionstart', { bubbles: true }))
+    setInputValue(dom, '一')
+    await nextTick()
+    expect(dom.value).toBe('一')
+    expect(wrapper.emitted('reject')).toBeUndefined()
+
+    dom.dispatchEvent(new Event('compositionend', { bubbles: true }))
+    await nextTick()
+    expect(dom.value).toBe('8')
+    expect(wrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['invalid', '一', null])
+    expect(el.attributes('aria-invalid')).toBeUndefined()
+  })
+
+  it('strict 模式支持正负小数区间可达前缀并拦截不可达小数前缀', async () => {
+    // 正小数区间 [1.5, 2.5]：键入 1 -> 1. -> 1.8 可正常输入并提交
+    const posWrapper = mountSpinButton({
+      props: {
+        modelValue: 2,
+        min: 1.5,
+        max: 2.5,
+        precision: 2,
+        strict: true,
+        'onUpdate:modelValue': (val: number | null) => {
+          void posWrapper.setProps({ modelValue: val })
+        },
+      },
+    })
+    const posEl = posWrapper.find('fluent-text-input')
+    const posDom = posEl.element as FluentInputDom
+
+    setInputValue(posDom, '1')
+    await nextTick()
+    expect(posDom.value).toBe('1')
+    expect(posWrapper.emitted('reject')).toBeUndefined()
+
+    setInputValue(posDom, '1.')
+    await nextTick()
+    expect(posDom.value).toBe('1.')
+    expect(posWrapper.emitted('reject')).toBeUndefined()
+
+    setInputValue(posDom, '1.8')
+    await nextTick()
+    expect(posDom.value).toBe('1.8')
+    expect(posWrapper.emitted('reject')).toBeUndefined()
+    await posEl.trigger('keydown', { key: 'Enter', isComposing: false })
+    await nextTick()
+    expect(posWrapper.props('modelValue')).toBe(1.8)
+
+    // [0.25, 0.75]：0 -> 0. -> 0.2 -> 0.25 放行，0.1 即时拒绝 min
+    const fracWrapper = mountSpinButton({
+      props: {
+        modelValue: 0.5,
+        min: 0.25,
+        max: 0.75,
+        precision: 2,
+        strict: true,
+      },
+    })
+    const fracDom = fracWrapper.find('fluent-text-input').element as FluentInputDom
+    for (const step of ['0', '0.', '0.2', '0.25']) {
+      setInputValue(fracDom, step)
+      await nextTick()
+      expect(fracDom.value).toBe(step)
+    }
+    expect(fracWrapper.emitted('reject')).toBeUndefined()
+
+    setInputValue(fracDom, '0.1')
+    await nextTick()
+    expect(fracDom.value).toBe('0.25')
+    expect(fracWrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['min', '0.1', 0.1])
+
+    // [0.3, 0.75]：0.2 覆盖 [0.2, 0.3)，开区间端点 0.3 不相交，即时拒绝 min
+    const openEdgeWrapper = mountSpinButton({
+      props: {
+        modelValue: 0.5,
+        min: 0.3,
+        max: 0.75,
+        precision: 2,
+        strict: true,
+      },
+    })
+    const openEdgeDom = openEdgeWrapper.find('fluent-text-input').element as FluentInputDom
+    setInputValue(openEdgeDom, '0.2')
+    await nextTick()
+    expect(openEdgeDom.value).toBe('0.50')
+    expect(openEdgeWrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['min', '0.2', 0.2])
+
+    // 负小数区间 [-2.5, -1.5]：- -> -1 -> -1. -> -1.8 放行
+    const negWrapper = mountSpinButton({
+      props: {
+        modelValue: -2,
+        min: -2.5,
+        max: -1.5,
+        precision: 2,
+        strict: true,
+      },
+    })
+    const negDom = negWrapper.find('fluent-text-input').element as FluentInputDom
+    for (const step of ['-', '-1', '-1.', '-1.8']) {
+      setInputValue(negDom, step)
+      await nextTick()
+      expect(negDom.value).toBe(step)
+    }
+    expect(negWrapper.emitted('reject')).toBeUndefined()
+
+    // [-10, -0.5]：- -> -0 -> -0. -> -0.5 放行，-0.4 即时拒绝 max
+    const negZeroWrapper = mountSpinButton({
+      props: {
+        modelValue: -2,
+        min: -10,
+        max: -0.5,
+        precision: 1,
+        strict: true,
+      },
+    })
+    const negZeroDom = negZeroWrapper.find('fluent-text-input').element as FluentInputDom
+    for (const step of ['-', '-0', '-0.', '-0.5']) {
+      setInputValue(negZeroDom, step)
+      await nextTick()
+      expect(negZeroDom.value).toBe(step)
+    }
+    expect(negZeroWrapper.emitted('reject')).toBeUndefined()
+
+    setInputValue(negZeroDom, '-0.4')
+    await nextTick()
+    expect(negZeroDom.value).toBe('-0.5')
+    expect(negZeroWrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['max', '-0.4', -0.4])
+
+    // [10, 99] 带小数精度：1.5 已含小数点且不可能到达 10，即时拒绝 min
+    const dotUnreachableWrapper = mountSpinButton({
+      props: {
+        modelValue: 20,
+        min: 10,
+        max: 99,
+        precision: 2,
+        strict: true,
+      },
+    })
+    const dotUnreachableDom = dotUnreachableWrapper.find('fluent-text-input').element as FluentInputDom
+    setInputValue(dotUnreachableDom, '1.5')
+    await nextTick()
+    expect(dotUnreachableDom.value).toBe('20.00')
+    expect(dotUnreachableWrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['min', '1.5', 1.5])
+  })
+
+  it('strict 模式粘贴溢出 Infinity 的超长数字串时即时拦截并回写', async () => {
+    const wrapper = mountSpinButton({
+      props: {
+        modelValue: 5,
+        min: -100,
+        max: 100,
+        precision: 0,
+        strict: true,
+      },
+    })
+    const dom = wrapper.find('fluent-text-input').element as FluentInputDom
+
+    const hugePos = '9'.repeat(400)
+    setInputValue(dom, hugePos)
+    await nextTick()
+    expect(dom.value).toBe('5')
+    expect(wrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['max', hugePos, null])
+
+    const hugeNeg = `-${'9'.repeat(400)}`
+    setInputValue(dom, hugeNeg)
+    await nextTick()
+    expect(dom.value).toBe('5')
+    expect(wrapper.emitted('reject')?.at(-1)?.slice(0, 3)).toEqual(['min', hugeNeg, null])
+  })
 })
