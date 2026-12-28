@@ -106,5 +106,11 @@ describe('VfkInput', () => {
       attrs: { 'aria-invalid': 'true' },
     })
     expect(directWrapper.find('fluent-text-input').attributes('aria-invalid')).toBe('true')
+
+    const conflictWrapper = mount(VfkInput, {
+      props: { invalid: true },
+      attrs: { 'aria-invalid': 'false' },
+    })
+    expect(conflictWrapper.find('fluent-text-input').attributes('aria-invalid')).toBe('true')
   })
 })

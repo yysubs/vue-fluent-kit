@@ -2051,22 +2051,27 @@ fluent-text-input::part(control) {
 }
 
 fluent-text-input[aria-invalid='true']:not([disabled]) {
-  --colorNeutralStroke1: var(--colorStatusDangerBorderActive);
-  --colorNeutralStroke1Hover: var(--colorStatusDangerBorderActive);
-  --colorNeutralStroke1Pressed: var(--colorStatusDangerBorderActive);
-  --colorNeutralStrokeAccessible: var(--colorStatusDangerBorderActive);
-  --colorNeutralStrokeAccessibleHover: var(--colorStatusDangerBorderActive);
-  --colorNeutralStrokeAccessiblePressed: var(--colorStatusDangerBorderActive);
   --colorCompoundBrandStroke: var(--colorStatusDangerBorderActive);
   --colorCompoundBrandStrokePressed: var(--colorStatusDangerBorderActive);
 }
 
-fluent-text-input[aria-invalid='true'][appearance^='filled']:not([disabled]) {
-  --colorTransparentStroke: var(--colorStatusDangerBorderActive);
-  --colorTransparentStrokeInteractive: var(--colorStatusDangerBorderActive);
+fluent-text-input[aria-invalid='true']:not([disabled])::part(root) {
+  border-color: var(--colorStatusDangerBorderActive);
+}
+
+fluent-text-input[aria-invalid='true'][appearance='underline']:not([disabled])::part(root) {
+  border-color: transparent;
+  border-bottom-color: var(--colorStatusDangerBorderActive);
 }
 
 /* 下拉框：收敛官方 :focus-within 冗余外圈粗聚焦框，保留底部品牌聚焦线与选项键盘导航轮廓 */
+:root,
+[data-vfk-theme='light'],
+[data-vfk-theme='dark'] {
+  --vfk-stroke-focus-1: var(--colorStrokeFocus1);
+  --vfk-stroke-focus-2: var(--colorStrokeFocus2);
+}
+
 fluent-dropdown {
   --colorStrokeFocus1: transparent;
   --colorStrokeFocus2: transparent;
@@ -2077,18 +2082,8 @@ fluent-dropdown > [slot='control']:focus-visible {
 }
 
 fluent-dropdown > fluent-listbox {
-  --colorStrokeFocus1: #ffffff;
-  --colorStrokeFocus2: #000000;
-}
-
-[data-vfk-theme='dark'] fluent-dropdown > fluent-listbox {
-  --colorStrokeFocus1: #000000;
-  --colorStrokeFocus2: #ffffff;
-}
-
-[data-vfk-theme='dark'] [data-vfk-theme='light'] fluent-dropdown > fluent-listbox {
-  --colorStrokeFocus1: #ffffff;
-  --colorStrokeFocus2: #000000;
+  --colorStrokeFocus1: var(--vfk-stroke-focus-1);
+  --colorStrokeFocus2: var(--vfk-stroke-focus-2);
 }
 
 @media (forced-colors: active) {

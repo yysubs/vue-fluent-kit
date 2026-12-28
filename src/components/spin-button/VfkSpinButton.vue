@@ -198,9 +198,24 @@ function isStrictSyntaxValid(raw: string): boolean {
   return true
 }
 
-function checkStrictBounds(parsed: number, isCommit: boolean): 'min' | 'max' | null {
+function rangeIntersectsBounds(
+  low: number,
+  high: number,
+  lowInclusive: boolean,
+  highInclusive: boolean,
+): boolean {
   const { min, max } = effectiveBounds.value
-  const allowDecimal = effectivePrecision.value !== 0
+  if (max !== undefined && (low > max || (!lowInclusive && low === max))) {
+    return false
+  }
+  if (min !== undefined && (high < min || (!highInclusive && high === min))) {
+    return false
+  }
+  return true
+}
+
+function checkStrictBounds(raw: string, parsed: number, isCommit: boolean): 'min' | 'max' | null {
+  const { min, max } = effectiveBounds.value
 
   if (isCommit) {
     if (min !== undefined && parsed < min) {
@@ -212,27 +227,80 @@ function checkStrictBounds(parsed: number, isCommit: boolean): 'min' | 'max' | n
     return null
   }
 
-  if (max !== undefined && parsed > max) {
-    if (parsed < 0 && max < 0 && (min === undefined || parsed * 10 >= min)) {
-      return null
-    }
-    return 'max'
-  }
-
-  if (min !== undefined && parsed < min) {
-    if (parsed < 0) {
-      return 'min'
-    }
-    if (parsed === 0 && min > 0) {
-      return allowDecimal && min < 1 ? null : 'min'
-    }
-    if (max !== undefined && parsed * 10 > max) {
-      return 'min'
-    }
+  if (isWithinBounds(parsed)) {
     return null
   }
 
-  return null
+  const isNegative = raw.startsWith('-')
+  const dotIndex = raw.indexOf('.')
+  const hasDot = dotIndex !== -1
+  const precision = effectivePrecision.value
+  const allowDecimal = precision !== 0
+  let isReachable = false
+
+  if (hasDot) {
+    const k = raw.length - dotIndex - 1
+    if (precision === undefined || k < precision) {
+      const step = 10 ** -k
+      if (Number.isFinite(step) && step > 0) {
+        if (isNegative) {
+          const low = roundToDecimal(parsed - step, k)
+          isReachable = rangeIntersectsBounds(low, parsed, false, true)
+        } else {
+          const high = roundToDecimal(parsed + step, k)
+          isReachable = rangeIntersectsBounds(parsed, high, true, false)
+        }
+      }
+    }
+  } else {
+    if (allowDecimal) {
+      isReachable = isNegative
+        ? rangeIntersectsBounds(parsed - 1, parsed, false, true)
+        : rangeIntersectsBounds(parsed, parsed + 1, true, false)
+    }
+
+    if (!isReachable && parsed !== 0) {
+      if (!isNegative) {
+        if (max === undefined) {
+          isReachable = true
+        } else if (max >= 0) {
+          for (let factor = 10; parsed * factor <= max && Number.isFinite(factor); factor *= 10) {
+            const low = parsed * factor
+            const high = (parsed + 1) * factor
+            const hit = allowDecimal
+              ? rangeIntersectsBounds(low, high, true, false)
+              : rangeIntersectsBounds(low, high - 1, true, true)
+            if (hit) {
+              isReachable = true
+              break
+            }
+          }
+        }
+      } else {
+        const abs = -parsed
+        if (min === undefined) {
+          isReachable = true
+        } else if (min <= 0) {
+          for (let factor = 10; -abs * factor >= min && Number.isFinite(factor); factor *= 10) {
+            const high = -abs * factor
+            const low = -(abs + 1) * factor
+            const hit = allowDecimal
+              ? rangeIntersectsBounds(low, high, false, true)
+              : rangeIntersectsBounds(low + 1, high, true, true)
+            if (hit) {
+              isReachable = true
+              break
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (isReachable) {
+    return null
+  }
+  return min !== undefined && parsed < min ? 'min' : 'max'
 }
 
 function isWithinBounds(value: number): boolean {
@@ -353,14 +421,19 @@ function commitFromText(raw: string, event: Event) {
     lastAcceptedDisplay = fallback
     if (props.strict) {
       syncDomDisplay(fallback)
-      emit('reject', 'invalid', raw, null, event)
+      const reason: SpinButtonRejectReason = COMMIT_NUMBER_RE.test(trimmed)
+        ? trimmed.startsWith('-')
+          ? 'min'
+          : 'max'
+        : 'invalid'
+      emit('reject', reason, raw, null, event)
     } else {
       displayValue.value = fallback
     }
     return
   }
   if (props.strict) {
-    const reason = checkStrictBounds(parsed, true)
+    const reason = checkStrictBounds(trimmed, parsed, true)
     if (reason !== null) {
       const fallback = formatValue(currentValue.value)
       isDirty.value = false
@@ -446,21 +519,24 @@ function processStrictInput(raw: string, event: Event) {
   }
   if (COMMIT_NUMBER_RE.test(raw)) {
     const parsed = normalizeFiniteNumber(Number(raw))
-    if (parsed !== null) {
-      const reason = checkStrictBounds(parsed, false)
-      if (reason !== null) {
-        syncDomDisplay(lastAcceptedDisplay)
-        emit('reject', reason, raw, parsed, event)
-        return
-      }
-      lastAcceptedDisplay = raw
-      displayValue.value = raw
-      isDirty.value = true
-      if (COMPLETE_NUMBER_RE.test(raw) && isWithinBounds(parsed)) {
-        emit('input', parsed, raw, event)
-      }
+    if (parsed === null) {
+      syncDomDisplay(lastAcceptedDisplay)
+      emit('reject', raw.startsWith('-') ? 'min' : 'max', raw, null, event)
       return
     }
+    const reason = checkStrictBounds(raw, parsed, false)
+    if (reason !== null) {
+      syncDomDisplay(lastAcceptedDisplay)
+      emit('reject', reason, raw, parsed, event)
+      return
+    }
+    lastAcceptedDisplay = raw
+    displayValue.value = raw
+    isDirty.value = true
+    if (COMPLETE_NUMBER_RE.test(raw) && isWithinBounds(parsed)) {
+      emit('input', parsed, raw, event)
+    }
+    return
   }
   lastAcceptedDisplay = raw
   displayValue.value = raw

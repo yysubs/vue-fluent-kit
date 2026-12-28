@@ -652,4 +652,46 @@ describe('VfkPopover', () => {
     expect(openB.value).toBe(true)
     expect(document.activeElement).toBe(triggerB)
   })
+
+  it('受控 VfkPopover 被互斥请求关闭但父级阻止时，后续 Escape 关闭仍能归还焦点', async () => {
+    const openA = ref(true)
+    const openB = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkPopover },
+        setup: () => ({ openA, openB }),
+        template: `
+          <div>
+            <VfkPopover :model-value="openA" aria-label="受控浮层 A">
+              <button class="trigger-a" type="button">A</button>
+              <template #content><button class="inside-a" type="button">A 内容</button></template>
+            </VfkPopover>
+            <VfkPopover v-model="openB" aria-label="浮层 B">
+              <button class="trigger-b" type="button">B</button>
+              <template #content><p class="inside-b">B 内容</p></template>
+            </VfkPopover>
+          </div>
+        `,
+      }),
+    )
+
+    await settle()
+    const triggerA = wrapper.find('.trigger-a').element as HTMLButtonElement
+    const insideA = wrapper.find('.inside-a').element as HTMLButtonElement
+    insideA.focus()
+    expect(document.activeElement).toBe(insideA)
+
+    // 打开 B 触发对 A 的互斥关闭，但 A 为单向 :model-value 未回写，保持打开
+    openB.value = true
+    await settle()
+    expect(openA.value).toBe(true)
+    expect(wrapper.find('.inside-a').exists()).toBe(true)
+
+    // 之后父级按 Escape 正常关闭 A，suppressFocusReturn 不应残留，焦点需归还 triggerA
+    insideA.focus()
+    openA.value = false
+    await settle()
+    expect(wrapper.find('.inside-a').exists()).toBe(false)
+    expect(document.activeElement).toBe(triggerA)
+  })
 })

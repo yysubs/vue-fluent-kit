@@ -201,12 +201,24 @@ export default defineComponent({
       })
     }
 
-    function setOpen(next: boolean, event?: Event) {
+    function setOpen(
+      next: boolean,
+      event?: Event,
+      options?: { suppressFocusReturn?: boolean },
+    ) {
       if (next === currentOpen.value) return
+      suppressFocusReturn = !next && Boolean(options?.suppressFocusReturn)
       // 受控模式只发事件，等父级把 modelValue 写回后再切换浮层
       if (props.modelValue === undefined) {
         uncontrolledOpen.value = next
         currentOpen.value = next
+      } else if (!next && suppressFocusReturn) {
+        // 若受控父级阻止了本次互斥关闭，下一轮微任务复位标记，避免影响后续正常关闭的焦点归还
+        void nextTick(() => {
+          if (currentOpen.value) {
+            suppressFocusReturn = false
+          }
+        })
       }
       emit('update:modelValue', next)
       emit('open-change', next, event)
@@ -431,8 +443,7 @@ export default defineComponent({
           getAnchor: () => rootEl.value,
           getSurface: () => surfaceEl.value,
           close: () => {
-            suppressFocusReturn = true
-            setOpen(false)
+            setOpen(false, undefined, { suppressFocusReturn: true })
           },
         })
       },

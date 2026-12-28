@@ -41,9 +41,15 @@ defineSlots<{
   end?: () => unknown
 }>()
 
+defineOptions({ inheritAttrs: false })
+
 const attrs = useAttrs()
 const el = ref<FluentTextInputElement | null>(null)
 const ariaInvalid = computed(() => (props.invalid ? 'true' : (attrs['aria-invalid'] as string | undefined)))
+const forwardedAttrs = computed(() => {
+  const { 'aria-invalid': _ariaInvalid, ...rest } = attrs
+  return rest
+})
 
 /** 受控模式下将底层元素 value 同步回 modelValue，防止父级未更新时界面偏离受控状态 */
 function syncControlledValue() {
@@ -91,6 +97,7 @@ defineExpose({
 
 <template>
   <fluent-text-input
+    v-bind="forwardedAttrs"
     ref="el"
     :value.prop="modelValue"
     :appearance="appearance"
