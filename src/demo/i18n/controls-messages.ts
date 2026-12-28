@@ -158,14 +158,19 @@ export interface DemoControlsMessages {
     desc: string
     secAppearances: string
     secSizes: string
+    secMultiple: string
     secRichDisabled: string
     placeholder: string
+    multiPlaceholder: string
     clearSelection: string
     currentValue: string
     emptyValue: string
+    selectedCount: string
     cardAppearancesTitle: string
     cardAppearancesDesc: string
     cardSizesTitle: string
+    cardMultipleTitle: string
+    cardMultipleDesc: string
     cardRichTitle: string
     cardRichDesc: string
     cardDisabledTitle: string
@@ -179,6 +184,7 @@ export interface DemoControlsMessages {
     optLegacyDesc: string
     catalogDesc: string
     apiModelValue: string
+    apiMultiple: string
     apiAppearance: string
     apiSize: string
     apiPlaceholder: string
@@ -442,6 +448,60 @@ export interface DemoControlsMessages {
     apiValidationMessage: string
     apiHint: string
     apiSlots: string
+  }
+  fileUpload: {
+    desc: string
+    secVariants: string
+    secValidation: string
+    secStates: string
+    dropzoneLabel: string
+    dropzoneDesc: string
+    buttonLabel: string
+    overlayLabel: string
+    overlayCardTitle: string
+    overlayCardDesc: string
+    overlayCardHint: string
+    cardDropzoneTitle: string
+    cardDropzoneDesc: string
+    cardButtonTitle: string
+    cardButtonDesc: string
+    cardOverlayTitle: string
+    cardOverlayDesc: string
+    cardValidationTitle: string
+    cardValidationDesc: string
+    cardDisabledTitle: string
+    cardDisabledDesc: string
+    lastSelected: string
+    lastRejected: string
+    emptyLog: string
+    clearLog: string
+    reasonAccept: string
+    reasonMaxSize: string
+    reasonMaxFiles: string
+    acceptHint: string
+    customTrigger: string
+    dragStateLabel: string
+    draggingYes: string
+    draggingNo: string
+    catalogDesc: string
+    apiVariant: string
+    apiAccept: string
+    apiMultiple: string
+    apiDisabled: string
+    apiMaxSize: string
+    apiMaxFiles: string
+    apiName: string
+    apiLabel: string
+    apiDescription: string
+    apiButtonLabel: string
+    apiDragOverlayLabel: string
+    apiAriaLabel: string
+    apiSelect: string
+    apiReject: string
+    apiDragChange: string
+    apiSlotDefault: string
+    apiSlotOverlay: string
+    apiExpose: string
   }
   tree: {
     desc: string
@@ -1444,17 +1504,22 @@ export const controlsZhCN: DemoControlsMessages = {
     apiSlots: '内置标签（#default）、前置图标（#start）、清除图标（#dismiss）与附加后缀（#end）',
   },
   select: {
-    desc: '基于官方 <fluent-dropdown>、<fluent-listbox> 与 <fluent-option> 的薄封装下拉选择器，支持单选 v-model、4 种外观、3 档尺寸及带描述/图标的选项。',
+    desc: '基于官方 <fluent-dropdown>、<fluent-listbox> 与 <fluent-option> 的薄封装下拉选择器，支持单选与原生多选 v-model、4 种外观、3 档尺寸及带描述/图标的选项。',
     secAppearances: '外观样式',
     secSizes: '尺寸规格',
+    secMultiple: '原生多选',
     secRichDisabled: '图标描述与禁用态',
-    placeholder: '请选择部署环境...',
+    placeholder: '请选择部署环境…',
+    multiPlaceholder: '可同时选择多个环境…',
     clearSelection: '清空选择',
     currentValue: '当前选中值',
     emptyValue: '（未选择）',
+    selectedCount: '已选 {count} 项',
     cardAppearancesTitle: '四种 Fluent 2 下拉外观',
     cardAppearancesDesc: '支持 outline（默认）、transparent、filled-darker 与 filled-lighter。',
     cardSizesTitle: '尺寸（small / medium / large）',
+    cardMultipleTitle: '原生多选模式（multiple）',
+    cardMultipleDesc: '启用 multiple 后复用原生 <fluent-dropdown multiple>，v-model 绑定 string[]，支持连续切换多个选项。',
     cardRichTitle: '带图标、副标题描述与禁用选项',
     cardRichDesc: '选项包含描述时可通过 text 属性指定触发器展示的简短文案。',
     cardDisabledTitle: '整体禁用态',
@@ -1466,15 +1531,16 @@ export const controlsZhCN: DemoControlsMessages = {
     optDevDesc: '跟随分支自动构建预览',
     optLegacy: '旧版集群（已停用）',
     optLegacyDesc: '仅保留历史归档，不可选择',
-    catalogDesc: '基于 fluent-dropdown 的受控 v-model 选择器与选项插槽',
-    apiModelValue: '受控选中项的值，用于 v-model 双向绑定',
+    catalogDesc: '基于 fluent-dropdown 的受控单选/多选选择器与选项插槽',
+    apiModelValue: '受控选中值：单选为 string，multiple 为 true 时为 string[]',
+    apiMultiple: '开启原生多选模式，v-model 与 change 事件改为 string[]',
     apiAppearance: '下拉触发器视觉外观，outline 为默认样式',
     apiSize: '下拉触发器尺寸',
     apiPlaceholder: '未选中项时显示的占位文案',
     apiFlags: '禁用与必填状态',
     apiName: '表单字段名',
-    apiUpdate: '选中项变更时同步更新 v-model',
-    apiChange: '选中项变更事件，附带最新值与事件对象',
+    apiUpdate: '选中项变更时同步更新 v-model（单选 string / 多选 string[]）',
+    apiChange: '选中项变更事件，附带最新值（string | string[]）与事件对象',
     apiSlotDefault: '放置 VfkOption 列表（内部自动包裹 fluent-listbox）',
     apiSlotIndicator: '自定义右侧展开箭头图标（映射 slot="indicator"）',
     apiOptionValue: '选项唯一值，与 VfkSelect 的 modelValue 匹配',
@@ -1732,6 +1798,60 @@ export const controlsZhCN: DemoControlsMessages = {
     apiValidationMessage: '校验反馈文案',
     apiHint: '辅助提示文案',
     apiSlots: '控件区、自定义标签、校验消息与辅助提示插槽',
+  },
+  fileUpload: {
+    desc: '参照 Fluent 2 规范实现的文件选择与拖放上传组件，内置 dropzone、button 与 overlay 三种形态，支持文件类型、体积、数量校验与重复选择同名文件。',
+    secVariants: '三种形态',
+    secValidation: '校验与拒绝反馈',
+    secStates: '禁用态与自定义触发器',
+    dropzoneLabel: '点击或拖放文件到此处',
+    dropzoneDesc: '支持 JSON、PNG 或 JPG，单文件不超过 1 MB',
+    buttonLabel: '选择文件',
+    overlayLabel: '释放以上传配置文件',
+    overlayCardTitle: '本地配置与快照区',
+    overlayCardDesc: '将本地 .json 文件拖入当前卡片任意位置即可显示品牌色浅底蒙层并触发校验导入。',
+    overlayCardHint: '非文件文本拖拽不会误触发蒙层，也可直接点击下方按钮打开文件选择框。',
+    cardDropzoneTitle: '独立拖放区（dropzone）',
+    cardDropzoneDesc: '点击空白区域或聚焦后按 Enter / Space 打开选择框；插槽内的交互按钮不会重复触发。',
+    cardButtonTitle: '按钮触发（button）',
+    cardButtonDesc: '默认渲染前置上传图标的 VfkButton，也可通过 #default 作用域插槽自定义触发器。',
+    cardOverlayTitle: '整卡拖放蒙层（overlay）',
+    cardOverlayDesc: '包裹业务卡片区域，仅在拖入文件时叠加半透明品牌浅底虚线蒙层。',
+    cardValidationTitle: '类型 / 体积 / 数量校验（@select & @reject）',
+    cardValidationDesc: '依次校验 accept → maxSize → maxFiles；同一批文件中部分合法、部分非法时会同时触发两个事件。',
+    cardDisabledTitle: '禁用态',
+    cardDisabledDesc: '禁用后忽略点击、键盘与拖放事件，并自动收起已打开的拖入蒙层。',
+    lastSelected: '最近通过的文件',
+    lastRejected: '最近拒绝的文件',
+    emptyLog: '（暂无记录）',
+    clearLog: '清空记录',
+    reasonAccept: '类型不符（accept）',
+    reasonMaxSize: '超过体积上限（max-size）',
+    reasonMaxFiles: '超过数量上限（max-files）',
+    acceptHint: '限制：仅 .json / .txt，单文件 ≤ 2 KB，最多 2 个',
+    customTrigger: '自定义按钮上传',
+    dragStateLabel: '拖入状态',
+    draggingYes: '拖入中',
+    draggingNo: '空闲',
+    catalogDesc: '支持 dropzone / button / overlay 三种形态与类型、体积、数量校验',
+    apiVariant: '组件形态，默认 dropzone',
+    apiAccept: '允许的文件类型，支持扩展名、通配 MIME 或精确 MIME（逗号分隔）',
+    apiMultiple: '是否允许多选文件',
+    apiDisabled: '是否禁用点击、键盘与拖放交互',
+    apiMaxSize: '单文件最大字节数，非有限或非正值忽略',
+    apiMaxFiles: '单次选择数量上限（仅正整数生效，单选时固定为 1）',
+    apiName: '隐藏 <input type="file"> 的表单字段名',
+    apiLabel: 'dropzone 形态主提示文案',
+    apiDescription: 'dropzone 形态辅助说明文案',
+    apiButtonLabel: 'button 形态默认按钮文案',
+    apiDragOverlayLabel: 'overlay 形态拖入蒙层文案',
+    apiAriaLabel: '无障碍名称（供 dropzone 或默认 button 使用）',
+    apiSelect: '存在通过校验的文件时触发，返回合法文件数组与原生事件',
+    apiReject: '存在被拒文件时触发，返回 { file, reason } 列表与原生事件',
+    apiDragChange: '拖入状态实际切换时触发',
+    apiSlotDefault: '作用域 { open, isDragging, disabled }，自定义主体或触发器内容',
+    apiSlotOverlay: '作用域 { isDragging }，仅 overlay 形态拖入文件时替换蒙层内容',
+    apiExpose: '暴露根元素 el、隐藏输入框 inputEl 以及 open() / reset() 方法',
   },
   tree: {
     desc: '薄封装官方 <fluent-tree> 与 <fluent-tree-item>，支持多级嵌套、v-model 选中同步、分组仅展开收起、前后缀与右侧插槽，以及方向键焦点管理。',
@@ -2734,17 +2854,22 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSlots: '內建標籤（#default）、前置圖示（#start）、清除圖示（#dismiss）與附加後綴（#end）',
   },
   select: {
-    desc: '基於官方 <fluent-dropdown>、<fluent-listbox> 與 <fluent-option> 的薄封裝下拉選擇器，支援單選 v-model、4 種外觀、3 檔尺寸及帶描述/圖示的選項。',
+    desc: '基於官方 <fluent-dropdown>、<fluent-listbox> 與 <fluent-option> 的薄封裝下拉選擇器，支援單選與原生多選 v-model、4 種外觀、3 檔尺寸及帶描述/圖示的選項。',
     secAppearances: '外觀樣式',
     secSizes: '尺寸規格',
+    secMultiple: '原生多選',
     secRichDisabled: '圖示描述與停用態',
-    placeholder: '請選擇部署環境...',
+    placeholder: '請選擇部署環境…',
+    multiPlaceholder: '可同時選擇多個環境…',
     clearSelection: '清空選擇',
     currentValue: '目前選取值',
     emptyValue: '（未選擇）',
+    selectedCount: '已選 {count} 項',
     cardAppearancesTitle: '四種 Fluent 2 下拉外觀',
     cardAppearancesDesc: '支援 outline（預設）、transparent、filled-darker 與 filled-lighter。',
     cardSizesTitle: '尺寸（small / medium / large）',
+    cardMultipleTitle: '原生多選模式（multiple）',
+    cardMultipleDesc: '啟用 multiple 後複用原生 <fluent-dropdown multiple>，v-model 繫結 string[]，支援連續切換多個選項。',
     cardRichTitle: '帶圖示、副標題描述與停用選項',
     cardRichDesc: '選項包含描述時可透過 text 屬性指定觸發器顯示的簡短文案。',
     cardDisabledTitle: '整體停用態',
@@ -2756,15 +2881,16 @@ export const controlsZhTW: DemoControlsMessages = {
     optDevDesc: '跟隨分支自動建置預覽',
     optLegacy: '舊版叢集（已停用）',
     optLegacyDesc: '僅保留歷史封存，不可選擇',
-    catalogDesc: '基於 fluent-dropdown 的受控 v-model 選擇器與選項插槽',
-    apiModelValue: '受控選取項的值，用於 v-model 雙向繫結',
+    catalogDesc: '基於 fluent-dropdown 的受控單選/多選選擇器與選項插槽',
+    apiModelValue: '受控選取值：單選為 string，multiple 為 true 時為 string[]',
+    apiMultiple: '開啟原生多選模式，v-model 與 change 事件改為 string[]',
     apiAppearance: '下拉觸發器視覺外觀，outline 為預設樣式',
     apiSize: '下拉觸發器尺寸',
     apiPlaceholder: '未選取項目時顯示的佔位文案',
     apiFlags: '停用與必填狀態',
     apiName: '表單欄位名稱',
-    apiUpdate: '選取項變更時同步更新 v-model',
-    apiChange: '選取項變更事件，附帶最新值與事件物件',
+    apiUpdate: '選取項變更時同步更新 v-model（單選 string / 多選 string[]）',
+    apiChange: '選取項變更事件，附帶最新值（string | string[]）與事件物件',
     apiSlotDefault: '放置 VfkOption 列表（內部自動包裹 fluent-listbox）',
     apiSlotIndicator: '自訂右側展開箭頭圖示（對應 slot="indicator"）',
     apiOptionValue: '選項唯一值，與 VfkSelect 的 modelValue 對應',
@@ -3022,6 +3148,60 @@ export const controlsZhTW: DemoControlsMessages = {
     apiValidationMessage: '校驗回饋文案',
     apiHint: '輔助提示文案',
     apiSlots: '元件區、自訂標籤、校驗訊息與輔助提示插槽',
+  },
+  fileUpload: {
+    desc: '參照 Fluent 2 規範實作的檔案選擇與拖放上傳元件，內建 dropzone、button 與 overlay 三種形態，支援檔案類型、大小、數量校驗與重複選擇同名檔案。',
+    secVariants: '三種形態',
+    secValidation: '校驗與拒絕回饋',
+    secStates: '停用態與自訂觸發器',
+    dropzoneLabel: '點擊或拖放檔案到此處',
+    dropzoneDesc: '支援 JSON、PNG 或 JPG，單檔不超過 1 MB',
+    buttonLabel: '選擇檔案',
+    overlayLabel: '釋放以上傳設定檔',
+    overlayCardTitle: '本機設定與快照區',
+    overlayCardDesc: '將本機 .json 檔案拖入目前卡片任意位置即可顯示品牌色淺底蒙層並觸發校驗匯入。',
+    overlayCardHint: '非檔案文字拖曳不會誤觸發蒙層，也可直接點擊下方按鈕開啟檔案選擇視窗。',
+    cardDropzoneTitle: '獨立拖放區（dropzone）',
+    cardDropzoneDesc: '點擊空白區域或聚焦後按 Enter / Space 開啟選擇框；插槽內的互動按鈕不會重複觸發。',
+    cardButtonTitle: '按鈕觸發（button）',
+    cardButtonDesc: '預設渲染前置上傳圖示的 VfkButton，也可透過 #default 作用域插槽自訂觸發器。',
+    cardOverlayTitle: '整卡拖放蒙層（overlay）',
+    cardOverlayDesc: '包裹業務卡片區域，僅在拖入檔案時疊加半透明品牌淺底虛線蒙層。',
+    cardValidationTitle: '類型 / 大小 / 數量校驗（@select & @reject）',
+    cardValidationDesc: '依序校驗 accept → maxSize → maxFiles；同一批檔案中部分合法、部分非法時會同時觸發兩個事件。',
+    cardDisabledTitle: '停用態',
+    cardDisabledDesc: '停用後忽略點擊、鍵盤與拖放事件，並自動收起已開啟的拖入蒙層。',
+    lastSelected: '最近通過的檔案',
+    lastRejected: '最近拒絕的檔案',
+    emptyLog: '（暫無紀錄）',
+    clearLog: '清空紀錄',
+    reasonAccept: '類型不符（accept）',
+    reasonMaxSize: '超過大小上限（max-size）',
+    reasonMaxFiles: '超過數量上限（max-files）',
+    acceptHint: '限制：僅 .json / .txt，單檔 ≤ 2 KB，最多 2 個',
+    customTrigger: '自訂按鈕上傳',
+    dragStateLabel: '拖入狀態',
+    draggingYes: '拖入中',
+    draggingNo: '閒置',
+    catalogDesc: '支援 dropzone / button / overlay 三種形態與類型、大小、數量校驗',
+    apiVariant: '元件形態，預設 dropzone',
+    apiAccept: '允許的檔案類型，支援副檔名、萬用 MIME 或精確 MIME（逗號分隔）',
+    apiMultiple: '是否允許多選檔案',
+    apiDisabled: '是否停用點擊、鍵盤與拖放互動',
+    apiMaxSize: '單檔最大位元組數，非有限或非正值忽略',
+    apiMaxFiles: '單次選擇數量上限（僅正整數生效，單選時固定為 1）',
+    apiName: '隱藏 <input type="file"> 的表單欄位名稱',
+    apiLabel: 'dropzone 形態主提示文案',
+    apiDescription: 'dropzone 形態輔助說明文案',
+    apiButtonLabel: 'button 形態預設按鈕文案',
+    apiDragOverlayLabel: 'overlay 形態拖入蒙層文案',
+    apiAriaLabel: '無障礙名稱（供 dropzone 或預設 button 使用）',
+    apiSelect: '存在通過校驗的檔案時觸發，回傳合法檔案陣列與原生事件',
+    apiReject: '存在被拒檔案時觸發，回傳 { file, reason } 清單與原生事件',
+    apiDragChange: '拖入狀態實際切換時觸發',
+    apiSlotDefault: '作用域 { open, isDragging, disabled }，自訂主體或觸發器內容',
+    apiSlotOverlay: '作用域 { isDragging }，僅 overlay 形態拖入檔案時替換蒙層內容',
+    apiExpose: '暴露根元素 el、隱藏輸入框 inputEl 以及 open() / reset() 方法',
   },
   tree: {
     desc: '薄封裝官方 <fluent-tree> 與 <fluent-tree-item>，支援多層巢狀、v-model 選取同步、分組僅展開收合、前後綴與右側插槽，以及方向鍵焦點管理。',
@@ -4024,17 +4204,22 @@ export const controlsEnUS: DemoControlsMessages = {
     apiSlots: 'Built-in label (#default), leading icon (#start), clear icon (#dismiss), and trailing content (#end)',
   },
   select: {
-    desc: 'Thin Vue wrapper over official <fluent-dropdown>, <fluent-listbox>, and <fluent-option> with single-select v-model, 4 appearances, 3 sizes, and rich option slots.',
+    desc: 'Thin Vue wrapper over official <fluent-dropdown>, <fluent-listbox>, and <fluent-option> with single- and multi-select v-model, 4 appearances, 3 sizes, and rich option slots.',
     secAppearances: 'Appearances',
     secSizes: 'Sizes',
+    secMultiple: 'Multiple Selection',
     secRichDisabled: 'Icons, Descriptions & Disabled',
-    placeholder: 'Select environment...',
+    placeholder: 'Select environment…',
+    multiPlaceholder: 'Select multiple environments…',
     clearSelection: 'Clear selection',
     currentValue: 'Selected value',
     emptyValue: '(none)',
+    selectedCount: '{count} selected',
     cardAppearancesTitle: 'Four Fluent 2 Select Appearances',
     cardAppearancesDesc: 'Supports outline (default), transparent, filled-darker, and filled-lighter.',
     cardSizesTitle: 'Sizes (small / medium / large)',
+    cardMultipleTitle: 'Native Multiple Mode (multiple)',
+    cardMultipleDesc: 'Reuses native <fluent-dropdown multiple>; v-model binds to string[] so multiple options can be toggled smoothly.',
     cardRichTitle: 'Options with Icons, Descriptions & Disabled Item',
     cardRichDesc: 'Use the text prop on VfkOption to show a concise label in the trigger when descriptions are present.',
     cardDisabledTitle: 'Disabled Select',
@@ -4046,15 +4231,16 @@ export const controlsEnUS: DemoControlsMessages = {
     optDevDesc: 'Automatic branch preview deployments',
     optLegacy: 'Legacy cluster (deprecated)',
     optLegacyDesc: 'Read-only archive, unavailable for selection',
-    catalogDesc: 'Controlled v-model dropdown built on fluent-dropdown & fluent-option',
-    apiModelValue: 'Controlled selected value for v-model',
+    catalogDesc: 'Controlled single/multi-select dropdown built on fluent-dropdown',
+    apiModelValue: 'Controlled value: string in single mode, string[] when multiple is true',
+    apiMultiple: 'Enables native multi-select mode; v-model and change emit string[]',
     apiAppearance: 'Trigger visual appearance; outline is the default',
     apiSize: 'Trigger size',
     apiPlaceholder: 'Placeholder shown when nothing is selected',
     apiFlags: 'Disabled and required states',
     apiName: 'Form field name',
-    apiUpdate: 'Emitted when selection changes to update v-model',
-    apiChange: 'Fired when selection changes with value and event',
+    apiUpdate: 'Emitted when selection changes (string | string[])',
+    apiChange: 'Fired when selection changes with value (string | string[]) and event',
     apiSlotDefault: 'VfkOption items (automatically wrapped in fluent-listbox)',
     apiSlotIndicator: 'Custom trailing chevron indicator (maps to slot="indicator")',
     apiOptionValue: 'Unique value matched against VfkSelect modelValue',
@@ -4312,6 +4498,60 @@ export const controlsEnUS: DemoControlsMessages = {
     apiValidationMessage: 'Validation feedback text',
     apiHint: 'Helper hint text',
     apiSlots: 'Default control, custom label, validation message, and hint slots',
+  },
+  fileUpload: {
+    desc: 'Fluent 2 file picker and drag-and-drop upload component with dropzone, button, and overlay variants, supporting accept / maxSize / maxFiles validation and re-selecting the same file.',
+    secVariants: 'Variants',
+    secValidation: 'Validation & Rejection',
+    secStates: 'Disabled & Custom Trigger',
+    dropzoneLabel: 'Click or drop files here',
+    dropzoneDesc: 'Supports JSON, PNG, or JPG up to 1 MB each',
+    buttonLabel: 'Choose files',
+    overlayLabel: 'Drop to upload config file',
+    overlayCardTitle: 'Local Config & Snapshot Zone',
+    overlayCardDesc: 'Drag a local .json file anywhere over this card to reveal the subtle brand overlay and import it.',
+    overlayCardHint: 'Dragging plain text will not trigger the overlay. You can also click the button below to browse.',
+    cardDropzoneTitle: 'Dropzone Variant (dropzone)',
+    cardDropzoneDesc: 'Click the area or press Enter / Space when focused. Interactive controls inside the slot do not double-trigger open().',
+    cardButtonTitle: 'Button Variant (button)',
+    cardButtonDesc: 'Renders a VfkButton with a leading upload icon by default, or customize via the #default scoped slot.',
+    cardOverlayTitle: 'Card Overlay Variant (overlay)',
+    cardOverlayDesc: 'Wraps any card content and only reveals a translucent brand-tinted dashed overlay while dragging files.',
+    cardValidationTitle: 'Accept / Size / Count Validation (@select & @reject)',
+    cardValidationDesc: 'Validates accept → maxSize → maxFiles in order; mixed batches emit both select and reject together.',
+    cardDisabledTitle: 'Disabled State',
+    cardDisabledDesc: 'Ignores click, keyboard, and drag events when disabled and clears any active drag overlay.',
+    lastSelected: 'Accepted files',
+    lastRejected: 'Rejected files',
+    emptyLog: '(none)',
+    clearLog: 'Clear log',
+    reasonAccept: 'Invalid type (accept)',
+    reasonMaxSize: 'Exceeds max size (max-size)',
+    reasonMaxFiles: 'Exceeds max count (max-files)',
+    acceptHint: 'Limits: .json / .txt only, ≤ 2 KB each, max 2 files',
+    customTrigger: 'Custom upload button',
+    dragStateLabel: 'Drag state',
+    draggingYes: 'Dragging',
+    draggingNo: 'Idle',
+    catalogDesc: 'Dropzone, button, and overlay variants with accept / size / count validation',
+    apiVariant: 'Component layout variant; defaults to dropzone',
+    apiAccept: 'Comma-separated extensions, wildcard MIME types, or exact MIME types',
+    apiMultiple: 'Allows selecting multiple files',
+    apiDisabled: 'Disables click, keyboard, and drag-and-drop interactions',
+    apiMaxSize: 'Maximum file size in bytes (non-finite or non-positive values ignored)',
+    apiMaxFiles: 'Max files per selection (positive integer only; fixed to 1 when single)',
+    apiName: 'Form field name of the hidden <input type="file">',
+    apiLabel: 'Primary prompt text for dropzone variant',
+    apiDescription: 'Helper text for dropzone variant',
+    apiButtonLabel: 'Default button label for button variant',
+    apiDragOverlayLabel: 'Overlay prompt text while dragging files',
+    apiAriaLabel: 'Accessible label for dropzone root or default button',
+    apiSelect: 'Emitted when one or more files pass validation',
+    apiReject: 'Emitted when one or more files are rejected with { file, reason }',
+    apiDragChange: 'Emitted whenever the dragging state changes',
+    apiSlotDefault: 'Scoped { open, isDragging, disabled } slot to customize body or trigger',
+    apiSlotOverlay: 'Scoped { isDragging } slot to replace the overlay content while dragging',
+    apiExpose: 'Exposes el, inputEl, open(), and reset()',
   },
   tree: {
     desc: 'Thin Vue wrapper over official <fluent-tree> and <fluent-tree-item> supporting multi-level nesting, v-model selection, expand-only groups, start/end/aside slots, and keyboard navigation.',

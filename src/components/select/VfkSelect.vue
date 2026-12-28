@@ -5,7 +5,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } f
 import { isComposingKeyEvent } from '../../utils/escape-stack'
 import { registerOpenOverlay, type OverlayMutexHandle } from '../../utils/overlay-mutex'
 import { SELECT_CONTEXT_KEY } from './context'
-import type { VfkSelectProps } from './types'
+import type { SelectModelValue, VfkSelectProps } from './types'
 
 interface FluentOptionElement extends HTMLElement {
   value: string
@@ -17,6 +17,8 @@ interface FluentDropdownElement extends HTMLElement {
   value: string | null
   open?: boolean
   listbox?: HTMLElement & { hidePopover?: () => void }
+  options?: FluentOptionElement[]
+  selectedOptions?: FluentOptionElement[]
   enabledOptions?: FluentOptionElement[]
   selectOption: (index?: number, shouldEmit?: boolean) => void
   focus: () => void
@@ -25,6 +27,7 @@ interface FluentDropdownElement extends HTMLElement {
 
 const props = withDefaults(defineProps<VfkSelectProps>(), {
   modelValue: undefined,
+  multiple: false,
   appearance: 'outline',
   size: 'medium',
   placeholder: undefined,
@@ -34,8 +37,8 @@ const props = withDefaults(defineProps<VfkSelectProps>(), {
 })
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
-  change: [value: string, event: Event]
+  'update:modelValue': [value: SelectModelValue]
+  change: [value: SelectModelValue, event: Event]
 }>()
 
 defineSlots<{
@@ -47,6 +50,7 @@ defineSlots<{
 
 const el = ref<FluentDropdownElement | null>(null)
 let mutexHandle: OverlayMutexHandle | null = null
+let isUnmounted = false
 
 /** 官方 fluent-dropdown 默认即为 outline，未传 appearance 属性时呈现描边样式 */
 const nativeAppearance = computed(() =>
@@ -55,21 +59,79 @@ const nativeAppearance = computed(() =>
 
 provide(SELECT_CONTEXT_KEY, {
   modelValue: computed(() => props.modelValue),
+  multiple: computed(() => props.multiple),
 })
+
+function getAllOptions(): FluentOptionElement[] {
+  if (!el.value) {
+    return []
+  }
+  if (Array.isArray(el.value.options) && el.value.options.length > 0) {
+    return el.value.options
+  }
+  return Array.from(el.value.querySelectorAll('fluent-option')) as FluentOptionElement[]
+}
+
+function readMultipleValues(): string[] {
+  if (!el.value) {
+    return []
+  }
+  const selected =
+    Array.isArray(el.value.selectedOptions) && el.value.selectedOptions.length > 0
+      ? el.value.selectedOptions
+      : getAllOptions().filter((option) => option.selected)
+  return selected.map((option) => option.value)
+}
 
 /** 将底层选项选中态与受控 modelValue 保持同步 */
 function syncSelectedValue() {
-  if (props.modelValue === undefined || !el.value) return
+  if (props.modelValue === undefined || !el.value) {
+    return
+  }
+  if (props.multiple) {
+    const targetValues = Array.isArray(props.modelValue)
+      ? props.modelValue
+      : props.modelValue === ''
+        ? []
+        : [props.modelValue]
+    const selectedSet = new Set(targetValues)
+    for (const option of getAllOptions()) {
+      option.selected = selectedSet.has(option.value)
+    }
+    return
+  }
+  const singleValue = Array.isArray(props.modelValue)
+    ? (props.modelValue[0] ?? '')
+    : props.modelValue
   if (el.value.listbox) {
     const enabled = el.value.enabledOptions ?? []
-    const idx = enabled.findIndex((option) => option.value === props.modelValue)
+    const idx = enabled.findIndex((option) => option.value === singleValue)
     el.value.selectOption(idx, false)
     return
   }
-  const options = Array.from(el.value.querySelectorAll('fluent-option')) as FluentOptionElement[]
-  for (const option of options) {
-    option.selected = option.value === props.modelValue
+  for (const option of getAllOptions()) {
+    option.selected = option.value === singleValue
   }
+}
+
+/** 官方 listbox 切换 multiple 时会通过异步队列重置 option.selected，这里多轮微任务复核以维持受控值 */
+function scheduleSyncSelectedValue() {
+  syncSelectedValue()
+  if (!props.multiple) {
+    return
+  }
+  void nextTick(() => {
+    if (!isUnmounted) {
+      syncSelectedValue()
+    }
+  })
+  void Promise.resolve()
+    .then(() => Promise.resolve())
+    .then(() => {
+      if (!isUnmounted) {
+        syncSelectedValue()
+      }
+    })
 }
 
 function unregisterMutex() {
@@ -111,9 +173,15 @@ function handleToggle(event: Event) {
   }
 }
 
-onMounted(syncSelectedValue)
-onBeforeUnmount(unregisterMutex)
-watch(() => props.modelValue, syncSelectedValue, { flush: 'post' })
+onMounted(scheduleSyncSelectedValue)
+onBeforeUnmount(() => {
+  isUnmounted = true
+  unregisterMutex()
+})
+watch(() => [props.modelValue, props.multiple], scheduleSyncSelectedValue, {
+  flush: 'post',
+  deep: true,
+})
 
 let escapeOpenEvent: KeyboardEvent | null = null
 
@@ -152,6 +220,13 @@ function handleChange(event: Event) {
     syncSelectedValue()
     return
   }
+  if (props.multiple) {
+    const next = readMultipleValues()
+    emit('update:modelValue', next)
+    emit('change', next, event)
+    void nextTick(syncSelectedValue)
+    return
+  }
   const next = el.value?.value ?? ''
   emit('update:modelValue', next)
   emit('change', next, event)
@@ -173,6 +248,7 @@ defineExpose({
     :type.attr="'dropdown'"
     :appearance="nativeAppearance"
     :size="size"
+    :multiple.attr="multiple ? '' : undefined"
     :placeholder.attr="placeholder"
     :disabled.attr="disabled ? '' : undefined"
     :required.attr="required ? '' : undefined"

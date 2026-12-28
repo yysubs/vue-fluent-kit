@@ -27,11 +27,16 @@ defineSlots<{
 const el = ref<FluentOptionElement | null>(null)
 const selectContext = inject(SELECT_CONTEXT_KEY, null)
 
-const isSelected = computed(
-  () =>
-    selectContext?.modelValue.value !== undefined &&
-    selectContext.modelValue.value === props.value,
-)
+const isSelected = computed(() => {
+  const current = selectContext?.modelValue.value
+  if (current === undefined) {
+    return false
+  }
+  if (Array.isArray(current)) {
+    return current.includes(props.value)
+  }
+  return current === props.value
+})
 
 function syncSelected() {
   if (!el.value || selectContext?.modelValue.value === undefined) return

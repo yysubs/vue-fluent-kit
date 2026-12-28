@@ -12,6 +12,7 @@ export type DemoIconName =
   | 'switch'
   | 'radio'
   | 'field'
+  | 'file-upload'
   | 'tree'
   | 'tabs'
   | 'table'
@@ -385,6 +386,10 @@ withDefaults(
     <template v-else-if="name === 'spin-button'">
       <rect x="2.5" y="5" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
       <path d="M5.5 10h4.5M12.5 8.5 14 7l1.5 1.5M12.5 11.5 14 13l1.5-1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </template>
+    <template v-else-if="name === 'file-upload'">
+      <path d="M10 13V4.5m0 0L6.75 7.75M10 4.5l3.25 3.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M3.75 12.5v2a1.75 1.75 0 0 0 1.75 1.75h9a1.75 1.75 0 0 0 1.75-1.75v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </template>
   </svg>
 </template>

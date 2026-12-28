@@ -42,6 +42,7 @@ export default defineConfig({
         divider: fileURLToPath(new URL('./src/components/divider/index.ts', import.meta.url)),
         drawer: fileURLToPath(new URL('./src/components/drawer/index.ts', import.meta.url)),
         field: fileURLToPath(new URL('./src/components/field/index.ts', import.meta.url)),
+        'file-upload': fileURLToPath(new URL('./src/components/file-upload/index.ts', import.meta.url)),
         image: fileURLToPath(new URL('./src/components/image/index.ts', import.meta.url)),
         input: fileURLToPath(new URL('./src/components/input/index.ts', import.meta.url)),
         label: fileURLToPath(new URL('./src/components/label/index.ts', import.meta.url)),

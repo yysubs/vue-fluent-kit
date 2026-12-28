@@ -89,6 +89,7 @@ export interface DemoMessages {
     navSwitchSub: string
     navRadioSub: string
     navFieldSub: string
+    navFileUploadSub: string
     navMenuSub: string
     navMessageBarSub: string
     navNavDrawerSub: string
@@ -191,6 +192,7 @@ export interface DemoMessages {
         | 'divider'
         | 'drawer'
         | 'field'
+        | 'file-upload'
         | 'image'
         | 'input'
         | 'label'
@@ -331,6 +333,7 @@ const zhCN: DemoMessages = {
     navSwitchSub: '开关',
     navRadioSub: '单选组',
     navFieldSub: '表单字段',
+    navFileUploadSub: '文件上传',
     navMenuSub: '浮层菜单',
     navMessageBarSub: '页面横幅',
     navNavDrawerSub: '侧栏导航',
@@ -429,7 +432,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、日期选择、步进输入框、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片与侧栏导航、表格（42 组组件）已完成，后续按需扩充其余控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、日期选择、步进输入框、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片与侧栏导航、表格、文件上传（43 组组件）已完成，后续按需扩充其余控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -686,6 +689,13 @@ const zhCN: DemoMessages = {
         page: 'spin-button',
       },
       {
+        name: 'VfkFileUpload',
+        tag: 'Light DOM',
+        desc: '文件上传组件，支持 dropzone / button / overlay 三种形态及类型、体积与数量校验',
+        status: 'done',
+        page: 'file-upload',
+      },
+      {
         name: 'VfkTable 多选与键盘导航',
         tag: '后续',
         desc: '行多选、全选 / 半选与方向键网格导航',
@@ -852,6 +862,7 @@ const zhTW: DemoMessages = {
     navSwitchSub: '開關',
     navRadioSub: '單選組',
     navFieldSub: '表單欄位',
+    navFileUploadSub: '檔案上傳',
     navMenuSub: '浮層選單',
     navMessageBarSub: '頁面橫幅',
     navNavDrawerSub: '側欄導覽',
@@ -950,7 +961,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、日期選擇、步進輸入框、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片與側欄導覽、表格（42 組元件）已完成，後續按需擴充其餘元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、日期選擇、步進輸入框、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片與側欄導覽、表格、檔案上傳（43 組元件）已完成，後續按需擴充其餘元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1207,6 +1218,13 @@ const zhTW: DemoMessages = {
         page: 'spin-button',
       },
       {
+        name: 'VfkFileUpload',
+        tag: 'Light DOM',
+        desc: '檔案上傳元件，支援 dropzone / button / overlay 三種形態及類型、大小與數量校驗',
+        status: 'done',
+        page: 'file-upload',
+      },
+      {
         name: 'VfkTable 多選與鍵盤導覽',
         tag: '後續',
         desc: '列多選、全選 / 半選與方向鍵格線導覽',
@@ -1373,6 +1391,7 @@ const enUS: DemoMessages = {
     navSwitchSub: 'Toggle',
     navRadioSub: 'Single Choice',
     navFieldSub: 'Form Wrapper',
+    navFileUploadSub: 'File upload',
     navMenuSub: 'Popover Menu',
     navMessageBarSub: 'Banner',
     navNavDrawerSub: 'Side nav',
@@ -1471,7 +1490,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, DatePicker, SpinButton, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, and Table (42 component suites) are implemented; remaining controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, DatePicker, SpinButton, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, Table, and FileUpload (43 component suites) are implemented; remaining controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1726,6 +1745,13 @@ const enUS: DemoMessages = {
         desc: 'Numeric stepper input with decimal precision rounding, min / max clamping, stepPage support, hideControls, and keyboard navigation',
         status: 'done',
         page: 'spin-button',
+      },
+      {
+        name: 'VfkFileUpload',
+        tag: 'Light DOM',
+        desc: 'File upload control with dropzone, button, and overlay variants plus accept / maxSize / maxFiles validation',
+        status: 'done',
+        page: 'file-upload',
       },
       {
         name: 'VfkTable multi-select & keyboard navigation',

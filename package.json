@@ -106,6 +106,10 @@
       "types": "./dist/components/field/index.d.ts",
       "import": "./dist/field.js"
     },
+    "./file-upload": {
+      "types": "./dist/components/file-upload/index.d.ts",
+      "import": "./dist/file-upload.js"
+    },
     "./image": {
       "types": "./dist/components/image/index.d.ts",
       "import": "./dist/image.js"
@@ -237,6 +241,7 @@
     "./dist/drawer*.js",
     "./dist/VfkDrawer*.js",
     "./dist/field*.js",
+    "./dist/file-upload*.js",
     "./dist/image*.js",
     "./dist/input*.js",
     "./dist/VfkInput*.js",

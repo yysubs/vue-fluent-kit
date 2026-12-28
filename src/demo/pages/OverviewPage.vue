@@ -23,6 +23,7 @@ import {
   VfkDrawerBody,
   VfkDivider,
   VfkField,
+  VfkFileUpload,
   VfkImage,
   VfkInput,
   VfkInteractionTag,
@@ -94,6 +95,7 @@ export type DemoPageId =
   | 'divider'
   | 'drawer'
   | 'field'
+  | 'file-upload'
   | 'image'
   | 'input'
   | 'label'
@@ -647,6 +649,26 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.field.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'field')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <VfkFileUpload
+                variant="dropzone"
+                :label="messages.controls.fileUpload.dropzoneLabel"
+                style="width: 100%; max-width: 240px"
+              />
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkFileUpload</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.fileUpload.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'file-upload')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

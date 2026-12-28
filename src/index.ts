@@ -154,6 +154,14 @@ export {
 } from './components/field'
 
 export {
+  VfkFileUpload,
+  type FileUploadRejectedItem,
+  type FileUploadRejectReason,
+  type FileUploadVariant,
+  type VfkFileUploadProps,
+} from './components/file-upload'
+
+export {
   VfkImage,
   type ImageFit,
   type ImageShape,
@@ -254,6 +262,7 @@ export {
   VfkOption,
   VfkSelect,
   type SelectAppearance,
+  type SelectModelValue,
   type SelectSize,
   type VfkOptionProps,
   type VfkSelectProps,

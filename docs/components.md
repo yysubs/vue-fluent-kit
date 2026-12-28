@@ -19,7 +19,7 @@
 
 ## 已实现组件
 
-当前共实现 42 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
+当前共实现 43 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
 
 | 组件 | 底层实现 | 子路径导出 | 规格文档 |
 | --- | --- | --- | --- |
@@ -38,6 +38,7 @@
 | `VfkDivider` | `<fluent-divider>` | `@yysubs/vue-fluent-kit/divider` | [src/components/divider/README.md](../src/components/divider/README.md) |
 | `VfkDrawer` / `VfkDrawerBody` | `<fluent-drawer>` / `<fluent-drawer-body>` | `@yysubs/vue-fluent-kit/drawer` | [src/components/drawer/README.md](../src/components/drawer/README.md) |
 | `VfkField` | `<fluent-field>` | `@yysubs/vue-fluent-kit/field` | [src/components/field/README.md](../src/components/field/README.md) |
+| `VfkFileUpload` | Light DOM（原生 `<input type="file">` + 拖放区 / 蒙层） | `@yysubs/vue-fluent-kit/file-upload` | [src/components/file-upload/README.md](../src/components/file-upload/README.md) |
 | `VfkImage` | `<fluent-image>` | `@yysubs/vue-fluent-kit/image` | [src/components/image/README.md](../src/components/image/README.md) |
 | `VfkInput` | `<fluent-text-input>` | `@yysubs/vue-fluent-kit/input` | [src/components/input/README.md](../src/components/input/README.md) |
 | `VfkLabel` | `<fluent-label>` | `@yysubs/vue-fluent-kit/label` | [src/components/label/README.md](../src/components/label/README.md) |
@@ -85,5 +86,5 @@
 - **官方 v3 未提供的组件**：`Breadcrumb`（面包屑）、`Toolbar`（工具栏）在 `@fluentui/web-components` v3 中没有对应元素，仅在 React 版本中存在，按需参照 Fluent 2 视觉与无障碍规范以 Light DOM 实现；`Table` 已按 Fluent 2 规范自研，规格见 [src/components/table/README.md](../src/components/table/README.md)。
 - **数据可视化图表**：折线图、柱状图等图表组件在官方生态中独立维护（`@fluentui/react-charts`），配色可复用本库的 `colorPalette*` 与 `colorBrand*` 变量，不混入基础组件库。
 - **不纳入组件库的应用层职责**：
-  - 业务页面视图、应用级顶栏与复杂布局计算、浏览器全屏或文件拖放上传等业务流程封装；
+  - 业务页面视图、应用级顶栏与复杂布局计算、浏览器全屏等业务流程封装；
   - 全局状态管理、前端路由、PWA、业务本地持久化键（如主题存储键名）及媒体/音频等非通用基础能力。

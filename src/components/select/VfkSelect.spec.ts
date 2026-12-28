@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { VfkOption, VfkSelect } from './index'
+import { VfkOption, VfkSelect, type SelectModelValue } from './index'
 
 describe('VfkSelect / VfkOption', () => {
   it('注册 fluent-dropdown、fluent-listbox 与 fluent-option 并正确映射属性', () => {
@@ -79,7 +79,7 @@ describe('VfkSelect / VfkOption', () => {
     const wrapper = mount(VfkSelect, {
       props: {
         modelValue: 'a',
-        'onUpdate:modelValue': (val: string) => wrapper.setProps({ modelValue: val }),
+        'onUpdate:modelValue': (val: SelectModelValue) => wrapper.setProps({ modelValue: val }),
       },
       slots: {
         default: () => [
@@ -285,5 +285,129 @@ describe('VfkSelect / VfkOption', () => {
 
     innerListbox.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'closed' }))
     nestedWrapper.unmount()
+  })
+
+  it('multiple 模式透传原生属性，并在多轮微任务后保持初始数组选中态', async () => {
+    const selected = ref<string[]>(['alpha', 'beta'])
+    const wrapper = mount(
+      defineComponent({
+        components: { VfkSelect, VfkOption },
+        setup: () => ({ selected }),
+        template: `
+          <VfkSelect v-model="selected" multiple placeholder="选择多项">
+            <VfkOption value="alpha">Alpha</VfkOption>
+            <VfkOption value="beta">Beta</VfkOption>
+            <VfkOption value="gamma">Gamma</VfkOption>
+          </VfkSelect>
+        `,
+      }),
+      { attachTo: document.body },
+    )
+
+    await nextTick()
+    await Promise.resolve()
+    await Promise.resolve()
+    await nextTick()
+
+    const dropdown = wrapper.find('fluent-dropdown')
+    expect(dropdown.attributes('multiple')).toBe('')
+
+    const options = wrapper.findAll('fluent-option').map(
+      (node) => node.element as HTMLElement & { value: string; selected: boolean },
+    )
+    expect(options.map((o) => o.selected)).toEqual([true, true, false])
+
+    wrapper.unmount()
+  })
+
+  it('multiple 模式派发数组 v-model / change，支持清空及受控回滚与禁用拦截', async () => {
+    const wrapper = mount(VfkSelect, {
+      props: {
+        multiple: true,
+        modelValue: ['a'],
+        'onUpdate:modelValue': (val: SelectModelValue) => wrapper.setProps({ modelValue: val }),
+      },
+      slots: {
+        default: () => [
+          h(VfkOption, { value: 'a' }, () => 'A'),
+          h(VfkOption, { value: 'b' }, () => 'B'),
+          h(VfkOption, { value: 'c' }, () => 'C'),
+        ],
+      },
+    })
+    await nextTick()
+
+    const dropdown = wrapper.find('fluent-dropdown').element as HTMLElement
+    const optionEls = wrapper.findAll('fluent-option').map(
+      (node) => node.element as HTMLElement & { value: string; selected: boolean },
+    )
+
+    // 模拟勾选 b 后触发 change
+    optionEls[1].selected = true
+    dropdown.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([['a', 'b']])
+    expect(wrapper.emitted('change')?.at(-1)?.[0]).toEqual(['a', 'b'])
+    expect(wrapper.props('modelValue')).toEqual(['a', 'b'])
+
+    // 全部取消选中派发空数组
+    optionEls.forEach((o) => {
+      o.selected = false
+    })
+    dropdown.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([[]])
+    expect(wrapper.props('modelValue')).toEqual([])
+
+    // 受控模式父级未更新时在下一轮微任务恢复选项状态
+    const controlled = mount(VfkSelect, {
+      props: {
+        multiple: true,
+        modelValue: ['a'],
+      },
+      slots: {
+        default: () => [
+          h(VfkOption, { value: 'a' }, () => 'A'),
+          h(VfkOption, { value: 'b' }, () => 'B'),
+        ],
+      },
+    })
+    await nextTick()
+    const ctrlDropdown = controlled.find('fluent-dropdown').element as HTMLElement
+    const ctrlOptions = controlled.findAll('fluent-option').map(
+      (node) => node.element as HTMLElement & { value: string; selected: boolean },
+    )
+    ctrlOptions[0].selected = false
+    ctrlOptions[1].selected = true
+    ctrlDropdown.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    expect(ctrlOptions.map((o) => o.selected)).toEqual([true, false])
+
+    // 禁用态忽略多选变更
+    const disabledWrapper = mount(VfkSelect, {
+      props: {
+        multiple: true,
+        disabled: true,
+        modelValue: ['a'],
+      },
+      slots: {
+        default: () => [
+          h(VfkOption, { value: 'a' }, () => 'A'),
+          h(VfkOption, { value: 'b' }, () => 'B'),
+        ],
+      },
+    })
+    await nextTick()
+    const disabledOpts = disabledWrapper.findAll('fluent-option').map(
+      (node) => node.element as HTMLElement & { value: string; selected: boolean },
+    )
+    disabledOpts[1].selected = true
+    disabledWrapper.find('fluent-dropdown').element.dispatchEvent(
+      new Event('change', { bubbles: true }),
+    )
+    await nextTick()
+    expect(disabledWrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(disabledWrapper.emitted('change')).toBeUndefined()
+    expect(disabledOpts.map((o) => o.selected)).toEqual([true, false])
   })
 })
