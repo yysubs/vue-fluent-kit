@@ -342,4 +342,231 @@ describe('VfkDialog / VfkDialogBody', () => {
       document.removeEventListener('keydown', outerSpy)
     }
   })
+
+  it('tone="danger" 时设置 data-vfk-tone 属性，默认中性态不设置', async () => {
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDialog, VfkDialogBody },
+        template: `
+          <div>
+            <VfkDialog>
+              <VfkDialogBody title="中性">内容</VfkDialogBody>
+            </VfkDialog>
+            <VfkDialog tone="danger" type="alert">
+              <VfkDialogBody title="危险">不可逆操作</VfkDialogBody>
+            </VfkDialog>
+          </div>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const hosts = wrapper.findAll('fluent-dialog')
+    expect(hosts[0].attributes('data-vfk-tone')).toBeUndefined()
+    expect(hosts[1].attributes('data-vfk-tone')).toBe('danger')
+  })
+
+  it('modal 禁用 closeOnBackdrop 后拦截遮罩点击，但不影响关闭按钮与正文点击', async () => {
+    const open = ref(true)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDialog, VfkDialogBody },
+        setup: () => ({ open }),
+        template: `
+          <VfkDialog v-model="open" type="modal" :close-on-backdrop="false">
+            <VfkDialogBody title="禁用遮罩关闭">
+              <button class="body-btn" type="button">正文按钮</button>
+            </VfkDialogBody>
+          </VfkDialog>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-dialog').element as HTMLElement
+    const dialog = innerDialog(host)
+    expect(dialog?.open).toBe(true)
+
+    dialog?.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }))
+    await flushUpdates()
+    expect(open.value).toBe(true)
+    expect(dialog?.open).toBe(true)
+
+    await wrapper.find('.body-btn').trigger('click')
+    await flushUpdates()
+    expect(open.value).toBe(true)
+
+    await wrapper.find('.vfk-dialog-body__close fluent-button').trigger('click')
+    await flushUpdates()
+    expect(open.value).toBe(false)
+    expect(dialog?.open).toBe(false)
+  })
+
+  it('alert 开启 closeOnBackdrop 后保留 alertdialog 语义并允许点击遮罩关闭，点击正文不关闭', async () => {
+    const open = ref(true)
+    const changes: boolean[] = []
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDialog, VfkDialogBody },
+        setup: () => ({ open, onChange: (value: boolean) => changes.push(value) }),
+        template: `
+          <VfkDialog v-model="open" type="alert" :close-on-backdrop="true" @open-change="onChange">
+            <VfkDialogBody title="可点遮罩关闭的警报">
+              <button class="body-btn" type="button">正文按钮</button>
+            </VfkDialogBody>
+          </VfkDialog>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-dialog').element as HTMLElement
+    const dialog = innerDialog(host)
+    expect(dialog?.getAttribute('role')).toBe('alertdialog')
+    expect(dialog?.open).toBe(true)
+
+    await wrapper.find('.body-btn').trigger('click')
+    await flushUpdates()
+    expect(open.value).toBe(true)
+
+    dialog?.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }))
+    await flushUpdates()
+    expect(open.value).toBe(false)
+    expect(changes).toEqual([false])
+    expect(dialog?.open).toBe(false)
+  })
+
+  it('modal 默认允许 Escape 关闭，设为 closeOnEscape=false 后阻止关闭与穿透', async () => {
+    const outerSpy = vi.fn()
+    document.addEventListener('keydown', outerSpy)
+
+    try {
+      const open = ref(true)
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkDialog, VfkDialogBody },
+          setup: () => ({ open }),
+          template: `
+            <VfkDialog v-model="open" type="modal" :close-on-escape="false">
+              <VfkDialogBody title="禁用 Escape">
+                <button class="inside" type="button">内部</button>
+              </VfkDialogBody>
+            </VfkDialog>
+          `,
+        }),
+      )
+      await flushUpdates()
+
+      const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      wrapper.find('.inside').element.dispatchEvent(esc)
+      await flushUpdates()
+
+      expect(esc.defaultPrevented).toBe(true)
+      expect(outerSpy).not.toHaveBeenCalled()
+      expect(open.value).toBe(true)
+    } finally {
+      document.removeEventListener('keydown', outerSpy)
+    }
+  })
+
+  it('alert 与 non-modal 开启 closeOnEscape 后按 Escape 可关闭并阻止穿透', async () => {
+    const outerSpy = vi.fn()
+    document.addEventListener('keydown', outerSpy)
+
+    try {
+      const alertOpen = ref(true)
+      const alertWrapper = mountAttached(
+        defineComponent({
+          components: { VfkDialog, VfkDialogBody },
+          setup: () => ({ alertOpen }),
+          template: `
+            <VfkDialog v-model="alertOpen" type="alert" :close-on-escape="true">
+              <VfkDialogBody title="允许 Escape">
+                <button class="inside" type="button">内部</button>
+              </VfkDialogBody>
+            </VfkDialog>
+          `,
+        }),
+      )
+      await flushUpdates()
+
+      const esc1 = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      alertWrapper.find('.inside').element.dispatchEvent(esc1)
+      await flushUpdates()
+
+      expect(esc1.defaultPrevented).toBe(true)
+      expect(outerSpy).not.toHaveBeenCalled()
+      expect(alertOpen.value).toBe(false)
+
+      const nonModalOpen = ref(true)
+      const nonModalWrapper = mountAttached(
+        defineComponent({
+          components: { VfkDialog, VfkDialogBody },
+          setup: () => ({ nonModalOpen }),
+          template: `
+            <VfkDialog v-model="nonModalOpen" type="non-modal" :close-on-escape="true">
+              <VfkDialogBody title="非模态允许 Escape">
+                <button class="inside" type="button">内部</button>
+              </VfkDialogBody>
+            </VfkDialog>
+          `,
+        }),
+      )
+      await flushUpdates()
+
+      const esc2 = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      nonModalWrapper.find('.inside').element.dispatchEvent(esc2)
+      await flushUpdates()
+
+      expect(esc2.defaultPrevented).toBe(true)
+      expect(outerSpy).not.toHaveBeenCalled()
+      expect(nonModalOpen.value).toBe(false)
+    } finally {
+      document.removeEventListener('keydown', outerSpy)
+    }
+  })
+
+  it('focusKey 在打开态变化时重聚焦 [autofocus] 或回退首个可聚焦元素，关闭态不抢焦点', async () => {
+    const open = ref(true)
+    const focusKey = ref('step-1')
+    const hasAuto = ref(true)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDialog, VfkDialogBody },
+        setup: () => ({ open, focusKey, hasAuto }),
+        template: `
+          <div>
+            <button id="outside-btn" type="button">外部按钮</button>
+            <VfkDialog v-model="open" :focus-key="focusKey">
+              <VfkDialogBody title="重聚焦测试" :closable="false">
+                <button id="first-btn" type="button">第一个按钮</button>
+                <button v-if="hasAuto" id="auto-btn" type="button" autofocus>自动聚焦按钮</button>
+              </VfkDialogBody>
+            </VfkDialog>
+          </div>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const outsideBtn = wrapper.find('#outside-btn').element as HTMLButtonElement
+    outsideBtn.focus()
+    expect(document.activeElement).toBe(outsideBtn)
+
+    focusKey.value = 'step-2'
+    await flushUpdates()
+    expect(document.activeElement).toBe(wrapper.find('#auto-btn').element)
+
+    hasAuto.value = false
+    focusKey.value = 'step-3'
+    await flushUpdates()
+    expect(document.activeElement).toBe(wrapper.find('#first-btn').element)
+
+    open.value = false
+    await flushUpdates()
+    outsideBtn.focus()
+    focusKey.value = 'step-4'
+    await flushUpdates()
+    expect(document.activeElement).toBe(outsideBtn)
+  })
 })

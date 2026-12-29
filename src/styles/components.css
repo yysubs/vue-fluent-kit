@@ -582,6 +582,47 @@ fluent-dialog[type='non-modal']::part(dialog) {
   margin: auto;
 }
 
+fluent-dialog[data-vfk-tone='danger']::part(dialog) {
+  border: var(--strokeWidthThin) solid var(--colorStatusDangerBorder1);
+  border-top: 3px solid var(--colorStatusDangerBorder2);
+  box-shadow: var(--shadow64);
+}
+
+fluent-dialog[data-vfk-tone='danger'] .vfk-dialog-body__title {
+  color: var(--colorStatusDangerForeground1);
+}
+
+.vfk-dialog-action--danger {
+  --colorBrandBackground: var(--colorStatusDangerBackground3);
+  --colorBrandBackgroundHover: var(--colorStatusDangerBackground3Hover);
+  --colorBrandBackgroundPressed: var(--colorStatusDangerBackground3Pressed);
+}
+
+.vfk-dialog-action--danger:not([appearance='primary']) {
+  --colorNeutralForeground1: var(--colorStatusDangerForeground1);
+  --colorNeutralForeground1Hover: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground1Pressed: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2: var(--colorStatusDangerForeground1);
+  --colorNeutralForeground2Hover: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2Pressed: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2BrandHover: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2BrandPressed: var(--colorStatusDangerForeground2);
+  --colorNeutralStroke1: var(--colorStatusDangerBorder1);
+  --colorNeutralStroke1Hover: var(--colorStatusDangerBorder2);
+  --colorNeutralStroke1Pressed: var(--colorStatusDangerBorder2);
+  --colorNeutralBackground1Hover: var(--colorStatusDangerBackground1);
+  --colorNeutralBackground1Pressed: var(--colorStatusDangerBackground2);
+  --colorSubtleBackgroundHover: var(--colorStatusDangerBackground1);
+  --colorSubtleBackgroundPressed: var(--colorStatusDangerBackground2);
+  --colorTransparentBackgroundHover: var(--colorStatusDangerBackground1);
+  --colorTransparentBackgroundPressed: var(--colorStatusDangerBackground2);
+}
+
+.vfk-dialog-host__message {
+  margin: 0;
+  white-space: pre-line;
+}
+
 /* 承载链接内容的原生 <a>：覆写官方 ::slotted(a) 的 absolute 定位，继承宿主的字号、颜色与下划线，
    同时把中键点击、右键菜单、状态栏地址预览和跨行行内热区交给浏览器原生处理 */
 .vfk-link__anchor {
@@ -1083,6 +1124,20 @@ fluent-textarea::part(root) {
 }
 
 @media (forced-colors: active) {
+  fluent-dialog[data-vfk-tone='danger']::part(dialog) {
+    border-color: CanvasText;
+    border-top-color: CanvasText;
+  }
+
+  fluent-dialog[data-vfk-tone='danger'] .vfk-dialog-body__title {
+    color: CanvasText;
+  }
+
+  .vfk-dialog-action--danger {
+    outline: var(--strokeWidthThin) solid CanvasText;
+    outline-offset: -1px;
+  }
+
   .vfk-toast {
     forced-color-adjust: none;
     background: Canvas;

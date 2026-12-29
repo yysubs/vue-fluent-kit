@@ -34,7 +34,7 @@
 | `VfkCompoundButton` | `<fluent-compound-button>` | `@yysubs/vue-fluent-kit/compound-button` | [src/components/compound-button/README.md](../src/components/compound-button/README.md) |
 | `VfkCounterBadge` | `<fluent-counter-badge>` | `@yysubs/vue-fluent-kit/counter-badge` | [src/components/counter-badge/README.md](../src/components/counter-badge/README.md) |
 | `VfkDatePicker` | 基于 `VfkInput` + `VfkPopover` | `@yysubs/vue-fluent-kit/date-picker` | [src/components/date-picker/README.md](../src/components/date-picker/README.md) |
-| `VfkDialog` / `VfkDialogBody` | `<fluent-dialog>` / `<fluent-dialog-body>` | `@yysubs/vue-fluent-kit/dialog` | [src/components/dialog/README.md](../src/components/dialog/README.md) |
+| `VfkDialog` / `VfkDialogBody` / `VfkDialogHost` / `useDialog` | `<fluent-dialog>` / `<fluent-dialog-body>` | `@yysubs/vue-fluent-kit/dialog` | [src/components/dialog/README.md](../src/components/dialog/README.md) |
 | `VfkDivider` | `<fluent-divider>` | `@yysubs/vue-fluent-kit/divider` | [src/components/divider/README.md](../src/components/divider/README.md) |
 | `VfkDrawer` / `VfkDrawerBody` | `<fluent-drawer>` / `<fluent-drawer-body>` | `@yysubs/vue-fluent-kit/drawer` | [src/components/drawer/README.md](../src/components/drawer/README.md) |
 | `VfkField` | `<fluent-field>` | `@yysubs/vue-fluent-kit/field` | [src/components/field/README.md](../src/components/field/README.md) |
