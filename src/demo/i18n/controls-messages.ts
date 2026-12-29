@@ -670,6 +670,7 @@ export interface DemoControlsMessages {
     sampleTitle: string
     sampleBody: string
     confirm: string
+    ok: string
     cancel: string
     btnModal: string
     btnAlert: string
@@ -2057,6 +2058,7 @@ export const controlsZhCN: DemoControlsMessages = {
     sampleTitle: '发布新版本',
     sampleBody: '确认后将同步更新文档站点与 npm 包。',
     confirm: '确认发布',
+    ok: '确定',
     cancel: '取消',
     btnModal: '打开模态对话框',
     btnAlert: '打开警报对话框',
@@ -3444,6 +3446,7 @@ export const controlsZhTW: DemoControlsMessages = {
     sampleTitle: '發佈新版本',
     sampleBody: '確認後將同步更新文件網站與 npm 套件。',
     confirm: '確認發佈',
+    ok: '確定',
     cancel: '取消',
     btnModal: '開啟模態對話方塊',
     btnAlert: '開啟警報對話方塊',
@@ -4831,6 +4834,7 @@ export const controlsEnUS: DemoControlsMessages = {
     sampleTitle: 'Publish a new release',
     sampleBody: 'Confirming will update the docs site and the npm package.',
     confirm: 'Publish',
+    ok: 'OK',
     cancel: 'Cancel',
     btnModal: 'Open modal dialog',
     btnAlert: 'Open alert dialog',

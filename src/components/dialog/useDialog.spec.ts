@@ -234,4 +234,43 @@ describe('VfkDialogHost / useDialog', () => {
     expect(await pending).toBe(false)
     expect(dialog.count.value).toBe(0)
   })
+
+  it('无 actions 的 open 弹窗点击默认确认按钮时返回 dismissValue 并保持打开推进下一项', async () => {
+    const controller = createDialogController()
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDialogHost },
+        setup: () => ({ controller }),
+        template: `<VfkDialogHost :controller="controller" />`,
+      }),
+    )
+
+    const p1 = controller.open<'dismissed'>({
+      id: 'open-1',
+      title: '默认按钮项',
+      message: '无自定义操作按钮',
+      dismissValue: 'dismissed',
+    })
+    const p2 = controller.confirm({
+      id: 'open-2',
+      title: '后续确认项',
+      message: '应当无缝呈现',
+    })
+    await flushUpdates()
+
+    const host = wrapper.find('fluent-dialog').element as HTMLElement
+    expect(innerDialog(host)?.open).toBe(true)
+    expect(wrapper.find('.vfk-dialog-body__title').text()).toBe('默认按钮项')
+
+    await wrapper.find('.vfk-dialog-body__actions fluent-button').trigger('click')
+    await flushUpdates()
+
+    expect(await p1).toBe('dismissed')
+    expect(controller.current.value?.id).toBe('open-2')
+    expect(wrapper.find('.vfk-dialog-body__title').text()).toBe('后续确认项')
+    expect(innerDialog(host)?.open).toBe(true)
+
+    await wrapper.findAll('.vfk-dialog-body__actions fluent-button')[0].trigger('click')
+    expect(await p2).toBe(false)
+  })
 })

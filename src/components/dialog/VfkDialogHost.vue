@@ -103,13 +103,6 @@ function dismissCurrent() {
     return
   }
   activeController.close(item.id)
-  if (current.value) {
-    reopenNext()
-  } else {
-    reopenToken += 1
-    reopenPending = false
-    dialogOpen.value = false
-  }
 }
 
 function handleModelUpdate(open: boolean) {

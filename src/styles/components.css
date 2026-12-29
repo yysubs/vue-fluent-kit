@@ -598,6 +598,26 @@ fluent-dialog[data-vfk-tone='danger'] .vfk-dialog-body__title {
   --colorBrandBackgroundPressed: var(--colorStatusDangerBackground3Pressed);
 }
 
+.vfk-dialog-action--danger:not([appearance='primary']) {
+  --colorNeutralForeground1: var(--colorStatusDangerForeground1);
+  --colorNeutralForeground1Hover: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground1Pressed: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2: var(--colorStatusDangerForeground1);
+  --colorNeutralForeground2Hover: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2Pressed: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2BrandHover: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2BrandPressed: var(--colorStatusDangerForeground2);
+  --colorNeutralStroke1: var(--colorStatusDangerBorder1);
+  --colorNeutralStroke1Hover: var(--colorStatusDangerBorder2);
+  --colorNeutralStroke1Pressed: var(--colorStatusDangerBorder2);
+  --colorNeutralBackground1Hover: var(--colorStatusDangerBackground1);
+  --colorNeutralBackground1Pressed: var(--colorStatusDangerBackground2);
+  --colorSubtleBackgroundHover: var(--colorStatusDangerBackground1);
+  --colorSubtleBackgroundPressed: var(--colorStatusDangerBackground2);
+  --colorTransparentBackgroundHover: var(--colorStatusDangerBackground1);
+  --colorTransparentBackgroundPressed: var(--colorStatusDangerBackground2);
+}
+
 .vfk-dialog-host__message {
   margin: 0;
   white-space: pre-line;

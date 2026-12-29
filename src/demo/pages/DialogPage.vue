@@ -57,7 +57,7 @@ async function runAlert() {
   await dialogController.alert({
     title: t.value.impAlertTitle,
     message: t.value.impAlertBody,
-    confirmText: t.value.confirm,
+    confirmText: t.value.ok,
   })
   lastResult.value = 'alert -> resolved'
 }
@@ -66,7 +66,7 @@ async function runConfirm() {
   const ok = await dialogController.confirm({
     title: t.value.impConfirmTitle,
     message: t.value.impConfirmBody,
-    confirmText: t.value.confirm,
+    confirmText: t.value.ok,
     cancelText: t.value.cancel,
     closeOnEscape: true,
   })
@@ -103,13 +103,13 @@ async function runQueued() {
   const first = dialogController.confirm({
     title: t.value.impQueueTitle1,
     message: t.value.impQueueBody1,
-    confirmText: t.value.confirm,
+    confirmText: t.value.ok,
     cancelText: t.value.cancel,
   })
   const second = dialogController.alert({
     title: t.value.impQueueTitle2,
     message: t.value.impQueueBody2,
-    confirmText: t.value.confirm,
+    confirmText: t.value.ok,
   })
   const ok = await first
   await second
@@ -458,7 +458,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
               <p>{{ t.cardDangerDesc }}</p>
               <template #action>
                 <VfkButton appearance="primary" @click="alertEscOpen = false">
-                  {{ t.confirm }}
+                  {{ t.ok }}
                 </VfkButton>
               </template>
             </VfkDialogBody>
@@ -517,7 +517,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
           <VfkDialogHost
             :controller="dialogController"
             :close-label="t.cancel"
-            :confirm-label="t.confirm"
+            :confirm-label="t.ok"
             :cancel-label="t.cancel"
           >
             <div class="demo-row">
