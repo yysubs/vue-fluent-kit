@@ -92,6 +92,7 @@ export interface DemoMessages {
     navFileUploadSub: string
     navMenuSub: string
     navMessageBarSub: string
+    navMessageBubbleSub: string
     navNavDrawerSub: string
     navPopoverSub: string
     navProgressBarSub: string
@@ -199,6 +200,7 @@ export interface DemoMessages {
         | 'link'
         | 'menu'
         | 'message-bar'
+        | 'message-bubble'
         | 'nav-drawer'
         | 'popover'
         | 'progress-bar'
@@ -336,6 +338,7 @@ const zhCN: DemoMessages = {
     navFileUploadSub: '文件上传',
     navMenuSub: '浮层菜单',
     navMessageBarSub: '页面横幅',
+    navMessageBubbleSub: '锚点提示气泡',
     navNavDrawerSub: '侧栏导航',
     navPopoverSub: '气泡卡片',
     navProgressBarSub: '进度条',
@@ -432,7 +435,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、日期选择、步进输入框、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片与侧栏导航、表格、文件上传（43 组组件）已完成，后续按需扩充其余控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、日期选择、步进输入框、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、锚点提示气泡、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片与侧栏导航、表格、文件上传（44 组组件）已完成，后续按需扩充其余控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -554,6 +557,13 @@ const zhCN: DemoMessages = {
         desc: '页面内横幅，支持四种语义、单行/多行排版、内置状态图标与关闭按钮',
         status: 'done',
         page: 'message-bar',
+      },
+      {
+        name: 'VfkMessageBubble',
+        tag: 'Light DOM',
+        desc: '锚点跟随自动消失提示气泡，支持 DOM/坐标锚定、五档语义色与全局交互收起',
+        status: 'done',
+        page: 'message-bubble',
       },
       {
         name: 'VfkProgressBar',
@@ -865,6 +875,7 @@ const zhTW: DemoMessages = {
     navFileUploadSub: '檔案上傳',
     navMenuSub: '浮層選單',
     navMessageBarSub: '頁面橫幅',
+    navMessageBubbleSub: '錨點提示氣泡',
     navNavDrawerSub: '側欄導覽',
     navPopoverSub: '氣泡卡片',
     navProgressBarSub: '進度條',
@@ -961,7 +972,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、日期選擇、步進輸入框、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片與側欄導覽、表格、檔案上傳（43 組元件）已完成，後續按需擴充其餘元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、日期選擇、步進輸入框、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、錨點提示氣泡、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片與側欄導覽、表格、檔案上傳（44 組元件）已完成，後續按需擴充其餘元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1083,6 +1094,13 @@ const zhTW: DemoMessages = {
         desc: '頁面內橫幅，支援四種語意、單列/多列排版、內建狀態圖示與關閉按鈕',
         status: 'done',
         page: 'message-bar',
+      },
+      {
+        name: 'VfkMessageBubble',
+        tag: 'Light DOM',
+        desc: '錨點跟隨自動消失提示氣泡，支援 DOM/座標錨定、五檔語意色與全域互動收合',
+        status: 'done',
+        page: 'message-bubble',
       },
       {
         name: 'VfkProgressBar',
@@ -1394,6 +1412,7 @@ const enUS: DemoMessages = {
     navFileUploadSub: 'File upload',
     navMenuSub: 'Popover Menu',
     navMessageBarSub: 'Banner',
+    navMessageBubbleSub: 'Anchor bubble',
     navNavDrawerSub: 'Side nav',
     navPopoverSub: 'Popover',
     navProgressBarSub: 'Progress',
@@ -1490,7 +1509,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, DatePicker, SpinButton, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, Table, and FileUpload (43 component suites) are implemented; remaining controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, DatePicker, SpinButton, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, MessageBubble, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, Table, and FileUpload (44 component suites) are implemented; remaining controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1612,6 +1631,13 @@ const enUS: DemoMessages = {
         desc: 'Inline banner with four intents, single/multi-line layouts, built-in status icon, and dismiss button',
         status: 'done',
         page: 'message-bar',
+      },
+      {
+        name: 'VfkMessageBubble',
+        tag: 'Light DOM',
+        desc: 'Anchor-following auto-dismiss bubble with DOM/point anchoring, five intents, and global interaction dismissal',
+        status: 'done',
+        page: 'message-bubble',
       },
       {
         name: 'VfkProgressBar',

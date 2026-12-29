@@ -4,5 +4,6 @@ export type {
   PopoverPlacement,
   PopoverRole,
   PopoverSize,
+  PopoverSurfaceClass,
   VfkPopoverProps,
 } from './types'

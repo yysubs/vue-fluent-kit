@@ -12,6 +12,7 @@ import {
   useId,
   watch,
   type PropType,
+  type StyleValue,
   type VNode,
 } from 'vue'
 import {
@@ -21,12 +22,18 @@ import {
   registerEscapeLayer,
   type EscapeLayerHandle,
 } from '../../utils/escape-stack'
+import {
+  computeFloatingPosition,
+  resolveAnchorRect,
+  type PhysicalPlacement,
+} from '../../utils/floating-position'
 import { registerOpenOverlay, type OverlayMutexHandle } from '../../utils/overlay-mutex'
 import type {
   PopoverAppearance,
   PopoverPlacement,
   PopoverRole,
   PopoverSize,
+  PopoverSurfaceClass,
   VfkPopoverProps,
 } from './types'
 
@@ -34,53 +41,8 @@ import type {
 const VIEWPORT_MARGIN = 8
 /** 箭头旋转方块的边长（px），同时作为开启箭头时额外预留的间距 */
 const ARROW_SIZE = 8
-/** 悬停移出后延迟关闭的时间（ms），方便指针从触发元素移入浮层 */
-const HOVER_CLOSE_DELAY = 200
-
-type PhysicalSide = 'top' | 'bottom' | 'left' | 'right'
-type CrossAlign = 'start' | 'center' | 'end'
-/** 定位结果使用物理方向，公开的 start / end 已解析成 left / right */
-type PhysicalPlacement =
-  | 'top'
-  | 'top-start'
-  | 'top-end'
-  | 'bottom'
-  | 'bottom-start'
-  | 'bottom-end'
-  | 'left'
-  | 'right'
-
-interface ResolvedPlacement {
-  side: PhysicalSide
-  align: CrossAlign
-}
-
-function clamp(value: number, min: number, max: number): number {
-  if (max < min) return min
-  return Math.min(Math.max(value, min), max)
-}
-
-/** 把公开方位映射到物理方向；start / end 按触发元素所在书写方向解析 */
-function resolvePlacement(placement: PopoverPlacement, rtl: boolean): ResolvedPlacement {
-  switch (placement) {
-    case 'top':
-      return { side: 'top', align: 'center' }
-    case 'top-start':
-      return { side: 'top', align: 'start' }
-    case 'top-end':
-      return { side: 'top', align: 'end' }
-    case 'bottom':
-      return { side: 'bottom', align: 'center' }
-    case 'bottom-start':
-      return { side: 'bottom', align: 'start' }
-    case 'bottom-end':
-      return { side: 'bottom', align: 'end' }
-    case 'start':
-      return { side: rtl ? 'right' : 'left', align: 'center' }
-    case 'end':
-      return { side: rtl ? 'left' : 'right', align: 'center' }
-  }
-}
+/** 悬停移出后默认延迟关闭的时间（ms），方便指针从触发元素移入浮层 */
+const DEFAULT_HOVER_CLOSE_DELAY = 200
 
 /** 给触发插槽的第一个元素注入浮层的 aria 关联，返回处理后的节点 */
 function injectTriggerA11y(
@@ -130,8 +92,12 @@ export default defineComponent({
     size: { type: String as PropType<PopoverSize>, default: 'medium' as PopoverSize },
     /** 是否渲染指向触发元素的箭头，默认 false */
     withArrow: { type: Boolean, default: false },
+    /** 是否允许点击触发元素切换浮层，默认 true */
+    openOnClick: { type: Boolean, default: true },
     /** 悬停触发元素时打开浮层，默认 false */
     openOnHover: { type: Boolean, default: false },
+    /** 悬停移出后延迟关闭时间（ms），默认 200 */
+    hoverCloseDelay: { type: Number, default: DEFAULT_HOVER_CLOSE_DELAY },
     /** 点击浮层与触发元素之外的区域时关闭，默认 true */
     closeOnOutsideClick: { type: Boolean, default: true },
     /** 按 Escape 关闭浮层，默认 true */
@@ -140,6 +106,16 @@ export default defineComponent({
     offset: { type: Number, default: 4 },
     /** 将浮层挂载到 body，默认 false；开启后脱离局部主题容器 */
     teleport: { type: Boolean, default: false },
+    /** 附加到浮层表面元素的类名，开启 teleport 后同样生效 */
+    surfaceClass: {
+      type: [String, Object, Array] as PropType<PopoverSurfaceClass>,
+      default: undefined,
+    },
+    /** 附加到浮层表面元素的样式，不会覆盖内部定位坐标 */
+    surfaceStyle: {
+      type: [String, Object, Array] as PropType<StyleValue>,
+      default: undefined,
+    },
     /** 浮层语义角色，默认 dialog */
     role: { type: String as PropType<PopoverRole>, default: 'dialog' as PopoverRole },
     /** 浮层的无障碍名称 */
@@ -149,7 +125,8 @@ export default defineComponent({
   },
   emits: {
     'update:modelValue': (open: boolean) => typeof open === 'boolean',
-    'open-change': (open: boolean, event?: Event) => typeof open === 'boolean' && (event === undefined || event instanceof Event),
+    'open-change': (open: boolean, event?: Event) =>
+      typeof open === 'boolean' && (event === undefined || event instanceof Event),
   },
   setup(props: VfkPopoverProps, { slots, attrs, emit, expose }) {
     const surfaceId = `vfk-popover-${useId()}`
@@ -158,7 +135,7 @@ export default defineComponent({
     const surfaceEl = ref<HTMLDivElement | null>(null)
     const uncontrolledOpen = ref(false)
     const resolvedPlacement = ref<PhysicalPlacement>('bottom-start')
-    const surfaceStyle = ref<Record<string, string>>({
+    const positionStyle = ref<Record<string, string>>({
       top: '0px',
       left: '0px',
       visibility: 'hidden',
@@ -192,9 +169,13 @@ export default defineComponent({
         unregisterEscapeLayer()
         return
       }
-      if (escapeHandle) return
+      if (escapeHandle) {
+        return
+      }
       escapeHandle = registerEscapeLayer((event) => {
-        if (!currentOpen.value || !props.closeOnEscape) return false
+        if (!currentOpen.value || !props.closeOnEscape) {
+          return false
+        }
         event.preventDefault()
         setOpen(false, event)
         return true
@@ -206,7 +187,9 @@ export default defineComponent({
       event?: Event,
       options?: { suppressFocusReturn?: boolean },
     ) {
-      if (next === currentOpen.value) return
+      if (next === currentOpen.value) {
+        return
+      }
       suppressFocusReturn = !next && Boolean(options?.suppressFocusReturn)
       // 受控模式只发事件，等父级把 modelValue 写回后再切换浮层
       if (props.modelValue === undefined) {
@@ -225,14 +208,26 @@ export default defineComponent({
     }
 
     function clearHoverClose() {
-      if (hoverCloseTimer === undefined) return
+      if (hoverCloseTimer === undefined) {
+        return
+      }
       window.clearTimeout(hoverCloseTimer)
       hoverCloseTimer = undefined
     }
 
+    function resolveHoverCloseDelay(): number {
+      const value = props.hoverCloseDelay
+      if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+        return DEFAULT_HOVER_CLOSE_DELAY
+      }
+      return value
+    }
+
     function focusTrigger() {
       const container = triggerEl.value
-      if (!container) return
+      if (!container) {
+        return
+      }
       const focusable =
         container.querySelector<HTMLElement>(
           'button, [href], input, select, textarea, fluent-text-input, fluent-button, fluent-anchor-button, fluent-compound-button, fluent-toggle-button, fluent-menu-button, fluent-link, [tabindex]:not([tabindex="-1"])',
@@ -242,38 +237,55 @@ export default defineComponent({
     }
 
     function handleTriggerClick(event: MouseEvent) {
+      if (!props.openOnClick) {
+        return
+      }
       openedByHover = false
       clearHoverClose()
       setOpen(!currentOpen.value, event)
     }
 
     function handleTriggerEnter() {
-      if (!props.openOnHover) return
+      if (!props.openOnHover) {
+        return
+      }
       clearHoverClose()
-      if (currentOpen.value) return
+      if (currentOpen.value) {
+        return
+      }
       openedByHover = true
       setOpen(true)
     }
 
     function handleTriggerLeave() {
-      if (!props.openOnHover || !openedByHover) return
+      if (!props.openOnHover || !openedByHover) {
+        return
+      }
       scheduleHoverClose()
     }
 
     function handleSurfaceEnter() {
-      if (!props.openOnHover) return
+      if (!props.openOnHover) {
+        return
+      }
       clearHoverClose()
     }
 
     function handleSurfaceLeave() {
-      if (!props.openOnHover || !openedByHover) return
+      if (!props.openOnHover || !openedByHover) {
+        return
+      }
       scheduleHoverClose()
     }
 
     function handleSurfaceFocusOut(event: FocusEvent) {
-      if (!props.openOnHover || !openedByHover) return
+      if (!props.openOnHover || !openedByHover) {
+        return
+      }
       const next = event.relatedTarget as Node | null
-      if (next && (surfaceEl.value?.contains(next) || triggerEl.value?.contains(next))) return
+      if (next && (surfaceEl.value?.contains(next) || triggerEl.value?.contains(next))) {
+        return
+      }
       scheduleHoverClose()
     }
 
@@ -281,22 +293,32 @@ export default defineComponent({
       clearHoverClose()
       hoverCloseTimer = window.setTimeout(() => {
         hoverCloseTimer = undefined
-        if (surfaceEl.value?.contains(document.activeElement)) return
+        if (surfaceEl.value?.contains(document.activeElement)) {
+          return
+        }
         openedByHover = false
         setOpen(false)
-      }, HOVER_CLOSE_DELAY)
+      }, resolveHoverCloseDelay())
     }
 
     function handleDocumentPointerDown(event: PointerEvent) {
-      if (!props.closeOnOutsideClick) return
+      if (!props.closeOnOutsideClick) {
+        return
+      }
       const target = event.target as Node | null
-      if (!target) return
-      if (rootEl.value?.contains(target) || surfaceEl.value?.contains(target)) return
+      if (!target) {
+        return
+      }
+      if (rootEl.value?.contains(target) || surfaceEl.value?.contains(target)) {
+        return
+      }
       setOpen(false, event)
     }
 
     function handleLocalKeydown(event: KeyboardEvent) {
-      if (!currentOpen.value || !props.closeOnEscape || !escapeHandle?.isTop()) return
+      if (!currentOpen.value || !props.closeOnEscape || !escapeHandle?.isTop()) {
+        return
+      }
       if (
         event.key !== 'Escape' ||
         event.defaultPrevented ||
@@ -313,72 +335,39 @@ export default defineComponent({
 
     /** 依据锚点与浮层的实际尺寸计算位置：首选方位放不下时翻转，再按视口四边收敛 */
     function updatePosition() {
-      if (typeof document === 'undefined') return
+      if (typeof document === 'undefined' || typeof window === 'undefined') {
+        return
+      }
       const anchorEl = triggerEl.value
       const surface = surfaceEl.value
-      if (!anchorEl || !surface) return
-
-      const anchor = anchorEl.getBoundingClientRect()
-      const width = surface.offsetWidth
-      const height = surface.offsetHeight
-      const viewportWidth = document.documentElement.clientWidth || window.innerWidth
-      const viewportHeight = document.documentElement.clientHeight || window.innerHeight
-      const gap = Math.max(0, props.offset ?? 0) + (props.withArrow ? ARROW_SIZE : 0)
-      const rtl = getComputedStyle(anchorEl).direction === 'rtl'
-      const { side, align } = resolvePlacement(props.placement ?? 'bottom-start', rtl)
-
-      let left: number
-      let top: number
-
-      if (side === 'top' || side === 'bottom') {
-        const fitsTop = anchor.top - gap - height >= VIEWPORT_MARGIN
-        const fitsBottom = anchor.bottom + gap + height <= viewportHeight - VIEWPORT_MARGIN
-        const flip = side === 'top' ? !fitsTop && fitsBottom : !fitsBottom && fitsTop
-        const physicalSide: PhysicalSide = flip ? (side === 'top' ? 'bottom' : 'top') : side
-
-        top =
-          physicalSide === 'top'
-            ? anchor.top - gap - height
-            : anchor.bottom + gap
-
-        if (align === 'start') {
-          left = rtl ? anchor.right - width : anchor.left
-        } else if (align === 'end') {
-          left = rtl ? anchor.left : anchor.right - width
-        } else {
-          left = anchor.left + anchor.width / 2 - width / 2
-        }
-
-        resolvedPlacement.value =
-          align === 'center'
-            ? (physicalSide as PhysicalPlacement)
-            : (`${physicalSide}-${align}` as PhysicalPlacement)
-      } else {
-        const fitsLeft = anchor.left - gap - width >= VIEWPORT_MARGIN
-        const fitsRight = anchor.right + gap + width <= viewportWidth - VIEWPORT_MARGIN
-        const flip = side === 'left' ? !fitsLeft && fitsRight : !fitsRight && fitsLeft
-        const physicalSide: PhysicalSide = flip ? (side === 'left' ? 'right' : 'left') : side
-
-        left =
-          physicalSide === 'left'
-            ? anchor.left - gap - width
-            : anchor.right + gap
-        top = anchor.top + anchor.height / 2 - height / 2
-        resolvedPlacement.value = physicalSide
+      if (!anchorEl || !surface) {
+        return
       }
+      const anchor = resolveAnchorRect(anchorEl)
+      if (!anchor) {
+        return
+      }
+      const result = computeFloatingPosition({
+        anchor,
+        surfaceWidth: surface.offsetWidth,
+        surfaceHeight: surface.offsetHeight,
+        viewportWidth: document.documentElement.clientWidth || window.innerWidth,
+        viewportHeight: document.documentElement.clientHeight || window.innerHeight,
+        placement: props.placement ?? 'bottom-start',
+        rtl: getComputedStyle(anchorEl).direction === 'rtl',
+        offset: props.offset ?? 4,
+        withArrow: Boolean(props.withArrow),
+        arrowSize: ARROW_SIZE,
+        viewportMargin: VIEWPORT_MARGIN,
+      })
 
-      left = clamp(left, VIEWPORT_MARGIN, viewportWidth - width - VIEWPORT_MARGIN)
-      top = clamp(top, VIEWPORT_MARGIN, viewportHeight - height - VIEWPORT_MARGIN)
-
-      const arrowX = clamp(anchor.left + anchor.width / 2 - left, ARROW_SIZE, Math.max(ARROW_SIZE, width - ARROW_SIZE))
-      const arrowY = clamp(anchor.top + anchor.height / 2 - top, ARROW_SIZE, Math.max(ARROW_SIZE, height - ARROW_SIZE))
-
-      surfaceStyle.value = {
-        top: `${Math.round(top)}px`,
-        left: `${Math.round(left)}px`,
+      resolvedPlacement.value = result.placement
+      positionStyle.value = {
+        top: `${result.top}px`,
+        left: `${result.left}px`,
         visibility: 'visible',
-        '--vfk-popover-arrow-x': `${Math.round(arrowX)}px`,
-        '--vfk-popover-arrow-y': `${Math.round(arrowY)}px`,
+        '--vfk-popover-arrow-x': `${result.arrowX}px`,
+        '--vfk-popover-arrow-y': `${result.arrowY}px`,
       }
     }
 
@@ -390,8 +379,12 @@ export default defineComponent({
       window.addEventListener('scroll', updatePosition, true)
       if (typeof ResizeObserver !== 'undefined') {
         resizeObserver = new ResizeObserver(() => updatePosition())
-        if (surfaceEl.value) resizeObserver.observe(surfaceEl.value)
-        if (triggerEl.value) resizeObserver.observe(triggerEl.value)
+        if (surfaceEl.value) {
+          resizeObserver.observe(surfaceEl.value)
+        }
+        if (triggerEl.value) {
+          resizeObserver.observe(triggerEl.value)
+        }
       }
     }
 
@@ -427,15 +420,21 @@ export default defineComponent({
           clearHoverClose()
           unregisterMutex()
           detachListeners()
-          surfaceStyle.value = { top: '0px', left: '0px', visibility: 'hidden' }
+          positionStyle.value = { top: '0px', left: '0px', visibility: 'hidden' }
           // 焦点原先在浮层内且非互斥关闭时归还给触发元素；受控父级未真正关闭时等下次关闭再还
-          if (focusInside && !skipFocusReturn) focusTrigger()
+          if (focusInside && !skipFocusReturn) {
+            focusTrigger()
+          }
           return
         }
-        if (typeof document === 'undefined') return
+        if (typeof document === 'undefined') {
+          return
+        }
         await nextTick()
         // 等待渲染期间可能已关闭或卸载，过期流程不再绑定全局监听
-        if (cancelled || !currentOpen.value) return
+        if (cancelled || !currentOpen.value) {
+          return
+        }
         updatePosition()
         attachListeners()
         unregisterMutex()
@@ -453,7 +452,9 @@ export default defineComponent({
     watch(
       () => props.closeOnEscape,
       () => {
-        if (!currentOpen.value) return
+        if (!currentOpen.value) {
+          return
+        }
         syncEscapeLayer()
       },
     )
@@ -461,7 +462,9 @@ export default defineComponent({
     watch(
       () => [props.placement, props.offset, props.withArrow],
       () => {
-        if (!currentOpen.value) return
+        if (!currentOpen.value) {
+          return
+        }
         void nextTick(updatePosition)
       },
     )
@@ -474,9 +477,13 @@ export default defineComponent({
         onCleanup(() => {
           cancelled = true
         })
-        if (!currentOpen.value) return
+        if (!currentOpen.value) {
+          return
+        }
         await nextTick()
-        if (cancelled || !currentOpen.value) return
+        if (cancelled || !currentOpen.value) {
+          return
+        }
         attachListeners()
         updatePosition()
       },
@@ -523,9 +530,10 @@ export default defineComponent({
                 'vfk-popover__surface',
                 `vfk-popover__surface--${props.appearance}`,
                 `vfk-popover__surface--${props.size}`,
+                props.surfaceClass,
               ],
               'data-placement': resolvedPlacement.value,
-              style: surfaceStyle.value,
+              style: [props.surfaceStyle, positionStyle.value],
               onKeydown: handleLocalKeydown,
               onMouseenter: handleSurfaceEnter,
               onMouseleave: handleSurfaceLeave,

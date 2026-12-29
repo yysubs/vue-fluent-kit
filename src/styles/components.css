@@ -767,6 +767,130 @@ fluent-dialog[data-vfk-tone='danger'] .vfk-dialog-body__title {
 }
 
 /*
+ * MessageBubble 锚点提示气泡：fixed 定位跟随外部元素或坐标，
+ * 五档语义色与边框全部取自 Fluent 2 Design Tokens，层级取 zIndexMessages
+ */
+.vfk-message-bubble {
+  --vfk-bubble-bg: var(--colorNeutralBackground1);
+  --vfk-bubble-fg: var(--colorNeutralForeground1);
+  --vfk-bubble-border: var(--colorNeutralStroke1);
+  position: fixed;
+  z-index: var(--zIndexMessages, 3000);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  max-width: min(320px, calc(100vw - 16px));
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+  border: var(--strokeWidthThin) solid var(--vfk-bubble-border);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--vfk-bubble-bg);
+  color: var(--vfk-bubble-fg);
+  filter: drop-shadow(0 0 2px var(--colorNeutralShadowAmbient))
+    drop-shadow(0 8px 16px var(--colorNeutralShadowKey));
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase200);
+  overflow-wrap: anywhere;
+  animation: vfk-bubble-in var(--durationFast) var(--curveDecelerateMid);
+}
+
+.vfk-message-bubble--neutral {
+  --vfk-bubble-bg: var(--colorNeutralBackground1);
+  --vfk-bubble-fg: var(--colorNeutralForeground1);
+  --vfk-bubble-border: var(--colorNeutralStroke1);
+}
+
+.vfk-message-bubble--info {
+  --vfk-bubble-bg: var(--colorBrandBackground2);
+  --vfk-bubble-fg: var(--colorBrandForeground2);
+  --vfk-bubble-border: var(--colorBrandStroke2);
+}
+
+.vfk-message-bubble--success {
+  --vfk-bubble-bg: var(--colorStatusSuccessBackground1);
+  --vfk-bubble-fg: var(--colorStatusSuccessForeground1);
+  --vfk-bubble-border: var(--colorStatusSuccessBorder1);
+}
+
+.vfk-message-bubble--warning {
+  --vfk-bubble-bg: var(--colorStatusWarningBackground1);
+  --vfk-bubble-fg: var(--colorStatusWarningForeground1);
+  --vfk-bubble-border: var(--colorStatusWarningBorder1);
+}
+
+.vfk-message-bubble--error {
+  --vfk-bubble-bg: var(--colorStatusDangerBackground1);
+  --vfk-bubble-fg: var(--colorStatusDangerForeground1);
+  --vfk-bubble-border: var(--colorStatusDangerBorder1);
+}
+
+.vfk-message-bubble__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--vfk-bubble-fg);
+}
+
+.vfk-message-bubble__text {
+  min-width: 0;
+}
+
+.vfk-message-bubble__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  background-color: var(--vfk-bubble-bg);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.vfk-message-bubble[data-placement^='top'] .vfk-message-bubble__arrow {
+  bottom: -4.5px;
+  left: var(--vfk-bubble-arrow-x, 50%);
+  margin-left: -4px;
+  border-right: var(--strokeWidthThin) solid var(--vfk-bubble-border);
+  border-bottom: var(--strokeWidthThin) solid var(--vfk-bubble-border);
+}
+
+.vfk-message-bubble[data-placement^='bottom'] .vfk-message-bubble__arrow {
+  top: -4.5px;
+  left: var(--vfk-bubble-arrow-x, 50%);
+  margin-left: -4px;
+  border-left: var(--strokeWidthThin) solid var(--vfk-bubble-border);
+  border-top: var(--strokeWidthThin) solid var(--vfk-bubble-border);
+}
+
+.vfk-message-bubble[data-placement='left'] .vfk-message-bubble__arrow {
+  right: -4.5px;
+  top: var(--vfk-bubble-arrow-y, 50%);
+  margin-top: -4px;
+  border-right: var(--strokeWidthThin) solid var(--vfk-bubble-border);
+  border-top: var(--strokeWidthThin) solid var(--vfk-bubble-border);
+}
+
+.vfk-message-bubble[data-placement='right'] .vfk-message-bubble__arrow {
+  left: -4.5px;
+  top: var(--vfk-bubble-arrow-y, 50%);
+  margin-top: -4px;
+  border-left: var(--strokeWidthThin) solid var(--vfk-bubble-border);
+  border-bottom: var(--strokeWidthThin) solid var(--vfk-bubble-border);
+}
+
+@keyframes vfk-bubble-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
  * Toast 消息提示：fixed 定位容器按 position 贴边摆放，
  * 消息本体全部用 Design Tokens 拼装，层级取 zIndexMessages
  */
@@ -1112,6 +1236,10 @@ fluent-textarea::part(root) {
     animation-duration: 0.01ms;
   }
 
+  .vfk-message-bubble {
+    animation-duration: 0.01ms;
+  }
+
   .vfk-skeleton-item--pulse {
     animation: none;
   }
@@ -1167,6 +1295,18 @@ fluent-textarea::part(root) {
 
   .vfk-popover__arrow {
     background-color: Canvas;
+  }
+
+  .vfk-message-bubble {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  .vfk-message-bubble__arrow {
+    background-color: Canvas;
+    border-color: CanvasText;
   }
 
   .vfk-color-swatch {

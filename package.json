@@ -134,6 +134,10 @@
       "types": "./dist/components/message-bar/index.d.ts",
       "import": "./dist/message-bar.js"
     },
+    "./message-bubble": {
+      "types": "./dist/components/message-bubble/index.d.ts",
+      "import": "./dist/message-bubble.js"
+    },
     "./nav-drawer": {
       "types": "./dist/components/nav-drawer/index.d.ts",
       "import": "./dist/nav-drawer.js"
@@ -249,6 +253,7 @@
     "./dist/link*.js",
     "./dist/menu*.js",
     "./dist/message-bar*.js",
+    "./dist/message-bubble*.js",
     "./dist/nav-drawer*.js",
     "./dist/popover*.js",
     "./dist/progress-bar*.js",

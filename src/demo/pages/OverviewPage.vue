@@ -102,6 +102,7 @@ export type DemoPageId =
   | 'link'
   | 'menu'
   | 'message-bar'
+  | 'message-bubble'
   | 'nav-drawer'
   | 'popover'
   | 'progress-bar'
@@ -800,6 +801,24 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.messageBar.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'message-bar')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="vfk-message-bubble vfk-message-bubble--success" style="position: static; filter: none">
+                <span class="vfk-message-bubble__text">{{ messages.controls.messageBubble.sampleSuccess }}</span>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkMessageBubble</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.messageBubble.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'message-bubble')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>
