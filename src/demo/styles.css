@@ -2112,6 +2112,21 @@ body {
   line-height: var(--lineHeightBase200);
 }
 
+.demo-fab-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 220px;
+  padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
+  border-radius: var(--borderRadiusXLarge);
+  background: var(--colorNeutralBackground2);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  text-align: center;
+}
+
 /* 分隔线演示舞台：垂直方向需要父级有确定高度 */
 .demo-divider-stage {
   display: flex;

@@ -27,7 +27,7 @@
 | `VfkAnchorButton` | `<fluent-anchor-button>` | `@yysubs/vue-fluent-kit/anchor-button` | [src/components/anchor-button/README.md](../src/components/anchor-button/README.md) |
 | `VfkAvatar` | `<fluent-avatar>` | `@yysubs/vue-fluent-kit/avatar` | [src/components/avatar/README.md](../src/components/avatar/README.md) |
 | `VfkBadge` | `<fluent-badge>` | `@yysubs/vue-fluent-kit/badge` | [src/components/badge/README.md](../src/components/badge/README.md) |
-| `VfkButton` | `<fluent-button>` | `@yysubs/vue-fluent-kit/button` | [src/components/button/README.md](../src/components/button/README.md) |
+| `VfkButton` / `VfkFabGroup` | `<fluent-button>` / Light DOM（悬浮按钮组） | `@yysubs/vue-fluent-kit/button` | [src/components/button/README.md](../src/components/button/README.md) |
 | `VfkCard` / `VfkCardHeader` / `VfkCardPreview` / `VfkCardFooter` | Light DOM（卡片容器） | `@yysubs/vue-fluent-kit/card` | [src/components/card/README.md](../src/components/card/README.md) |
 | `VfkCheckbox` | `<fluent-checkbox>` | `@yysubs/vue-fluent-kit/checkbox` | [src/components/checkbox/README.md](../src/components/checkbox/README.md) |
 | `VfkCombobox` / `VfkOption` | `<fluent-dropdown type="combobox">` / `<fluent-listbox>` / `<fluent-option>` | `@yysubs/vue-fluent-kit/combobox` | [src/components/combobox/README.md](../src/components/combobox/README.md) |
