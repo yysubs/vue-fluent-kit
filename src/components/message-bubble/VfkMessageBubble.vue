@@ -299,14 +299,34 @@ watch(
 )
 
 watch(
-  () => [props.anchor, props.placement, props.offset, props.withArrow, props.teleport],
-  async () => {
+  () =>
+    [
+      props.anchor,
+      props.placement,
+      props.offset,
+      props.withArrow,
+      props.teleport,
+      props.message,
+      props.intent,
+      props.triggerKey,
+    ] as const,
+  async ([anchor, , , , teleport], previous, onCleanup) => {
     if (!props.modelValue || !hasValidAnchor.value) {
       return
     }
+    const token = lifecycleToken
+    let cancelled = false
+    onCleanup(() => {
+      cancelled = true
+    })
     await nextTick()
+    if (cancelled || token !== lifecycleToken || !props.modelValue || !hasValidAnchor.value) {
+      return
+    }
     updatePosition()
-    attachPositionListeners()
+    if (!previous || anchor !== previous[0] || teleport !== previous[4]) {
+      attachPositionListeners()
+    }
   },
 )
 

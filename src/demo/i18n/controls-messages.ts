@@ -984,8 +984,6 @@ export interface DemoControlsMessages {
     btnPointHint: string
     btnSticky: string
     btnHide: string
-    stateOpen: string
-    stateClosed: string
     apiModelValue: string
     apiAnchor: string
     apiMessage: string
@@ -2418,8 +2416,6 @@ export const controlsZhCN: DemoControlsMessages = {
     btnPointHint: '点击此处任意位置弹出坐标气泡',
     btnSticky: '常驻气泡（duration=0）',
     btnHide: '手动收起',
-    stateOpen: '已显示',
-    stateClosed: '已关闭',
     apiModelValue: '打开状态，用于 v-model 双向绑定',
     apiAnchor: '外部锚点（Element、AnchorRect 或 { x, y }）',
     apiMessage: '气泡提示文案，未传默认插槽时生效',
@@ -3852,8 +3848,6 @@ export const controlsZhTW: DemoControlsMessages = {
     btnPointHint: '點擊此處任意位置彈出座標氣泡',
     btnSticky: '常駐氣泡（duration=0）',
     btnHide: '手動收合',
-    stateOpen: '已顯示',
-    stateClosed: '已關閉',
     apiModelValue: '開啟狀態，用於 v-model 雙向綁定',
     apiAnchor: '外部錨點（Element、AnchorRect 或 { x, y }）',
     apiMessage: '氣泡提示文案，未傳預設插槽時生效',
@@ -5286,8 +5280,6 @@ export const controlsEnUS: DemoControlsMessages = {
     btnPointHint: 'Click anywhere here to open a point bubble',
     btnSticky: 'Sticky bubble (duration=0)',
     btnHide: 'Dismiss now',
-    stateOpen: 'Visible',
-    stateClosed: 'Closed',
     apiModelValue: 'Open state for v-model two-way binding',
     apiAnchor: 'External anchor (Element, AnchorRect, or { x, y })',
     apiMessage: 'Message text when the default slot is omitted',

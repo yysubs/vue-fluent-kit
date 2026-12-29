@@ -217,12 +217,89 @@ describe('VfkMessageBubble / useMessageBubble', () => {
     )
     await flushTicks()
 
+    const bubble = document.body.querySelector('.vfk-message-bubble') as HTMLElement
+    const initialTop = bubble.style.top
+    anchor.getBoundingClientRect = () =>
+      ({
+        left: 100,
+        top: 260,
+        width: 80,
+        height: 32,
+        right: 180,
+        bottom: 292,
+        x: 100,
+        y: 260,
+        toJSON: () => ({}),
+      }) as DOMRect
+
     document.dispatchEvent(new Event('pointerdown', { bubbles: true }))
     window.dispatchEvent(new Event('scroll'))
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true }))
     await flushTicks()
     expect(open.value).toBe(true)
     expect(reasons).toEqual([])
+    expect(bubble.style.top).not.toBe(initialTop)
+    expect(Number.parseFloat(bubble.style.top)).toBe(Number.parseFloat(initialTop) + 60)
+  })
+
+  it('打开态下 message / triggerKey 变化时重新定位，且切换 anchor 后立即关闭不重绑监听', async () => {
+    let rectTop = 200
+    const makeDynamicAnchor = () => {
+      const btn = makeAnchor({ top: rectTop, bottom: rectTop + 32, y: rectTop })
+      btn.getBoundingClientRect = () =>
+        ({
+          left: 200,
+          top: rectTop,
+          width: 80,
+          height: 32,
+          right: 280,
+          bottom: rectTop + 32,
+          x: 200,
+          y: rectTop,
+          toJSON: () => ({}),
+        }) as DOMRect
+      return btn
+    }
+
+    const anchor = ref<HTMLButtonElement>(makeDynamicAnchor())
+    const open = ref(true)
+    const message = ref('初始')
+    const triggerKey = ref(1)
+    mountAttached(
+      defineComponent({
+        components: { VfkMessageBubble },
+        setup: () => ({ open, anchor, message, triggerKey }),
+        template: `<VfkMessageBubble v-model="open" :anchor="anchor" :message="message" :trigger-key="triggerKey" :duration="0" />`,
+      }),
+    )
+    await flushTicks()
+
+    const bubble = document.body.querySelector('.vfk-message-bubble') as HTMLElement
+    const initialTop = Number.parseFloat(bubble.style.top)
+
+    rectTop = 240
+    message.value = '更新文案'
+    await flushTicks()
+    expect(Number.parseFloat(bubble.style.top)).toBe(initialTop + 40)
+
+    rectTop = 290
+    triggerKey.value = 2
+    await flushTicks()
+    expect(Number.parseFloat(bubble.style.top)).toBe(initialTop + 90)
+
+    const addSpy = vi.spyOn(window, 'addEventListener')
+    try {
+      anchor.value = makeDynamicAnchor()
+      open.value = false
+      await flushTicks()
+      const attachedAfterClose = addSpy.mock.calls.filter(
+        ([eventName]) => eventName === 'resize' || eventName === 'scroll',
+      )
+      expect(attachedAfterClose).toEqual([])
+      expect(document.body.querySelector('.vfk-message-bubble')).toBeNull()
+    } finally {
+      addSpy.mockRestore()
+    }
   })
 
   it('useMessageBubble 提供语义快捷方法、bubbleProps 绑定与 hide()', async () => {
