@@ -683,14 +683,52 @@ export interface DemoControlsMessages {
     cardTypesDesc: string
     cardBodyTitle: string
     cardBodyDesc: string
+    secDanger: string
+    cardDangerTitle: string
+    cardDangerDesc: string
+    btnDanger: string
+    btnAlertEsc: string
+    dangerTitle: string
+    dangerBody: string
+    dangerConfirm: string
+    secImperative: string
+    cardImperativeTitle: string
+    cardImperativeDesc: string
+    btnImpAlert: string
+    btnImpConfirm: string
+    btnImpDanger: string
+    btnImpOpen: string
+    btnImpQueue: string
+    impAlertTitle: string
+    impAlertBody: string
+    impConfirmTitle: string
+    impConfirmBody: string
+    impDangerTitle: string
+    impDangerBody: string
+    impOpenTitle: string
+    impOpenBody: string
+    impOpenSave: string
+    impOpenDiscard: string
+    impQueueTitle1: string
+    impQueueBody1: string
+    impQueueTitle2: string
+    impQueueBody2: string
+    impResultLabel: string
+    impResultNone: string
     apiModelValue: string
     apiType: string
+    apiTone: string
+    apiCloseOnBackdrop: string
+    apiCloseOnEscape: string
+    apiFocusKey: string
     apiAria: string
     apiMaxWidth: string
     apiUpdate: string
     apiOpenChange: string
     apiSlots: string
     apiBody: string
+    apiHost: string
+    apiUseDialog: string
   }
   drawer: {
     desc: string
@@ -2032,14 +2070,52 @@ export const controlsZhCN: DemoControlsMessages = {
     cardTypesDesc: 'modal 点击遮罩即可关闭，alert 必须显式确认，non-modal 不带遮罩也不锁背景焦点。',
     cardBodyTitle: '标题操作区与自定义宽度',
     cardBodyDesc: '底部 #action 区在窄容器下自动纵向排列，宽容器下右对齐横排。',
+    secDanger: '危险态与独立关闭策略',
+    cardDangerTitle: 'tone="danger" 与 closeOnBackdrop / closeOnEscape',
+    cardDangerDesc: 'alert 默认禁用遮罩与 Escape 关闭，可按需独立放开，并支持危险语义警示框。',
+    btnDanger: '打开危险确认框',
+    btnAlertEsc: '可 Escape 关闭的 alert',
+    dangerTitle: '删除项目配置',
+    dangerBody: '删除后无法恢复，请确认是否继续。',
+    dangerConfirm: '确认删除',
+    secImperative: '命令式队列弹窗服务',
+    cardImperativeTitle: 'VfkDialogHost / useDialog',
+    cardImperativeDesc: '在宿主子树内通过 alert / confirm / open 命令式调起弹窗，多个请求按先进先出队列依次呈现。',
+    btnImpAlert: '触发 alert',
+    btnImpConfirm: '触发 confirm',
+    btnImpDanger: '危险 confirm',
+    btnImpOpen: '自定义 open',
+    btnImpQueue: '连续入队 2 项',
+    impAlertTitle: '操作完成',
+    impAlertBody: '配置已同步至当前视图。',
+    impConfirmTitle: '确认切换',
+    impConfirmBody: '是否保存当前草稿后再切换？',
+    impDangerTitle: '删除历史记录',
+    impDangerBody: '删除后无法恢复，默认聚焦取消按钮。',
+    impOpenTitle: '未保存的更改',
+    impOpenBody: '请选择后续操作。',
+    impOpenSave: '保存',
+    impOpenDiscard: '丢弃',
+    impQueueTitle1: '队列第 1 项',
+    impQueueBody1: '确认或关闭后将自动展示下一项并重新聚焦。',
+    impQueueTitle2: '队列第 2 项',
+    impQueueBody2: '这是连续入队的最后一项提示。',
+    impResultLabel: '最近返回值',
+    impResultNone: '暂无',
     apiModelValue: '打开状态，用于 v-model 双向绑定',
     apiType: '模态类型（modal / non-modal / alert）',
+    apiTone: '语义外观（neutral / danger），danger 呈现警示描边与标题色',
+    apiCloseOnBackdrop: '是否允许点击遮罩关闭；未指定时 modal 默认 true，alert 默认 false',
+    apiCloseOnEscape: '是否允许按 Escape 关闭；未指定时 modal 默认 true，alert 与 non-modal 默认 false',
+    apiFocusKey: '打开态内容切换标识，变化时重新聚焦内部 [autofocus] 或首个可聚焦元素',
     apiAria: 'ariaLabel、ariaLabelledby 与 ariaDescribedby，未传时自动关联内部标题',
     apiMaxWidth: '面板最大宽度，默认沿用官方 600px',
     apiUpdate: '打开状态变化时同步更新 v-model',
     apiOpenChange: '打开状态变化时触发，附带原生事件对象',
     apiSlots: '默认插槽：对话框内容（放置 VfkDialogBody）',
     apiBody: 'VfkDialogBody 支持 title、closable、closeLabel 以及 title / title-action / close / action / default 插槽',
+    apiHost: 'VfkDialogHost 支持 controller、closeLabel、confirmLabel、cancelLabel 与 #default / #content 插槽',
+    apiUseDialog: '返回 DialogController，提供 current / queue / count 与 alert / confirm / open / close / clear',
   },
   drawer: {
     catalogDesc: '模态、非模态与内嵌三种抽屉，左右滑出与四档预设宽度',
@@ -3381,14 +3457,52 @@ export const controlsZhTW: DemoControlsMessages = {
     cardTypesDesc: 'modal 點擊遮罩即可關閉，alert 必須明確確認，non-modal 不帶遮罩也不鎖背景焦點。',
     cardBodyTitle: '標題操作區與自訂寬度',
     cardBodyDesc: '底部 #action 區在窄容器下自動縱向排列，寬容器下靠右橫排。',
+    secDanger: '危險態與獨立關閉策略',
+    cardDangerTitle: 'tone="danger" 與 closeOnBackdrop / closeOnEscape',
+    cardDangerDesc: 'alert 預設停用遮罩與 Escape 關閉，可依需求獨立放開，並支援危險語意警示框。',
+    btnDanger: '開啟危險確認框',
+    btnAlertEsc: '可 Escape 關閉的 alert',
+    dangerTitle: '刪除專案設定',
+    dangerBody: '刪除後無法復原，請確認是否繼續。',
+    dangerConfirm: '確認刪除',
+    secImperative: '命令式佇列對話方塊服務',
+    cardImperativeTitle: 'VfkDialogHost / useDialog',
+    cardImperativeDesc: '在宿主子樹內透過 alert / confirm / open 命令式開啟對話方塊，多個請求依先進先出佇列依序呈現。',
+    btnImpAlert: '觸發 alert',
+    btnImpConfirm: '觸發 confirm',
+    btnImpDanger: '危險 confirm',
+    btnImpOpen: '自訂 open',
+    btnImpQueue: '連續入隊 2 項',
+    impAlertTitle: '操作完成',
+    impAlertBody: '設定已同步至目前檢視。',
+    impConfirmTitle: '確認切換',
+    impConfirmBody: '是否儲存目前草稿後再切換？',
+    impDangerTitle: '刪除歷史紀錄',
+    impDangerBody: '刪除後無法復原，預設聚焦取消按鈕。',
+    impOpenTitle: '未儲存的變更',
+    impOpenBody: '請選擇後續操作。',
+    impOpenSave: '儲存',
+    impOpenDiscard: '捨棄',
+    impQueueTitle1: '佇列第 1 項',
+    impQueueBody1: '確認或關閉後將自動顯示下一項並重新聚焦。',
+    impQueueTitle2: '佇列第 2 項',
+    impQueueBody2: '這是連續入隊的最後一項提示。',
+    impResultLabel: '最近回傳值',
+    impResultNone: '暫無',
     apiModelValue: '開啟狀態，用於 v-model 雙向綁定',
     apiType: '模態類型（modal / non-modal / alert）',
+    apiTone: '語意外觀（neutral / danger），danger 呈現警示描邊與標題色',
+    apiCloseOnBackdrop: '是否允許點擊遮罩關閉；未指定時 modal 預設 true，alert 預設 false',
+    apiCloseOnEscape: '是否允許按 Escape 關閉；未指定時 modal 預設 true，alert 與 non-modal 預設 false',
+    apiFocusKey: '開啟態內容切換識別碼，變化時重新聚焦內部 [autofocus] 或首個可聚焦元素',
     apiAria: 'ariaLabel、ariaLabelledby 與 ariaDescribedby，未傳時自動關聯內部標題',
     apiMaxWidth: '面板最大寬度，預設沿用官方 600px',
     apiUpdate: '開啟狀態變化時同步更新 v-model',
     apiOpenChange: '開啟狀態變化時觸發，附帶原生事件物件',
     apiSlots: '預設插槽：對話方塊內容（放置 VfkDialogBody）',
     apiBody: 'VfkDialogBody 支援 title、closable、closeLabel 以及 title / title-action / close / action / default 插槽',
+    apiHost: 'VfkDialogHost 支援 controller、closeLabel、confirmLabel、cancelLabel 與 #default / #content 插槽',
+    apiUseDialog: '回傳 DialogController，提供 current / queue / count 與 alert / confirm / open / close / clear',
   },
   drawer: {
     catalogDesc: '模態、非模態與內嵌三種抽屜，左右滑出與四段預設寬度',
@@ -4730,14 +4844,52 @@ export const controlsEnUS: DemoControlsMessages = {
     cardTypesDesc: 'modal closes on backdrop click, alert requires explicit confirmation, and non-modal has no backdrop and keeps background focus free.',
     cardBodyTitle: 'Title actions & custom width',
     cardBodyDesc: 'The #action footer stacks vertically in narrow containers and right-aligns in wide ones.',
+    secDanger: 'Danger Tone & Independent Dismiss Policies',
+    cardDangerTitle: 'tone="danger" and closeOnBackdrop / closeOnEscape',
+    cardDangerDesc: 'alert disables backdrop and Escape dismissal by default; each policy can be toggled independently alongside danger styling.',
+    btnDanger: 'Open danger confirm',
+    btnAlertEsc: 'Alert with Escape enabled',
+    dangerTitle: 'Delete project config',
+    dangerBody: 'This action cannot be undone. Continue?',
+    dangerConfirm: 'Delete',
+    secImperative: 'Imperative Dialog Queue Service',
+    cardImperativeTitle: 'VfkDialogHost / useDialog',
+    cardImperativeDesc: 'Open alert, confirm, and custom dialogs imperatively inside a host subtree. Concurrent calls display sequentially in FIFO order.',
+    btnImpAlert: 'Trigger alert',
+    btnImpConfirm: 'Trigger confirm',
+    btnImpDanger: 'Danger confirm',
+    btnImpOpen: 'Custom open',
+    btnImpQueue: 'Enqueue 2 dialogs',
+    impAlertTitle: 'Completed',
+    impAlertBody: 'Settings have been synced to the current view.',
+    impConfirmTitle: 'Confirm switch',
+    impConfirmBody: 'Save the current draft before switching?',
+    impDangerTitle: 'Delete history',
+    impDangerBody: 'This cannot be undone. Cancel is focused by default.',
+    impOpenTitle: 'Unsaved changes',
+    impOpenBody: 'Choose how to proceed.',
+    impOpenSave: 'Save',
+    impOpenDiscard: 'Discard',
+    impQueueTitle1: 'Queue item 1',
+    impQueueBody1: 'Confirm or close to advance to the next item and restore focus.',
+    impQueueTitle2: 'Queue item 2',
+    impQueueBody2: 'This is the final queued dialog.',
+    impResultLabel: 'Last result',
+    impResultNone: 'None',
     apiModelValue: 'Open state for v-model two-way binding',
     apiType: 'Modal type (modal / non-modal / alert)',
+    apiTone: 'Semantic tone (neutral / danger); danger adds alert border and title color',
+    apiCloseOnBackdrop: 'Whether clicking the backdrop closes the dialog; defaults to true for modal and false for alert',
+    apiCloseOnEscape: 'Whether pressing Escape closes the dialog; defaults to true for modal and false for alert / non-modal',
+    apiFocusKey: 'Key representing active content while open; changing it refocuses [autofocus] or the first focusable element',
     apiAria: 'ariaLabel, ariaLabelledby and ariaDescribedby; falls back to the inner title automatically',
     apiMaxWidth: 'Panel max width, defaults to the official 600px',
     apiUpdate: 'Emitted when the open state changes for v-model',
     apiOpenChange: 'Emitted on open-state change with the native event',
     apiSlots: 'Default slot: dialog content (place VfkDialogBody)',
     apiBody: 'VfkDialogBody supports title, closable, closeLabel and title / title-action / close / action / default slots',
+    apiHost: 'VfkDialogHost supports controller, closeLabel, confirmLabel, cancelLabel, and #default / #content slots',
+    apiUseDialog: 'Returns DialogController with current / queue / count and alert / confirm / open / close / clear',
   },
   drawer: {
     catalogDesc: 'Modal, non-modal, and inline panels with start/end placement and four preset widths',

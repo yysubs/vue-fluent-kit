@@ -121,8 +121,22 @@ export {
 export {
   VfkDialog,
   VfkDialogBody,
+  VfkDialogHost,
+  createDialogController,
+  useDialog,
+  type DialogAction,
+  type DialogActionAppearance,
+  type DialogAlertOptions,
+  type DialogBaseOptions,
+  type DialogConfirmOptions,
+  type DialogController,
+  type DialogOpenOptions,
+  type DialogQueueItem,
+  type DialogQueueKind,
+  type DialogTone,
   type DialogType,
   type VfkDialogBodyProps,
+  type VfkDialogHostProps,
   type VfkDialogProps,
 } from './components/dialog'
 
