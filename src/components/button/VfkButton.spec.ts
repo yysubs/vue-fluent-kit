@@ -224,6 +224,26 @@ describe('VfkButton', () => {
     })
     expect(explicitLabel.find('fluent-button').attributes('aria-label')).toBe('刷新列表')
   })
+
+  it('loading 指针样式仅在非禁用态生效，不覆盖 disabled 与 disabledFocusable', async () => {
+    injectComponentsStyle()
+
+    const wrapper = mount(VfkButton, {
+      attachTo: document.body,
+      props: { loading: true },
+      slots: { default: '提交中' },
+    })
+    mountedWrappers.push(wrapper)
+
+    const el = wrapper.find('fluent-button').element as HTMLElement
+    expect(getComputedStyle(el).cursor).toBe('progress')
+
+    await wrapper.setProps({ disabled: true })
+    expect(getComputedStyle(el).cursor).not.toBe('progress')
+
+    await wrapper.setProps({ disabled: false, disabledFocusable: true })
+    expect(getComputedStyle(el).cursor).not.toBe('progress')
+  })
 })
 
 describe('VfkFabGroup', () => {

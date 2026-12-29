@@ -23,8 +23,12 @@ const groupStyle = computed<StyleValue>(() => {
   const vars: Record<string, string> = {}
   const x = props.offsetX ?? props.offset
   const y = props.offsetY ?? props.offset
-  if (x) vars['--vfk-fab-offset-x'] = x
-  if (y) vars['--vfk-fab-offset-y'] = y
+  if (x) {
+    vars['--vfk-fab-offset-x'] = x
+  }
+  if (y) {
+    vars['--vfk-fab-offset-y'] = y
+  }
   return Object.keys(vars).length > 0 ? vars : undefined
 })
 

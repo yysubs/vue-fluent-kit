@@ -46,7 +46,9 @@ const isIconOnly = computed(() => {
 const nativeType = computed(() => (props.loading ? 'button' : props.type))
 
 const resolvedAriaLabel = computed(() => {
-  if (attrs['aria-label'] !== undefined) return attrs['aria-label'] as string
+  if (attrs['aria-label'] !== undefined) {
+    return attrs['aria-label'] as string
+  }
   if (props.loading && isIconOnly.value && !attrs['aria-labelledby']) {
     return props.loadingLabel
   }

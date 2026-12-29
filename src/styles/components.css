@@ -90,11 +90,8 @@
 }
 
 /* 按钮加载态：保留原有语义配色并以轻量旋转环提示进行中 */
-.vfk-button--loading {
-  cursor: progress;
-}
-
 .vfk-button--loading:not([disabled]):not([disabled-focusable]) {
+  cursor: progress;
   opacity: 0.85;
 }
 

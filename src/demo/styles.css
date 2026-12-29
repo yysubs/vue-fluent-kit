@@ -2118,7 +2118,7 @@ body {
   flex-direction: column;
   justify-content: center;
   min-height: 220px;
-  padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+  padding: var(--spacingVerticalL) 76px;
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
   border-radius: var(--borderRadiusXLarge);
   background: var(--colorNeutralBackground2);

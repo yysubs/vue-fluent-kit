@@ -50,7 +50,9 @@ const timers = new Set<ReturnType<typeof setTimeout>>()
 
 function triggerAsync(kind: 'save' | 'delete') {
   const target = kind === 'save' ? asyncSaving : asyncDeleting
-  if (target.value) return
+  if (target.value) {
+    return
+  }
   target.value = true
   const id = setTimeout(() => {
     target.value = false
@@ -60,7 +62,9 @@ function triggerAsync(kind: 'save' | 'delete') {
 }
 
 onBeforeUnmount(() => {
-  for (const id of timers) clearTimeout(id)
+  for (const id of timers) {
+    clearTimeout(id)
+  }
   timers.clear()
 })
 
@@ -74,12 +78,16 @@ const fabDirections: FabGroupDirection[] = ['column', 'row']
 const playgroundCode = computed(() => {
   const attrs: string[] = []
   if (appearance.value !== 'secondary') attrs.push(`appearance="${appearance.value}"`)
-  if (tone.value !== 'neutral') attrs.push(`tone="${tone.value}"`)
+  if (tone.value !== 'neutral') {
+    attrs.push(`tone="${tone.value}"`)
+  }
   if (size.value !== 'medium') attrs.push(`size="${size.value}"`)
   if (shape.value !== 'rounded') attrs.push(`shape="${shape.value}"`)
   if (disabled.value) attrs.push('disabled')
   if (disabledFocusable.value) attrs.push('disabled-focusable')
-  if (loading.value) attrs.push('loading')
+  if (loading.value) {
+    attrs.push('loading')
+  }
   const openTag = attrs.length ? `<VfkButton ${attrs.join(' ')}>` : '<VfkButton>'
   const lines = [openTag]
   if (withStartIcon.value) lines.push('  <template #start><PlusIcon /></template>')
