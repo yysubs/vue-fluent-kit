@@ -1,11 +1,11 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="TMultiple extends boolean = false">
 import '@fluentui/web-components/dropdown.js'
 import '@fluentui/web-components/listbox.js'
-import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch, type Ref } from 'vue'
 import { isComposingKeyEvent } from '../../utils/escape-stack'
 import { registerOpenOverlay, type OverlayMutexHandle } from '../../utils/overlay-mutex'
 import { SELECT_CONTEXT_KEY } from './context'
-import type { VfkSelectProps } from './types'
+import type { SelectModelValue, VfkSelectProps } from './types'
 
 interface FluentOptionElement extends HTMLElement {
   value: string
@@ -16,14 +16,17 @@ interface FluentOptionElement extends HTMLElement {
 interface FluentDropdownElement extends HTMLElement {
   value: string | null
   open?: boolean
+  control?: { value?: string } | null
   listbox?: HTMLElement & { hidePopover?: () => void }
+  options?: FluentOptionElement[]
+  selectedOptions?: FluentOptionElement[]
   enabledOptions?: FluentOptionElement[]
   selectOption: (index?: number, shouldEmit?: boolean) => void
   focus: () => void
   blur: () => void
 }
 
-const props = withDefaults(defineProps<VfkSelectProps>(), {
+const props = withDefaults(defineProps<VfkSelectProps<TMultiple>>(), {
   modelValue: undefined,
   appearance: 'outline',
   size: 'medium',
@@ -34,8 +37,8 @@ const props = withDefaults(defineProps<VfkSelectProps>(), {
 })
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
-  change: [value: string, event: Event]
+  'update:modelValue': [value: SelectModelValue<TMultiple>]
+  change: [value: SelectModelValue<TMultiple>, event: Event]
 }>()
 
 defineSlots<{
@@ -47,6 +50,13 @@ defineSlots<{
 
 const el = ref<FluentDropdownElement | null>(null)
 let mutexHandle: OverlayMutexHandle | null = null
+let isUnmounted = false
+
+// Vue 对泛型布尔 prop 生成 type: null，模板写 multiple 时传入空字符串 ''
+const isMultiple = computed(() => {
+  const raw: unknown = props.multiple
+  return raw === true || raw === '' || raw === 'multiple'
+})
 
 /** 官方 fluent-dropdown 默认即为 outline，未传 appearance 属性时呈现描边样式 */
 const nativeAppearance = computed(() =>
@@ -54,22 +64,80 @@ const nativeAppearance = computed(() =>
 )
 
 provide(SELECT_CONTEXT_KEY, {
-  modelValue: computed(() => props.modelValue),
+  modelValue: computed(() => props.modelValue as SelectModelValue | undefined),
+  multiple: isMultiple,
 })
+
+function getAllOptions(): FluentOptionElement[] {
+  if (!el.value) {
+    return []
+  }
+  if (Array.isArray(el.value.options) && el.value.options.length > 0) {
+    return el.value.options
+  }
+  return Array.from(el.value.querySelectorAll('fluent-option')) as FluentOptionElement[]
+}
+
+function readMultipleValues(): string[] {
+  if (!el.value) {
+    return []
+  }
+  const selected =
+    Array.isArray(el.value.selectedOptions) && el.value.selectedOptions.length > 0
+      ? el.value.selectedOptions
+      : getAllOptions().filter((option) => option.selected)
+  return selected.map((option) => option.value)
+}
 
 /** 将底层选项选中态与受控 modelValue 保持同步 */
 function syncSelectedValue() {
-  if (props.modelValue === undefined || !el.value) return
-  if (el.value.listbox) {
+  if (props.modelValue === undefined || !el.value) {
+    return
+  }
+  if (isMultiple.value) {
+    const targetValues = Array.isArray(props.modelValue)
+      ? props.modelValue
+      : props.modelValue === ''
+        ? []
+        : [props.modelValue]
+    const selectedSet = new Set(targetValues)
+    for (const option of getAllOptions()) {
+      option.selected = selectedSet.has(option.value)
+    }
+    return
+  }
+  const singleValue = Array.isArray(props.modelValue)
+    ? (props.modelValue[0] ?? '')
+    : props.modelValue
+  if (el.value.listbox && el.value.control) {
     const enabled = el.value.enabledOptions ?? []
-    const idx = enabled.findIndex((option) => option.value === props.modelValue)
+    const idx = enabled.findIndex((option) => option.value === singleValue)
     el.value.selectOption(idx, false)
     return
   }
-  const options = Array.from(el.value.querySelectorAll('fluent-option')) as FluentOptionElement[]
-  for (const option of options) {
-    option.selected = option.value === props.modelValue
+  for (const option of getAllOptions()) {
+    option.selected = option.value === singleValue
   }
+}
+
+/** 官方 listbox 切换 multiple 时会通过异步队列重置 option.selected，这里多轮微任务复核以维持受控值 */
+function scheduleSyncSelectedValue(forceMicrotask = false) {
+  syncSelectedValue()
+  if (!isMultiple.value && !forceMicrotask) {
+    return
+  }
+  void nextTick(() => {
+    if (!isUnmounted) {
+      syncSelectedValue()
+    }
+  })
+  void Promise.resolve()
+    .then(() => Promise.resolve())
+    .then(() => {
+      if (!isUnmounted) {
+        syncSelectedValue()
+      }
+    })
 }
 
 function unregisterMutex() {
@@ -111,9 +179,18 @@ function handleToggle(event: Event) {
   }
 }
 
-onMounted(syncSelectedValue)
-onBeforeUnmount(unregisterMutex)
-watch(() => props.modelValue, syncSelectedValue, { flush: 'post' })
+onMounted(() => scheduleSyncSelectedValue(false))
+onBeforeUnmount(() => {
+  isUnmounted = true
+  unregisterMutex()
+})
+watch(() => props.modelValue, () => scheduleSyncSelectedValue(false), {
+  flush: 'post',
+  deep: true,
+})
+watch(isMultiple, () => scheduleSyncSelectedValue(true), {
+  flush: 'post',
+})
 
 let escapeOpenEvent: KeyboardEvent | null = null
 
@@ -152,14 +229,21 @@ function handleChange(event: Event) {
     syncSelectedValue()
     return
   }
-  const next = el.value?.value ?? ''
+  if (isMultiple.value) {
+    const next = readMultipleValues() as SelectModelValue<TMultiple>
+    emit('update:modelValue', next)
+    emit('change', next, event)
+    void nextTick(syncSelectedValue)
+    return
+  }
+  const next = (el.value?.value ?? '') as SelectModelValue<TMultiple>
   emit('update:modelValue', next)
   emit('change', next, event)
   void nextTick(syncSelectedValue)
 }
 
 defineExpose({
-  el,
+  el: el as Ref<HTMLElement | null>,
   focus: () => el.value?.focus(),
   blur: () => el.value?.blur(),
 })
@@ -173,6 +257,7 @@ defineExpose({
     :type.attr="'dropdown'"
     :appearance="nativeAppearance"
     :size="size"
+    :multiple.attr="isMultiple ? '' : undefined"
     :placeholder.attr="placeholder"
     :disabled.attr="disabled ? '' : undefined"
     :required.attr="required ? '' : undefined"

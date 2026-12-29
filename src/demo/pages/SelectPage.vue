@@ -21,11 +21,13 @@ const tocItems = computed<TocItem[]>(() => [
   { id: 'select-playground', label: messages.value.controls.playground },
   { id: 'select-appearances', label: messages.value.controls.select.secAppearances },
   { id: 'select-sizes', label: messages.value.controls.select.secSizes },
+  { id: 'select-multiple', label: messages.value.controls.select.secMultiple },
   { id: 'select-rich-disabled', label: messages.value.controls.select.secRichDisabled },
   { id: 'select-api', label: 'API' },
 ])
 
 const selected = ref('prod')
+const multiSelected = ref<string[]>(['prod', 'staging'])
 const appearance = ref<SelectAppearance>('outline')
 const size = ref<SelectSize>('medium')
 const disabled = ref(false)
@@ -65,6 +67,13 @@ const sizesCode = `<VfkSelect size="small" placeholder="Small">...</VfkSelect>
 <VfkSelect size="medium" placeholder="Medium">...</VfkSelect>
 <VfkSelect size="large" placeholder="Large">...</VfkSelect>`
 
+const multipleCode = `<VfkSelect v-model="envs" multiple placeholder="Select multiple...">
+  <VfkOption value="prod">Production</VfkOption>
+  <VfkOption value="staging">Staging</VfkOption>
+  <VfkOption value="dev">Development</VfkOption>
+  <VfkOption value="legacy" disabled>Legacy (deprecated)</VfkOption>
+</VfkSelect>`
+
 const richCode = `<VfkSelect v-model="env" placeholder="Select environment">
   <VfkOption value="prod" text="Production">
     <template #start><SparkleIcon /></template>
@@ -81,9 +90,15 @@ const disabledCode = `<VfkSelect model-value="prod" disabled>
 const selectPropRows = computed<ApiRow[]>(() => [
   {
     name: 'modelValue',
-    type: 'string',
+    type: 'string | string[]',
     defaultValue: 'undefined',
     description: messages.value.controls.select.apiModelValue,
+  },
+  {
+    name: 'multiple',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: messages.value.controls.select.apiMultiple,
   },
   {
     name: 'appearance',
@@ -120,12 +135,12 @@ const selectPropRows = computed<ApiRow[]>(() => [
 const selectEventSlotRows = computed<ApiRow[]>(() => [
   {
     name: '@update:modelValue',
-    type: '(value: string) => void',
+    type: '(value: string | string[]) => void',
     description: messages.value.controls.select.apiUpdate,
   },
   {
     name: '@change',
-    type: '(value: string, event: Event) => void',
+    type: '(value: string | string[], event: Event) => void',
     description: messages.value.controls.select.apiChange,
   },
   {
@@ -286,6 +301,38 @@ const optionRows = computed<ApiRow[]>(() => [
               <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
               <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
             </VfkSelect>
+          </div>
+        </DemoCard>
+      </section>
+
+      <section id="select-multiple" class="demo-section">
+        <div class="demo-section__head">
+          <h2 class="demo-section__title">{{ messages.controls.select.secMultiple }}</h2>
+        </div>
+
+        <DemoCard
+          :title="messages.controls.select.cardMultipleTitle"
+          :description="messages.controls.select.cardMultipleDesc"
+          :code="multipleCode"
+        >
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <VfkSelect
+              v-model="multiSelected"
+              multiple
+              :placeholder="messages.controls.select.multiPlaceholder"
+              style="width: 100%; max-width: 320px"
+            >
+              <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
+              <VfkOption value="staging">{{ messages.controls.select.optStaging }}</VfkOption>
+              <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
+              <VfkOption value="legacy" disabled>{{ messages.controls.select.optLegacy }}</VfkOption>
+            </VfkSelect>
+            <VfkButton appearance="outline" size="small" @click="multiSelected = []">
+              {{ messages.controls.select.clearSelection }}
+            </VfkButton>
+            <code class="demo-inline-code">
+              {{ multiSelected.length > 0 ? JSON.stringify(multiSelected) : '[]' }}
+            </code>
           </div>
         </DemoCard>
       </section>

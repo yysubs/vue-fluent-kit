@@ -2446,3 +2446,158 @@ fluent-dropdown > fluent-listbox {
     color: GrayText;
   }
 }
+
+/* 文件上传：Light DOM，支持 dropzone / button / overlay 三种形态 */
+.vfk-file-upload {
+  position: relative;
+  font-family: var(--fontFamilyBase);
+}
+
+.vfk-file-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.vfk-file-upload--button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.vfk-file-upload--dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacingVerticalXS);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 120px;
+  padding: var(--spacingVerticalXL) var(--spacingHorizontalL);
+  border: var(--strokeWidthThin) dashed var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground2);
+  color: var(--colorNeutralForeground2);
+  text-align: center;
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--durationFaster);
+  transition-timing-function: var(--curveEasyEase);
+}
+
+.vfk-file-upload--dropzone:hover:not(.vfk-file-upload--disabled) {
+  border-color: var(--colorBrandStroke1);
+  background-color: var(--colorBrandBackground2);
+  color: var(--colorNeutralForeground1);
+}
+
+.vfk-file-upload--dropzone.vfk-file-upload--dragging {
+  border-color: var(--colorBrandStroke1);
+  background-color: var(--colorBrandBackground2);
+  color: var(--colorBrandForeground1);
+}
+
+.vfk-file-upload--dropzone:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 2px;
+}
+
+.vfk-file-upload--dropzone.vfk-file-upload--disabled {
+  border-color: var(--colorNeutralStrokeDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.vfk-file-upload__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.vfk-file-upload__label {
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+}
+
+.vfk-file-upload__desc {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+}
+
+.vfk-file-upload--disabled .vfk-file-upload__desc {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+.vfk-file-upload--overlay {
+  display: block;
+}
+
+.vfk-file-upload__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--zIndexOverlay, 1000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: var(--strokeWidthThick) dashed var(--colorBrandStroke1);
+  border-radius: var(--borderRadiusMedium);
+  background-color: color-mix(in srgb, var(--colorBrandBackground2) 86%, transparent);
+  color: var(--colorBrandForeground1);
+  pointer-events: none;
+}
+
+.vfk-file-upload__overlay-content {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacingVerticalXS);
+}
+
+.vfk-file-upload__overlay-label {
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfk-file-upload--dropzone {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .vfk-file-upload--dropzone {
+    border-color: CanvasText;
+  }
+
+  .vfk-file-upload--dropzone:hover:not(.vfk-file-upload--disabled),
+  .vfk-file-upload--dropzone.vfk-file-upload--dragging,
+  .vfk-file-upload__overlay {
+    border-color: Highlight;
+    color: Highlight;
+  }
+
+  .vfk-file-upload--dropzone:focus-visible {
+    outline: var(--strokeWidthThick) solid Highlight;
+  }
+
+  .vfk-file-upload--dropzone.vfk-file-upload--disabled,
+  .vfk-file-upload--disabled .vfk-file-upload__desc {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

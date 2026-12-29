@@ -23,6 +23,7 @@ import DrawerPage from './pages/DrawerPage.vue'
 import LabelPage from './pages/LabelPage.vue'
 import LinkPage from './pages/LinkPage.vue'
 import FieldPage from './pages/FieldPage.vue'
+import FileUploadPage from './pages/FileUploadPage.vue'
 import ImagePage from './pages/ImagePage.vue'
 import InputPage from './pages/InputPage.vue'
 import MenuPage from './pages/MenuPage.vue'
@@ -252,6 +253,15 @@ const navItems = computed<NavItem[]>(() => [
     groupLabel: messages.value.shell.groupComponents,
     icon: 'field',
     keywords: 'field vfkfield fluent-field form label validation hint 表单字段 表單欄位 校验 校驗 提示',
+  },
+  {
+    id: 'file-upload',
+    title: 'FileUpload',
+    sub: messages.value.shell.navFileUploadSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'file-upload',
+    keywords: 'file upload vfkfileupload dropzone overlay accept drag drop 文件上传 檔案上傳 拖放 拖曳 上传 上傳',
   },
   {
     id: 'image',
@@ -527,6 +537,7 @@ const validPageIds = new Set<DemoPageId>([
   'divider',
   'drawer',
   'field',
+  'file-upload',
   'image',
   'input',
   'label',
@@ -939,6 +950,7 @@ onUnmounted(() => {
         <DividerPage v-else-if="currentPage === 'divider'" />
         <DrawerPage v-else-if="currentPage === 'drawer'" />
         <FieldPage v-else-if="currentPage === 'field'" />
+        <FileUploadPage v-else-if="currentPage === 'file-upload'" />
         <ImagePage v-else-if="currentPage === 'image'" />
         <InputPage v-else-if="currentPage === 'input'" />
         <LabelPage v-else-if="currentPage === 'label'" />
