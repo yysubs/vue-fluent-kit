@@ -182,32 +182,47 @@ function handleToggle(event: Event) {
   emit('open-change', open, event)
 }
 
+async function reopenForTypeChange() {
+  const node = el.value
+  if (!node || !isOpen.value) {
+    return
+  }
+  const token = ++showToken
+  if (typeof node.hide === 'function') {
+    suppressingToggle = true
+    try {
+      node.hide()
+    } finally {
+      suppressingToggle = false
+    }
+  }
+  await nextTick()
+  if (token !== showToken || !isOpen.value || !el.value) {
+    return
+  }
+  const drawer = el.value
+  if (typeof drawer.show !== 'function') {
+    return
+  }
+  if (props.type === 'modal') {
+    drawer.show()
+  } else {
+    showNonModal(drawer)
+  }
+}
+
 watch([isOpen, () => props.type], syncEscapeLayer, { immediate: true })
 onMounted(() => applyOpen(Boolean(props.modelValue)))
-watch(() => props.modelValue, (next) => applyOpen(Boolean(next)), { flush: 'post' })
-// 注册在 modelValue 监听之后：同一轮同时切换 type 与关闭抽屉时，isOpen 已置为 false，避免误重开
+// 合并监听以区分「本轮刚打开」与「展开中跨 modal 边界切态」，避免重复 showModal
 watch(
-  () => props.type,
-  async (next, prev) => {
-    const node = el.value
-    if (!node || !isOpen.value || (next === 'modal') === (prev === 'modal')) return
-    const token = ++showToken
-    if (typeof node.hide === 'function') {
-      suppressingToggle = true
-      try {
-        node.hide()
-      } finally {
-        suppressingToggle = false
-      }
+  [() => Boolean(props.modelValue), () => props.type] as const,
+  ([nextOpen, nextType], [prevOpen, prevType]) => {
+    if (nextOpen !== prevOpen) {
+      void applyOpen(nextOpen)
+      return
     }
-    await nextTick()
-    if (token !== showToken || !isOpen.value || !el.value) return
-    const drawer = el.value
-    if (typeof drawer.show !== 'function') return
-    if (props.type === 'modal') {
-      drawer.show()
-    } else {
-      showNonModal(drawer)
+    if (isOpen.value && (nextType === 'modal') !== (prevType === 'modal')) {
+      void reopenForTypeChange()
     }
   },
   { flush: 'post' },

@@ -1,6 +1,7 @@
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
+import { VfkButton } from '../button'
 import { VfkNavDrawer, VfkNavItem } from './index'
 
 const mountedWrappers: VueWrapper[] = []
@@ -330,6 +331,42 @@ describe('VfkNavDrawer', () => {
 
     expose.blur()
     expect(document.activeElement).not.toBe(first)
+  })
+
+  it('#content 含 VfkButton 时支持 focus() 聚焦，关闭态移除 data-vfk-open', async () => {
+    const open = ref(true)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDrawer, VfkButton },
+        setup: () => ({ open }),
+        template: `
+          <VfkNavDrawer v-model:open="open" type="non-modal" position="top" title="账号操作">
+            <template #content>
+              <VfkButton class="content-action">切换账号</VfkButton>
+            </template>
+          </VfkNavDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-drawer')
+    expect(host.attributes('data-vfk-open')).toBe('')
+
+    const expose = wrapper.findComponent(VfkNavDrawer).vm.$.exposed as {
+      focus: () => void
+      blur: () => void
+    }
+    const actionBtn = wrapper.find('fluent-button.content-action').element as HTMLElement
+    expose.focus()
+    expect(document.activeElement).toBe(actionBtn)
+
+    expose.blur()
+    expect(document.activeElement).not.toBe(actionBtn)
+
+    open.value = false
+    await flushUpdates()
+    expect(host.attributes('data-vfk-open')).toBeUndefined()
   })
 })
 

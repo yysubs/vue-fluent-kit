@@ -171,10 +171,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
               :top-offset="position === 'top' ? '56px' : undefined"
               :max-height="position === 'top' ? '60vh' : undefined"
             >
-              <VfkDrawerBody
-                :title="messages.controls.drawer.sampleTitle"
-                :close-label="messages.controls.drawer.footerApply"
-              >
+              <VfkDrawerBody :title="messages.controls.drawer.sampleTitle">
                 <p>{{ messages.controls.drawer.sampleBody }}</p>
                 <template #footer>
                   <VfkButton appearance="primary" @click="open = false">
@@ -347,10 +344,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
             top-offset="56px"
             max-height="60vh"
           >
-            <VfkDrawerBody
-              :title="messages.controls.drawer.sampleTitle"
-              :close-label="messages.controls.drawer.footerApply"
-            >
+            <VfkDrawerBody :title="messages.controls.drawer.sampleTitle">
               <p>{{ messages.controls.drawer.sampleBody }}</p>
               <template #footer>
                 <VfkButton appearance="primary" @click="topOpen = false">

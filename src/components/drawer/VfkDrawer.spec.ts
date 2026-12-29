@@ -558,4 +558,47 @@ describe('VfkDrawer / VfkDrawerBody', () => {
     expect(innerDialog(host)?.open).toBe(false)
     expect(wrapper.find('fluent-drawer').attributes('data-vfk-open')).toBeUndefined()
   })
+
+  it('同一轮从关闭态打开并切换为 modal 时仅调用一次 showModal', async () => {
+    const open = ref(false)
+    const type = ref<'inline' | 'modal'>('inline')
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer, VfkDrawerBody },
+        setup: () => ({ open, type }),
+        template: `
+          <VfkDrawer v-model="open" :type="type">
+            <VfkDrawerBody title="同步切态打开">内容</VfkDrawerBody>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-drawer').element as HTMLElement
+    const dialog = innerDialog(host)
+    expect(dialog).not.toBeNull()
+
+    let showModalCount = 0
+    const origShowModal = dialog!.showModal.bind(dialog)
+    dialog!.showModal = () => {
+      showModalCount += 1
+      if (dialog!.open) {
+        throw new DOMException(
+          "Failed to execute 'showModal' on 'HTMLDialogElement': The element already has an 'open' attribute, and therefore cannot be opened modally.",
+          'InvalidStateError',
+        )
+      }
+      origShowModal()
+    }
+
+    type.value = 'modal'
+    open.value = true
+    await flushUpdates()
+
+    expect(showModalCount).toBe(1)
+    expect(open.value).toBe(true)
+    expect(dialog!.open).toBe(true)
+    expect(wrapper.find('fluent-drawer').attributes('data-vfk-open')).toBe('')
+  })
 })

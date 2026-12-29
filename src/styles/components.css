@@ -1253,7 +1253,7 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
 
 @media (prefers-reduced-motion: no-preference) {
   fluent-drawer[position='top']::part(dialog) {
-    transform: translateY(-100%);
+    transform: translateY(calc(-100% - var(--vfk-drawer-top-offset, 0px)));
     transition-timing-function: var(--curveAccelerateMid);
   }
 
@@ -1264,7 +1264,7 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
 
   @starting-style {
     fluent-drawer[position='top'][data-vfk-open]::part(dialog) {
-      transform: translateY(-100%);
+      transform: translateY(calc(-100% - var(--vfk-drawer-top-offset, 0px)));
     }
   }
 }
@@ -1922,10 +1922,13 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
 }
 
 .vfk-nav-drawer::part(dialog) {
-  display: flex;
   flex-direction: column;
   overflow: hidden;
   background-color: var(--colorNeutralBackground4);
+}
+
+.vfk-nav-drawer[data-vfk-open]::part(dialog) {
+  display: flex;
 }
 
 .vfk-nav-drawer__header {

@@ -101,7 +101,7 @@ const responsiveCode = computed(() => `<VfkNavDrawer
   v-model:open="open"
   type="${responsiveType.value}"
   position="${responsivePosition.value}"${responsiveMode.value === 'top' ? '\n  top-offset="56px"\n  max-height="60vh"' : ''}
-  title="Fluent 示例"
+  title="${messages.value.controls.navDrawer.sampleTitle}"
 >
   <VfkNavItem value="overview" label="${messages.value.controls.navDrawer.itemOverview}" />
   <VfkNavItem value="components" label="${messages.value.controls.navDrawer.itemComponents}" />

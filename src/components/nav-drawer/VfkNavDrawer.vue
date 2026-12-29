@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useSlots, watch } from 'vue'
+import { FOCUSABLE_SELECTOR } from '../../utils/focusable'
 import VfkDrawer from '../drawer/VfkDrawer.vue'
 import VfkTree from '../tree/VfkTree.vue'
 import type { VfkNavDrawerProps } from './types'
@@ -14,9 +15,6 @@ interface VfkTreeExpose {
   focus: () => void
   blur: () => void
 }
-
-const FOCUSABLE_SELECTOR =
-  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 const props = withDefaults(defineProps<VfkNavDrawerProps>(), {
   modelValue: undefined,
@@ -103,6 +101,9 @@ function focusContent() {
 function blurContent() {
   if (treeRef.value) {
     treeRef.value.blur()
+    return
+  }
+  if (typeof document === 'undefined') {
     return
   }
   const active = document.activeElement
