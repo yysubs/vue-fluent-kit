@@ -165,7 +165,6 @@ export interface DemoControlsMessages {
     clearSelection: string
     currentValue: string
     emptyValue: string
-    selectedCount: string
     cardAppearancesTitle: string
     cardAppearancesDesc: string
     cardSizesTitle: string
@@ -1514,7 +1513,6 @@ export const controlsZhCN: DemoControlsMessages = {
     clearSelection: '清空选择',
     currentValue: '当前选中值',
     emptyValue: '（未选择）',
-    selectedCount: '已选 {count} 项',
     cardAppearancesTitle: '四种 Fluent 2 下拉外观',
     cardAppearancesDesc: '支持 outline（默认）、transparent、filled-darker 与 filled-lighter。',
     cardSizesTitle: '尺寸（small / medium / large）',
@@ -1824,7 +1822,7 @@ export const controlsZhCN: DemoControlsMessages = {
     lastSelected: '最近通过的文件',
     lastRejected: '最近拒绝的文件',
     emptyLog: '（暂无记录）',
-    clearLog: '清空记录',
+    clearLog: '清除记录',
     reasonAccept: '类型不符（accept）',
     reasonMaxSize: '超过体积上限（max-size）',
     reasonMaxFiles: '超过数量上限（max-files）',
@@ -2864,7 +2862,6 @@ export const controlsZhTW: DemoControlsMessages = {
     clearSelection: '清空選擇',
     currentValue: '目前選取值',
     emptyValue: '（未選擇）',
-    selectedCount: '已選 {count} 項',
     cardAppearancesTitle: '四種 Fluent 2 下拉外觀',
     cardAppearancesDesc: '支援 outline（預設）、transparent、filled-darker 與 filled-lighter。',
     cardSizesTitle: '尺寸（small / medium / large）',
@@ -3174,7 +3171,7 @@ export const controlsZhTW: DemoControlsMessages = {
     lastSelected: '最近通過的檔案',
     lastRejected: '最近拒絕的檔案',
     emptyLog: '（暫無紀錄）',
-    clearLog: '清空紀錄',
+    clearLog: '清除紀錄',
     reasonAccept: '類型不符（accept）',
     reasonMaxSize: '超過大小上限（max-size）',
     reasonMaxFiles: '超過數量上限（max-files）',
@@ -4214,7 +4211,6 @@ export const controlsEnUS: DemoControlsMessages = {
     clearSelection: 'Clear selection',
     currentValue: 'Selected value',
     emptyValue: '(none)',
-    selectedCount: '{count} selected',
     cardAppearancesTitle: 'Four Fluent 2 Select Appearances',
     cardAppearancesDesc: 'Supports outline (default), transparent, filled-darker, and filled-lighter.',
     cardSizesTitle: 'Sizes (small / medium / large)',

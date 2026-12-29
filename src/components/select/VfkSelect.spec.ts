@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { defineComponent, h, nextTick, ref } from 'vue'
+import { defineComponent, h, nextTick, ref, type PropType } from 'vue'
 import { VfkOption, VfkSelect, type SelectModelValue } from './index'
 
 describe('VfkSelect / VfkOption', () => {
@@ -290,7 +290,7 @@ describe('VfkSelect / VfkOption', () => {
     nestedWrapper.unmount()
   })
 
-  it('multiple 模式透传原生属性，并在多轮微任务后保持初始数组选中态', async () => {
+  it('multiple 模式同步原生属性，并在多轮微任务后保持初始数组选中态', async () => {
     const selected = ref<string[]>(['alpha', 'beta'])
     const wrapper = mount(
       defineComponent({
@@ -494,7 +494,7 @@ describe('VfkSelect / VfkOption', () => {
         props: {
           multiple: Boolean,
           modelValue: {
-            type: [String, Array] as unknown as () => string | string[],
+            type: [String, Array] as PropType<string | string[]>,
             default: 'beta',
           },
         },

@@ -74,8 +74,12 @@ function formatSize(bytes: number): string {
 }
 
 function formatReason(reason: FileUploadRejectReason): string {
-  if (reason === 'accept') return messages.value.controls.fileUpload.reasonAccept
-  if (reason === 'max-size') return messages.value.controls.fileUpload.reasonMaxSize
+  if (reason === 'accept') {
+    return messages.value.controls.fileUpload.reasonAccept
+  }
+  if (reason === 'max-size') {
+    return messages.value.controls.fileUpload.reasonMaxSize
+  }
   return messages.value.controls.fileUpload.reasonMaxFiles
 }
 
@@ -102,9 +106,15 @@ function clearValidationLog() {
 
 const playgroundCode = computed(() => {
   const attrs: string[] = [`variant="${variant.value}"`]
-  if (accept.value.trim()) attrs.push(`accept="${accept.value.trim()}"`)
-  if (multiple.value) attrs.push('multiple')
-  if (disabled.value) attrs.push('disabled')
+  if (accept.value.trim()) {
+    attrs.push(`accept="${accept.value.trim()}"`)
+  }
+  if (multiple.value) {
+    attrs.push('multiple')
+  }
+  if (disabled.value) {
+    attrs.push('disabled')
+  }
   attrs.push('@select="onSelect"')
   attrs.push('@reject="onReject"')
   return `<VfkFileUpload ${attrs.join(' ')} />`

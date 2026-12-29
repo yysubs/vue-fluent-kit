@@ -1,6 +1,6 @@
 # VfkFileUpload（文件上传）
 
-参照 Fluent 2 视觉与交互规范实现的文件选择与拖放上传组件。`@fluentui/web-components` v3 未提供对应自定义元素，组件基于 Light DOM 与原生 `<input type="file">` 封装，默认按钮形态复用 `VfkButton`，样式全部使用库内 Fluent 2 Design Tokens。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
+参照 Fluent 2 视觉与交互规范实现的文件选择与拖放上传组件。`@fluentui/web-components` v3 未提供对应自定义元素，组件基于 Light DOM 与原生 `<input type="file">` 封装，默认按钮形态复用 `VfkButton`，样式全部使用库内 Fluent 2 Design Tokens。通用约定见 [components.md](../../../docs/components.md)，变量规范见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **实现方式**：Light DOM（隐藏 `<input type="file">` + `dropzone` / `button` / `overlay` 三种形态）
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/file-upload`

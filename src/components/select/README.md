@@ -20,7 +20,7 @@
 
 - **Props**：
   - `modelValue?: SelectModelValue<TMultiple>`（采用 Vue 3.5 泛型组件，单选默认推演为 `string`，`multiple` 为 `true` 时推演为 `string[]`，动态布尔推演为 `string | string[]`，向后兼容既有单选调用方）
-  - `multiple?: TMultiple`（默认 `false`，开启后透传为原生 `<fluent-dropdown multiple>`，列表项自动呈现 Fluent 2 复选框指示器，点击选项保持列表展开，触发器按官方 `Intl.ListFormat` 格式化已选文案）
+  - `multiple?: TMultiple`（默认 `false`，开启后绑定为原生 `<fluent-dropdown multiple>`，列表项自动呈现 Fluent 2 复选框指示器，点击选项保持列表展开，触发器按官方 `Intl.ListFormat` 格式化已选文案）
   - `appearance?: 'outline' | 'transparent' | 'filled-darker' | 'filled-lighter'`（默认 `'outline'`）
   - `size?: 'small' | 'medium' | 'large'`（默认 `'medium'`）
   - `placeholder?: string`
