@@ -694,4 +694,107 @@ describe('VfkPopover', () => {
     expect(wrapper.find('.inside-a').exists()).toBe(false)
     expect(document.activeElement).toBe(triggerA)
   })
+
+  it('支持 surfaceClass 与 surfaceStyle（开启 teleport 时同样生效且保留内部定位）', async () => {
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkPopover },
+        template: `
+          <VfkPopover
+            :model-value="true"
+            teleport
+            surface-class="custom-pop-surface"
+            :surface-style="{ minWidth: '240px', top: '999px' }"
+            aria-label="定制表面"
+          >
+            <button class="trigger" type="button">触发</button>
+            <template #content><p>定制内容</p></template>
+          </VfkPopover>
+        `,
+      }),
+    )
+
+    await settle()
+    const surface = document.body.querySelector('.vfk-popover__surface') as HTMLElement | null
+    expect(surface).not.toBeNull()
+    expect(surface?.classList.contains('custom-pop-surface')).toBe(true)
+    expect(surface?.style.minWidth).toBe('240px')
+    // 组件计算的 top 优先级高于外部 surfaceStyle
+    expect(surface?.style.top).not.toBe('999px')
+    expect(surface?.style.visibility).toBe('visible')
+    wrapper.unmount()
+  })
+
+  it('openOnClick=false 时点击触发器不切换，配合 openOnHover 与 hoverCloseDelay 正常工作', async () => {
+    vi.useFakeTimers()
+    try {
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkPopover },
+          template: `
+            <VfkPopover
+              :open-on-click="false"
+              open-on-hover
+              :hover-close-delay="450"
+              aria-label="悬停浮层"
+            >
+              <button class="trigger" type="button">悬停</button>
+              <template #content><p>仅悬停打开</p></template>
+            </VfkPopover>
+          `,
+        }),
+      )
+
+      await wrapper.find('.trigger').trigger('click')
+      await nextTick()
+      expect(wrapper.find('.vfk-popover__surface').exists()).toBe(false)
+
+      await wrapper.find('.vfk-popover__trigger').trigger('mouseenter')
+      await nextTick()
+      expect(wrapper.find('.vfk-popover__surface').exists()).toBe(true)
+
+      await wrapper.find('.vfk-popover__trigger').trigger('mouseleave')
+      vi.advanceTimersByTime(300)
+      await nextTick()
+      expect(wrapper.find('.vfk-popover__surface').exists()).toBe(true)
+
+      vi.advanceTimersByTime(150)
+      await nextTick()
+      expect(wrapper.find('.vfk-popover__surface').exists()).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('hoverCloseDelay 设为负值时回落到默认 200ms', async () => {
+    vi.useFakeTimers()
+    try {
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkPopover },
+          template: `
+            <VfkPopover open-on-hover :hover-close-delay="-50" aria-label="回落延迟">
+              <button class="trigger" type="button">触发</button>
+              <template #content><p>内容</p></template>
+            </VfkPopover>
+          `,
+        }),
+      )
+
+      await wrapper.find('.vfk-popover__trigger').trigger('mouseenter')
+      await nextTick()
+      expect(wrapper.find('.vfk-popover__surface').exists()).toBe(true)
+
+      await wrapper.find('.vfk-popover__trigger').trigger('mouseleave')
+      vi.advanceTimersByTime(150)
+      await nextTick()
+      expect(wrapper.find('.vfk-popover__surface').exists()).toBe(true)
+
+      vi.advanceTimersByTime(50)
+      await nextTick()
+      expect(wrapper.find('.vfk-popover__surface').exists()).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

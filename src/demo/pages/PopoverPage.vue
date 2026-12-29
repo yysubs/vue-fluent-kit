@@ -45,10 +45,13 @@ const placement = ref<PopoverPlacement>('bottom-start')
 const appearance = ref<PopoverAppearance>('normal')
 const size = ref<PopoverSize>('medium')
 const withArrow = ref(true)
+const openOnClick = ref(true)
 const openOnHover = ref(false)
+const hoverCloseDelay = ref(200)
 
 const controlledOpen = ref(false)
 const hoverOpen = ref(false)
+const customSurfaceOpen = ref(false)
 const name = ref('Design notes')
 const notify = ref(true)
 
@@ -60,11 +63,27 @@ const appearanceLabels = computed<Record<PopoverAppearance, string>>(() => ({
 
 const playgroundCode = computed(() => {
   const attrs = ['v-model="open"']
-  if (placement.value !== 'bottom-start') attrs.push(`placement="${placement.value}"`)
-  if (appearance.value !== 'normal') attrs.push(`appearance="${appearance.value}"`)
-  if (size.value !== 'medium') attrs.push(`size="${size.value}"`)
-  if (withArrow.value) attrs.push('with-arrow')
-  if (openOnHover.value) attrs.push('open-on-hover')
+  if (placement.value !== 'bottom-start') {
+    attrs.push(`placement="${placement.value}"`)
+  }
+  if (appearance.value !== 'normal') {
+    attrs.push(`appearance="${appearance.value}"`)
+  }
+  if (size.value !== 'medium') {
+    attrs.push(`size="${size.value}"`)
+  }
+  if (withArrow.value) {
+    attrs.push('with-arrow')
+  }
+  if (!openOnClick.value) {
+    attrs.push(':open-on-click="false"')
+  }
+  if (openOnHover.value) {
+    attrs.push('open-on-hover')
+  }
+  if (hoverCloseDelay.value !== 200) {
+    attrs.push(`:hover-close-delay="${hoverCloseDelay.value}"`)
+  }
   return `<VfkPopover ${attrs.join(' ')} aria-label="重命名笔记本">
   <VfkButton>打开气泡卡片</VfkButton>
   <template #content="{ close }">
@@ -96,20 +115,22 @@ const placementsCode = `<VfkPopover placement="top-start">...</VfkPopover>
 <VfkPopover placement="bottom">...</VfkPopover>
 <VfkPopover placement="bottom-end">...</VfkPopover>`
 
-const interactionCode = `<!-- 悬停触发 -->
-<VfkPopover open-on-hover placement="top" with-arrow aria-label="悬停打开">
+const interactionCode = `<!-- 仅悬停触发并自定义关闭延迟 -->
+<VfkPopover open-on-hover :open-on-click="false" :hover-close-delay="450" placement="top" with-arrow aria-label="悬停打开">
   <VfkButton>悬停打开</VfkButton>
-  <template #content><p>移出后 200ms 关闭</p></template>
+  <template #content><p>移出后 450ms 关闭</p></template>
 </VfkPopover>
 
-<!-- 浮层内富内容与受控开合 -->
-<VfkPopover v-model="controlledOpen" aria-label="重命名笔记本">
-  <VfkButton>重命名笔记本</VfkButton>
-  <template #content="{ close }">
-    <VfkInput v-model="name" />
-    <VfkCheckbox v-model="notify" label="同步通知" />
-    <VfkButton appearance="primary" @click="close">保存</VfkButton>
-  </template>
+<!-- 开启 teleport 后通过 surfaceClass / surfaceStyle 定制表面 -->
+<VfkPopover
+  v-model="customSurfaceOpen"
+  teleport
+  surface-class="demo-custom-surface"
+  :surface-style="{ minWidth: '240px', border: '1px solid var(--colorBrandStroke1)' }"
+  aria-label="表面定制"
+>
+  <VfkButton>表面定制</VfkButton>
+  <template #content="{ close }">...</template>
 </VfkPopover>`
 
 const propRows = computed<ApiRow[]>(() => [
@@ -144,10 +165,22 @@ const propRows = computed<ApiRow[]>(() => [
     description: t.value.apiWithArrow,
   },
   {
+    name: 'openOnClick',
+    type: 'boolean',
+    defaultValue: 'true',
+    description: t.value.apiOpenOnClick,
+  },
+  {
     name: 'openOnHover',
     type: 'boolean',
     defaultValue: 'false',
     description: t.value.apiOpenOnHover,
+  },
+  {
+    name: 'hoverCloseDelay',
+    type: 'number',
+    defaultValue: '200',
+    description: t.value.apiHoverCloseDelay,
   },
   {
     name: 'closeOnOutsideClick',
@@ -172,6 +205,18 @@ const propRows = computed<ApiRow[]>(() => [
     type: 'boolean',
     defaultValue: 'false',
     description: t.value.apiTeleport,
+  },
+  {
+    name: 'surfaceClass',
+    type: 'PopoverSurfaceClass',
+    defaultValue: 'undefined',
+    description: t.value.apiSurfaceClass,
+  },
+  {
+    name: 'surfaceStyle',
+    type: 'StyleValue',
+    defaultValue: 'undefined',
+    description: t.value.apiSurfaceStyle,
   },
   {
     name: 'role',
@@ -263,7 +308,16 @@ const eventRows = computed<ApiRow[]>(() => [
 
               <div class="demo-row" style="gap: 16px">
                 <VfkCheckbox v-model="withArrow" label="withArrow" />
+                <VfkCheckbox v-model="openOnClick" label="openOnClick" />
                 <VfkCheckbox v-model="openOnHover" label="openOnHover" />
+                <div class="demo-control-field" style="flex-direction: row; align-items: center; gap: 8px">
+                  <label class="demo-control-field__label" for="popover-hover-delay">hoverCloseDelay</label>
+                  <select id="popover-hover-delay" v-model.number="hoverCloseDelay" class="demo-native-select">
+                    <option :value="0">0ms</option>
+                    <option :value="200">200ms</option>
+                    <option :value="500">500ms</option>
+                  </select>
+                </div>
               </div>
 
               <div class="demo-row" style="gap: 12px; align-items: center">
@@ -273,7 +327,9 @@ const eventRows = computed<ApiRow[]>(() => [
                   :appearance="appearance"
                   :size="size"
                   :with-arrow="withArrow"
+                  :open-on-click="openOnClick"
                   :open-on-hover="openOnHover"
+                  :hover-close-delay="hoverCloseDelay"
                   :aria-label="t.sampleContentTitle"
                 >
                   <VfkButton appearance="primary">{{ t.playgroundTrigger }}</VfkButton>
@@ -390,6 +446,8 @@ const eventRows = computed<ApiRow[]>(() => [
               <VfkPopover
                 v-model="hoverOpen"
                 open-on-hover
+                :open-on-click="false"
+                :hover-close-delay="450"
                 placement="top"
                 with-arrow
                 :aria-label="t.triggerHover"
@@ -400,6 +458,30 @@ const eventRows = computed<ApiRow[]>(() => [
                 </template>
               </VfkPopover>
               <span class="demo-inline-code">{{ hoverOpen ? t.stateOpen : t.stateClosed }}</span>
+            </div>
+
+            <div class="demo-row" style="gap: 12px; align-items: center">
+              <VfkPopover
+                v-model="customSurfaceOpen"
+                teleport
+                surface-class="demo-custom-surface"
+                :surface-style="{ minWidth: '240px', border: '1px solid var(--colorBrandStroke1)' }"
+                placement="bottom-start"
+                with-arrow
+                :aria-label="t.triggerCustomSurface"
+              >
+                <VfkButton appearance="secondary">{{ t.triggerCustomSurface }}</VfkButton>
+                <template #content="{ close }">
+                  <div class="demo-stack" style="gap: 8px">
+                    <strong style="font-size: 14px">{{ t.triggerCustomSurface }}</strong>
+                    <p style="margin: 0">{{ t.cardInteractionDesc }}</p>
+                    <VfkButton appearance="primary" size="small" @click="close">
+                      {{ t.sampleSave }}
+                    </VfkButton>
+                  </div>
+                </template>
+              </VfkPopover>
+              <span class="demo-inline-code">{{ customSurfaceOpen ? t.stateOpen : t.stateClosed }}</span>
             </div>
 
             <div class="demo-row" style="gap: 12px; align-items: center">

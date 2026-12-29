@@ -19,7 +19,7 @@
 
 ## 已实现组件
 
-当前共实现 43 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
+当前共实现 44 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
 
 | 组件 | 底层实现 | 子路径导出 | 规格文档 |
 | --- | --- | --- | --- |
@@ -45,6 +45,7 @@
 | `VfkLink` | `<fluent-link>` | `@yysubs/vue-fluent-kit/link` | [src/components/link/README.md](../src/components/link/README.md) |
 | `VfkMenu` / `VfkMenuList` / `VfkMenuItem` / `VfkMenuButton` / `VfkMenuDivider` | `<fluent-menu>` / `<fluent-menu-list>` / `<fluent-menu-item>` / `<fluent-menu-button>` | `@yysubs/vue-fluent-kit/menu` | [src/components/menu/README.md](../src/components/menu/README.md) |
 | `VfkMessageBar` | `<fluent-message-bar>` | `@yysubs/vue-fluent-kit/message-bar` | [src/components/message-bar/README.md](../src/components/message-bar/README.md) |
+| `VfkMessageBubble` / `useMessageBubble` | Light DOM（fixed 定位锚点气泡） | `@yysubs/vue-fluent-kit/message-bubble` | [src/components/message-bubble/README.md](../src/components/message-bubble/README.md) |
 | `VfkNavDrawer` / `VfkNavItem` | Light DOM（内嵌抽屉 + 树形控件） | `@yysubs/vue-fluent-kit/nav-drawer` | [src/components/nav-drawer/README.md](../src/components/nav-drawer/README.md) |
 | `VfkPopover` | Light DOM（fixed 定位浮层） | `@yysubs/vue-fluent-kit/popover` | [src/components/popover/README.md](../src/components/popover/README.md) |
 | `VfkProgressBar` | `<fluent-progress-bar>` | `@yysubs/vue-fluent-kit/progress-bar` | [src/components/progress-bar/README.md](../src/components/progress-bar/README.md) |

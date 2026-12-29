@@ -45,6 +45,7 @@ export type DemoIconName =
   | 'label'
   | 'link'
   | 'message-bar'
+  | 'message-bubble'
   | 'progress-bar'
   | 'textarea'
   | 'toast'
@@ -306,6 +307,10 @@ withDefaults(
       <rect x="2.5" y="5" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.5" />
       <path d="M5.5 10h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
       <path d="m13.5 8.5 2 1.5-2 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </template>
+    <template v-else-if="name === 'message-bubble'">
+      <path d="M4.5 3.75h11A2.25 2.25 0 0 1 17.75 6v6a2.25 2.25 0 0 1-2.25 2.25H12l-2 2.5-2-2.5H4.5A2.25 2.25 0 0 1 2.25 12V6A2.25 2.25 0 0 1 4.5 3.75Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M6.5 9h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
     </template>
     <template v-else-if="name === 'progress-bar'">
       <rect x="2.5" y="8.5" width="15" height="3" rx="1.5" stroke="currentColor" stroke-width="1.2" />

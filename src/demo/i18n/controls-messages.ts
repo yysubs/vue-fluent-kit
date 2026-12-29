@@ -963,6 +963,47 @@ export interface DemoControlsMessages {
     apiValidation: string
     apiAria: string
   }
+  messageBubble: {
+    desc: string
+    catalogDesc: string
+    secIntents: string
+    secAnchors: string
+    secImperative: string
+    cardIntentsTitle: string
+    cardIntentsDesc: string
+    cardAnchorsTitle: string
+    cardAnchorsDesc: string
+    cardImperativeTitle: string
+    cardImperativeDesc: string
+    sampleNeutral: string
+    sampleInfo: string
+    sampleSuccess: string
+    sampleWarning: string
+    sampleError: string
+    btnAnchor: string
+    btnPointHint: string
+    btnSticky: string
+    btnHide: string
+    stateOpen: string
+    stateClosed: string
+    apiModelValue: string
+    apiAnchor: string
+    apiMessage: string
+    apiIntent: string
+    apiPlacement: string
+    apiWithArrow: string
+    apiOffset: string
+    apiDuration: string
+    apiCloseOnInteract: string
+    apiCloseOnEscape: string
+    apiTeleport: string
+    apiRole: string
+    apiSurface: string
+    apiUpdate: string
+    apiClose: string
+    apiSlots: string
+    apiComposable: string
+  }
   popover: {
     desc: string
     catalogDesc: string
@@ -991,16 +1032,21 @@ export interface DemoControlsMessages {
     sampleSave: string
     sampleCancel: string
     triggerHover: string
+    triggerCustomSurface: string
     apiModelValue: string
     apiPlacement: string
     apiAppearance: string
     apiSize: string
     apiWithArrow: string
+    apiOpenOnClick: string
     apiOpenOnHover: string
+    apiHoverCloseDelay: string
     apiCloseOutside: string
     apiCloseEscape: string
     apiOffset: string
     apiTeleport: string
+    apiSurfaceClass: string
+    apiSurfaceStyle: string
     apiRole: string
     apiAriaLabel: string
     apiAriaLabelledby: string
@@ -2351,13 +2397,54 @@ export const controlsZhCN: DemoControlsMessages = {
     apiValidation: '状态配色（success / warning / error），不传使用品牌色',
     apiAria: '无障碍名称通过宿主上的 aria-label / aria-labelledby 传入',
   },
+  messageBubble: {
+    desc: '参照 Fluent 2 规范实现的锚点跟随自动消失提示气泡，支持外部 DOM 元素、矩形区域与视口坐标锚定、五档语义色、定时自动关闭与全局交互收起。',
+    catalogDesc: '锚点跟随、五档语义色、定时自动关闭与交互收起',
+    secIntents: '五档语义色',
+    secAnchors: 'DOM 与坐标锚定',
+    secImperative: '命令式调用（useMessageBubble）',
+    cardIntentsTitle: 'neutral / info / success / warning / error',
+    cardIntentsDesc: 'neutral 默认无图标，其余四档内置语义图标；warning 与 error 默认使用 role="alert"。',
+    cardAnchorsTitle: '外部元素与点击坐标锚点',
+    cardAnchorsDesc: '点击按钮锚定到按钮本身，或在虚线区域任意位置点击锚定到视口坐标 { x, y }。',
+    cardImperativeTitle: 'useMessageBubble 快捷方法',
+    cardImperativeDesc: '通过 bubbleProps 一次绑定到 VfkMessageBubble，调用 success / error 等快捷方法直接触发。',
+    sampleNeutral: '已更新状态',
+    sampleInfo: '正在同步配置',
+    sampleSuccess: '已复制',
+    sampleWarning: '已达到上限',
+    sampleError: '操作失败',
+    btnAnchor: '锚定到按钮',
+    btnPointHint: '点击此处任意位置弹出坐标气泡',
+    btnSticky: '常驻气泡（duration=0）',
+    btnHide: '手动收起',
+    stateOpen: '已显示',
+    stateClosed: '已关闭',
+    apiModelValue: '打开状态，用于 v-model 双向绑定',
+    apiAnchor: '外部锚点（Element、AnchorRect 或 { x, y }）',
+    apiMessage: '气泡提示文案，未传默认插槽时生效',
+    apiIntent: '语义色（neutral / info / success / warning / error）',
+    apiPlacement: '首选方位（八方位），空间不足时自动翻转',
+    apiWithArrow: '是否显示指向锚点的箭头（默认 true）',
+    apiOffset: '与锚点的基础间距（默认 6px）',
+    apiDuration: '自动关闭毫秒数（默认 1800，设为 0 表示不自动关闭）',
+    apiCloseOnInteract: '外部点击、滚动、按键或窗口失焦时是否自动收起（默认 true）',
+    apiCloseOnEscape: '按 Escape 时是否关闭（默认 true）',
+    apiTeleport: '是否挂载到 body（默认 true）',
+    apiRole: '无障碍角色（默认随 intent 自动取 status 或 alert）',
+    apiSurface: 'surfaceClass 与 surfaceStyle，用于定制浮层表面外观',
+    apiUpdate: '打开状态变化时同步 v-model',
+    apiClose: '关闭时触发，返回关闭原因（timeout / interact / escape / programmatic）',
+    apiSlots: 'default 正文插槽与 #icon 图标插槽',
+    apiComposable: 'useMessageBubble() 返回 state、bubbleProps、show、五档语义快捷方法与 hide()',
+  },
   popover: {
-    desc: '参照 Fluent 2 Popover 规范自研的气泡卡片：浮层按触发元素定位并在空间不足时自动翻转，支持三种外观、三档尺寸、八个方位、箭头、悬停触发与受控开合。',
+    desc: '参照 Fluent 2 Popover 规范自研的气泡卡片：浮层按触发元素定位并在空间不足时自动翻转，支持三种外观、三档尺寸、八个方位、箭头、悬停与点击配置、表面定制及受控开合。',
     catalogDesc: '八个方位、三种外观与箭头，承载富交互内容',
     secAppearances: '外观（normal / inverted / brand）',
     secSizes: '尺寸与箭头',
     secPlacements: '八个方位',
-    secInteraction: '悬停与富内容',
+    secInteraction: '悬停、点击开关与表面定制',
     playgroundTrigger: '打开气泡卡片',
     stateOpen: '已打开',
     stateClosed: '已关闭',
@@ -2367,8 +2454,8 @@ export const controlsZhCN: DemoControlsMessages = {
     cardSizesDesc: 'small 12px、medium 16px、large 20px；开启箭头后浮层与触发元素之间额外预留 8px 指向空间。',
     cardPlacementsTitle: '八个方位',
     cardPlacementsDesc: '首选方位空间不足时翻到相反方位，浮层与视口四边保持 8px 留白。',
-    cardInteractionTitle: '悬停触发与富内容',
-    cardInteractionDesc: 'openOnHover 悬停打开、移出 200ms 后关闭；浮层内可放输入框、复选框与按钮，content 插槽的 close() 可直接关闭。',
+    cardInteractionTitle: '悬停延迟、禁用点击切换与表面定制',
+    cardInteractionDesc: 'openOnClick 可关闭点击切换，hoverCloseDelay 支持自定义移出延迟；surfaceClass / surfaceStyle 在开启 teleport 后依然生效。',
     sampleNormal: '普通浮层',
     sampleInverted: '反色浮层',
     sampleBrand: '品牌浮层',
@@ -2379,16 +2466,21 @@ export const controlsZhCN: DemoControlsMessages = {
     sampleSave: '保存',
     sampleCancel: '取消',
     triggerHover: '悬停打开',
+    triggerCustomSurface: 'Teleport 表面定制',
     apiModelValue: '打开状态，用于 v-model 双向绑定；不传为非受控',
     apiPlacement: '浮层方位（默认 bottom-start），空间不足自动翻转',
     apiAppearance: '外观（normal / inverted / brand）',
     apiSize: '尺寸（small / medium / large）',
     apiWithArrow: '是否渲染指向触发元素的箭头',
+    apiOpenOnClick: '是否允许点击触发元素切换开关（默认 true）',
     apiOpenOnHover: '悬停触发元素时打开，移出后延迟关闭',
+    apiHoverCloseDelay: '悬停移出后延迟关闭毫秒数（默认 200）',
     apiCloseOutside: '点击浮层与触发元素之外关闭（默认 true）',
     apiCloseEscape: '按 Escape 关闭并把焦点还给触发元素（默认 true）',
     apiOffset: '浮层与触发元素的基础间距（默认 4px）',
     apiTeleport: '浮层挂载到 body（默认 false，开启后脱离局部主题变量）',
+    apiSurfaceClass: '附加到浮层表面元素的类名（teleport 开启时同样生效）',
+    apiSurfaceStyle: '附加到浮层表面元素的样式（不覆盖内部定位坐标）',
     apiRole: '浮层语义角色（默认 dialog）',
     apiAriaLabel: '浮层的无障碍名称',
     apiAriaLabelledby: '浮层内部标题元素的 id，优先级高于 ariaLabel',
@@ -3739,13 +3831,54 @@ export const controlsZhTW: DemoControlsMessages = {
     apiValidation: '狀態配色（success / warning / error），未傳使用品牌色',
     apiAria: '無障礙名稱透過宿主上的 aria-label / aria-labelledby 傳入',
   },
+  messageBubble: {
+    desc: '參照 Fluent 2 規範實作的錨點跟隨自動消失提示氣泡，支援外部 DOM 元素、矩形區域與視窗座標錨定、五檔語意色、定時自動關閉與全域互動收合。',
+    catalogDesc: '錨點跟隨、五檔語意色、定時自動關閉與互動收合',
+    secIntents: '五檔語意色',
+    secAnchors: 'DOM 與座標錨定',
+    secImperative: '命令式呼叫（useMessageBubble）',
+    cardIntentsTitle: 'neutral / info / success / warning / error',
+    cardIntentsDesc: 'neutral 預設無圖示，其餘四檔內建語意圖示；warning 與 error 預設使用 role="alert"。',
+    cardAnchorsTitle: '外部元素與點擊座標錨點',
+    cardAnchorsDesc: '點擊按鈕錨定到按鈕本身，或在虛線區域任意位置點擊錨定到視窗座標 { x, y }。',
+    cardImperativeTitle: 'useMessageBubble 快捷方法',
+    cardImperativeDesc: '透過 bubbleProps 一次綁定到 VfkMessageBubble，呼叫 success / error 等快捷方法直接觸發。',
+    sampleNeutral: '已更新狀態',
+    sampleInfo: '正在同步設定',
+    sampleSuccess: '已複製',
+    sampleWarning: '已達到上限',
+    sampleError: '操作失敗',
+    btnAnchor: '錨定到按鈕',
+    btnPointHint: '點擊此處任意位置彈出座標氣泡',
+    btnSticky: '常駐氣泡（duration=0）',
+    btnHide: '手動收合',
+    stateOpen: '已顯示',
+    stateClosed: '已關閉',
+    apiModelValue: '開啟狀態，用於 v-model 雙向綁定',
+    apiAnchor: '外部錨點（Element、AnchorRect 或 { x, y }）',
+    apiMessage: '氣泡提示文案，未傳預設插槽時生效',
+    apiIntent: '語意色（neutral / info / success / warning / error）',
+    apiPlacement: '首選方位（八方位），空間不足時自動翻轉',
+    apiWithArrow: '是否顯示指向錨點的箭頭（預設 true）',
+    apiOffset: '與錨點的基礎間距（預設 6px）',
+    apiDuration: '自動關閉毫秒數（預設 1800，設為 0 表示不自動關閉）',
+    apiCloseOnInteract: '外部點擊、捲動、按鍵或視窗失焦時是否自動收合（預設 true）',
+    apiCloseOnEscape: '按 Escape 時是否關閉（預設 true）',
+    apiTeleport: '是否掛載到 body（預設 true）',
+    apiRole: '無障礙角色（預設隨 intent 自動取 status 或 alert）',
+    apiSurface: 'surfaceClass 與 surfaceStyle，用於自訂浮層表面外觀',
+    apiUpdate: '開啟狀態變化時同步 v-model',
+    apiClose: '關閉時觸發，回傳關閉原因（timeout / interact / escape / programmatic）',
+    apiSlots: 'default 正文插槽與 #icon 圖示插槽',
+    apiComposable: 'useMessageBubble() 回傳 state、bubbleProps、show、五檔語意快捷方法與 hide()',
+  },
   popover: {
-    desc: '參照 Fluent 2 Popover 規範自研的氣泡卡片：浮層依觸發元素定位並在空間不足時自動翻轉，支援三種外觀、三檔尺寸、八個方位、箭頭、懸停觸發與受控開合。',
+    desc: '參照 Fluent 2 Popover 規範自研的氣泡卡片：浮層依觸發元素定位並在空間不足時自動翻轉，支援三種外觀、三檔尺寸、八個方位、箭頭、懸停與點擊設定、表面自訂及受控開合。',
     catalogDesc: '八個方位、三種外觀與箭頭，承載豐富互動內容',
     secAppearances: '外觀（normal / inverted / brand）',
     secSizes: '尺寸與箭頭',
     secPlacements: '八個方位',
-    secInteraction: '懸停與豐富內容',
+    secInteraction: '懸停、點擊開關與表面自訂',
     playgroundTrigger: '開啟氣泡卡片',
     stateOpen: '已開啟',
     stateClosed: '已關閉',
@@ -3755,8 +3888,8 @@ export const controlsZhTW: DemoControlsMessages = {
     cardSizesDesc: 'small 12px、medium 16px、large 20px；開啟箭頭後浮層與觸發元素之間額外預留 8px 指向空間。',
     cardPlacementsTitle: '八個方位',
     cardPlacementsDesc: '首選方位空間不足時翻到相反方位，浮層與視窗四邊保持 8px 留白。',
-    cardInteractionTitle: '懸停觸發與豐富內容',
-    cardInteractionDesc: 'openOnHover 懸停開啟、移出 200ms 後關閉；浮層內可放輸入框、核取方塊與按鈕，content 插槽的 close() 可直接關閉。',
+    cardInteractionTitle: '懸停延遲、停用點擊切換與表面自訂',
+    cardInteractionDesc: 'openOnClick 可關閉點擊切換，hoverCloseDelay 支援自訂移出延遲；surfaceClass / surfaceStyle 在開啟 teleport 後依然生效。',
     sampleNormal: '一般浮層',
     sampleInverted: '反色浮層',
     sampleBrand: '品牌浮層',
@@ -3767,16 +3900,21 @@ export const controlsZhTW: DemoControlsMessages = {
     sampleSave: '儲存',
     sampleCancel: '取消',
     triggerHover: '懸停開啟',
+    triggerCustomSurface: 'Teleport 表面自訂',
     apiModelValue: '開啟狀態，用於 v-model 雙向綁定；不傳為非受控',
     apiPlacement: '浮層方位（預設 bottom-start），空間不足自動翻轉',
     apiAppearance: '外觀（normal / inverted / brand）',
     apiSize: '尺寸（small / medium / large）',
     apiWithArrow: '是否繪製指向觸發元素的箭頭',
+    apiOpenOnClick: '是否允許點擊觸發元素切換開關（預設 true）',
     apiOpenOnHover: '懸停觸發元素時開啟，移出後延遲關閉',
+    apiHoverCloseDelay: '懸停移出後延遲關閉毫秒數（預設 200）',
     apiCloseOutside: '點擊浮層與觸發元素之外關閉（預設 true）',
     apiCloseEscape: '按 Escape 關閉並把焦點還給觸發元素（預設 true）',
     apiOffset: '浮層與觸發元素的基礎間距（預設 4px）',
     apiTeleport: '浮層掛載到 body（預設 false，開啟後脫離區域主題變數）',
+    apiSurfaceClass: '附加到浮層表面元素的類別名（teleport 開啟時同樣生效）',
+    apiSurfaceStyle: '附加到浮層表面元素的樣式（不覆寫內部定位座標）',
     apiRole: '浮層語意角色（預設 dialog）',
     apiAriaLabel: '浮層的無障礙名稱',
     apiAriaLabelledby: '浮層內部標題元素的 id，優先於 ariaLabel',
@@ -5127,13 +5265,54 @@ export const controlsEnUS: DemoControlsMessages = {
     apiValidation: 'Validation color (success / warning / error); brand color when unset',
     apiAria: 'Accessible name comes from aria-label / aria-labelledby on the host',
   },
+  messageBubble: {
+    desc: 'Anchor-following auto-dismiss bubble built to Fluent 2 conventions, supporting external DOM elements, rects, or viewport points, five semantic intents, timed dismissal, and global interaction closing.',
+    catalogDesc: 'Anchor-following, five intents, auto-dismiss, and interaction close',
+    secIntents: 'Five Semantic Intents',
+    secAnchors: 'DOM & Point Anchoring',
+    secImperative: 'Imperative Helper (useMessageBubble)',
+    cardIntentsTitle: 'neutral / info / success / warning / error',
+    cardIntentsDesc: 'neutral omits the default icon while the others include semantic icons; warning and error default to role="alert".',
+    cardAnchorsTitle: 'External element and click-point anchors',
+    cardAnchorsDesc: 'Click the button to anchor directly to it, or click anywhere inside the dashed area to anchor to viewport coordinates { x, y }.',
+    cardImperativeTitle: 'useMessageBubble shortcuts',
+    cardImperativeDesc: 'Bind bubbleProps once onto VfkMessageBubble and trigger feedback via success / error shortcuts.',
+    sampleNeutral: 'Status updated',
+    sampleInfo: 'Syncing settings',
+    sampleSuccess: 'Copied',
+    sampleWarning: 'Limit reached',
+    sampleError: 'Action failed',
+    btnAnchor: 'Anchor to button',
+    btnPointHint: 'Click anywhere here to open a point bubble',
+    btnSticky: 'Sticky bubble (duration=0)',
+    btnHide: 'Dismiss now',
+    stateOpen: 'Visible',
+    stateClosed: 'Closed',
+    apiModelValue: 'Open state for v-model two-way binding',
+    apiAnchor: 'External anchor (Element, AnchorRect, or { x, y })',
+    apiMessage: 'Message text when the default slot is omitted',
+    apiIntent: 'Semantic intent (neutral / info / success / warning / error)',
+    apiPlacement: 'Preferred placement (eight directions) with automatic flipping',
+    apiWithArrow: 'Whether to render the anchor arrow (default true)',
+    apiOffset: 'Base gap from the anchor (default 6px)',
+    apiDuration: 'Auto-dismiss timeout in ms (default 1800; 0 disables auto-dismiss)',
+    apiCloseOnInteract: 'Close on outside click, scroll, keydown, or window blur (default true)',
+    apiCloseOnEscape: 'Close on Escape (default true)',
+    apiTeleport: 'Mount the surface to body (default true)',
+    apiRole: 'ARIA role (defaults to status or alert based on intent)',
+    apiSurface: 'surfaceClass and surfaceStyle for customizing the surface appearance',
+    apiUpdate: 'Emitted when open state changes for v-model',
+    apiClose: 'Emitted when closed with reason (timeout / interact / escape / programmatic)',
+    apiSlots: 'Default body slot and #icon slot',
+    apiComposable: 'useMessageBubble() returns state, bubbleProps, show, intent shortcuts, and hide()',
+  },
   popover: {
-    desc: 'Popover built to the Fluent 2 spec: the surface anchors to the trigger and flips when space runs out, with three appearances, three sizes, eight placements, an optional arrow, hover opening, and controlled state.',
+    desc: 'Popover built to the Fluent 2 spec: the surface anchors to the trigger and flips when space runs out, with three appearances, three sizes, eight placements, an optional arrow, hover/click controls, surface customization, and controlled state.',
     catalogDesc: 'Eight placements, three appearances, and an arrow for rich interactive content',
     secAppearances: 'Appearances (normal / inverted / brand)',
     secSizes: 'Sizes & Arrow',
     secPlacements: 'Eight Placements',
-    secInteraction: 'Hover & Rich Content',
+    secInteraction: 'Hover, Click Toggle & Surface Customization',
     playgroundTrigger: 'Open popover',
     stateOpen: 'Open',
     stateClosed: 'Closed',
@@ -5143,8 +5322,8 @@ export const controlsEnUS: DemoControlsMessages = {
     cardSizesDesc: 'small 12px, medium 16px, large 20px; enabling the arrow reserves an extra 8px pointing space between surface and trigger.',
     cardPlacementsTitle: 'Eight Placements',
     cardPlacementsDesc: 'The surface flips to the opposite side when the preferred placement lacks space and keeps 8px from the viewport edges.',
-    cardInteractionTitle: 'Hover Trigger & Rich Content',
-    cardInteractionDesc: 'openOnHover opens on hover and closes 200ms after leaving; content can host inputs, checkboxes, and buttons, and the content slot exposes close().',
+    cardInteractionTitle: 'Hover Delay, Click Toggle & Surface Customization',
+    cardInteractionDesc: 'Use openOnClick to disable click toggling, hoverCloseDelay to tune the leave delay, and surfaceClass / surfaceStyle even when teleport is enabled.',
     sampleNormal: 'Normal surface',
     sampleInverted: 'Inverted surface',
     sampleBrand: 'Brand surface',
@@ -5155,16 +5334,21 @@ export const controlsEnUS: DemoControlsMessages = {
     sampleSave: 'Save',
     sampleCancel: 'Cancel',
     triggerHover: 'Hover to open',
+    triggerCustomSurface: 'Teleport surface styling',
     apiModelValue: 'Open state for v-model two-way binding; omit for uncontrolled usage',
     apiPlacement: 'Placement (default bottom-start), flips automatically when space runs out',
     apiAppearance: 'Appearance (normal / inverted / brand)',
     apiSize: 'Size (small / medium / large)',
     apiWithArrow: 'Render an arrow pointing at the trigger',
+    apiOpenOnClick: 'Whether clicking the trigger toggles the popover (default true)',
     apiOpenOnHover: 'Open on hover and close after leaving',
+    apiHoverCloseDelay: 'Close delay in ms after pointer leaves (default 200)',
     apiCloseOutside: 'Close when clicking outside the surface and trigger (default true)',
     apiCloseEscape: 'Close on Escape and return focus to the trigger (default true)',
     apiOffset: 'Base gap between surface and trigger (default 4px)',
     apiTeleport: 'Mount the surface to body (default false; opting in loses local theme variables)',
+    apiSurfaceClass: 'Extra class applied to the surface element (works with teleport)',
+    apiSurfaceStyle: 'Extra style applied to the surface element without overriding coordinates',
     apiRole: 'Surface ARIA role (default dialog)',
     apiAriaLabel: 'Accessible name of the surface',
     apiAriaLabelledby: 'id of the heading inside the surface, taking precedence over ariaLabel',

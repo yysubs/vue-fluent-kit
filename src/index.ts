@@ -226,6 +226,23 @@ export {
 } from './components/message-bar'
 
 export {
+  VfkMessageBubble,
+  useMessageBubble,
+  type MessageBubbleAnchor,
+  type MessageBubbleBindings,
+  type MessageBubbleCloseReason,
+  type MessageBubbleIntent,
+  type MessageBubblePlacement,
+  type MessageBubbleRole,
+  type MessageBubbleShortcutOptions,
+  type MessageBubbleShowOptions,
+  type MessageBubbleState,
+  type MessageBubbleSurfaceClass,
+  type UseMessageBubbleReturn,
+  type VfkMessageBubbleProps,
+} from './components/message-bubble'
+
+export {
   VfkNavDrawer,
   VfkNavItem,
   type VfkNavDrawerProps,
@@ -238,6 +255,7 @@ export {
   type PopoverPlacement,
   type PopoverRole,
   type PopoverSize,
+  type PopoverSurfaceClass,
   type VfkPopoverProps,
 } from './components/popover'
 
