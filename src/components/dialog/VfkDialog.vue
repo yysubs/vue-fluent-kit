@@ -8,6 +8,7 @@ import {
   registerEscapeLayer,
   type EscapeLayerHandle,
 } from '../../utils/escape-stack'
+import { FOCUSABLE_SELECTOR } from '../../utils/focusable'
 import { DIALOG_CONTEXT_KEY } from './context'
 import type { VfkDialogProps } from './types'
 
@@ -15,25 +16,6 @@ interface FluentDialogElement extends HTMLElement {
   show: () => void
   hide: () => void
 }
-
-const FOCUSABLE_SELECTOR = [
-  'button',
-  '[href]',
-  'input:not([type="hidden"])',
-  'select',
-  'textarea',
-  'fluent-button',
-  'fluent-anchor-button',
-  'fluent-text-input',
-  'fluent-textarea',
-  'fluent-checkbox',
-  'fluent-switch',
-  'fluent-radio',
-  'fluent-dropdown',
-  '[tabindex]:not([tabindex="-1"])',
-]
-  .map((selector) => `${selector}:not([disabled]):not([aria-disabled="true"])`)
-  .join(', ')
 
 const props = withDefaults(defineProps<VfkDialogProps>(), {
   modelValue: false,

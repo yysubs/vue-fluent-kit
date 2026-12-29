@@ -46,7 +46,7 @@
 | `VfkMenu` / `VfkMenuList` / `VfkMenuItem` / `VfkMenuButton` / `VfkMenuDivider` | `<fluent-menu>` / `<fluent-menu-list>` / `<fluent-menu-item>` / `<fluent-menu-button>` | `@yysubs/vue-fluent-kit/menu` | [src/components/menu/README.md](../src/components/menu/README.md) |
 | `VfkMessageBar` | `<fluent-message-bar>` | `@yysubs/vue-fluent-kit/message-bar` | [src/components/message-bar/README.md](../src/components/message-bar/README.md) |
 | `VfkMessageBubble` / `useMessageBubble` | Light DOM（fixed 定位锚点气泡） | `@yysubs/vue-fluent-kit/message-bubble` | [src/components/message-bubble/README.md](../src/components/message-bubble/README.md) |
-| `VfkNavDrawer` / `VfkNavItem` | Light DOM（内嵌抽屉 + 树形控件） | `@yysubs/vue-fluent-kit/nav-drawer` | [src/components/nav-drawer/README.md](../src/components/nav-drawer/README.md) |
+| `VfkNavDrawer` / `VfkNavItem` | Light DOM（抽屉 + 树形导航 / 自定义内容） | `@yysubs/vue-fluent-kit/nav-drawer` | [src/components/nav-drawer/README.md](../src/components/nav-drawer/README.md) |
 | `VfkPopover` | Light DOM（fixed 定位浮层） | `@yysubs/vue-fluent-kit/popover` | [src/components/popover/README.md](../src/components/popover/README.md) |
 | `VfkProgressBar` | `<fluent-progress-bar>` | `@yysubs/vue-fluent-kit/progress-bar` | [src/components/progress-bar/README.md](../src/components/progress-bar/README.md) |
 | `VfkRadioGroup` / `VfkRadio` | `<fluent-radio-group>` / `<fluent-radio>` | `@yysubs/vue-fluent-kit/radio` | [src/components/radio/README.md](../src/components/radio/README.md) |

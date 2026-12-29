@@ -2065,6 +2065,53 @@ body {
   line-height: var(--lineHeightBase100);
 }
 
+.demo-nav-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+}
+
+.demo-nav-account-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXXS);
+  width: 100%;
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.demo-nav-account-card:hover {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.demo-nav-account-card:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: 1px;
+}
+
+.demo-nav-account-card--active {
+  border-color: var(--colorBrandStroke1);
+  background-color: var(--colorBrandBackground2);
+}
+
+.demo-nav-account-card__name {
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+}
+
+.demo-nav-account-card__meta {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
 /* 分隔线演示舞台：垂直方向需要父级有确定高度 */
 .demo-divider-stage {
   display: flex;

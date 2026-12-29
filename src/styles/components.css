@@ -1211,6 +1211,78 @@ fluent-textarea::part(root) {
   display: contents;
 }
 
+/* 顶部下拉抽屉：通过官方公开 ::part(dialog) 与 data-vfk-open 覆盖几何位置与垂直动效 */
+fluent-drawer[position='top']::part(dialog) {
+  width: var(--drawer-width, 100%);
+  max-width: 100%;
+  height: var(--vfk-drawer-height, auto);
+  max-height: var(--vfk-drawer-max-height, calc(100vh - var(--vfk-drawer-top-offset, 0px)));
+  top: var(--vfk-drawer-top-offset, 0px);
+  bottom: auto;
+  inset-inline: 0;
+  margin-block: 0;
+  margin-inline: auto;
+  border-inline-start-color: var(--colorTransparentStroke);
+  border-bottom: var(--strokeWidthThin) solid var(--drawer-separator, var(--colorNeutralStroke2));
+}
+
+fluent-drawer[position='top'][type='inline'] {
+  width: 100%;
+  height: auto;
+}
+
+fluent-drawer[position='top'][type='inline']::part(dialog) {
+  position: relative;
+  top: auto;
+  max-height: var(--vfk-drawer-max-height, none);
+  box-shadow: none;
+}
+
+fluent-drawer[position='top'] fluent-drawer-body {
+  max-height: var(--vfk-drawer-max-height, calc(100vh - var(--vfk-drawer-top-offset, 0px)));
+}
+
+fluent-drawer[position='top'][type='inline'] fluent-drawer-body {
+  max-height: var(--vfk-drawer-max-height, none);
+}
+
+fluent-drawer[position='top'] fluent-drawer-body::part(content) {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  fluent-drawer[position='top']::part(dialog) {
+    transform: translateY(calc(-100% - var(--vfk-drawer-top-offset, 0px)));
+    transition-timing-function: var(--curveAccelerateMid);
+  }
+
+  fluent-drawer[position='top'][data-vfk-open]::part(dialog) {
+    transform: translateY(0);
+    transition-timing-function: var(--curveDecelerateMid);
+  }
+
+  @starting-style {
+    fluent-drawer[position='top'][data-vfk-open]::part(dialog) {
+      transform: translateY(calc(-100% - var(--vfk-drawer-top-offset, 0px)));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  fluent-drawer[position='top']::part(dialog),
+  fluent-drawer[position='top'][data-vfk-open]::part(dialog) {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  fluent-drawer[position='top']::part(dialog) {
+    border-bottom-color: CanvasText;
+  }
+}
+
 /* 官方 fluent-image 默认是行内元素，指定的宽高不会生效，这里改为 inline-block */
 .vfk-image {
   display: inline-block;
@@ -1845,11 +1917,18 @@ fluent-textarea::part(root) {
   height: 100%;
 }
 
+.vfk-nav-drawer[position='top'] {
+  height: auto;
+}
+
 .vfk-nav-drawer::part(dialog) {
-  display: flex;
   flex-direction: column;
   overflow: hidden;
   background-color: var(--colorNeutralBackground4);
+}
+
+.vfk-nav-drawer[data-vfk-open]::part(dialog) {
+  display: flex;
 }
 
 .vfk-nav-drawer__header {

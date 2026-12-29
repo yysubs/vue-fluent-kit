@@ -1,8 +1,8 @@
 /** 抽屉呈现类型，对齐官方 fluent-drawer type */
 export type DrawerType = 'modal' | 'non-modal' | 'inline'
 
-/** 抽屉滑出位置，对齐官方 fluent-drawer position */
-export type DrawerPosition = 'start' | 'end'
+/** 抽屉滑出位置，除官方 start / end 外支持 top 顶部下拉展开 */
+export type DrawerPosition = 'start' | 'end' | 'top'
 
 /** 抽屉预设宽度，对齐官方 fluent-drawer size */
 export type DrawerSize = 'small' | 'medium' | 'large' | 'full'
@@ -18,6 +18,12 @@ export interface VfkDrawerProps {
   size?: DrawerSize
   /** 自定义宽度，优先于 size，映射到官方 --drawer-width */
   width?: string
+  /** 顶部抽屉自定义高度，映射到 --vfk-drawer-height */
+  height?: string
+  /** 顶部抽屉最大高度，映射到 --vfk-drawer-max-height */
+  maxHeight?: string
+  /** 顶部抽屉距视口顶部的偏移量（如固定顶栏高度），映射到 --vfk-drawer-top-offset */
+  topOffset?: string
   /** 外部标题元素的 id，未传时自动关联 VfkDrawerBody 的标题 */
   ariaLabelledby?: string
   /** 外部描述元素的 id */

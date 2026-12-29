@@ -1,13 +1,13 @@
 # VfkNavDrawer / VfkNavItem（侧栏导航）
 
-参照 Fluent 2 侧栏导航规范，使用 `VfkDrawer`（`inline` 类型）承载 `VfkTree` 导航列表，并按 Fluent 2 Design Tokens 自研导航项外观。官方 `@fluentui/web-components` v3 未提供 `<fluent-nav>` 自定义元素。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
+参照 Fluent 2 侧栏导航规范，使用 `VfkDrawer` 承载 `VfkTree` 导航列表或自定义内容，并按 Fluent 2 Design Tokens 自研导航项外观。官方 `@fluentui/web-components` v3 未提供 `<fluent-nav>` 自定义元素。通用约定见 [components.md](../../../docs/components.md)，变量规范见 [design-tokens.md](../../../docs/design-tokens.md)。
 
-- **实现方式**：Light DOM 组合，`VfkNavDrawer` 负责内嵌抽屉外壳、选中值同步与头部/底部区域，`VfkNavItem` 基于 `VfkTreeItem` 提供导航项外观与插槽
+- **实现方式**：Light DOM 组合，`VfkNavDrawer` 负责抽屉外壳（默认 `inline`，可切换为 `modal` / `non-modal` 或 `position="top"`）、选中值同步、自定义 `#content` 内容与头部/底部区域；`VfkNavItem` 基于 `VfkTreeItem` 提供导航项外观与插槽
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/nav-drawer`
 
 ## 外观与尺寸
 
-- **抽屉**：固定为 `inline` 类型，默认宽度 `260px`，底色 `colorNeutralBackground4`，高度跟随父容器；主体在头部与底部之间滚动。
+- **抽屉**：默认为 `inline` 类型，侧边展开时默认宽度 `260px`、`position="top"` 时默认铺满宽度；底色 `colorNeutralBackground4`，侧边高度跟随父容器，`position="top"` 时高度自适应内容；主体在头部与底部之间滚动。窄屏场景可动态切换为 `modal` / `non-modal` 浮层或 `position="top"` 下拉面板。
 - **导航项**：
   - 圆角 `borderRadiusMedium`，内边距 `spacingVerticalMNudge spacingHorizontalS spacingVerticalMNudge spacingHorizontalMNudge`，最小高度 `40px`，排版 `body1`，默认文字 `colorNeutralForeground2`。
   - 悬停底色 `colorNeutralBackground4Hover`，按下底色 `colorNeutralBackground4Pressed`。
@@ -22,18 +22,28 @@
 - **Props**：
   - `modelValue?: string`（当前选中导航项的 `value`，用于 `v-model` 双向绑定）
   - `title?: string`（头部标题文案，未传 `#header` 插槽时生效）
-  - `width?: string`（默认 `'260px'`，映射到抽屉的 `--drawer-width`）
+  - `type?: 'inline' | 'modal' | 'non-modal'`（抽屉呈现类型，默认 `'inline'`）
+  - `open?: boolean`（打开状态，支持 `v-model:open`；未传时 `inline` 默认展开，`modal` / `non-modal` 默认关闭）
+  - `position?: 'start' | 'end' | 'top'`（滑出位置，默认 `'start'`）
+  - `size?: 'small' | 'medium' | 'large' | 'full'`（预设宽度，转发至 `VfkDrawer`）
+  - `width?: string`（自定义宽度，映射到 `--drawer-width`；`position !== 'top'` 时默认 `'260px'`，`position === 'top'` 时默认铺满宽度）
+  - `height?: string`（顶部抽屉自定义高度，映射到 `--vfk-drawer-height`）
+  - `maxHeight?: string`（顶部抽屉最大高度，映射到 `--vfk-drawer-max-height`）
+  - `topOffset?: string`（顶部抽屉距视口顶部的偏移量，映射到 `--vfk-drawer-top-offset`）
   - `ariaLabel?: string`（导航区无障碍名称，默认 `'主导航'`）
 - **Emits**：
   - `update:modelValue: [value: string]`
   - `change: [value: string, event: Event]`
+  - `update:open: [open: boolean]`
+  - `open-change: [open: boolean, event: Event]`
 - **Slots**：
   - `header`：头部内容（优先于 `title` 属性，适合放品牌标识）
   - `header-actions`：头部右侧操作区
-  - `default`：导航项列表（放置 `VfkNavItem`）
+  - `content`：自定义非树形内容（如卡片列表）；传入后跳过内部 `VfkTree`，直接渲染于主体区域
+  - `default`：导航项列表（放置 `VfkNavItem`，未传 `#content` 时由内部 `VfkTree` 包裹）
   - `footer`：底部区域（放置版本号、设置入口等）
-- **Expose**：`{ el, focus, blur }`
-- **属性透传**：`class`、`style` 等属性透传到抽屉宿主元素。
+- **Expose**：`{ el, focus, blur, show, hide }`（使用 `#content` 时，`focus()` 聚焦主体区域内首个可聚焦元素）
+- **属性传递**：`class`、`style` 等属性传递到抽屉宿主元素。
 
 ### `VfkNavItem`
 
@@ -86,5 +96,5 @@ const current = ref('overview')
 
 ## 可访问性与手动验证
 
-- **可访问性**：抽屉宿主设置 `role="navigation"`，并通过 `aria-label`（默认「主导航」）提供无障碍名称；导航项保留官方 `role="tree"` / `role="treeitem"`、`aria-selected`、`aria-expanded` 与 focusgroup 方向键导航（`ArrowUp` / `ArrowDown` 移动焦点，`ArrowRight` 展开，`ArrowLeft` 收起，`Enter` / `Space` 选中或切换分组）。选中状态通过 `aria-selected` 暴露，左侧竖条仅作视觉强调。
-- **手动验证**：预览页覆盖受控 `v-model` 选中、头部标题与右侧操作、底部区域、图标与计数插槽、可展开分组、默认 `260px` 宽度以及浅色/深色主题、品牌色切换、高对比度与键盘方向键导航。
+- **可访问性**：`inline` 与 `non-modal` 模式下抽屉宿主设置 `role="navigation"`，`modal` 模式下保留原生 `dialog` 语义，均通过 `aria-label`（默认「主导航」）提供无障碍名称；使用默认插槽时，导航项保留官方 `role="tree"` / `role="treeitem"`、`aria-selected`、`aria-expanded` 与 focusgroup 方向键导航（`ArrowUp` / `ArrowDown` 移动焦点，`ArrowRight` 展开，`ArrowLeft` 收起，`Enter` / `Space` 选中或切换分组）。选中状态通过 `aria-selected` 暴露，左侧竖条仅作视觉强调。
+- **手动验证**：预览页覆盖受控 `v-model` 选中、头部标题与右侧操作、底部区域、图标与计数插槽、可展开分组、`inline` / `modal` / `position="top"` 响应式切换与 `v-model:open`、`#content` 自定义卡片列表，以及浅色/深色主题、品牌色切换、高对比度与键盘方向键导航。

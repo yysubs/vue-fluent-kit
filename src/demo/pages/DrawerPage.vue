@@ -4,6 +4,7 @@ import {
   VfkButton,
   VfkDrawer,
   VfkDrawerBody,
+  type DrawerPosition,
   type DrawerSize,
   type DrawerType,
 } from '../../index'
@@ -24,12 +25,14 @@ const tocItems = computed<TocItem[]>(() => [
 
 const open = ref(false)
 const type = ref<DrawerType>('modal')
+const position = ref<DrawerPosition>('start')
 const size = ref<DrawerSize>('medium')
 
 const modalOpen = ref(false)
 const nonModalOpen = ref(false)
 const inlineOpen = ref(true)
 const endOpen = ref(false)
+const topOpen = ref(false)
 
 const typeLabels = computed<Record<DrawerType, string>>(() => ({
   'modal': messages.value.controls.drawer.btnModal,
@@ -37,20 +40,32 @@ const typeLabels = computed<Record<DrawerType, string>>(() => ({
   'inline': messages.value.controls.drawer.btnInline,
 }))
 
-const playgroundCode = computed(() => `<VfkDrawer v-model="open" type="${type.value}" size="${size.value}">
+const playgroundCode = computed(() => {
+  const offsetAttr = position.value === 'top' ? ' top-offset="56px" max-height="60vh"' : ''
+  return `<VfkDrawer v-model="open" type="${type.value}" position="${position.value}" size="${size.value}"${offsetAttr}>
   <VfkDrawerBody :title="title">
     {{ body }}
     <template #footer>
       <VfkButton appearance="primary">${messages.value.controls.drawer.footerApply}</VfkButton>
     </template>
   </VfkDrawerBody>
-</VfkDrawer>`)
+</VfkDrawer>`
+})
 
 const typesCode = `<VfkDrawer v-model="modalOpen" type="modal">...</VfkDrawer>
 <VfkDrawer v-model="nonModalOpen" type="non-modal">...</VfkDrawer>
 <VfkDrawer v-model="inlineOpen" type="inline" size="small">...</VfkDrawer>`
 
 const positionCode = `<VfkDrawer v-model="endOpen" position="end" width="420px">
+  <VfkDrawerBody title="Filters">
+    <p>...</p>
+    <template #footer>
+      <VfkButton appearance="primary">Apply filters</VfkButton>
+    </template>
+  </VfkDrawerBody>
+</VfkDrawer>`
+
+const topCode = `<VfkDrawer v-model="topOpen" type="non-modal" position="top" top-offset="56px" max-height="60vh">
   <VfkDrawerBody title="Filters">
     <p>...</p>
     <template #footer>
@@ -74,7 +89,7 @@ const propRows = computed<ApiRow[]>(() => [
   },
   {
     name: 'position / size',
-    type: "'start' | 'end' / 'small' | 'medium' | 'large' | 'full'",
+    type: "'start' | 'end' | 'top' / 'small' | 'medium' | 'large' | 'full'",
     defaultValue: "'start' / 'medium'",
     description: messages.value.controls.drawer.apiPositionSize,
   },
@@ -83,6 +98,12 @@ const propRows = computed<ApiRow[]>(() => [
     type: 'string',
     defaultValue: 'undefined',
     description: messages.value.controls.drawer.apiWidth,
+  },
+  {
+    name: 'height / maxHeight / topOffset',
+    type: 'string',
+    defaultValue: 'undefined',
+    description: messages.value.controls.drawer.apiHeightOffset,
   },
   {
     name: 'ariaLabelledby / ariaDescribedby',
@@ -142,11 +163,15 @@ const eventSlotRows = computed<ApiRow[]>(() => [
               {{ typeLabels[type] }}
             </VfkButton>
 
-            <VfkDrawer v-model="open" :type="type" :size="size">
-              <VfkDrawerBody
-                :title="messages.controls.drawer.sampleTitle"
-                :close-label="messages.controls.drawer.footerApply"
-              >
+            <VfkDrawer
+              v-model="open"
+              :type="type"
+              :position="position"
+              :size="size"
+              :top-offset="position === 'top' ? '56px' : undefined"
+              :max-height="position === 'top' ? '60vh' : undefined"
+            >
+              <VfkDrawerBody :title="messages.controls.drawer.sampleTitle">
                 <p>{{ messages.controls.drawer.sampleBody }}</p>
                 <template #footer>
                   <VfkButton appearance="primary" @click="open = false">
@@ -173,6 +198,15 @@ const eventSlotRows = computed<ApiRow[]>(() => [
                 <option value="modal">modal</option>
                 <option value="non-modal">non-modal</option>
                 <option value="inline">inline</option>
+              </select>
+            </div>
+
+            <div class="demo-control-field">
+              <label class="demo-control-field__label" for="drw-position">position</label>
+              <select id="drw-position" v-model="position" class="demo-native-select">
+                <option value="start">start</option>
+                <option value="end">end</option>
+                <option value="top">top</option>
               </select>
             </div>
 
@@ -285,6 +319,35 @@ const eventSlotRows = computed<ApiRow[]>(() => [
                   {{ messages.controls.drawer.btnModal }}
                 </VfkButton>
                 <VfkButton appearance="primary" @click="endOpen = false">
+                  {{ messages.controls.drawer.footerApply }}
+                </VfkButton>
+              </template>
+            </VfkDrawerBody>
+          </VfkDrawer>
+        </DemoCard>
+
+        <DemoCard
+          :title="messages.controls.drawer.cardTopTitle"
+          :description="messages.controls.drawer.cardTopDesc"
+          :code="topCode"
+        >
+          <div class="demo-row">
+            <VfkButton appearance="primary" @click="topOpen = !topOpen">
+              {{ messages.controls.drawer.btnTop }}
+            </VfkButton>
+          </div>
+
+          <VfkDrawer
+            v-model="topOpen"
+            type="non-modal"
+            position="top"
+            top-offset="56px"
+            max-height="60vh"
+          >
+            <VfkDrawerBody :title="messages.controls.drawer.sampleTitle">
+              <p>{{ messages.controls.drawer.sampleBody }}</p>
+              <template #footer>
+                <VfkButton appearance="primary" @click="topOpen = false">
                   {{ messages.controls.drawer.footerApply }}
                 </VfkButton>
               </template>

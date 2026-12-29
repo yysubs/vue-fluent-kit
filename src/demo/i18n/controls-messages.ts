@@ -743,6 +743,7 @@ export interface DemoControlsMessages {
     btnNonModal: string
     btnInline: string
     btnEnd: string
+    btnTop: string
     stateLabel: string
     stateOpen: string
     stateClosed: string
@@ -750,10 +751,13 @@ export interface DemoControlsMessages {
     cardTypesDesc: string
     cardPositionTitle: string
     cardPositionDesc: string
+    cardTopTitle: string
+    cardTopDesc: string
     apiModelValue: string
     apiType: string
     apiPositionSize: string
     apiWidth: string
+    apiHeightOffset: string
     apiAria: string
     apiUpdate: string
     apiOpenChange: string
@@ -765,6 +769,8 @@ export interface DemoControlsMessages {
     catalogDesc: string
     secBasic: string
     secNested: string
+    secResponsive: string
+    secCustomContent: string
     sampleTitle: string
     sampleFooter: string
     headerActionLabel: string
@@ -779,16 +785,39 @@ export interface DemoControlsMessages {
     itemChangelog: string
     stateLabel: string
     stateNone: string
+    stateOpenLabel: string
+    stateOpen: string
+    stateClosed: string
+    modeInline: string
+    modeModal: string
+    modeTop: string
+    btnToggleOverlay: string
+    accountPrimary: string
+    accountPrimaryMeta: string
+    accountSecondary: string
+    accountSecondaryMeta: string
+    accountGuest: string
+    accountGuestMeta: string
     cardBasicTitle: string
     cardBasicDesc: string
     cardNestedTitle: string
     cardNestedDesc: string
+    cardResponsiveTitle: string
+    cardResponsiveDesc: string
+    cardCustomTitle: string
+    cardCustomDesc: string
     apiModelValue: string
     apiTitle: string
+    apiType: string
+    apiOpen: string
+    apiPositionSize: string
     apiWidth: string
+    apiHeightOffset: string
     apiAriaLabel: string
     apiUpdate: string
     apiChange: string
+    apiUpdateOpen: string
+    apiOpenChange: string
     apiSlots: string
     apiItemValue: string
     apiItemLabel: string
@@ -2164,8 +2193,8 @@ export const controlsZhCN: DemoControlsMessages = {
     apiUseDialog: '返回 DialogController，提供 current / queue / count 与 alert / confirm / open / close / clear',
   },
   drawer: {
-    catalogDesc: '模态、非模态与内嵌三种抽屉，左右滑出与四档预设宽度',
-    desc: '薄封装官方 <fluent-drawer> 与 <fluent-drawer-body>，支持 modal / non-modal / inline 三种类型、左右两侧滑出、四档预设宽度与自定义宽度。',
+    catalogDesc: '模态、非模态与内嵌三种抽屉，支持左右滑出、顶部下拉与偏移量',
+    desc: '薄封装官方 <fluent-drawer> 与 <fluent-drawer-body>，支持 modal / non-modal / inline 三种类型、左右两侧滑出、顶部下拉展开（含高度与顶栏偏移）、四档预设宽度与自定义宽度。',
     secTypes: '三种呈现类型',
     secPosition: '位置、尺寸与底部操作区',
     sampleTitle: '筛选条件',
@@ -2175,6 +2204,7 @@ export const controlsZhCN: DemoControlsMessages = {
     btnNonModal: '无遮罩浮层',
     btnInline: '内嵌抽屉',
     btnEnd: '从右侧滑出',
+    btnTop: '从顶部下拉',
     stateLabel: '当前状态',
     stateOpen: '已打开',
     stateClosed: '已关闭',
@@ -2182,10 +2212,13 @@ export const controlsZhCN: DemoControlsMessages = {
     cardTypesDesc: 'modal 带遮罩与焦点陷阱，non-modal 不锁背景焦点，inline 直接排入文档流。',
     cardPositionTitle: 'position="end" 与自定义宽度',
     cardPositionDesc: '右侧滑出时可配合 width 覆盖预设宽度，底部 #footer 固定操作按钮。',
+    cardTopTitle: 'position="top" 顶部下拉与顶栏偏移',
+    cardTopDesc: '默认铺满宽度并从顶部滑下，可通过 topOffset 避开固定顶栏，配合 height 或 maxHeight 限制面板高度。',
     apiModelValue: '打开状态，用于 v-model 双向绑定',
-    apiType: '呈现类型（modal / non-modal / inline）',
-    apiPositionSize: '滑出位置（start / end）与预设宽度（small / medium / large / full）',
+    apiType: '呈现类型（modal / non-modal / inline），展开时动态切换会平滑重建原生 dialog',
+    apiPositionSize: '滑出位置（start / end / top）与预设宽度（small / medium / large / full）',
     apiWidth: '自定义宽度，优先于 size',
+    apiHeightOffset: '顶部抽屉的 height / maxHeight 与距顶偏移量 topOffset',
     apiAria: 'ariaLabelledby 与 ariaDescribedby，未传时自动关联内部标题',
     apiUpdate: '打开状态变化时同步更新 v-model',
     apiOpenChange: '打开状态变化时触发，附带原生事件对象',
@@ -2193,10 +2226,12 @@ export const controlsZhCN: DemoControlsMessages = {
     apiBody: 'VfkDrawerBody 支持 title、closable、closeLabel 以及 title / close / footer / default 插槽',
   },
   navDrawer: {
-    desc: '基于 VfkDrawer（inline）与 VfkTree 组合的侧栏导航，支持受控选中、可展开分组、头部与底部区域。',
-    catalogDesc: '内嵌侧栏、v-model 选中与可展开分组',
+    desc: '基于 VfkDrawer 与 VfkTree 组合的导航抽屉，默认内嵌 260px，支持切换为 modal / non-modal 或顶部下拉，并提供 #content 插槽承载非树形内容。',
+    catalogDesc: '响应式侧栏 / 顶部下拉、v-model 选中、分组与自定义内容',
     secBasic: '受控选中与头部区域',
     secNested: '可展开分组与底部区域',
+    secResponsive: '响应式浮层与顶部下拉',
+    secCustomContent: '自定义非树形内容（#content）',
     sampleTitle: 'Fluent 示例',
     sampleFooter: 'Fluent 2 · 组件库',
     headerActionLabel: '新建',
@@ -2211,17 +2246,40 @@ export const controlsZhCN: DemoControlsMessages = {
     itemChangelog: '更新记录',
     stateLabel: '当前选中',
     stateNone: '未选择',
+    stateOpenLabel: '抽屉状态',
+    stateOpen: '已展开',
+    stateClosed: '已收起',
+    modeInline: 'inline（内嵌）',
+    modeModal: 'modal（遮罩侧栏）',
+    modeTop: 'top（顶部下拉）',
+    btnToggleOverlay: '展开导航抽屉',
+    accountPrimary: '主账号',
+    accountPrimaryMeta: '管理员 · 已连接 3 个媒体库',
+    accountSecondary: '家庭成员',
+    accountSecondaryMeta: '标准权限 · 儿童内容过滤',
+    accountGuest: '访客预览',
+    accountGuestMeta: '只读访问 · 临时会话',
     cardBasicTitle: '默认宽度与受控选中',
     cardBasicDesc: 'drawer 默认为 260px 内嵌布局，点击导航项同步 v-model 并显示左侧品牌色竖条。',
     cardNestedTitle: '分组与底部区域',
     cardNestedDesc: '分组项设置 selectable=false 只负责展开收起，子级导航项参与选中；底部区域放置版本号或操作入口。',
+    cardResponsiveTitle: 'inline / modal / position="top" 切换',
+    cardResponsiveDesc: '窄屏可切换为遮罩侧栏或避开固定顶栏的顶部下拉面板，配合 v-model:open 控制开合。',
+    cardCustomTitle: '使用 #content 承载账号卡片列表',
+    cardCustomDesc: '传入 #content 后会跳过内部 VfkTree，可自由渲染卡片列表或表单等非树形内容。',
     apiModelValue: '当前选中导航项的值，用于 v-model 双向绑定',
     apiTitle: '头部标题文案，未传 #header 插槽时生效',
-    apiWidth: '抽屉宽度，默认 260px',
+    apiType: '抽屉呈现类型（inline / modal / non-modal），默认 inline',
+    apiOpen: '打开状态（v-model:open）；未传时 inline 默认展开，浮层默认关闭',
+    apiPositionSize: '滑出位置（start / end / top）与预设宽度（small / medium / large / full）',
+    apiWidth: '自定义宽度；position 非 top 时默认 260px，为 top 时默认铺满宽度',
+    apiHeightOffset: '顶部下拉抽屉的 height / maxHeight 与顶栏偏移 topOffset',
     apiAriaLabel: '导航区无障碍名称，默认「主导航」',
     apiUpdate: '选中项变化时同步更新 v-model',
     apiChange: '选中项变化时触发，附带原生事件对象',
-    apiSlots: 'header、header-actions、default 与 footer 插槽',
+    apiUpdateOpen: '打开状态变化时同步更新 v-model:open',
+    apiOpenChange: '打开状态变化时触发，附带原生事件对象',
+    apiSlots: 'header、header-actions、content、default 与 footer 插槽；传入 #content 时跳过内部 VfkTree',
     apiItemValue: '导航项唯一标识，与 VfkNavDrawer 的 modelValue 对应',
     apiItemLabel: '导航项文案，未传默认插槽时生效',
     apiItemSelectable: '是否参与选中；设为 false 时点击仅切换展开收起',
@@ -3596,8 +3654,8 @@ export const controlsZhTW: DemoControlsMessages = {
     apiUseDialog: '回傳 DialogController，提供 current / queue / count 與 alert / confirm / open / close / clear',
   },
   drawer: {
-    catalogDesc: '模態、非模態與內嵌三種抽屜，左右滑出與四段預設寬度',
-    desc: '薄封裝官方 <fluent-drawer> 與 <fluent-drawer-body>，支援 modal / non-modal / inline 三種類型、左右兩側滑出、四段預設寬度與自訂寬度。',
+    catalogDesc: '模態、非模態與內嵌三種抽屜，支援左右滑出、頂部下拉與偏移量',
+    desc: '薄封裝官方 <fluent-drawer> 與 <fluent-drawer-body>，支援 modal / non-modal / inline 三種類型、左右兩側滑出、頂部下拉展開（含高度與頂列偏移）、四段預設寬度與自訂寬度。',
     secTypes: '三種呈現類型',
     secPosition: '位置、尺寸與底部操作區',
     sampleTitle: '篩選條件',
@@ -3607,6 +3665,7 @@ export const controlsZhTW: DemoControlsMessages = {
     btnNonModal: '無遮罩浮層',
     btnInline: '內嵌抽屜',
     btnEnd: '從右側滑出',
+    btnTop: '從頂部下拉',
     stateLabel: '目前狀態',
     stateOpen: '已開啟',
     stateClosed: '已關閉',
@@ -3614,10 +3673,13 @@ export const controlsZhTW: DemoControlsMessages = {
     cardTypesDesc: 'modal 帶遮罩與焦點陷阱，non-modal 不鎖背景焦點，inline 直接排入文件流。',
     cardPositionTitle: 'position="end" 與自訂寬度',
     cardPositionDesc: '右側滑出時可搭配 width 覆寫預設寬度，底部 #footer 固定操作按鈕。',
+    cardTopTitle: 'position="top" 頂部下拉與頂列偏移',
+    cardTopDesc: '預設鋪滿寬度並從頂部滑下，可透過 topOffset 避開固定頂列，搭配 height 或 maxHeight 限制面板高度。',
     apiModelValue: '開啟狀態，用於 v-model 雙向綁定',
-    apiType: '呈現類型（modal / non-modal / inline）',
-    apiPositionSize: '滑出位置（start / end）與預設寬度（small / medium / large / full）',
+    apiType: '呈現類型（modal / non-modal / inline），展開時動態切換會平滑重建原生 dialog',
+    apiPositionSize: '滑出位置（start / end / top）與預設寬度（small / medium / large / full）',
     apiWidth: '自訂寬度，優先於 size',
+    apiHeightOffset: '頂部抽屜的 height / maxHeight 與距頂偏移量 topOffset',
     apiAria: 'ariaLabelledby 與 ariaDescribedby，未傳時自動關聯內部標題',
     apiUpdate: '開啟狀態變化時同步更新 v-model',
     apiOpenChange: '開啟狀態變化時觸發，附帶原生事件物件',
@@ -3625,10 +3687,12 @@ export const controlsZhTW: DemoControlsMessages = {
     apiBody: 'VfkDrawerBody 支援 title、closable、closeLabel 以及 title / close / footer / default 插槽',
   },
   navDrawer: {
-    desc: '基於 VfkDrawer（inline）與 VfkTree 組合的側欄導覽，支援受控選取、可展開分組、頭部與底部區域。',
-    catalogDesc: '內嵌側欄、v-model 選取與可展開分組',
+    desc: '基於 VfkDrawer 與 VfkTree 組合的導覽抽屜，預設內嵌 260px，支援切換為 modal / non-modal 或頂部下拉，並提供 #content 插槽承載非樹狀內容。',
+    catalogDesc: '響應式側欄 / 頂部下拉、v-model 選取、分組與自訂內容',
     secBasic: '受控選取與頭部區域',
     secNested: '可展開分組與底部區域',
+    secResponsive: '響應式浮層與頂部下拉',
+    secCustomContent: '自訂非樹狀內容（#content）',
     sampleTitle: 'Fluent 範例',
     sampleFooter: 'Fluent 2 · 元件庫',
     headerActionLabel: '新增',
@@ -3643,17 +3707,40 @@ export const controlsZhTW: DemoControlsMessages = {
     itemChangelog: '更新記錄',
     stateLabel: '目前選取',
     stateNone: '未選取',
+    stateOpenLabel: '抽屜狀態',
+    stateOpen: '已展開',
+    stateClosed: '已收合',
+    modeInline: 'inline（內嵌）',
+    modeModal: 'modal（遮罩側欄）',
+    modeTop: 'top（頂部下拉）',
+    btnToggleOverlay: '展開導覽抽屜',
+    accountPrimary: '主帳號',
+    accountPrimaryMeta: '管理員 · 已連接 3 個媒體庫',
+    accountSecondary: '家庭成員',
+    accountSecondaryMeta: '標準權限 · 兒童內容篩選',
+    accountGuest: '訪客預覽',
+    accountGuestMeta: '唯讀存取 · 暫時工作階段',
     cardBasicTitle: '預設寬度與受控選取',
     cardBasicDesc: 'drawer 預設為 260px 內嵌版面，點擊導覽項同步 v-model 並顯示左側品牌色直條。',
     cardNestedTitle: '分組與底部區域',
     cardNestedDesc: '分組項設定 selectable=false 僅負責展開收合，子層導覽項參與選取；底部區域放置版本號或操作入口。',
+    cardResponsiveTitle: 'inline / modal / position="top" 切換',
+    cardResponsiveDesc: '窄螢幕可切換為遮罩側欄或避開固定頂列的頂部下拉面板，搭配 v-model:open 控制開合。',
+    cardCustomTitle: '使用 #content 承載帳號卡片清單',
+    cardCustomDesc: '傳入 #content 後會跳過內部 VfkTree，可自由繪製卡片清單或表單等非樹狀內容。',
     apiModelValue: '目前選取導覽項的值，用於 v-model 雙向綁定',
     apiTitle: '頭部標題文案，未傳 #header 插槽時生效',
-    apiWidth: '抽屜寬度，預設 260px',
+    apiType: '抽屜呈現類型（inline / modal / non-modal），預設 inline',
+    apiOpen: '開啟狀態（v-model:open）；未傳時 inline 預設展開，浮層預設關閉',
+    apiPositionSize: '滑出位置（start / end / top）與預設寬度（small / medium / large / full）',
+    apiWidth: '自訂寬度；position 非 top 時預設 260px，為 top 時預設鋪滿寬度',
+    apiHeightOffset: '頂部下拉抽屜的 height / maxHeight 與頂列偏移 topOffset',
     apiAriaLabel: '導覽區無障礙名稱，預設「主导航」',
     apiUpdate: '選取項變化時同步更新 v-model',
     apiChange: '選取項變化時觸發，附帶原生事件物件',
-    apiSlots: 'header、header-actions、default 與 footer 插槽',
+    apiUpdateOpen: '開啟狀態變化時同步更新 v-model:open',
+    apiOpenChange: '開啟狀態變化時觸發，附帶原生事件物件',
+    apiSlots: 'header、header-actions、content、default 與 footer 插槽；傳入 #content 時跳過內部 VfkTree',
     apiItemValue: '導覽項唯一識別，與 VfkNavDrawer 的 modelValue 對應',
     apiItemLabel: '導覽項文案，未傳預設插槽時生效',
     apiItemSelectable: '是否參與選取；設為 false 時點擊僅切換展開收合',
@@ -5028,8 +5115,8 @@ export const controlsEnUS: DemoControlsMessages = {
     apiUseDialog: 'Returns DialogController with current / queue / count and alert / confirm / open / close / clear',
   },
   drawer: {
-    catalogDesc: 'Modal, non-modal, and inline panels with start/end placement and four preset widths',
-    desc: 'Thin Vue wrapper over official <fluent-drawer> and <fluent-drawer-body> supporting modal / non-modal / inline types, start or end placement, four preset widths, and custom widths.',
+    catalogDesc: 'Modal, non-modal, and inline panels with start, end, and top dropdown placement',
+    desc: 'Thin Vue wrapper over official <fluent-drawer> and <fluent-drawer-body> supporting modal / non-modal / inline types, start / end / top placement (with height and top offset), four preset widths, and custom widths.',
     secTypes: 'Three Drawer Types',
     secPosition: 'Placement, Size & Footer Actions',
     sampleTitle: 'Filters',
@@ -5039,6 +5126,7 @@ export const controlsEnUS: DemoControlsMessages = {
     btnNonModal: 'Floating without backdrop',
     btnInline: 'Inline drawer',
     btnEnd: 'Slide in from end',
+    btnTop: 'Drop down from top',
     stateLabel: 'State',
     stateOpen: 'Open',
     stateClosed: 'Closed',
@@ -5046,21 +5134,26 @@ export const controlsEnUS: DemoControlsMessages = {
     cardTypesDesc: 'modal has a backdrop and focus trap, non-modal keeps background focus free, and inline flows with the document.',
     cardPositionTitle: 'position="end" with a custom width',
     cardPositionDesc: 'Combine end placement with width to override the preset, with fixed actions in the #footer slot.',
+    cardTopTitle: 'position="top" dropdown with top offset',
+    cardTopDesc: 'Spans full width and slides down from the top edge; use topOffset to clear a fixed header and height or maxHeight to cap the panel.',
     apiModelValue: 'Open state for v-model two-way binding',
-    apiType: 'Presentation type (modal / non-modal / inline)',
-    apiPositionSize: 'Placement (start / end) and preset width (small / medium / large / full)',
+    apiType: 'Presentation type (modal / non-modal / inline); dynamic switches while open smoothly reopen the native dialog',
+    apiPositionSize: 'Placement (start / end / top) and preset width (small / medium / large / full)',
     apiWidth: 'Custom width, takes precedence over size',
-    apiAria: 'ariaLabelledby and ariaDescribedby; falls back to the inner title automatically',
+    apiHeightOffset: 'height / maxHeight and topOffset for top dropdown drawers',
+    apiAria: 'ariaLabelledby and ariaDescribedby; uses the inner title automatically when omitted',
     apiUpdate: 'Emitted when the open state changes for v-model',
     apiOpenChange: 'Emitted on open-state change with the native event',
     apiSlots: 'Default slot: drawer content (place VfkDrawerBody)',
     apiBody: 'VfkDrawerBody supports title, closable, closeLabel and title / close / footer / default slots',
   },
   navDrawer: {
-    desc: 'Side navigation composed from VfkDrawer (inline) and VfkTree, with controlled selection, expandable groups, and header / footer areas.',
-    catalogDesc: 'Inline sidebar, v-model selection, and expandable groups',
+    desc: 'Navigation drawer composed from VfkDrawer and VfkTree, defaulting to a 260px inline sidebar with switchable modal / non-modal / top dropdown modes and a #content slot for non-tree content.',
+    catalogDesc: 'Responsive sidebar / top dropdown, v-model selection, groups, and custom content',
     secBasic: 'Controlled selection and header',
     secNested: 'Expandable groups and footer',
+    secResponsive: 'Responsive overlay and top dropdown',
+    secCustomContent: 'Custom non-tree content (#content)',
     sampleTitle: 'Fluent example',
     sampleFooter: 'Fluent 2 · Component library',
     headerActionLabel: 'Create',
@@ -5075,17 +5168,40 @@ export const controlsEnUS: DemoControlsMessages = {
     itemChangelog: 'Changelog',
     stateLabel: 'Selected',
     stateNone: 'None',
+    stateOpenLabel: 'Drawer state',
+    stateOpen: 'Open',
+    stateClosed: 'Closed',
+    modeInline: 'inline (sidebar)',
+    modeModal: 'modal (overlay)',
+    modeTop: 'top (dropdown)',
+    btnToggleOverlay: 'Open nav drawer',
+    accountPrimary: 'Primary account',
+    accountPrimaryMeta: 'Admin · 3 libraries connected',
+    accountSecondary: 'Family member',
+    accountSecondaryMeta: 'Standard · Kids filter enabled',
+    accountGuest: 'Guest preview',
+    accountGuestMeta: 'Read-only · Temporary session',
     cardBasicTitle: 'Default width and controlled selection',
     cardBasicDesc: 'The drawer is an inline 260px panel; selecting an item updates v-model and shows the brand indicator bar.',
     cardNestedTitle: 'Groups and footer',
     cardNestedDesc: 'Set selectable=false on a group item so it only expands or collapses; child items participate in selection. Use the footer for version text or actions.',
+    cardResponsiveTitle: 'Switch between inline, modal, and position="top"',
+    cardResponsiveDesc: 'Switch to a modal overlay or a top dropdown clearing a fixed bar on narrow screens, controlled with v-model:open.',
+    cardCustomTitle: 'Host account cards via #content',
+    cardCustomDesc: 'Providing #content bypasses the internal VfkTree so you can render card lists, forms, or any non-tree layout.',
     apiModelValue: 'Selected nav item value for v-model',
     apiTitle: 'Header title, used when no #header slot is provided',
-    apiWidth: 'Drawer width, 260px by default',
+    apiType: 'Drawer presentation type (inline / modal / non-modal), inline by default',
+    apiOpen: 'Open state for v-model:open; defaults to open for inline and closed for overlays when omitted',
+    apiPositionSize: 'Placement (start / end / top) and preset width (small / medium / large / full)',
+    apiWidth: 'Custom width; defaults to 260px when position is not top, and full width for top',
+    apiHeightOffset: 'height / maxHeight and topOffset for top dropdown drawers',
     apiAriaLabel: 'Accessible name of the navigation area, defaults to 主导航',
     apiUpdate: 'Updates v-model when the selected item changes',
     apiChange: 'Fires when the selected item changes, with the native event',
-    apiSlots: 'header, header-actions, default, and footer slots',
+    apiUpdateOpen: 'Updates v-model:open when the open state changes',
+    apiOpenChange: 'Fires when the open state changes, with the native event',
+    apiSlots: 'header, header-actions, content, default, and footer slots; #content bypasses the internal VfkTree',
     apiItemValue: 'Unique nav item value, matched by VfkNavDrawer modelValue',
     apiItemLabel: 'Nav item label, used when no default slot is provided',
     apiItemSelectable: 'Whether the item participates in selection; false only toggles expansion',

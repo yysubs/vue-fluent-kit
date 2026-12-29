@@ -434,4 +434,171 @@ describe('VfkDrawer / VfkDrawerBody', () => {
       document.removeEventListener('keydown', outerSpy)
     }
   })
+
+  it('position="top" 映射 height / maxHeight / topOffset 并同步 data-vfk-open', async () => {
+    const open = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer, VfkDrawerBody },
+        setup: () => ({ open }),
+        template: `
+          <VfkDrawer
+            v-model="open"
+            type="non-modal"
+            position="top"
+            height="280px"
+            max-height="60vh"
+            top-offset="56px"
+          >
+            <VfkDrawerBody title="顶部下拉">内容</VfkDrawerBody>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-drawer')
+    expect(host.attributes('position')).toBe('top')
+    expect(host.attributes('style')).toContain('--vfk-drawer-height: 280px')
+    expect(host.attributes('style')).toContain('--vfk-drawer-max-height: 60vh')
+    expect(host.attributes('style')).toContain('--vfk-drawer-top-offset: 56px')
+    expect(host.attributes('data-vfk-open')).toBeUndefined()
+
+    open.value = true
+    await flushUpdates()
+    expect(host.attributes('data-vfk-open')).toBe('')
+    expect(innerDialog(host.element as HTMLElement)?.open).toBe(true)
+
+    open.value = false
+    await flushUpdates()
+    expect(host.attributes('data-vfk-open')).toBeUndefined()
+    expect(innerDialog(host.element as HTMLElement)?.open).toBe(false)
+  })
+
+  it('展开状态下跨 modal 边界切换 type 时静默重开且同步 Escape 栈', async () => {
+    const outerSpy = vi.fn()
+    document.addEventListener('keydown', outerSpy)
+
+    try {
+      const open = ref(true)
+      const type = ref<'inline' | 'modal'>('inline')
+      const changes: boolean[] = []
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkDrawer, VfkDrawerBody },
+          setup: () => ({
+            open,
+            type,
+            onChange: (value: boolean) => changes.push(value),
+          }),
+          template: `
+            <VfkDrawer v-model="open" :type="type" @open-change="onChange">
+              <VfkDrawerBody title="动态抽屉">
+                <button class="inside" type="button">内部</button>
+              </VfkDrawerBody>
+            </VfkDrawer>
+          `,
+        }),
+      )
+
+      await flushUpdates()
+      const host = wrapper.find('fluent-drawer').element as HTMLElement
+      expect(innerDialog(host)?.open).toBe(true)
+
+      type.value = 'modal'
+      await flushUpdates()
+
+      expect(open.value).toBe(true)
+      expect(changes).toEqual([])
+      expect(innerDialog(host)?.open).toBe(true)
+
+      const escModal = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      wrapper.find('.inside').element.dispatchEvent(escModal)
+      expect(outerSpy).not.toHaveBeenCalled()
+
+      type.value = 'inline'
+      await flushUpdates()
+
+      expect(open.value).toBe(true)
+      expect(changes).toEqual([])
+      expect(innerDialog(host)?.open).toBe(true)
+
+      const escInline = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      wrapper.find('.inside').element.dispatchEvent(escInline)
+      expect(outerSpy).toHaveBeenCalledTimes(1)
+    } finally {
+      document.removeEventListener('keydown', outerSpy)
+    }
+  })
+
+  it('同一轮同时切换 type 并关闭抽屉时保持关闭态不误重开', async () => {
+    const open = ref(true)
+    const type = ref<'inline' | 'modal'>('inline')
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer, VfkDrawerBody },
+        setup: () => ({ open, type }),
+        template: `
+          <VfkDrawer v-model="open" :type="type">
+            <VfkDrawerBody title="同时关闭">内容</VfkDrawerBody>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-drawer').element as HTMLElement
+    expect(innerDialog(host)?.open).toBe(true)
+
+    type.value = 'modal'
+    open.value = false
+    await flushUpdates()
+
+    expect(open.value).toBe(false)
+    expect(innerDialog(host)?.open).toBe(false)
+    expect(wrapper.find('fluent-drawer').attributes('data-vfk-open')).toBeUndefined()
+  })
+
+  it('同一轮从关闭态打开并切换为 modal 时仅调用一次 showModal', async () => {
+    const open = ref(false)
+    const type = ref<'inline' | 'modal'>('inline')
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkDrawer, VfkDrawerBody },
+        setup: () => ({ open, type }),
+        template: `
+          <VfkDrawer v-model="open" :type="type">
+            <VfkDrawerBody title="同步切态打开">内容</VfkDrawerBody>
+          </VfkDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-drawer').element as HTMLElement
+    const dialog = innerDialog(host)
+    expect(dialog).not.toBeNull()
+
+    let showModalCount = 0
+    const origShowModal = dialog!.showModal.bind(dialog)
+    dialog!.showModal = () => {
+      showModalCount += 1
+      if (dialog!.open) {
+        throw new DOMException(
+          "Failed to execute 'showModal' on 'HTMLDialogElement': The element already has an 'open' attribute, and therefore cannot be opened modally.",
+          'InvalidStateError',
+        )
+      }
+      origShowModal()
+    }
+
+    type.value = 'modal'
+    open.value = true
+    await flushUpdates()
+
+    expect(showModalCount).toBe(1)
+    expect(open.value).toBe(true)
+    expect(dialog!.open).toBe(true)
+    expect(wrapper.find('fluent-drawer').attributes('data-vfk-open')).toBe('')
+  })
 })

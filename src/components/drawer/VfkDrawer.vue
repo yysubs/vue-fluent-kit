@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import '@fluentui/web-components/drawer.js'
-import { computed, onBeforeUnmount, onMounted, provide, ref, watch, type StyleValue } from 'vue'
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  ref,
+  watch,
+  type StyleValue,
+} from 'vue'
 import {
   isComposingKeyEvent,
   isEscapeHandled,
@@ -22,6 +31,9 @@ const props = withDefaults(defineProps<VfkDrawerProps>(), {
   position: 'start',
   size: 'medium',
   width: undefined,
+  height: undefined,
+  maxHeight: undefined,
+  topOffset: undefined,
   ariaLabelledby: undefined,
   ariaDescribedby: undefined,
 })
@@ -40,6 +52,7 @@ const el = ref<FluentDrawerElement | null>(null)
 const titleId = ref<string | undefined>()
 const isOpen = ref(false)
 let showToken = 0
+let suppressingToggle = false
 let escapeHandle: EscapeLayerHandle | null = null
 
 provide(DRAWER_CONTEXT_KEY, {
@@ -50,9 +63,14 @@ provide(DRAWER_CONTEXT_KEY, {
 
 const labelledBy = computed(() => props.ariaLabelledby ?? titleId.value)
 
-const rootStyle = computed<StyleValue>(() =>
-  props.width ? { '--drawer-width': props.width } : undefined,
-)
+const rootStyle = computed<StyleValue>(() => {
+  const vars: Record<string, string> = {}
+  if (props.width) vars['--drawer-width'] = props.width
+  if (props.height) vars['--vfk-drawer-height'] = props.height
+  if (props.maxHeight) vars['--vfk-drawer-max-height'] = props.maxHeight
+  if (props.topOffset) vars['--vfk-drawer-top-offset'] = props.topOffset
+  return Object.keys(vars).length > 0 ? vars : undefined
+})
 
 function unregisterEscapeLayer() {
   escapeHandle?.unregister()
@@ -153,8 +171,8 @@ async function applyOpen(open: boolean) {
 }
 
 function handleToggle(event: Event) {
-  // 只认官方元素自身派发的 toggle，忽略内部嵌套组件冒泡上来的同名事件
-  if (event.target !== el.value) return
+  // 只认官方元素自身派发的 toggle，忽略内部嵌套组件冒泡与切换 type 时的内部重置事件
+  if (suppressingToggle || event.target !== el.value) return
   const detail = (event as CustomEvent<{ newState?: string }>).detail
   const open = detail?.newState === 'open'
   if (open === isOpen.value) return
@@ -164,9 +182,51 @@ function handleToggle(event: Event) {
   emit('open-change', open, event)
 }
 
+async function reopenForTypeChange() {
+  const node = el.value
+  if (!node || !isOpen.value) {
+    return
+  }
+  const token = ++showToken
+  if (typeof node.hide === 'function') {
+    suppressingToggle = true
+    try {
+      node.hide()
+    } finally {
+      suppressingToggle = false
+    }
+  }
+  await nextTick()
+  if (token !== showToken || !isOpen.value || !el.value) {
+    return
+  }
+  const drawer = el.value
+  if (typeof drawer.show !== 'function') {
+    return
+  }
+  if (props.type === 'modal') {
+    drawer.show()
+  } else {
+    showNonModal(drawer)
+  }
+}
+
 watch([isOpen, () => props.type], syncEscapeLayer, { immediate: true })
 onMounted(() => applyOpen(Boolean(props.modelValue)))
-watch(() => props.modelValue, (next) => applyOpen(Boolean(next)), { flush: 'post' })
+// 合并监听以区分「本轮刚打开」与「展开中跨 modal 边界切态」，避免重复 showModal
+watch(
+  [() => Boolean(props.modelValue), () => props.type] as const,
+  ([nextOpen, nextType], [prevOpen, prevType]) => {
+    if (nextOpen !== prevOpen) {
+      void applyOpen(nextOpen)
+      return
+    }
+    if (isOpen.value && (nextType === 'modal') !== (prevType === 'modal')) {
+      void reopenForTypeChange()
+    }
+  },
+  { flush: 'post' },
+)
 
 onBeforeUnmount(() => {
   unregisterEscapeLayer()
@@ -206,6 +266,7 @@ defineExpose({
     :type.attr="type"
     :position.attr="position"
     :size.attr="size"
+    :data-vfk-open="isOpen ? '' : undefined"
     :aria-labelledby.attr="labelledBy"
     :aria-describedby.attr="ariaDescribedby"
     @keydown="handleKeydown"
