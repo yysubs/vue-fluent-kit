@@ -9,7 +9,7 @@
 - 在线预览：<https://vfk.yysubs.com>
 - 文档索引：[docs/README.md](docs/README.md)
 - 组件清单：[docs/components.md](docs/components.md)
-- 变量契约：[docs/design-tokens.md](docs/design-tokens.md)
+- 变量规范：[docs/design-tokens.md](docs/design-tokens.md)
 - 代码规范：[docs/coding-and-copy-standards.md](docs/coding-and-copy-standards.md)
 
 ## 安装与接入
