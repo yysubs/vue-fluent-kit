@@ -185,6 +185,152 @@ describe('VfkNavDrawer', () => {
     expect(groupEl.selected).toBe(false)
     expect(selected.value).toBe('overview')
   })
+
+  it('modal / non-modal 未传 open 时默认关闭，支持 v-model:open、role 语义与 show / hide', async () => {
+    const open = ref<boolean | undefined>(undefined)
+    const type = ref<'modal' | 'non-modal'>('modal')
+    const events: boolean[] = []
+
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDrawer, VfkNavItem },
+        setup: () => ({
+          open,
+          type,
+          onOpenChange: (next: boolean) => events.push(next),
+        }),
+        template: `
+          <VfkNavDrawer :type="type" :open="open" @update:open="open = $event" @open-change="onOpenChange">
+            <VfkNavItem value="overview" label="概览" />
+          </VfkNavDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-drawer')
+    const inner = host.element.shadowRoot?.querySelector('dialog') ?? null
+    expect(host.attributes('type')).toBe('modal')
+    expect(host.attributes('role')).toBeUndefined()
+    expect(inner?.open).toBe(false)
+
+    const expose = wrapper.findComponent(VfkNavDrawer).vm.$.exposed as {
+      show: () => void
+      hide: () => void
+    }
+    expose.show()
+    await flushUpdates()
+    expect(inner?.open).toBe(true)
+    expect(open.value).toBe(true)
+    expect(events).toEqual([true])
+
+    type.value = 'non-modal'
+    await flushUpdates()
+    expect(host.attributes('role')).toBe('navigation')
+    expect(inner?.open).toBe(true)
+
+    expose.hide()
+    await flushUpdates()
+    expect(inner?.open).toBe(false)
+    expect(open.value).toBe(false)
+    expect(events).toEqual([true, false])
+  })
+
+  it('position="top" 不强制 260px 宽度并映射 height / maxHeight / topOffset，显式 width 优先', async () => {
+    const width = ref<string | undefined>(undefined)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDrawer, VfkNavItem },
+        setup: () => ({ width }),
+        template: `
+          <VfkNavDrawer
+            type="non-modal"
+            position="top"
+            :open="true"
+            :width="width"
+            height="240px"
+            max-height="60vh"
+            top-offset="56px"
+          >
+            <VfkNavItem value="overview" label="概览" />
+          </VfkNavDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-drawer')
+    expect(host.attributes('position')).toBe('top')
+    expect(host.attributes('style')).not.toContain('--drawer-width')
+    expect(host.attributes('style')).toContain('--vfk-drawer-height: 240px')
+    expect(host.attributes('style')).toContain('--vfk-drawer-max-height: 60vh')
+    expect(host.attributes('style')).toContain('--vfk-drawer-top-offset: 56px')
+
+    width.value = '640px'
+    await nextTick()
+    expect(host.attributes('style')).toContain('--drawer-width: 640px')
+  })
+
+  it('未传 open 时随 type 动态切换默认开合状态', async () => {
+    const type = ref<'inline' | 'modal'>('inline')
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDrawer, VfkNavItem },
+        setup: () => ({ type }),
+        template: `
+          <VfkNavDrawer :type="type">
+            <VfkNavItem value="overview" label="概览" />
+          </VfkNavDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const host = wrapper.find('fluent-drawer').element
+    const inner = host.shadowRoot?.querySelector('dialog') ?? null
+    expect(inner?.open).toBe(true)
+
+    type.value = 'modal'
+    await flushUpdates()
+    expect(inner?.open).toBe(false)
+
+    type.value = 'inline'
+    await flushUpdates()
+    expect(inner?.open).toBe(true)
+  })
+
+  it('传入 #content 插槽时跳过 VfkTree 并支持 focus() 聚焦首个可聚焦元素', async () => {
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDrawer },
+        template: `
+          <VfkNavDrawer title="账号列表">
+            <template #content>
+              <div class="account-cards">
+                <button type="button" class="first-account">账号一</button>
+                <button type="button" class="second-account">账号二</button>
+              </div>
+            </template>
+          </VfkNavDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    expect(wrapper.find('fluent-tree').exists()).toBe(false)
+    expect(wrapper.find('.vfk-nav-drawer__body .account-cards').exists()).toBe(true)
+
+    const expose = wrapper.findComponent(VfkNavDrawer).vm.$.exposed as {
+      focus: () => void
+      blur: () => void
+    }
+    const first = wrapper.find('.first-account').element as HTMLElement
+    expose.focus()
+    expect(document.activeElement).toBe(first)
+
+    expose.blur()
+    expect(document.activeElement).not.toBe(first)
+  })
 })
 
 describe('VfkNavItem', () => {
