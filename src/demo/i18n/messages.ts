@@ -326,7 +326,7 @@ const zhCN: DemoMessages = {
   },
   shell: {
     navAriaLabel: '组件导航',
-    searchPlaceholder: '查找组件或变量...',
+    searchPlaceholder: '查找组件或变量…',
     searchAriaLabel: '查找组件或变量',
     clearSearchAriaLabel: '清空查找',
     emptySearchPrefix: '未找到与「',
@@ -910,7 +910,7 @@ const zhTW: DemoMessages = {
   },
   shell: {
     navAriaLabel: '元件導覽',
-    searchPlaceholder: '搜尋元件或變數...',
+    searchPlaceholder: '搜尋元件或變數…',
     searchAriaLabel: '搜尋元件或變數',
     clearSearchAriaLabel: '清除搜尋',
     emptySearchPrefix: '找不到與「',
@@ -1494,7 +1494,7 @@ const enUS: DemoMessages = {
   },
   shell: {
     navAriaLabel: 'Component navigation',
-    searchPlaceholder: 'Search components or tokens...',
+    searchPlaceholder: 'Search components, tokens…',
     searchAriaLabel: 'Search components or tokens',
     clearSearchAriaLabel: 'Clear search',
     emptySearchPrefix: 'No results matching "',

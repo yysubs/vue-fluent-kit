@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import {
   applyBrandTokens,
@@ -794,5 +794,15 @@ describe('neutral theme utilities', () => {
     expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#f5f6f8')
     expect(readCssVar(document.documentElement, '--colorBrandBackground')).toBe(sampleBrand[80])
     expect(readCssVar(document.documentElement, '--borderRadiusMedium')).toBe('2px')
+  })
+
+  it('无 document 环境下传入 target 调用 applyNeutralTokens 不抛出 ReferenceError', () => {
+    const fakeTarget = {} as HTMLElement
+    vi.stubGlobal('document', undefined)
+    try {
+      expect(() => applyNeutralTokens(pairedNeutral, 'light', fakeTarget)).not.toThrow()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
