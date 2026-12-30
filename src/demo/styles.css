@@ -2375,3 +2375,21 @@ body {
     border-color: CanvasText;
   }
 }
+
+.demo-nav-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalXS);
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusLarge);
+  background: var(--colorNeutralBackground1);
+}
+
+@media (forced-colors: active) {
+  .demo-nav-bar {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}

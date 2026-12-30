@@ -94,6 +94,7 @@ export interface DemoMessages {
     navMessageBarSub: string
     navMessageBubbleSub: string
     navNavDrawerSub: string
+    navNavDropdownSub: string
     navPopoverSub: string
     navProgressBarSub: string
     navTabsSub: string
@@ -202,6 +203,7 @@ export interface DemoMessages {
         | 'message-bar'
         | 'message-bubble'
         | 'nav-drawer'
+        | 'nav-dropdown'
         | 'popover'
         | 'progress-bar'
         | 'radio'
@@ -340,6 +342,7 @@ const zhCN: DemoMessages = {
     navMessageBarSub: '页面横幅',
     navMessageBubbleSub: '锚点提示气泡',
     navNavDrawerSub: '侧栏导航',
+    navNavDropdownSub: '顶栏下拉导航',
     navPopoverSub: '气泡卡片',
     navProgressBarSub: '进度条',
     navTabsSub: '标签页',
@@ -435,7 +438,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、日期选择、步进输入框、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、锚点提示气泡、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片与侧栏导航、表格、文件上传（44 组组件）已完成，后续按需扩充其余控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、日期选择、步进输入框、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、锚点提示气泡、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片、侧栏与顶栏下拉导航、表格、文件上传（45 组组件）已完成，后续按需扩充其余控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -678,6 +681,13 @@ const zhCN: DemoMessages = {
         page: 'nav-drawer',
       },
       {
+        name: 'VfkNavDropdown / VfkNavDropdownItem',
+        tag: 'Light DOM',
+        desc: '顶栏下拉导航，基于 VfkPopover 支持桌面悬停展开、点击直达、触屏首次轻触展开与原生链接插槽',
+        status: 'done',
+        page: 'nav-dropdown',
+      },
+      {
         name: 'VfkTable',
         tag: 'Light DOM',
         desc: '配置式基础表格，支持三档尺寸、受控/非受控排序、选中行外观、吸顶表头与空状态',
@@ -877,6 +887,7 @@ const zhTW: DemoMessages = {
     navMessageBarSub: '頁面橫幅',
     navMessageBubbleSub: '錨點提示氣泡',
     navNavDrawerSub: '側欄導覽',
+    navNavDropdownSub: '頂欄下拉導覽',
     navPopoverSub: '氣泡卡片',
     navProgressBarSub: '進度條',
     navTabsSub: '分頁列',
@@ -972,7 +983,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、日期選擇、步進輸入框、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、錨點提示氣泡、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片與側欄導覽、表格、檔案上傳（44 組元件）已完成，後續按需擴充其餘元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、日期選擇、步進輸入框、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、錨點提示氣泡、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片、側欄與頂欄下拉導覽、表格、檔案上傳（45 組元件）已完成，後續按需擴充其餘元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1215,6 +1226,13 @@ const zhTW: DemoMessages = {
         page: 'nav-drawer',
       },
       {
+        name: 'VfkNavDropdown / VfkNavDropdownItem',
+        tag: 'Light DOM',
+        desc: '頂欄下拉導覽，基於 VfkPopover 支援桌面懸停展開、點擊直達、觸控首次輕觸展開與原生連結插槽',
+        status: 'done',
+        page: 'nav-dropdown',
+      },
+      {
         name: 'VfkTable',
         tag: 'Light DOM',
         desc: '設定式基礎表格，支援三種尺寸、受控/非受控排序、選取列外觀、吸頂表頭與空狀態',
@@ -1414,6 +1432,7 @@ const enUS: DemoMessages = {
     navMessageBarSub: 'Banner',
     navMessageBubbleSub: 'Anchor bubble',
     navNavDrawerSub: 'Side nav',
+    navNavDropdownSub: 'Navbar dropdown',
     navPopoverSub: 'Popover',
     navProgressBarSub: 'Progress',
     navTabsSub: 'TabList',
@@ -1509,7 +1528,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, DatePicker, SpinButton, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, MessageBubble, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, Table, and FileUpload (44 component suites) are implemented; remaining controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, DatePicker, SpinButton, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, MessageBubble, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, NavDropdown, Table, and FileUpload (45 component suites) are implemented; remaining controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1750,6 +1769,13 @@ const enUS: DemoMessages = {
         desc: 'Side navigation composed from an inline drawer and tree, with v-model selection, expandable groups, and header / footer areas',
         status: 'done',
         page: 'nav-drawer',
+      },
+      {
+        name: 'VfkNavDropdown / VfkNavDropdownItem',
+        tag: 'Light DOM',
+        desc: 'Top navbar dropdown built on VfkPopover with desktop hover-open, direct link click-through, touch first-tap open, and native link slots',
+        status: 'done',
+        page: 'nav-dropdown',
       },
       {
         name: 'VfkTable',

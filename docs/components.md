@@ -19,7 +19,7 @@
 
 ## 已实现组件
 
-当前共实现 44 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
+当前共实现 45 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
 
 | 组件 | 底层实现 | 子路径导出 | 规格文档 |
 | --- | --- | --- | --- |
@@ -47,6 +47,7 @@
 | `VfkMessageBar` | `<fluent-message-bar>` | `@yysubs/vue-fluent-kit/message-bar` | [src/components/message-bar/README.md](../src/components/message-bar/README.md) |
 | `VfkMessageBubble` / `useMessageBubble` | Light DOM（fixed 定位锚点气泡） | `@yysubs/vue-fluent-kit/message-bubble` | [src/components/message-bubble/README.md](../src/components/message-bubble/README.md) |
 | `VfkNavDrawer` / `VfkNavItem` | Light DOM（抽屉 + 树形导航 / 自定义内容） | `@yysubs/vue-fluent-kit/nav-drawer` | [src/components/nav-drawer/README.md](../src/components/nav-drawer/README.md) |
+| `VfkNavDropdown` / `VfkNavDropdownItem` | Light DOM（基于 `VfkPopover` 的顶栏导航下拉） | `@yysubs/vue-fluent-kit/nav-dropdown` | [src/components/nav-dropdown/README.md](../src/components/nav-dropdown/README.md) |
 | `VfkPopover` | Light DOM（fixed 定位浮层） | `@yysubs/vue-fluent-kit/popover` | [src/components/popover/README.md](../src/components/popover/README.md) |
 | `VfkProgressBar` | `<fluent-progress-bar>` | `@yysubs/vue-fluent-kit/progress-bar` | [src/components/progress-bar/README.md](../src/components/progress-bar/README.md) |
 | `VfkRadioGroup` / `VfkRadio` | `<fluent-radio-group>` / `<fluent-radio>` | `@yysubs/vue-fluent-kit/radio` | [src/components/radio/README.md](../src/components/radio/README.md) |

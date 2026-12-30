@@ -30,6 +30,7 @@ import MenuPage from './pages/MenuPage.vue'
 import MessageBarPage from './pages/MessageBarPage.vue'
 import MessageBubblePage from './pages/MessageBubblePage.vue'
 import NavDrawerPage from './pages/NavDrawerPage.vue'
+import NavDropdownPage from './pages/NavDropdownPage.vue'
 import PopoverPage from './pages/PopoverPage.vue'
 import ProgressBarPage from './pages/ProgressBarPage.vue'
 import OverviewPage, { type DemoPageId } from './pages/OverviewPage.vue'
@@ -339,6 +340,16 @@ const navItems = computed<NavItem[]>(() => [
       'navdrawer nav item vfknavdrawer vfknavitem sidebar navigation tree menu 侧栏导航 側欄導覽 导航 導覽 侧边栏 側邊欄 抽屉 抽屜',
   },
   {
+    id: 'nav-dropdown',
+    title: 'NavDropdown',
+    sub: messages.value.shell.navNavDropdownSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'menu',
+    keywords:
+      'navdropdown nav dropdown item vfknavdropdown vfknavdropdownitem top navbar hover menu touch link 顶栏导航 頂欄導覽 导航下拉 導覽下拉 悬停 懸停',
+  },
+  {
     id: 'popover',
     title: 'Popover',
     sub: messages.value.shell.navPopoverSub,
@@ -556,6 +567,7 @@ const validPageIds = new Set<DemoPageId>([
   'message-bar',
   'message-bubble',
   'nav-drawer',
+  'nav-dropdown',
   'popover',
   'progress-bar',
   'radio',
@@ -970,6 +982,7 @@ onUnmounted(() => {
         <MessageBarPage v-else-if="currentPage === 'message-bar'" />
         <MessageBubblePage v-else-if="currentPage === 'message-bubble'" />
         <NavDrawerPage v-else-if="currentPage === 'nav-drawer'" />
+        <NavDropdownPage v-else-if="currentPage === 'nav-dropdown'" />
         <PopoverPage v-else-if="currentPage === 'popover'" />
         <ProgressBarPage v-else-if="currentPage === 'progress-bar'" />
         <RadioPage v-else-if="currentPage === 'radio'" />

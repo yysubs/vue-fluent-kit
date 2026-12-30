@@ -34,6 +34,8 @@ import {
   VfkMenuItem,
   VfkMenuList,
   VfkMessageBar,
+  VfkNavDropdown,
+  VfkNavDropdownItem,
   VfkOption,
   VfkPopover,
   VfkProgressBar,
@@ -104,6 +106,7 @@ export type DemoPageId =
   | 'message-bar'
   | 'message-bubble'
   | 'nav-drawer'
+  | 'nav-dropdown'
   | 'popover'
   | 'progress-bar'
   | 'radio'
@@ -193,6 +196,7 @@ const miniTableColumns = computed<TableColumn<MiniTableRow>[]>(() => [
 ])
 const cardDialogOpen = ref(false)
 const cardDrawerOpen = ref(false)
+const cardNavDropdownOpen = ref(false)
 const cardPopoverOpen = ref(false)
 const scopedLightInput = ref('Fluent 2 Light')
 const scopedDarkInput = ref('Fluent 2 Dark')
@@ -819,6 +823,44 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.messageBubble.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'message-bubble')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <div class="demo-row">
+                <VfkNavDropdown
+                  v-model="cardNavDropdownOpen"
+                  :label="messages.controls.navDropdown.navProducts"
+                  href="#products"
+                  active
+                  @trigger-click="$event.preventDefault()"
+                >
+                  <VfkNavDropdownItem
+                    href="#overview"
+                    active
+                    @click="$event.preventDefault()"
+                  >
+                    {{ messages.controls.navDropdown.itemOverview }}
+                  </VfkNavDropdownItem>
+                  <VfkNavDropdownItem
+                    href="#analytics"
+                    @click="$event.preventDefault()"
+                  >
+                    {{ messages.controls.navDropdown.itemAnalytics }}
+                  </VfkNavDropdownItem>
+                </VfkNavDropdown>
+              </div>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkNavDropdown</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.navDropdown.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'nav-dropdown')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>
