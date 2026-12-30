@@ -102,6 +102,10 @@
       "types": "./dist/components/drawer/index.d.ts",
       "import": "./dist/drawer.js"
     },
+    "./empty-state": {
+      "types": "./dist/components/empty-state/index.d.ts",
+      "import": "./dist/empty-state.js"
+    },
     "./field": {
       "types": "./dist/components/field/index.d.ts",
       "import": "./dist/field.js"
@@ -248,6 +252,7 @@
     "./dist/divider*.js",
     "./dist/drawer*.js",
     "./dist/VfkDrawer*.js",
+    "./dist/empty-state*.js",
     "./dist/field*.js",
     "./dist/file-upload*.js",
     "./dist/image*.js",

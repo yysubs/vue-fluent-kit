@@ -20,10 +20,12 @@ defineExpose({ el })
 <template>
   <fluent-progress-bar
     ref="el"
+    class="vfk-progress-bar"
+    :class="{ 'vfk-progress-bar--extra-large': thickness === 'extra-large' }"
     :value.attr="value"
     :min.attr="min"
     :max.attr="max"
-    :thickness.attr="thickness"
+    :thickness.attr="thickness === 'extra-large' ? 'large' : thickness"
     :shape.attr="shape"
     :validation-state.attr="validationState"
   />

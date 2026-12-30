@@ -173,6 +173,14 @@ export {
 } from './components/drawer'
 
 export {
+  VfkEmptyState,
+  type EmptyStateAlign,
+  type EmptyStateAppearance,
+  type EmptyStateSize,
+  type VfkEmptyStateProps,
+} from './components/empty-state'
+
+export {
   VfkField,
   type FieldOrientation,
   type FieldSize,

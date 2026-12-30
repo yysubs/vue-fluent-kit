@@ -22,6 +22,7 @@ import {
   VfkDrawer,
   VfkDrawerBody,
   VfkDivider,
+  VfkEmptyState,
   VfkField,
   VfkFileUpload,
   VfkImage,
@@ -96,6 +97,7 @@ export type DemoPageId =
   | 'dialog'
   | 'divider'
   | 'drawer'
+  | 'empty-state'
   | 'field'
   | 'file-upload'
   | 'image'
@@ -631,6 +633,31 @@ function scrollToSection(id: string) {
                 <p class="demo-catalog-card__desc">{{ messages.controls.drawer.catalogDesc }}</p>
               </div>
               <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'drawer')">
+                {{ messages.controls.viewDocs }}
+                <template #end><DemoIcons name="arrow-right" :size="14" /></template>
+              </VfkButton>
+            </div>
+          </article>
+
+          <article class="demo-catalog-card">
+            <div class="demo-catalog-card__preview">
+              <VfkEmptyState
+                size="small"
+                :title="messages.controls.emptyState.sampleCompactTitle"
+                :description="messages.controls.emptyState.sampleCompactDesc"
+                style="max-width: 240px"
+              >
+                <template #icon>
+                  <DemoIcons name="empty-state" :size="20" />
+                </template>
+              </VfkEmptyState>
+            </div>
+            <div class="demo-catalog-card__body">
+              <div>
+                <h3 class="demo-catalog-card__title">VfkEmptyState</h3>
+                <p class="demo-catalog-card__desc">{{ messages.controls.emptyState.catalogDesc }}</p>
+              </div>
+              <VfkButton appearance="subtle" size="small" @click="emit('navigate', 'empty-state')">
                 {{ messages.controls.viewDocs }}
                 <template #end><DemoIcons name="arrow-right" :size="14" /></template>
               </VfkButton>

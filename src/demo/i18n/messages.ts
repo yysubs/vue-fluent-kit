@@ -85,6 +85,7 @@ export interface DemoMessages {
     navDatePickerSub: string
     navDialogSub: string
     navDrawerSub: string
+    navEmptyStateSub: string
     navDividerSub: string
     navSwitchSub: string
     navRadioSub: string
@@ -193,6 +194,7 @@ export interface DemoMessages {
         | 'dialog'
         | 'divider'
         | 'drawer'
+        | 'empty-state'
         | 'field'
         | 'file-upload'
         | 'image'
@@ -364,6 +366,7 @@ const zhCN: DemoMessages = {
     navDatePickerSub: '日期选择',
     navDialogSub: '对话框',
     navDrawerSub: '抽屉',
+    navEmptyStateSub: '空状态占位',
     navDividerSub: '分隔线',
     navSwitchSub: '开关',
     navRadioSub: '单选组',
@@ -469,7 +472,7 @@ const zhCN: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封装路线',
-    roadmapSub: '基础按钮、全套表单与输入控件、日期选择、步进输入框、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、锚点提示气泡、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片、侧栏与顶栏下拉导航、表格、文件上传（45 组组件）已完成，后续按需扩充其余控件。',
+    roadmapSub: '基础按钮、全套表单与输入控件、日期选择、步进输入框、色板单选、树形控件、标签页与浮层菜单、对话框与抽屉、徽标、多行文本框、消息提示、气泡卡片、骨架屏、文字提示、计数徽标、页面横幅、锚点提示气泡、进度条、文本标签、标签与可交互标签、链接与头像、手风琴、分隔线、加载指示器、滑块、评分展示、图片、链接按钮、复合按钮、卡片、侧栏与顶栏下拉导航、表格、文件上传、空状态占位（46 组组件）已完成，后续按需扩充其余控件。',
     roadmapStatusDone: '已实现',
     roadmapStatusPlanned: '计划中',
     roadmapItems: [
@@ -602,7 +605,7 @@ const zhCN: DemoMessages = {
       {
         name: 'VfkProgressBar',
         tag: '<fluent-progress-bar>',
-        desc: '进度条，支持确定/不确定进度、自定义区间、两档厚度与三种状态配色',
+        desc: '进度条，支持确定/不确定进度、自定义区间、三档厚度（含 extra-large）、自定义高度变量与三种状态配色',
         status: 'done',
         page: 'progress-bar',
       },
@@ -745,6 +748,13 @@ const zhCN: DemoMessages = {
         desc: '文件上传组件，支持 dropzone / button / overlay 三种形态及类型、体积与数量校验',
         status: 'done',
         page: 'file-upload',
+      },
+      {
+        name: 'VfkEmptyState',
+        tag: 'Light DOM',
+        desc: '空状态占位容器，支持 dashed / plain 外观、三档尺寸、居中/起始对齐、自定义背景与按需插槽',
+        status: 'done',
+        page: 'empty-state',
       },
       {
         name: 'VfkTable 多选与键盘导航',
@@ -940,6 +950,7 @@ const zhTW: DemoMessages = {
     navDatePickerSub: '日期選擇',
     navDialogSub: '對話方塊',
     navDrawerSub: '抽屜',
+    navEmptyStateSub: '空狀態佔位',
     navDividerSub: '分隔線',
     navSwitchSub: '開關',
     navRadioSub: '單選組',
@@ -1045,7 +1056,7 @@ const zhTW: DemoMessages = {
       },
     ],
     roadmapTitle: '按需封裝路線',
-    roadmapSub: '基礎按鈕、全套表單與輸入元件、日期選擇、步進輸入框、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、錨點提示氣泡、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片、側欄與頂欄下拉導覽、表格、檔案上傳（45 組元件）已完成，後續按需擴充其餘元件。',
+    roadmapSub: '基礎按鈕、全套表單與輸入元件、日期選擇、步進輸入框、色板單選、樹狀元件、分頁列與浮層選單、對話方塊與抽屜、徽章、多行文字框、訊息提示、氣泡卡片、骨架屏、文字提示、計數徽章、頁面橫幅、錨點提示氣泡、進度條、文字標籤、標籤與可互動標籤、連結與頭像、手風琴、分隔線、載入指示器、滑桿、評分顯示、圖片、連結按鈕、複合按鈕、卡片、側欄與頂欄下拉導覽、表格、檔案上傳、空狀態佔位（46 組元件）已完成，後續按需擴充其餘元件。',
     roadmapStatusDone: '已實作',
     roadmapStatusPlanned: '規劃中',
     roadmapItems: [
@@ -1178,7 +1189,7 @@ const zhTW: DemoMessages = {
       {
         name: 'VfkProgressBar',
         tag: '<fluent-progress-bar>',
-        desc: '進度條，支援確定/不確定進度、自訂區間、兩段厚度與三種狀態配色',
+        desc: '進度條，支援確定/不確定進度、自訂區間、三段厚度（含 extra-large）、自訂高度變數與三種狀態配色',
         status: 'done',
         page: 'progress-bar',
       },
@@ -1321,6 +1332,13 @@ const zhTW: DemoMessages = {
         desc: '檔案上傳元件，支援 dropzone / button / overlay 三種形態及類型、大小與數量校驗',
         status: 'done',
         page: 'file-upload',
+      },
+      {
+        name: 'VfkEmptyState',
+        tag: 'Light DOM',
+        desc: '空狀態佔位容器，支援 dashed / plain 外觀、三段尺寸、置中/靠起始側對齊、自訂背景與按需插槽',
+        status: 'done',
+        page: 'empty-state',
       },
       {
         name: 'VfkTable 多選與鍵盤導覽',
@@ -1516,6 +1534,7 @@ const enUS: DemoMessages = {
     navDatePickerSub: 'Date picker',
     navDialogSub: 'Modal',
     navDrawerSub: 'Side Panel',
+    navEmptyStateSub: 'Empty State',
     navDividerSub: 'Divider',
     navSwitchSub: 'Toggle',
     navRadioSub: 'Single Choice',
@@ -1621,7 +1640,7 @@ const enUS: DemoMessages = {
       },
     ],
     roadmapTitle: 'Incremental Wrapper Roadmap',
-    roadmapSub: 'Core buttons, the full form and picker set, DatePicker, SpinButton, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, MessageBubble, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, NavDropdown, Table, and FileUpload (45 component suites) are implemented; remaining controls follow on demand.',
+    roadmapSub: 'Core buttons, the full form and picker set, DatePicker, SpinButton, Tree, Tabs, Menu, Dialog, Drawer, Badge, Textarea, Toast, Popover, Skeleton, Tooltip, CounterBadge, MessageBar, MessageBubble, ProgressBar, Label, Tag, Link, Avatar, Accordion, Divider, Spinner, Slider, RatingDisplay, Image, AnchorButton, CompoundButton, Card, NavDrawer, NavDropdown, Table, FileUpload, and EmptyState (46 component suites) are implemented; remaining controls follow on demand.',
     roadmapStatusDone: 'Done',
     roadmapStatusPlanned: 'Planned',
     roadmapItems: [
@@ -1754,7 +1773,7 @@ const enUS: DemoMessages = {
       {
         name: 'VfkProgressBar',
         tag: '<fluent-progress-bar>',
-        desc: 'Progress bar with determinate/indeterminate states, custom ranges, two thicknesses, and validation colors',
+        desc: 'Progress bar with determinate/indeterminate states, custom ranges, three thicknesses (including extra-large), custom height variable, and validation colors',
         status: 'done',
         page: 'progress-bar',
       },
@@ -1897,6 +1916,13 @@ const enUS: DemoMessages = {
         desc: 'File upload control with dropzone, button, and overlay variants plus accept / maxSize / maxFiles validation',
         status: 'done',
         page: 'file-upload',
+      },
+      {
+        name: 'VfkEmptyState',
+        tag: 'Light DOM',
+        desc: 'Empty-state placeholder container with dashed / plain appearance, three sizes, center / start alignment, custom background, and on-demand slots',
+        status: 'done',
+        page: 'empty-state',
       },
       {
         name: 'VfkTable multi-select & keyboard navigation',

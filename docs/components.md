@@ -19,7 +19,7 @@
 
 ## 已实现组件
 
-当前共实现 45 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
+当前共实现 46 组组件，按目录名首字母排序；各组件的详细规格与 API 说明维护在各自目录的 `README.md` 中：
 
 | 组件 | 底层实现 | 子路径导出 | 规格文档 |
 | --- | --- | --- | --- |
@@ -37,6 +37,7 @@
 | `VfkDialog` / `VfkDialogBody` / `VfkDialogHost` / `useDialog` | `<fluent-dialog>` / `<fluent-dialog-body>` | `@yysubs/vue-fluent-kit/dialog` | [src/components/dialog/README.md](../src/components/dialog/README.md) |
 | `VfkDivider` | `<fluent-divider>` | `@yysubs/vue-fluent-kit/divider` | [src/components/divider/README.md](../src/components/divider/README.md) |
 | `VfkDrawer` / `VfkDrawerBody` | `<fluent-drawer>` / `<fluent-drawer-body>` | `@yysubs/vue-fluent-kit/drawer` | [src/components/drawer/README.md](../src/components/drawer/README.md) |
+| `VfkEmptyState` | Light DOM（空状态占位） | `@yysubs/vue-fluent-kit/empty-state` | [src/components/empty-state/README.md](../src/components/empty-state/README.md) |
 | `VfkField` | `<fluent-field>` | `@yysubs/vue-fluent-kit/field` | [src/components/field/README.md](../src/components/field/README.md) |
 | `VfkFileUpload` | Light DOM（原生 `<input type="file">` + 拖放区 / 蒙层） | `@yysubs/vue-fluent-kit/file-upload` | [src/components/file-upload/README.md](../src/components/file-upload/README.md) |
 | `VfkImage` | `<fluent-image>` | `@yysubs/vue-fluent-kit/image` | [src/components/image/README.md](../src/components/image/README.md) |

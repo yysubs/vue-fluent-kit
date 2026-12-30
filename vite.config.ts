@@ -41,6 +41,7 @@ export default defineConfig({
         dialog: fileURLToPath(new URL('./src/components/dialog/index.ts', import.meta.url)),
         divider: fileURLToPath(new URL('./src/components/divider/index.ts', import.meta.url)),
         drawer: fileURLToPath(new URL('./src/components/drawer/index.ts', import.meta.url)),
+        'empty-state': fileURLToPath(new URL('./src/components/empty-state/index.ts', import.meta.url)),
         field: fileURLToPath(new URL('./src/components/field/index.ts', import.meta.url)),
         'file-upload': fileURLToPath(new URL('./src/components/file-upload/index.ts', import.meta.url)),
         image: fileURLToPath(new URL('./src/components/image/index.ts', import.meta.url)),

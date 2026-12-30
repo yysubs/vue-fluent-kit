@@ -20,6 +20,7 @@ import DatePickerPage from './pages/DatePickerPage.vue'
 import DialogPage from './pages/DialogPage.vue'
 import DividerPage from './pages/DividerPage.vue'
 import DrawerPage from './pages/DrawerPage.vue'
+import EmptyStatePage from './pages/EmptyStatePage.vue'
 import LabelPage from './pages/LabelPage.vue'
 import LinkPage from './pages/LinkPage.vue'
 import FieldPage from './pages/FieldPage.vue'
@@ -246,6 +247,16 @@ const navItems = computed<NavItem[]>(() => [
     icon: 'drawer',
     keywords:
       'drawer inline vfkdrawer fluent-drawer side panel sheet 抽屉 抽屜 侧栏 側欄 滑出',
+  },
+  {
+    id: 'empty-state',
+    title: 'EmptyState',
+    sub: messages.value.shell.navEmptyStateSub,
+    groupKey: 'components',
+    groupLabel: messages.value.shell.groupComponents,
+    icon: 'empty-state',
+    keywords:
+      'empty state emptystate vfkemptystate placeholder blank no data 空状态 空狀態 占位 佔位 无数据 無資料 暂无 暫無',
   },
   {
     id: 'field',
@@ -557,6 +568,7 @@ const validPageIds = new Set<DemoPageId>([
   'dialog',
   'divider',
   'drawer',
+  'empty-state',
   'field',
   'file-upload',
   'image',
@@ -972,6 +984,7 @@ onUnmounted(() => {
         <DialogPage v-else-if="currentPage === 'dialog'" />
         <DividerPage v-else-if="currentPage === 'divider'" />
         <DrawerPage v-else-if="currentPage === 'drawer'" />
+        <EmptyStatePage v-else-if="currentPage === 'empty-state'" />
         <FieldPage v-else-if="currentPage === 'field'" />
         <FileUploadPage v-else-if="currentPage === 'file-upload'" />
         <ImagePage v-else-if="currentPage === 'image'" />

@@ -42,4 +42,29 @@ describe('VfkProgressBar', () => {
 
     expect(wrapper.find('fluent-progress-bar').attributes('validation-state')).toBe('warning')
   })
+
+  it('medium 与 large 均携带 vfk-progress-bar 类名，不附加 extra-large 修饰类', () => {
+    const medium = mount(VfkProgressBar, { props: { thickness: 'medium' } })
+    const mediumEl = medium.find('fluent-progress-bar')
+    expect(mediumEl.classes()).toContain('vfk-progress-bar')
+    expect(mediumEl.classes()).not.toContain('vfk-progress-bar--extra-large')
+    expect(mediumEl.attributes('thickness')).toBe('medium')
+
+    const large = mount(VfkProgressBar, { props: { thickness: 'large' } })
+    const largeEl = large.find('fluent-progress-bar')
+    expect(largeEl.classes()).toContain('vfk-progress-bar')
+    expect(largeEl.classes()).not.toContain('vfk-progress-bar--extra-large')
+    expect(largeEl.attributes('thickness')).toBe('large')
+  })
+
+  it('thickness 为 extra-large 时渲染修饰类并将原生 thickness 属性回落为 large', () => {
+    const wrapper = mount(VfkProgressBar, {
+      props: { value: 60, thickness: 'extra-large' },
+    })
+
+    const el = wrapper.find('fluent-progress-bar')
+    expect(el.classes()).toContain('vfk-progress-bar')
+    expect(el.classes()).toContain('vfk-progress-bar--extra-large')
+    expect(el.attributes('thickness')).toBe('large')
+  })
 })
