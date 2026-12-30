@@ -5,14 +5,18 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import {
   applyBrandTokens,
+  applyNeutralTokens,
   applyRadiusTokens,
   resetBrandTokens,
+  resetNeutralTokens,
   resetRadiusTokens,
+  resolveNeutralTokens,
   resolveRadiusTokens,
   setVfkTheme,
   useTheme,
   VfkThemeProvider,
   type BrandVariants,
+  type NeutralTokensConfig,
   type RadiusPreset,
 } from './index'
 
@@ -86,6 +90,7 @@ afterEach(() => {
   while (createdHosts.length > 0) {
     const host = createdHosts.pop()
     if (host) {
+      resetNeutralTokens(host)
       resetBrandTokens(host)
       resetRadiusTokens(host)
       host.remove()
@@ -94,6 +99,7 @@ afterEach(() => {
   while (injectedStyles.length > 0) {
     injectedStyles.pop()?.remove()
   }
+  resetNeutralTokens()
   resetBrandTokens()
   resetRadiusTokens()
   setVfkTheme('system')
@@ -569,5 +575,224 @@ describe('radius theme utilities', () => {
     expect(document.head.querySelector('style[data-vfk-radius-tokens="scoped"]')).toBeNull()
     expect(readCssVar(document.documentElement, '--borderRadiusMedium')).toBe('2px')
     expect(readCssVar(document.documentElement, '--colorBrandBackground')).toBe(sampleBrand[80])
+  })
+})
+
+describe('neutral theme utilities', () => {
+  const pairedNeutral: NeutralTokensConfig = {
+    light: {
+      colorNeutralBackground1: '#fcfcfd',
+      colorNeutralStroke1: '#9aa4b2',
+      colorSubtleBackgroundHover: '#eef1f5',
+      colorTransparentBackground: 'rgba(0, 0, 0, 0)',
+      colorBackgroundOverlay: 'rgba(15, 23, 42, 0.35)',
+      colorStrokeFocus2: '#111827',
+    },
+    dark: {
+      colorNeutralBackground1: '#181a1f',
+      colorNeutralStroke1: '#6e7681',
+      colorSubtleBackgroundHover: '#262a33',
+      colorScrollbarOverlay: 'rgba(226, 232, 240, 0.55)',
+      colorStrokeFocus1: '#0b0d10',
+    },
+  }
+
+  it('resolveNeutralTokens 正确解析分明暗双表与单表，并过滤非法键、含 Brand 键与空白值', () => {
+    const rawMixed: Record<string, string> = {
+      colorNeutralBackground1: '  #fafbfc  ',
+      colorNeutralForeground1: '#123456;color:red\n{}<>',
+      colorNeutralForegroundOnBrand: '#000000',
+      colorNeutralForeground2BrandHover: '#ff0000',
+      colorBrandBackground: '#123456',
+      colorStatusDangerBackground1: '#ffeeee',
+      borderRadiusMedium: '8px',
+      colorNeutralStroke1: '   ',
+      colorNeutralStroke2: ';{}<>',
+      colorStrokeFocus2: '#101010',
+    }
+
+    expect(resolveNeutralTokens(rawMixed, 'light')).toEqual({
+      colorNeutralBackground1: '#fafbfc',
+      colorNeutralForeground1: '#123456color:red',
+      colorStrokeFocus2: '#101010',
+    })
+
+    expect(resolveNeutralTokens(pairedNeutral, 'light')).toEqual({
+      colorNeutralBackground1: '#fcfcfd',
+      colorNeutralStroke1: '#9aa4b2',
+      colorSubtleBackgroundHover: '#eef1f5',
+      colorTransparentBackground: 'rgba(0, 0, 0, 0)',
+      colorBackgroundOverlay: 'rgba(15, 23, 42, 0.35)',
+      colorStrokeFocus2: '#111827',
+    })
+
+    expect(resolveNeutralTokens(pairedNeutral, 'dark')).toEqual({
+      colorNeutralBackground1: '#181a1f',
+      colorNeutralStroke1: '#6e7681',
+      colorSubtleBackgroundHover: '#262a33',
+      colorScrollbarOverlay: 'rgba(226, 232, 240, 0.55)',
+      colorStrokeFocus1: '#0b0d10',
+    })
+
+    expect(resolveNeutralTokens({ light: {} }, 'dark')).toEqual({})
+  })
+
+  it('全局 applyNeutralTokens 不写行内样式，随主题同步 :root 与 [data-vfk-theme]，可被未分层 CSS 覆写且空配置移除节点', async () => {
+    injectStyle(tokensCss)
+    const { activeNeutral } = useTheme()
+
+    expect(activeNeutral.value).toBeNull()
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#ffffff')
+
+    applyNeutralTokens(pairedNeutral)
+    await nextTick()
+    expect(activeNeutral.value).toBe(pairedNeutral)
+    expect(document.documentElement.style.getPropertyValue('--colorNeutralBackground1')).toBe('')
+    expect(document.head.querySelector('style[data-vfk-neutral-tokens="global"]')).not.toBeNull()
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#fcfcfd')
+    expect(readCssVar(document.documentElement, '--colorNeutralStroke1')).toBe('#9aa4b2')
+
+    setVfkTheme('dark')
+    await nextTick()
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#181a1f')
+    expect(readCssVar(document.documentElement, '--colorNeutralStroke1')).toBe('#6e7681')
+
+    const consumerStyle = injectStyle(`
+      [data-vfk-theme='dark'] {
+        --colorNeutralBackground1: #101214;
+      }
+    `)
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#101214')
+    consumerStyle.remove()
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#181a1f')
+
+    applyNeutralTokens({ colorNeutralBackground2: '#f2f4f7' })
+    await nextTick()
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground2')).toBe('#f2f4f7')
+    setVfkTheme('light')
+    await nextTick()
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground2')).toBe('#f2f4f7')
+
+    applyNeutralTokens({ light: { colorNeutralBackground1: '   ' }, dark: {} })
+    await nextTick()
+    expect(activeNeutral.value).toBeNull()
+    expect(document.head.querySelector('style[data-vfk-neutral-tokens="global"]')).toBeNull()
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#ffffff')
+
+    document.documentElement.removeAttribute('data-vfk-theme')
+    applyNeutralTokens(pairedNeutral, 'dark', document.documentElement)
+    expect(activeNeutral.value).toBeNull()
+    expect(document.documentElement.hasAttribute('data-vfk-neutral-scope')).toBe(false)
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#181a1f')
+
+    resetNeutralTokens(document.documentElement)
+    expect(document.head.querySelector('style[data-vfk-neutral-tokens="global"]')).toBeNull()
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#ffffff')
+  })
+
+  it('局部 applyNeutralTokens 与全局样式节点顺序正确，并支持多宿主独立清理', () => {
+    injectStyle(tokensCss)
+    const { activeNeutral } = useTheme()
+    const hostA = createHost()
+    const hostB = createHost()
+
+    applyNeutralTokens(pairedNeutral, 'light', hostA)
+    applyNeutralTokens({ colorNeutralBackground1: '#23272f' }, 'dark', hostB)
+    applyNeutralTokens({ colorNeutralBackground1: '#f0f1f4' })
+
+    const globalStyle = document.head.querySelector('style[data-vfk-neutral-tokens="global"]')
+    const scopedStyle = document.head.querySelector('style[data-vfk-neutral-tokens="scoped"]')
+    expect(activeNeutral.value).not.toBeNull()
+    expect(globalStyle).not.toBeNull()
+    expect(scopedStyle).not.toBeNull()
+    if (globalStyle && scopedStyle) {
+      expect(
+        Boolean(globalStyle.compareDocumentPosition(scopedStyle) & Node.DOCUMENT_POSITION_FOLLOWING),
+      ).toBe(true)
+    }
+
+    expect(hostA.style.getPropertyValue('--colorNeutralBackground1')).toBe('')
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#f0f1f4')
+    expect(readCssVar(hostA, '--colorNeutralBackground1')).toBe('#fcfcfd')
+    expect(readCssVar(hostB, '--colorNeutralBackground1')).toBe('#23272f')
+
+    applyNeutralTokens({ light: { colorNeutralBackground1: '   ' } }, 'light', hostA)
+    expect(hostA.hasAttribute('data-vfk-neutral-scope')).toBe(false)
+    expect(readCssVar(hostA, '--colorNeutralBackground1')).toBe('#f0f1f4')
+    expect(readCssVar(hostB, '--colorNeutralBackground1')).toBe('#23272f')
+    expect(document.head.querySelector('style[data-vfk-neutral-tokens="scoped"]')).not.toBeNull()
+
+    resetNeutralTokens(hostB)
+    expect(hostB.hasAttribute('data-vfk-neutral-scope')).toBe(false)
+    expect(document.head.querySelector('style[data-vfk-neutral-tokens="scoped"]')).toBeNull()
+  })
+
+  it('VfkThemeProvider 支持 :neutral 局部生效、随 theme 切换、动态更新清理并与 :brand 和 :radius 共存互不干扰', async () => {
+    injectStyle(tokensCss)
+    applyNeutralTokens({
+      light: { colorNeutralBackground1: '#f5f6f8' },
+      dark: { colorNeutralBackground1: '#14161a' },
+    })
+    applyBrandTokens(sampleBrand)
+    applyRadiusTokens('small')
+
+    const wrapper = mount(VfkThemeProvider, {
+      attachTo: document.body,
+      props: {
+        theme: 'light',
+        neutral: pairedNeutral,
+        brand: accentBrand,
+        radius: 0,
+      },
+      slots: {
+        default: '<span>Neutral, Brand and Radius</span>',
+      },
+    })
+    mountedWrappers.push(wrapper)
+    await nextTick()
+
+    const el = wrapper.element as HTMLElement
+    expect(el.hasAttribute('data-vfk-neutral-scope')).toBe(true)
+    expect(el.hasAttribute('data-vfk-brand-scope')).toBe(true)
+    expect(el.hasAttribute('data-vfk-radius-scope')).toBe(true)
+    expect(el.style.getPropertyValue('--colorNeutralBackground1')).toBe('')
+    expect(readCssVar(el, '--colorNeutralBackground1')).toBe('#fcfcfd')
+    expect(readCssVar(el, '--colorBrandBackground')).toBe(accentBrand[80])
+    expect(readCssVar(el, '--borderRadiusMedium')).toBe('0')
+
+    await wrapper.setProps({ theme: 'dark' })
+    await nextTick()
+    expect(readCssVar(el, '--colorNeutralBackground1')).toBe('#181a1f')
+    expect(readCssVar(el, '--colorNeutralStroke1')).toBe('#6e7681')
+    expect(readCssVar(el, '--colorBrandBackground')).toBe(accentBrand[70])
+    expect(readCssVar(el, '--borderRadiusMedium')).toBe('0')
+
+    await wrapper.setProps({
+      neutral: { dark: { colorNeutralBackground1: '#20242c' } },
+    })
+    await nextTick()
+    expect(readCssVar(el, '--colorNeutralBackground1')).toBe('#20242c')
+
+    await wrapper.setProps({ neutral: undefined })
+    await nextTick()
+    expect(el.hasAttribute('data-vfk-neutral-scope')).toBe(false)
+    expect(document.head.querySelector('style[data-vfk-neutral-tokens="scoped"]')).toBeNull()
+    expect(el.hasAttribute('data-vfk-brand-scope')).toBe(true)
+    expect(el.hasAttribute('data-vfk-radius-scope')).toBe(true)
+    expect(readCssVar(el, '--colorNeutralBackground1')).toBe('#14161a')
+    expect(readCssVar(el, '--colorBrandBackground')).toBe(accentBrand[70])
+    expect(readCssVar(el, '--borderRadiusMedium')).toBe('0')
+
+    await wrapper.setProps({ neutral: pairedNeutral })
+    await nextTick()
+    expect(el.hasAttribute('data-vfk-neutral-scope')).toBe(true)
+    expect(document.head.querySelector('style[data-vfk-neutral-tokens="scoped"]')).not.toBeNull()
+
+    wrapper.unmount()
+    expect(el.hasAttribute('data-vfk-neutral-scope')).toBe(false)
+    expect(document.head.querySelector('style[data-vfk-neutral-tokens="scoped"]')).toBeNull()
+    expect(readCssVar(document.documentElement, '--colorNeutralBackground1')).toBe('#f5f6f8')
+    expect(readCssVar(document.documentElement, '--colorBrandBackground')).toBe(sampleBrand[80])
+    expect(readCssVar(document.documentElement, '--borderRadiusMedium')).toBe('2px')
   })
 })

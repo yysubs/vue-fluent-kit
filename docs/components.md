@@ -77,7 +77,7 @@
 | --- | --- |
 | `@yysubs/vue-fluent-kit` | 根入口，汇总 `version`、主题控制、`isFluentCustomElement` 与全部已封装组件及类型 |
 | `@yysubs/vue-fluent-kit/style.css` | 合并后的 Design Tokens、品牌覆写入口、Acrylic / Mica 材质与外层轻量组件样式 |
-| `@yysubs/vue-fluent-kit/theme` | `useTheme`、`setVfkTheme`、`applyBrandTokens`、`resetBrandTokens`、`resolveRadiusTokens`、`applyRadiusTokens`、`resetRadiusTokens`、`VfkThemeProvider` 及相关类型 |
+| `@yysubs/vue-fluent-kit/theme` | `useTheme`、`setVfkTheme`、`resolveNeutralTokens`、`applyNeutralTokens`、`resetNeutralTokens`、`applyBrandTokens`、`resetBrandTokens`、`resolveRadiusTokens`、`applyRadiusTokens`、`resetRadiusTokens`、`VfkThemeProvider` 及相关类型 |
 | `@yysubs/vue-fluent-kit/custom-elements` | `isFluentCustomElement`（供业务项目 Vite `compilerOptions.isCustomElement` 使用） |
 
 各组件的子路径（如 `@yysubs/vue-fluent-kit/button`）见上方「已实现组件」表格的「子路径导出」列，按需导入时仅注册对应组件所需的自定义元素。新增或变更组件出口时，须同步维护 `src/index.ts`、`vite.config.ts` 以及 `package.json` 中的 `exports` 与 `sideEffects`。
