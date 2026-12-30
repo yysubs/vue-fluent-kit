@@ -7,29 +7,50 @@ export interface DemoControlsMessages {
   button: {
     desc: string
     secAppearances: string
+    secTones: string
     secSizesShapes: string
     secIconsStates: string
+    secFab: string
     actionLabel: string
     nextLabel: string
+    dangerLabel: string
+    successLabel: string
+    saveAsyncLabel: string
+    refreshAria: string
     clickCountLabel: string
     cardAppearancesTitle: string
     cardAppearancesDesc: string
+    cardTonesTitle: string
+    cardTonesDesc: string
     cardSizesTitle: string
     cardShapesTitle: string
     cardIconsTitle: string
     cardDisabledTitle: string
+    cardLoadingTitle: string
+    cardLoadingDesc: string
+    cardFabTitle: string
+    cardFabDesc: string
+    fabStageHint: string
     catalogDesc: string
     apiAppearance: string
+    apiTone: string
     apiSize: string
     apiShape: string
     apiType: string
     apiDisabled: string
     apiDisabledFocusable: string
+    apiLoading: string
+    apiLoadingLabel: string
     apiIconOnly: string
     apiClick: string
     apiSlotDefault: string
     apiSlotStart: string
     apiSlotEnd: string
+    apiFabPosition: string
+    apiFabDirection: string
+    apiFabOffset: string
+    apiFabFixed: string
+    apiFabAriaLabel: string
   }
   input: {
     desc: string
@@ -1465,31 +1486,52 @@ export const controlsZhCN: DemoControlsMessages = {
   implementedTitle: '已封装控件',
   implementedSub: '以下组件均基于官方 @fluentui/web-components v3 薄封装，内置 v-model、TS 类型与多语言文档页。',
   button: {
-    desc: '基于官方 <fluent-button> 的薄封装按钮，支持 5 种视觉外观、3 种尺寸、3 种形状、前后置插槽以及 disabledFocusable 无障碍聚焦禁用。',
+    desc: '基于官方 <fluent-button> 的薄封装按钮，支持 5 种视觉外观、danger / success 语义色调、3 种尺寸、3 种形状、加载态以及 disabledFocusable 无障碍聚焦禁用；同模块提供 VfkFabGroup 悬浮按钮组容器。',
     secAppearances: '视觉外观',
+    secTones: '语义色调',
     secSizesShapes: '尺寸与形状',
-    secIconsStates: '图标插槽与禁用态',
+    secIconsStates: '图标插槽、禁用与加载态',
+    secFab: '悬浮按钮组（VfkFabGroup）',
     actionLabel: '新建项目',
     nextLabel: '下一步',
+    dangerLabel: '删除项目',
+    successLabel: '确认通过',
+    saveAsyncLabel: '异步保存',
+    refreshAria: '刷新状态',
     clickCountLabel: '点击次数',
     cardAppearancesTitle: '五种 Fluent 2 按钮外观',
     cardAppearancesDesc: 'secondary 对应官方默认样式（不传 appearance 属性）。',
+    cardTonesTitle: 'danger / success 与五种外观组合',
+    cardTonesDesc: '通过 tone 属性映射到 Fluent 2 状态色 Token，可与全部 appearance 自由组合。',
     cardSizesTitle: '尺寸（small / medium / large）',
     cardShapesTitle: '形状（rounded / circular / square）',
     cardIconsTitle: 'start / end 图标插槽与仅图标模式',
     cardDisabledTitle: '禁用与可聚焦禁用',
-    catalogDesc: '5 种外观、3 档尺寸、3 种形状、图标插槽与 disabledFocusable',
+    cardLoadingTitle: '加载态与仅图标加载',
+    cardLoadingDesc: 'loading 期间保留当前语义配色并阻止点击与表单提交；仅图标加载态自动回退 loadingLabel 无障碍名称。',
+    cardFabTitle: '角落锚定与排列方向',
+    cardFabDesc: '默认使用 position: fixed 锚定视口右下角并避让安全区；设为 fixed=false 可在局部相对定位容器内演示。',
+    fabStageHint: '局部相对定位演示区域（fixed=false）',
+    catalogDesc: '5 种外观、danger/success 色调、loading 加载态与 VfkFabGroup 悬浮组',
     apiAppearance: '按钮视觉外观，secondary 映射为官方默认样式',
+    apiTone: '语义色调（neutral / danger / success），可与全部外观组合',
     apiSize: '按钮尺寸',
     apiShape: '圆角形状',
-    apiType: '原生按钮类型',
+    apiType: '原生按钮类型（loading 时临时降级为 button）',
     apiDisabled: '是否禁用',
     apiDisabledFocusable: '禁用但保留键盘聚焦，便于无障碍工具读取',
-    apiIconOnly: '是否仅显示图标，未传时根据插槽自动判断',
-    apiClick: '点击触发（disabled / disabledFocusable 时不触发）',
+    apiLoading: '加载中状态：显示旋转指示器、保留配色并阻止点击与表单提交',
+    apiLoadingLabel: '仅图标加载态且未传 aria-label / aria-labelledby 时的无障碍名称',
+    apiIconOnly: '是否仅显示图标，未传时根据插槽与加载态自动判断',
+    apiClick: '点击触发（disabled / disabledFocusable / loading 时不触发）',
     apiSlotDefault: '按钮正文内容',
-    apiSlotStart: '前置图标或装饰内容（映射 slot="start"）',
-    apiSlotEnd: '后置图标或装饰内容（映射 slot="end"）',
+    apiSlotStart: '前置图标或装饰内容（映射 slot="start"；loading 时被指示器替代）',
+    apiSlotEnd: '后置图标或装饰内容（映射 slot="end"；仅图标加载态隐藏）',
+    apiFabPosition: '锚定角落位置（bottom-end / bottom-start / top-end / top-start）',
+    apiFabDirection: '子按钮排列方向（column / row）',
+    apiFabOffset: 'offset / offsetX / offsetY：映射 --vfk-fab-offset-x / -y（默认 24px）',
+    apiFabFixed: '默认 true 使用 fixed 视口定位并避让安全区；false 使用 absolute',
+    apiFabAriaLabel: '按钮组无障碍名称，默认「快捷操作」',
   },
   input: {
     desc: '基于官方 <fluent-text-input> 的薄封装单行文本输入框，支持 Vue v-model 受控同步、control-size 统一尺寸映射以及内置标签和前后缀插槽。',
@@ -2926,31 +2968,52 @@ export const controlsZhTW: DemoControlsMessages = {
   implementedTitle: '已封裝元件',
   implementedSub: '以下元件皆基於官方 @fluentui/web-components v3 薄封裝，內建 v-model、TS 型別與多語言文件頁。',
   button: {
-    desc: '基於官方 <fluent-button> 的薄封裝按鈕，支援 5 種視覺外觀、3 種尺寸、3 種形狀、前後置插槽以及 disabledFocusable 無障礙聚焦停用。',
+    desc: '基於官方 <fluent-button> 的薄封裝按鈕，支援 5 種視覺外觀、danger / success 語意色調、3 種尺寸、3 種形狀、載入態以及 disabledFocusable 無障礙聚焦停用；同模組提供 VfkFabGroup 懸浮按鈕組容器。',
     secAppearances: '視覺外觀',
+    secTones: '語意色調',
     secSizesShapes: '尺寸與形狀',
-    secIconsStates: '圖示插槽與停用態',
+    secIconsStates: '圖示插槽、停用與載入態',
+    secFab: '懸浮按鈕組（VfkFabGroup）',
     actionLabel: '建立專案',
     nextLabel: '下一步',
+    dangerLabel: '刪除專案',
+    successLabel: '確認通過',
+    saveAsyncLabel: '非同步儲存',
+    refreshAria: '重新整理狀態',
     clickCountLabel: '點擊次數',
     cardAppearancesTitle: '五種 Fluent 2 按鈕外觀',
     cardAppearancesDesc: 'secondary 對應官方預設樣式（不傳 appearance 屬性）。',
+    cardTonesTitle: 'danger / success 與五種外觀組合',
+    cardTonesDesc: '透過 tone 屬性對應 Fluent 2 狀態色 Token，可與全部 appearance 自由組合。',
     cardSizesTitle: '尺寸（small / medium / large）',
     cardShapesTitle: '形狀（rounded / circular / square）',
     cardIconsTitle: 'start / end 圖示插槽與僅圖示模式',
     cardDisabledTitle: '停用與可聚焦停用',
-    catalogDesc: '5 種外觀、3 檔尺寸、3 種形狀、圖示插槽與 disabledFocusable',
+    cardLoadingTitle: '載入態與僅圖示載入',
+    cardLoadingDesc: 'loading 期間保留目前語意配色並阻止點擊與表單送出；僅圖示載入態自動回退 loadingLabel 無障礙名稱。',
+    cardFabTitle: '角落錨定與排列方向',
+    cardFabDesc: '預設使用 position: fixed 錨定視窗右下角並避開安全區；設為 fixed=false 可在局部相對定位容器內示範。',
+    fabStageHint: '局部相對定位示範區域（fixed=false）',
+    catalogDesc: '5 種外觀、danger/success 色調、loading 載入態與 VfkFabGroup 懸浮組',
     apiAppearance: '按鈕視覺外觀，secondary 對應官方預設樣式',
+    apiTone: '語意色調（neutral / danger / success），可與全部外觀組合',
     apiSize: '按鈕尺寸',
     apiShape: '圓角形狀',
-    apiType: '原生按鈕型別',
+    apiType: '原生按鈕型別（loading 時暫時降級為 button）',
     apiDisabled: '是否停用',
     apiDisabledFocusable: '停用但保留鍵盤聚焦，便於無障礙工具讀取',
-    apiIconOnly: '是否僅顯示圖示，未傳時依插槽自動判斷',
-    apiClick: '點擊觸發（disabled / disabledFocusable 時不觸發）',
+    apiLoading: '載入中狀態：顯示旋轉指示器、保留配色並阻止點擊與表單送出',
+    apiLoadingLabel: '僅圖示載入態且未傳 aria-label / aria-labelledby 時的無障礙名稱',
+    apiIconOnly: '是否僅顯示圖示，未傳時依插槽與載入態自動判斷',
+    apiClick: '點擊觸發（disabled / disabledFocusable / loading 時不觸發）',
     apiSlotDefault: '按鈕正文內容',
-    apiSlotStart: '前置圖示或裝飾內容（對應 slot="start"）',
-    apiSlotEnd: '後置圖示或裝飾內容（對應 slot="end"）',
+    apiSlotStart: '前置圖示或裝飾內容（對應 slot="start"；loading 時被指示器替代）',
+    apiSlotEnd: '後置圖示或裝飾內容（對應 slot="end"；僅圖示載入態隱藏）',
+    apiFabPosition: '錨定角落位置（bottom-end / bottom-start / top-end / top-start）',
+    apiFabDirection: '子按鈕排列方向（column / row）',
+    apiFabOffset: 'offset / offsetX / offsetY：對應 --vfk-fab-offset-x / -y（預設 24px）',
+    apiFabFixed: '預設 true 使用 fixed 視窗定位並避開安全區；false 使用 absolute',
+    apiFabAriaLabel: '按鈕組無障礙名稱，預設「快捷操作」',
   },
   input: {
     desc: '基於官方 <fluent-text-input> 的薄封裝單行文字輸入框，支援 Vue v-model 受控同步、control-size 統一尺寸對應以及內建標籤與前後綴插槽。',
@@ -4387,31 +4450,52 @@ export const controlsEnUS: DemoControlsMessages = {
   implementedTitle: 'Implemented Components',
   implementedSub: 'Thin Vue 3 wrappers over official @fluentui/web-components v3 with v-model, TypeScript types, and interactive docs.',
   button: {
-    desc: 'Thin Vue wrapper over official <fluent-button> supporting 5 appearances, 3 sizes, 3 shapes, start/end icon slots, and accessible disabledFocusable.',
+    desc: 'Thin Vue wrapper over official <fluent-button> supporting 5 appearances, danger / success semantic tones, 3 sizes, 3 shapes, loading state, and accessible disabledFocusable, plus the VfkFabGroup floating action button container.',
     secAppearances: 'Appearances',
+    secTones: 'Semantic Tones',
     secSizesShapes: 'Sizes & Shapes',
-    secIconsStates: 'Icons & Disabled States',
+    secIconsStates: 'Icons, Disabled & Loading',
+    secFab: 'Floating Action Group (VfkFabGroup)',
     actionLabel: 'New Project',
     nextLabel: 'Next',
+    dangerLabel: 'Delete project',
+    successLabel: 'Approve',
+    saveAsyncLabel: 'Save changes',
+    refreshAria: 'Refresh status',
     clickCountLabel: 'Click count',
     cardAppearancesTitle: 'Five Fluent 2 Appearances',
     cardAppearancesDesc: 'secondary maps to the default official style (omits appearance attribute).',
+    cardTonesTitle: 'danger / success across all appearances',
+    cardTonesDesc: 'Maps the tone prop to Fluent 2 status tokens and composes with every appearance variant.',
     cardSizesTitle: 'Sizes (small / medium / large)',
     cardShapesTitle: 'Shapes (rounded / circular / square)',
     cardIconsTitle: 'start / end Slots & Icon-Only Mode',
     cardDisabledTitle: 'Disabled & Disabled Focusable',
-    catalogDesc: '5 appearances, 3 sizes, 3 shapes, icon slots & disabledFocusable',
+    cardLoadingTitle: 'Loading & Icon-Only Loading',
+    cardLoadingDesc: 'Preserves semantic colors while blocking clicks and form submission; icon-only loading uses loadingLabel when no aria-label is set.',
+    cardFabTitle: 'Corner anchoring & direction',
+    cardFabDesc: 'Defaults to position: fixed at the viewport bottom-end corner with safe-area insets; set fixed=false for local relative containers.',
+    fabStageHint: 'Local relative container preview (fixed=false)',
+    catalogDesc: '5 appearances, danger/success tones, loading state & VfkFabGroup',
     apiAppearance: 'Visual appearance; secondary uses default official styling',
+    apiTone: 'Semantic tone (neutral / danger / success), composable with all appearances',
     apiSize: 'Button size',
     apiShape: 'Corner radius shape',
-    apiType: 'Native button type',
+    apiType: 'Native button type (temporarily downgraded to button while loading)',
     apiDisabled: 'Disables interaction and focus',
     apiDisabledFocusable: 'Disables action while remaining keyboard focusable for screen readers',
-    apiIconOnly: 'Icon-only square sizing; auto-detected when only icon slots are provided',
-    apiClick: 'Fired on click (suppressed when disabled or disabledFocusable)',
+    apiLoading: 'Loading state: shows spinner, preserves colors, and blocks clicks & submit',
+    apiLoadingLabel: 'Fallback aria-label for icon-only loading buttons without explicit aria-label / aria-labelledby',
+    apiIconOnly: 'Icon-only square sizing; auto-detected when only icon slots or loading are provided',
+    apiClick: 'Fired on click (suppressed when disabled, disabledFocusable, or loading)',
     apiSlotDefault: 'Primary button label content',
-    apiSlotStart: 'Leading icon or content (maps to slot="start")',
-    apiSlotEnd: 'Trailing icon or content (maps to slot="end")',
+    apiSlotStart: 'Leading icon or content (maps to slot="start"; replaced by spinner while loading)',
+    apiSlotEnd: 'Trailing icon or content (maps to slot="end"; hidden during icon-only loading)',
+    apiFabPosition: 'Anchored corner (bottom-end / bottom-start / top-end / top-start)',
+    apiFabDirection: 'Child button layout direction (column / row)',
+    apiFabOffset: 'offset / offsetX / offsetY: maps --vfk-fab-offset-x / -y (defaults to 24px)',
+    apiFabFixed: 'Defaults to true (fixed with safe-area insets); false uses absolute positioning',
+    apiFabAriaLabel: 'Accessible name for the action group, defaults to 快捷操作',
   },
   input: {
     desc: 'Thin Vue wrapper over official <fluent-text-input> with controlled v-model sync, unified size -> control-size mapping, built-in label, and start/end slots.',

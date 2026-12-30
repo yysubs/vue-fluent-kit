@@ -63,11 +63,16 @@ export {
 
 export {
   VfkButton,
+  VfkFabGroup,
   type ButtonAppearance,
   type ButtonShape,
   type ButtonSize,
+  type ButtonTone,
   type ButtonType,
+  type FabGroupDirection,
+  type FabGroupPosition,
   type VfkButtonProps,
+  type VfkFabGroupProps,
 } from './components/button'
 
 export {

@@ -36,6 +36,191 @@
   height: 24px;
 }
 
+/* 按钮语义色调：映射 Fluent 2 状态色 Token，可与全部 appearance 组合 */
+.vfk-button--danger {
+  --colorBrandBackground: var(--colorStatusDangerBackground3);
+  --colorBrandBackgroundHover: var(--colorStatusDangerBackground3Hover);
+  --colorBrandBackgroundPressed: var(--colorStatusDangerBackground3Pressed);
+}
+
+.vfk-button--danger:not([appearance='primary']) {
+  --colorNeutralForeground1: var(--colorStatusDangerForeground1);
+  --colorNeutralForeground1Hover: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground1Pressed: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2: var(--colorStatusDangerForeground1);
+  --colorNeutralForeground2Hover: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2Pressed: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2BrandHover: var(--colorStatusDangerForeground2);
+  --colorNeutralForeground2BrandPressed: var(--colorStatusDangerForeground2);
+  --colorNeutralStroke1: var(--colorStatusDangerBorder1);
+  --colorNeutralStroke1Hover: var(--colorStatusDangerBorder2);
+  --colorNeutralStroke1Pressed: var(--colorStatusDangerBorder2);
+  --colorNeutralBackground1Hover: var(--colorStatusDangerBackground1);
+  --colorNeutralBackground1Pressed: var(--colorStatusDangerBackground2);
+  --colorSubtleBackgroundHover: var(--colorStatusDangerBackground1);
+  --colorSubtleBackgroundPressed: var(--colorStatusDangerBackground2);
+  --colorTransparentBackgroundHover: var(--colorStatusDangerBackground1);
+  --colorTransparentBackgroundPressed: var(--colorStatusDangerBackground2);
+}
+
+.vfk-button--success {
+  --colorBrandBackground: var(--colorStatusSuccessBackground3);
+  --colorBrandBackgroundHover: color-mix(in srgb, var(--colorStatusSuccessBackground3) 88%, #000);
+  --colorBrandBackgroundPressed: color-mix(in srgb, var(--colorStatusSuccessBackground3) 76%, #000);
+}
+
+.vfk-button--success:not([appearance='primary']) {
+  --colorNeutralForeground1: var(--colorStatusSuccessForeground1);
+  --colorNeutralForeground1Hover: var(--colorStatusSuccessForeground2);
+  --colorNeutralForeground1Pressed: var(--colorStatusSuccessForeground2);
+  --colorNeutralForeground2: var(--colorStatusSuccessForeground1);
+  --colorNeutralForeground2Hover: var(--colorStatusSuccessForeground2);
+  --colorNeutralForeground2Pressed: var(--colorStatusSuccessForeground2);
+  --colorNeutralForeground2BrandHover: var(--colorStatusSuccessForeground2);
+  --colorNeutralForeground2BrandPressed: var(--colorStatusSuccessForeground2);
+  --colorNeutralStroke1: var(--colorStatusSuccessBorder1);
+  --colorNeutralStroke1Hover: var(--colorStatusSuccessBorder2);
+  --colorNeutralStroke1Pressed: var(--colorStatusSuccessBorder2);
+  --colorNeutralBackground1Hover: var(--colorStatusSuccessBackground1);
+  --colorNeutralBackground1Pressed: var(--colorStatusSuccessBackground2);
+  --colorSubtleBackgroundHover: var(--colorStatusSuccessBackground1);
+  --colorSubtleBackgroundPressed: var(--colorStatusSuccessBackground2);
+  --colorTransparentBackgroundHover: var(--colorStatusSuccessBackground1);
+  --colorTransparentBackgroundPressed: var(--colorStatusSuccessBackground2);
+}
+
+/* 按钮加载态：保留原有语义配色并以轻量旋转环提示进行中 */
+.vfk-button--loading:not([disabled]):not([disabled-focusable]) {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.vfk-button__spinner-ring {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--borderRadiusCircular);
+  animation: vfk-button-spin 0.8s linear infinite;
+}
+
+fluent-button[size='small'] .vfk-button__spinner-ring {
+  width: 12px;
+  height: 12px;
+  border-width: 1.5px;
+}
+
+fluent-button[size='large'] .vfk-button__spinner-ring {
+  width: 18px;
+  height: 18px;
+}
+
+@keyframes vfk-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 悬浮按钮组：容器本身不拦截点击，仅允许内部按钮响应交互 */
+.vfk-fab-group {
+  position: absolute;
+  z-index: var(--vfk-fab-z-index, var(--zIndexOverlay, 1000));
+  display: flex;
+  align-items: center;
+  gap: var(--spacingVerticalS);
+  pointer-events: none;
+}
+
+.vfk-fab-group--fixed {
+  position: fixed;
+}
+
+.vfk-fab-group > * {
+  pointer-events: auto;
+}
+
+.vfk-fab-group--column {
+  flex-direction: column;
+}
+
+.vfk-fab-group--row {
+  flex-direction: row;
+  gap: var(--spacingHorizontalS);
+}
+
+.vfk-fab-group--bottom-end {
+  inset-block-end: var(--vfk-fab-offset-y, 24px);
+  inset-inline-end: var(--vfk-fab-offset-x, 24px);
+}
+
+.vfk-fab-group--bottom-start {
+  inset-block-end: var(--vfk-fab-offset-y, 24px);
+  inset-inline-start: var(--vfk-fab-offset-x, 24px);
+}
+
+.vfk-fab-group--top-end {
+  inset-block-start: var(--vfk-fab-offset-y, 24px);
+  inset-inline-end: var(--vfk-fab-offset-x, 24px);
+}
+
+.vfk-fab-group--top-start {
+  inset-block-start: var(--vfk-fab-offset-y, 24px);
+  inset-inline-start: var(--vfk-fab-offset-x, 24px);
+}
+
+.vfk-fab-group--fixed.vfk-fab-group--bottom-end {
+  inset-block-end: calc(var(--vfk-fab-offset-y, 24px) + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: calc(var(--vfk-fab-offset-x, 24px) + env(safe-area-inset-right, 0px));
+}
+
+.vfk-fab-group--fixed.vfk-fab-group--bottom-start {
+  inset-block-end: calc(var(--vfk-fab-offset-y, 24px) + env(safe-area-inset-bottom, 0px));
+  inset-inline-start: calc(var(--vfk-fab-offset-x, 24px) + env(safe-area-inset-left, 0px));
+}
+
+.vfk-fab-group--fixed.vfk-fab-group--top-end {
+  inset-block-start: calc(var(--vfk-fab-offset-y, 24px) + env(safe-area-inset-top, 0px));
+  inset-inline-end: calc(var(--vfk-fab-offset-x, 24px) + env(safe-area-inset-right, 0px));
+}
+
+.vfk-fab-group--fixed.vfk-fab-group--top-start {
+  inset-block-start: calc(var(--vfk-fab-offset-y, 24px) + env(safe-area-inset-top, 0px));
+  inset-inline-start: calc(var(--vfk-fab-offset-x, 24px) + env(safe-area-inset-left, 0px));
+}
+
+.vfk-fab-group > :is(fluent-button, fluent-anchor-button, fluent-toggle-button) {
+  box-shadow: var(--shadow16);
+}
+
+.vfk-fab-group > :is(fluent-button, fluent-anchor-button, fluent-toggle-button):hover {
+  box-shadow: var(--shadow28);
+}
+
+.vfk-fab-group > :is(fluent-button, fluent-anchor-button, fluent-toggle-button):focus-visible {
+  box-shadow: var(--shadow16), 0 0 0 2px var(--colorStrokeFocus2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfk-button__spinner-ring {
+    animation: none;
+    border-style: dashed;
+  }
+}
+
+@media (forced-colors: active) {
+  .vfk-button__spinner-ring {
+    border-color: transparent;
+    border-top-color: currentColor;
+    border-right-color: currentColor;
+  }
+
+  .vfk-fab-group > :is(fluent-button, fluent-anchor-button, fluent-toggle-button) {
+    box-shadow: none;
+  }
+}
+
 .vfk-checkbox {
   display: inline-flex;
   align-items: center;
