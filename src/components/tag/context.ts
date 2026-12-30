@@ -1,7 +1,6 @@
 import type { ComputedRef, InjectionKey, Ref } from 'vue'
 import type {
   TagAppearance,
-  TagGroupVariant,
   TagSelectedStyle,
   TagShape,
   TagSize,
@@ -9,7 +8,6 @@ import type {
 
 export interface TagGroupContext {
   multiple: ComputedRef<boolean>
-  variant: ComputedRef<TagGroupVariant>
   appearance: ComputedRef<TagAppearance | undefined>
   selectedStyle: ComputedRef<TagSelectedStyle>
   size: ComputedRef<TagSize>

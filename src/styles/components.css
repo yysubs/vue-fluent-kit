@@ -1704,7 +1704,7 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
   --vfk-tag-pressed-border-color: var(--colorBrandStroke1);
 }
 
-.vfk-tag--selected.vfk-tag--selected-tint-outline {
+.vfk-tag--selected-tint-outline {
   --vfk-tag-background: var(--colorBrandBackground2);
   --vfk-tag-foreground: var(--colorBrandForeground2);
   --vfk-tag-border-color: var(--colorBrandStroke1);
@@ -1885,17 +1885,21 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
 }
 
 .vfk-tag-group--segmented .vfk-interaction-tag {
+  flex: 0 0 auto;
+  height: calc(var(--vfk-tag-height) - 4px);
+}
+
+.vfk-tag-group--segmented .vfk-interaction-tag:not(.vfk-tag--selected) {
   --vfk-tag-background: transparent;
   --vfk-tag-border-color: transparent;
   --vfk-tag-hover-background: var(--colorSubtleBackgroundHover);
   --vfk-tag-hover-border-color: transparent;
   --vfk-tag-pressed-background: var(--colorSubtleBackgroundPressed);
   --vfk-tag-pressed-border-color: transparent;
-  flex: 0 0 auto;
-  height: calc(var(--vfk-tag-height) - 4px);
 }
 
-.vfk-tag-group--segmented .vfk-interaction-tag.vfk-tag--selected:not(.vfk-tag--selected-tint-outline) {
+.vfk-tag-group--segmented
+  .vfk-interaction-tag.vfk-tag--selected:not(.vfk-tag--selected-tint-outline):not(.vfk-tag--disabled) {
   --vfk-tag-background: var(--colorNeutralBackground1);
   --vfk-tag-foreground: var(--colorNeutralForeground1);
   --vfk-tag-border-color: var(--colorNeutralStroke2);
@@ -1923,13 +1927,15 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
     border-color: CanvasText;
   }
 
-  .vfk-tag--selected,
-  .vfk-tag--selected.vfk-tag--selected-tint-outline,
-  .vfk-tag-group--segmented .vfk-interaction-tag.vfk-tag--selected:not(.vfk-tag--selected-tint-outline) {
+  .vfk-tag--selected:not(.vfk-tag--disabled) {
     border-color: Highlight;
     background-color: Highlight;
-    box-shadow: none;
     color: HighlightText;
+  }
+
+  .vfk-tag-group--segmented
+    .vfk-interaction-tag.vfk-tag--selected:not(.vfk-tag--selected-tint-outline):not(.vfk-tag--disabled) {
+    box-shadow: none;
   }
 
   .vfk-tag--disabled {

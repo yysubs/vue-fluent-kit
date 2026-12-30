@@ -169,7 +169,6 @@ function handleKeydown(event: KeyboardEvent) {
 
 provide(TAG_GROUP_CONTEXT_KEY, {
   multiple: isMultiple,
-  variant: computed(() => props.variant),
   appearance: computed(() => props.appearance),
   selectedStyle: computed(() => props.selectedStyle),
   size: computed(() => props.size),
