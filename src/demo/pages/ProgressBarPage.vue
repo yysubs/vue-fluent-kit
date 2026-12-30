@@ -17,6 +17,7 @@ const { messages } = useDemoI18n()
 const tocItems = computed<TocItem[]>(() => [
   { id: 'progress-playground', label: messages.value.controls.playground },
   { id: 'progress-determinate', label: messages.value.controls.progressBar.secDeterminate },
+  { id: 'progress-thickness', label: messages.value.controls.progressBar.secThickness },
   { id: 'progress-indeterminate', label: messages.value.controls.progressBar.secIndeterminate },
   { id: 'progress-api', label: 'API' },
 ])
@@ -27,6 +28,7 @@ const shape = ref<ProgressBarShape>('rounded')
 const validationState = ref<ProgressBarValidationState | 'none'>('none')
 
 const valueOptions = [0, 15, 42, 75, 100]
+const thicknessOptions: ProgressBarThickness[] = ['medium', 'large', 'extra-large']
 const validationOptions: ProgressBarValidationState[] = ['success', 'warning', 'error']
 const validationBars: { state: ProgressBarValidationState; value: number }[] = [
   { state: 'success', value: 100 },
@@ -51,6 +53,16 @@ const determinateCode = computed(() =>
 <VfkProgressBar :value="7" :min="0" :max="10" thickness="large" aria-label="${messages.value.controls.progressBar.labelInstall}" />`,
 )
 
+const thicknessCode = `<VfkProgressBar :value="45" thickness="medium" aria-label="medium" />
+<VfkProgressBar :value="60" thickness="large" aria-label="large" />
+<VfkProgressBar :value="75" thickness="extra-large" aria-label="extra-large" />
+<VfkProgressBar
+  :value="85"
+  thickness="extra-large"
+  style="--vfk-progress-bar-height: 12px"
+  aria-label="custom height"
+/>`
+
 const indeterminateCode = computed(
   () => `<VfkProgressBar aria-label="${messages.value.controls.progressBar.labelUpload}" />
 <VfkProgressBar :value="100" validation-state="success" aria-label="success" />
@@ -73,7 +85,7 @@ const propRows = computed<ApiRow[]>(() => [
   },
   {
     name: 'thickness',
-    type: "'medium' | 'large'",
+    type: "'medium' | 'large' | 'extra-large'",
     defaultValue: "'medium'",
     description: messages.value.controls.progressBar.apiThickness,
   },
@@ -94,6 +106,15 @@ const propRows = computed<ApiRow[]>(() => [
     type: 'string',
     defaultValue: 'undefined',
     description: messages.value.controls.progressBar.apiAria,
+  },
+])
+
+const cssVarRows = computed<ApiRow[]>(() => [
+  {
+    name: '--vfk-progress-bar-height',
+    type: 'CSS length',
+    defaultValue: '2px / 4px / 8px',
+    description: messages.value.controls.progressBar.apiCssHeight,
   },
 ])
 </script>
@@ -147,8 +168,7 @@ const propRows = computed<ApiRow[]>(() => [
             <div class="demo-control-field">
               <label class="demo-control-field__label" for="pb-thickness">thickness</label>
               <select id="pb-thickness" v-model="thickness" class="demo-native-select">
-                <option value="medium">medium</option>
-                <option value="large">large</option>
+                <option v-for="item in thicknessOptions" :key="item" :value="item">{{ item }}</option>
               </select>
             </div>
 
@@ -188,7 +208,50 @@ const propRows = computed<ApiRow[]>(() => [
             </div>
             <div class="demo-field">
               <span class="demo-field__label">{{ messages.controls.progressBar.labelInstall }}</span>
-              <VfkProgressBar :value="7" :min="0" :max="10" thickness="large" aria-label="安装进度" />
+              <VfkProgressBar
+                :value="7"
+                :min="0"
+                :max="10"
+                thickness="large"
+                :aria-label="messages.controls.progressBar.labelInstall"
+              />
+            </div>
+          </div>
+        </DemoCard>
+      </section>
+
+      <section id="progress-thickness" class="demo-section">
+        <div class="demo-section__head">
+          <h2 class="demo-section__title">{{ messages.controls.progressBar.secThickness }}</h2>
+        </div>
+
+        <DemoCard
+          :title="messages.controls.progressBar.secThickness"
+          :description="messages.controls.progressBar.cardThicknessDesc"
+          :code="thicknessCode"
+          full
+        >
+          <div class="demo-stack">
+            <div class="demo-field">
+              <span class="demo-field__label">medium (2px)</span>
+              <VfkProgressBar :value="45" thickness="medium" aria-label="medium" />
+            </div>
+            <div class="demo-field">
+              <span class="demo-field__label">large (4px)</span>
+              <VfkProgressBar :value="60" thickness="large" aria-label="large" />
+            </div>
+            <div class="demo-field">
+              <span class="demo-field__label">{{ messages.controls.progressBar.labelExtraLarge }}</span>
+              <VfkProgressBar :value="75" thickness="extra-large" aria-label="extra-large" />
+            </div>
+            <div class="demo-field">
+              <span class="demo-field__label">{{ messages.controls.progressBar.labelCustomHeight }}</span>
+              <VfkProgressBar
+                :value="85"
+                thickness="extra-large"
+                style="--vfk-progress-bar-height: 12px"
+                :aria-label="messages.controls.progressBar.labelCustomHeight"
+              />
             </div>
           </div>
         </DemoCard>
@@ -228,6 +291,7 @@ const propRows = computed<ApiRow[]>(() => [
 
         <div class="demo-stack">
           <DemoApiTable title="Props" :rows="propRows" />
+          <DemoApiTable title="CSS Variables" kind-label="CSS Variable" :rows="cssVarRows" />
         </div>
       </section>
     </div>

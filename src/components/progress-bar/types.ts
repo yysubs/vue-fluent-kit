@@ -1,5 +1,5 @@
-/** 进度条厚度，对齐官方 fluent-progress-bar thickness */
-export type ProgressBarThickness = 'medium' | 'large'
+/** 进度条厚度，medium（2px）、large（4px）及库扩展 extra-large（8px） */
+export type ProgressBarThickness = 'medium' | 'large' | 'extra-large'
 
 /** 进度条形状，对齐官方 fluent-progress-bar shape */
 export type ProgressBarShape = 'rounded' | 'square'

@@ -38,6 +38,7 @@ export type DemoIconName =
   | 'layers'
   | 'dialog'
   | 'drawer'
+  | 'empty-state'
   | 'nav-drawer'
   | 'avatar'
   | 'badge'
@@ -338,6 +339,19 @@ withDefaults(
       <rect x="2.75" y="3.5" width="14.5" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
       <path d="M7.5 3.5v13" stroke="currentColor" stroke-width="1.5" />
       <path d="M4.75 7h1.5M4.75 10h1.5M4.75 13h1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+    </template>
+    <template v-else-if="name === 'empty-state'">
+      <rect
+        x="2.75"
+        y="3.75"
+        width="14.5"
+        height="12.5"
+        rx="2"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-dasharray="2.5 2"
+      />
+      <path d="M7 9.25h6M8.25 12h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
     </template>
     <template v-else-if="name === 'nav-drawer'">
       <rect x="2.75" y="3.5" width="14.5" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />

@@ -441,6 +441,50 @@ export interface DemoControlsMessages {
     apiSlotIndicator: string
     apiSlotFreeform: string
   }
+  emptyState: {
+    desc: string
+    catalogDesc: string
+    secAppearance: string
+    secSizes: string
+    secAlign: string
+    secActions: string
+    cardAppearanceTitle: string
+    cardAppearanceDesc: string
+    cardSizesTitle: string
+    cardSizesDesc: string
+    cardAlignTitle: string
+    cardAlignDesc: string
+    cardActionsTitle: string
+    cardActionsDesc: string
+    labelDashed: string
+    labelPlain: string
+    labelSurfaceBg: string
+    labelShowIcon: string
+    labelShowTitle: string
+    labelShowActions: string
+    sampleTitle: string
+    sampleDesc: string
+    sampleCompactTitle: string
+    sampleCompactDesc: string
+    sampleLargeTitle: string
+    sampleLargeDesc: string
+    sampleStartTitle: string
+    sampleStartDesc: string
+    sampleSurfaceTitle: string
+    sampleSurfaceDesc: string
+    samplePrimaryAction: string
+    sampleSecondaryAction: string
+    apiTitle: string
+    apiDescription: string
+    apiAppearance: string
+    apiSize: string
+    apiAlign: string
+    apiCssBg: string
+    apiSlotIcon: string
+    apiSlotTitle: string
+    apiSlotDefault: string
+    apiSlotActions: string
+  }
   field: {
     desc: string
     secValidation: string
@@ -1087,15 +1131,20 @@ export interface DemoControlsMessages {
     desc: string
     catalogDesc: string
     secDeterminate: string
+    secThickness: string
     secIndeterminate: string
     labelUpload: string
     labelInstall: string
+    labelExtraLarge: string
+    labelCustomHeight: string
+    cardThicknessDesc: string
     apiValue: string
     apiMinMax: string
     apiThickness: string
     apiShape: string
     apiValidation: string
     apiAria: string
+    apiCssHeight: string
   }
   messageBubble: {
     desc: string
@@ -2007,6 +2056,50 @@ export const controlsZhCN: DemoControlsMessages = {
     apiSlotIndicator: '自定义右侧展开箭头图标（slot="indicator"）',
     apiSlotFreeform: 'freeform 模式下自定义选项中输入文本前的提示文案',
   },
+  emptyState: {
+    desc: '用于列表为空、筛选无结果或尚未创建内容时的 Light DOM 空状态占位容器，按需渲染图标、标题、描述与操作按钮四个分区。',
+    catalogDesc: '虚线/无框外观、三档尺寸、对齐方式、自定义背景与按需插槽',
+    secAppearance: '外观与自定义背景',
+    secSizes: '尺寸档位',
+    secAlign: '对齐方式',
+    secActions: '图标与操作按钮',
+    cardAppearanceTitle: 'dashed / plain / --vfk-empty-state-bg',
+    cardAppearanceDesc: '默认为虚线边框与透明背景，在宿主或祖先节点设置 --vfk-empty-state-bg 可覆盖表面底色。',
+    cardSizesTitle: 'small / medium / large',
+    cardSizesDesc: '三档内边距与间距配置，适用于紧凑面板、常规区块与整页占位。',
+    cardAlignTitle: 'center / start',
+    cardAlignDesc: '默认水平居中，也支持靠起始侧对齐以配合行内区域或列表标题区。',
+    cardActionsTitle: '组合图标与操作按钮',
+    cardActionsDesc: '仅在对应插槽或属性有内容时渲染节点，避免空分区产生多余间距。',
+    labelDashed: 'dashed',
+    labelPlain: 'plain',
+    labelSurfaceBg: 'dashed + --vfk-empty-state-bg',
+    labelShowIcon: '显示 icon 插槽',
+    labelShowTitle: '显示标题',
+    labelShowActions: '显示 actions 插槽',
+    sampleTitle: '暂无匹配结果',
+    sampleDesc: '请尝试调整筛选条件或重置搜索关键词。',
+    sampleCompactTitle: '暂无数据',
+    sampleCompactDesc: '新增条目后将显示在此处。',
+    sampleLargeTitle: '开始构建工作区',
+    sampleLargeDesc: '创建第一条记录或导入现有数据以开始使用。',
+    sampleStartTitle: '尚未启用筛选条件',
+    sampleStartDesc: '选择分类或输入关键词以缩小列表范围。',
+    sampleSurfaceTitle: '覆盖容器背景色',
+    sampleSurfaceDesc: '通过 --vfk-empty-state-bg 应用 var(--colorNeutralBackground2)。',
+    samplePrimaryAction: '重置筛选',
+    sampleSecondaryAction: '新建条目',
+    apiTitle: '标题文案，未传 #title 插槽时生效',
+    apiDescription: '描述文案，未传默认插槽时生效',
+    apiAppearance: '容器外观（dashed / plain）',
+    apiSize: '内边距与间距尺寸（small / medium / large）',
+    apiAlign: '内容水平对齐方式（center / start）',
+    apiCssBg: '覆盖默认透明背景色',
+    apiSlotIcon: '装饰性图标或插画（外层自动标记 aria-hidden="true"）',
+    apiSlotTitle: '自定义标题内容，优先于 title 属性',
+    apiSlotDefault: '自定义描述内容，优先于 description 属性',
+    apiSlotActions: '底部操作按钮区',
+  },
   field: {
     desc: '基于官方 <fluent-field> 的薄封装表单字段容器，统一组合标签、表单控件、校验状态图标/消息与辅助提示文字。',
     secValidation: '校验状态',
@@ -2650,18 +2743,23 @@ export const controlsZhCN: DemoControlsMessages = {
     apiSlots: 'default 放正文，icon / actions / dismiss 可覆盖内置内容',
   },
   progressBar: {
-    desc: '薄封装官方 <fluent-progress-bar>，支持确定与不确定进度、自定义数值区间、两档厚度、两种形状与三种状态配色。',
-    catalogDesc: '确定/不确定进度、两档厚度与状态配色',
+    desc: '薄封装官方 <fluent-progress-bar>，支持确定与不确定进度、自定义数值区间、三档厚度、自定义轨道高度变量、两种形状与三种状态配色。',
+    catalogDesc: '确定/不确定进度、三档厚度、自定义高度与状态配色',
     secDeterminate: '确定进度',
+    secThickness: '厚度与自定义高度',
     secIndeterminate: '不确定进度与状态配色',
     labelUpload: '上传中',
     labelInstall: '安装依赖',
+    labelExtraLarge: 'extra-large（8px）',
+    labelCustomHeight: '自定义 --vfk-progress-bar-height: 12px',
+    cardThicknessDesc: '支持 medium（2px）、large（4px）与库扩展的 extra-large（8px）。在宿主或祖先节点设置 --vfk-progress-bar-height 可覆盖任一档位高度。',
     apiValue: '当前进度，不传为不确定进度',
     apiMinMax: '数值区间，默认 min 为 0、max 为 100',
-    apiThickness: '厚度（medium 2px / large 4px）',
+    apiThickness: '厚度（medium 2px / large 4px / extra-large 8px）；未加载样式表时回落至原生 large',
     apiShape: '形状（rounded / square）',
     apiValidation: '状态配色（success / warning / error），不传使用品牌色',
     apiAria: '无障碍名称通过宿主上的 aria-label / aria-labelledby 传入',
+    apiCssHeight: '覆盖 medium / large / extra-large 三档默认轨道高度',
   },
   messageBubble: {
     desc: '参照 Fluent 2 规范实现的锚点跟随自动消失提示气泡，支持外部 DOM 元素、矩形区域与视口坐标锚定、五档语义色、定时自动关闭与全局交互收起。',
@@ -3573,6 +3671,50 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSlotIndicator: '自訂右側展開箭頭圖示（slot="indicator"）',
     apiSlotFreeform: 'freeform 模式下自訂選項中輸入文字前的提示文案',
   },
+  emptyState: {
+    desc: '用於清單為空、篩選無結果或尚未建立內容時的 Light DOM 空狀態佔位容器，按需渲染圖示、標題、描述與操作按鈕四個分區。',
+    catalogDesc: '虛線/無框外觀、三段尺寸、對齊方式、自訂背景與按需插槽',
+    secAppearance: '外觀與自訂背景',
+    secSizes: '尺寸檔位',
+    secAlign: '對齊方式',
+    secActions: '圖示與操作按鈕',
+    cardAppearanceTitle: 'dashed / plain / --vfk-empty-state-bg',
+    cardAppearanceDesc: '預設為虛線邊框與透明背景，在宿主或祖先節點設定 --vfk-empty-state-bg 可覆寫表面底色。',
+    cardSizesTitle: 'small / medium / large',
+    cardSizesDesc: '三段內距與間距配置，適用於緊湊面板、常規區塊與整頁佔位。',
+    cardAlignTitle: 'center / start',
+    cardAlignDesc: '預設水平置中，亦支援靠起始側對齊以配合行內區域或清單標頭。',
+    cardActionsTitle: '組合圖示與操作按鈕',
+    cardActionsDesc: '僅在對應插槽或屬性有內容時渲染節點，避免空分區產生多餘間距。',
+    labelDashed: 'dashed',
+    labelPlain: 'plain',
+    labelSurfaceBg: 'dashed + --vfk-empty-state-bg',
+    labelShowIcon: '顯示 icon 插槽',
+    labelShowTitle: '顯示標題',
+    labelShowActions: '顯示 actions 插槽',
+    sampleTitle: '暫無符合結果',
+    sampleDesc: '請嘗試調整篩選條件或重設搜尋關鍵字。',
+    sampleCompactTitle: '暫無資料',
+    sampleCompactDesc: '新增項目後將顯示於此處。',
+    sampleLargeTitle: '開始建立工作區',
+    sampleLargeDesc: '建立第一筆項目或匯入現有資料以開始使用。',
+    sampleStartTitle: '尚未啟用篩選條件',
+    sampleStartDesc: '選擇分類或輸入關鍵字以縮小清單範圍。',
+    sampleSurfaceTitle: '覆寫容器背景色',
+    sampleSurfaceDesc: '透過 --vfk-empty-state-bg 套用 var(--colorNeutralBackground2)。',
+    samplePrimaryAction: '重設篩選',
+    sampleSecondaryAction: '新增項目',
+    apiTitle: '標題文案，未傳 #title 插槽時生效',
+    apiDescription: '描述文案，未傳預設插槽時生效',
+    apiAppearance: '容器外觀（dashed / plain）',
+    apiSize: '內距與間距尺寸（small / medium / large）',
+    apiAlign: '內容水平對齊方式（center / start）',
+    apiCssBg: '覆寫預設透明背景色',
+    apiSlotIcon: '裝飾性圖示或插畫（外層自動標記 aria-hidden="true"）',
+    apiSlotTitle: '自訂標題內容，優先於 title 屬性',
+    apiSlotDefault: '自訂描述內容，優先於 description 屬性',
+    apiSlotActions: '底部操作按鈕區',
+  },
   field: {
     desc: '基於官方 <fluent-field> 的薄封裝表單欄位容器，統一組合標籤、表單元件、校驗狀態圖示/訊息與輔助提示文字。',
     secValidation: '校驗狀態',
@@ -4216,18 +4358,23 @@ export const controlsZhTW: DemoControlsMessages = {
     apiSlots: 'default 放正文，icon / actions / dismiss 可覆寫內建內容',
   },
   progressBar: {
-    desc: '薄封裝官方 <fluent-progress-bar>，支援確定與不確定進度、自訂數值區間、兩段厚度、兩種形狀與三種狀態配色。',
-    catalogDesc: '確定/不確定進度、兩段厚度與狀態配色',
+    desc: '薄封裝官方 <fluent-progress-bar>，支援確定與不確定進度、自訂數值區間、三段厚度、自訂軌道高度變數、兩種形狀與三種狀態配色。',
+    catalogDesc: '確定/不確定進度、三段厚度、自訂高度與狀態配色',
     secDeterminate: '確定進度',
+    secThickness: '厚度與自訂高度',
     secIndeterminate: '不確定進度與狀態配色',
     labelUpload: '上傳中',
     labelInstall: '安裝相依套件',
+    labelExtraLarge: 'extra-large（8px）',
+    labelCustomHeight: '自訂 --vfk-progress-bar-height: 12px',
+    cardThicknessDesc: '支援 medium（2px）、large（4px）與程式庫擴充的 extra-large（8px）。在宿主或祖先節點設定 --vfk-progress-bar-height 可覆寫任一檔位高度。',
     apiValue: '目前進度，未傳為不確定進度',
     apiMinMax: '數值區間，預設 min 為 0、max 為 100',
-    apiThickness: '厚度（medium 2px / large 4px）',
+    apiThickness: '厚度（medium 2px / large 4px / extra-large 8px）；未載入樣式表時回落至原生 large',
     apiShape: '形狀（rounded / square）',
     apiValidation: '狀態配色（success / warning / error），未傳使用品牌色',
     apiAria: '無障礙名稱透過宿主上的 aria-label / aria-labelledby 傳入',
+    apiCssHeight: '覆寫 medium / large / extra-large 三段預設軌道高度',
   },
   messageBubble: {
     desc: '參照 Fluent 2 規範實作的錨點跟隨自動消失提示氣泡，支援外部 DOM 元素、矩形區域與視窗座標錨定、五檔語意色、定時自動關閉與全域互動收合。',
@@ -5139,6 +5286,50 @@ export const controlsEnUS: DemoControlsMessages = {
     apiSlotIndicator: 'Custom trailing chevron indicator (slot="indicator")',
     apiSlotFreeform: 'Prefix text rendered before the typed value in the freeform option',
   },
+  emptyState: {
+    desc: 'Light DOM placeholder container for empty lists, filtered views with no matches, or newly created workspaces. Renders icon, title, description, and actions on demand.',
+    catalogDesc: 'Dashed/plain appearance, three sizes, alignment, custom background, and on-demand slots',
+    secAppearance: 'Appearance & Custom Background',
+    secSizes: 'Sizes',
+    secAlign: 'Alignment',
+    secActions: 'With Icon & Actions',
+    cardAppearanceTitle: 'dashed / plain / --vfk-empty-state-bg',
+    cardAppearanceDesc: 'Defaults to a dashed neutral border with a transparent background. Set --vfk-empty-state-bg on the host or an ancestor to apply a surface fill.',
+    cardSizesTitle: 'small / medium / large',
+    cardSizesDesc: 'Three padding and gap tiers for compact panels, standard sections, and full-page placeholders.',
+    cardAlignTitle: 'center / start',
+    cardAlignDesc: 'Supports centered alignment by default or start alignment for dense list headers and inline regions.',
+    cardActionsTitle: 'Composed empty state with icon and action buttons',
+    cardActionsDesc: 'Slots are rendered only when content is provided, preventing extra empty gaps.',
+    labelDashed: 'dashed',
+    labelPlain: 'plain',
+    labelSurfaceBg: 'dashed + --vfk-empty-state-bg',
+    labelShowIcon: 'Show icon slot',
+    labelShowTitle: 'Show title',
+    labelShowActions: 'Show actions slot',
+    sampleTitle: 'No matching results',
+    sampleDesc: 'Try adjusting your filters or resetting search keywords.',
+    sampleCompactTitle: 'No records yet',
+    sampleCompactDesc: 'New items will appear here once created.',
+    sampleLargeTitle: 'Start building your workspace',
+    sampleLargeDesc: 'Create your first entry or import an existing dataset to get started.',
+    sampleStartTitle: 'No active filters',
+    sampleStartDesc: 'Select a category or type a keyword to narrow down the list.',
+    sampleSurfaceTitle: 'Background surface override',
+    sampleSurfaceDesc: 'Using var(--colorNeutralBackground2) via --vfk-empty-state-bg.',
+    samplePrimaryAction: 'Reset filters',
+    sampleSecondaryAction: 'Create item',
+    apiTitle: 'Title text used when the #title slot is omitted',
+    apiDescription: 'Description text used when the default slot is omitted',
+    apiAppearance: 'Container appearance (dashed / plain)',
+    apiSize: 'Padding and gap tier (small / medium / large)',
+    apiAlign: 'Horizontal content alignment (center / start)',
+    apiCssBg: 'Overrides the default transparent background color',
+    apiSlotIcon: 'Decorative icon or illustration (wrapped with aria-hidden="true")',
+    apiSlotTitle: 'Custom title content (takes precedence over title prop)',
+    apiSlotDefault: 'Custom description content (takes precedence over description prop)',
+    apiSlotActions: 'Bottom action buttons area',
+  },
   field: {
     desc: 'Thin Vue wrapper over official <fluent-field> combining label, form control, validation status icon/message, and helper hint.',
     secValidation: 'Validation States',
@@ -5782,18 +5973,23 @@ export const controlsEnUS: DemoControlsMessages = {
     apiSlots: 'default holds the body; icon / actions / dismiss override built-ins',
   },
   progressBar: {
-    desc: 'Thin Vue wrapper over official <fluent-progress-bar> with determinate and indeterminate states, custom ranges, two thicknesses, two shapes, and three validation colors.',
-    catalogDesc: 'Determinate/indeterminate, two thicknesses, validation colors',
+    desc: 'Thin Vue wrapper over official <fluent-progress-bar> with determinate and indeterminate states, custom ranges, three thicknesses, custom track height via CSS variable, two shapes, and three validation colors.',
+    catalogDesc: 'Determinate/indeterminate, three thicknesses, custom height, validation colors',
     secDeterminate: 'Determinate Progress',
+    secThickness: 'Thickness & Custom Height',
     secIndeterminate: 'Indeterminate & Validation Colors',
     labelUpload: 'Uploading',
     labelInstall: 'Installing dependencies',
+    labelExtraLarge: 'extra-large (8px)',
+    labelCustomHeight: 'Custom --vfk-progress-bar-height: 12px',
+    cardThicknessDesc: 'Supports medium (2px), large (4px), and library-extended extra-large (8px). Set --vfk-progress-bar-height on the host or an ancestor to override any tier.',
     apiValue: 'Current value; omit for indeterminate',
     apiMinMax: 'Range, defaults to min 0 and max 100',
-    apiThickness: 'Thickness (medium 2px / large 4px)',
+    apiThickness: 'Thickness (medium 2px / large 4px / extra-large 8px); falls back to native large without stylesheet',
     apiShape: 'Shape (rounded / square)',
     apiValidation: 'Validation color (success / warning / error); brand color when unset',
     apiAria: 'Accessible name comes from aria-label / aria-labelledby on the host',
+    apiCssHeight: 'Overrides the default track height for medium, large, and extra-large tiers',
   },
   messageBubble: {
     desc: 'Anchor-following auto-dismiss bubble built to Fluent 2 conventions, supporting external DOM elements, rects, or viewport points, five semantic intents, timed dismissal, and global interaction closing.',
