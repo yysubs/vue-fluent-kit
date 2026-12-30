@@ -4,8 +4,10 @@ import {
   VfkButton,
   VfkCheckbox,
   VfkTable,
+  type TableCellEventPayload,
   type TableColumn,
   type TableKey,
+  type TableRowEventPayload,
   type TableSelectedAppearance,
   type TableSize,
   type TableSort,
@@ -134,12 +136,123 @@ const selectedNames = computed(() => {
   return names.length ? names.join(', ') : messages.value.controls.table.noneLabel
 })
 
+const enhancedMembers = computed<
+  Array<Member & { tasks: number; attendance: number }>
+>(() => [
+  { ...members.value[0], id: 1, tasks: 18, attendance: 98 },
+  { ...members.value[1], id: 2, tasks: 24, attendance: 100 },
+  { ...members.value[2], id: 3, tasks: 15, attendance: 94 },
+  { ...members.value[3], id: 4, tasks: 21, attendance: 97 },
+  { ...members.value[0], id: 5, name: 'Alan Turing', tasks: 20, attendance: 99 },
+  { ...members.value[1], id: 6, name: 'Barbara Liskov', tasks: 19, attendance: 96 },
+  { ...members.value[2], id: 7, name: 'Donald Knuth', tasks: 16, attendance: 95 },
+  { ...members.value[3], id: 8, name: 'Katherine Johnson', tasks: 22, attendance: 100 },
+])
+
+type EnhancedMember = Member & { tasks: number; attendance: number }
+
+const enhancedSelected = ref<TableKey[]>([2])
+const enhancedSort = ref<TableSort | undefined>({
+  column: 'score',
+  direction: 'descending',
+})
+const lastDblclick = ref('')
+
+const enhancedColumns = computed<TableColumn<EnhancedMember>[]>(() => [
+  {
+    key: 'name',
+    title: messages.value.controls.table.colName,
+    sticky: true,
+    rowHeader: true,
+    sortable: true,
+    width: '200px',
+    minWidth: '180px',
+    headerTitle: messages.value.controls.table.headerNameTitle,
+    cellClass: ({ item }) => ({
+      'vfk-selection-indicator': true,
+      'vfk-is-selected': enhancedSelected.value.includes(item.id),
+    }),
+  },
+  {
+    key: 'role',
+    title: messages.value.controls.table.colRole,
+    width: '160px',
+    minWidth: '140px',
+  },
+  {
+    key: 'score',
+    title: messages.value.controls.table.colScore,
+    sortable: true,
+    align: 'end',
+    width: '120px',
+    minWidth: '100px',
+    cellClass: ({ value }) => ({
+      'demo-table-cell--highlight': Number(value) >= 95,
+    }),
+    cellTitle: ({ value }) =>
+      messages.value.controls.table.cellScoreTitle.replace('{score}', String(value)),
+  },
+  {
+    key: 'tasks',
+    title: messages.value.controls.table.colTasks,
+    sortable: true,
+    align: 'end',
+    width: '140px',
+    minWidth: '120px',
+  },
+  {
+    key: 'attendance',
+    title: messages.value.controls.table.colAttendance,
+    align: 'end',
+    width: '140px',
+    minWidth: '120px',
+    formatter: (value) => `${String(value)}%`,
+  },
+  {
+    key: 'joined',
+    title: messages.value.controls.table.colJoined,
+    align: 'end',
+    width: '160px',
+    minWidth: '140px',
+  },
+])
+
+const enhancedSummary = computed(() => {
+  const list = enhancedMembers.value
+  const totalScore = list.reduce((sum, item) => sum + item.score, 0)
+  const totalTasks = list.reduce((sum, item) => sum + item.tasks, 0)
+  const totalAttendance = list.reduce((sum, item) => sum + item.attendance, 0)
+  return {
+    count: list.length,
+    avgScore: (totalScore / list.length).toFixed(1),
+    totalTasks,
+    avgAttendance: `${Math.round(totalAttendance / list.length)}%`,
+  }
+})
+
+function handleEnhancedRowClick(payload: TableRowEventPayload<EnhancedMember>) {
+  enhancedSelected.value = [payload.key]
+}
+
+function handleEnhancedCellDblclick(payload: TableCellEventPayload<EnhancedMember>) {
+  lastDblclick.value = `${payload.item.name} · ${payload.column.key} = ${String(payload.value)}`
+}
+
+const enhancedSortValue = computed(() => formatSort(enhancedSort.value))
+const enhancedDblclickValue = computed(
+  () => lastDblclick.value || messages.value.controls.table.dblclickEmpty,
+)
+const enhancedFooterRowsLabel = computed(() =>
+  messages.value.controls.table.footerRows.replace('{count}', String(enhancedSummary.value.count)),
+)
+
 const tocItems = computed<TocItem[]>(() => [
   { id: 'table-playground', label: messages.value.controls.playground },
   { id: 'table-sizes', label: messages.value.controls.table.secSizes },
   { id: 'table-sorting', label: messages.value.controls.table.secSorting },
   { id: 'table-selection', label: messages.value.controls.table.secSelection },
   { id: 'table-states', label: messages.value.controls.table.secStates },
+  { id: 'table-enhanced', label: messages.value.controls.table.secEnhanced },
   { id: 'table-api', label: 'API' },
 ])
 
@@ -207,6 +320,32 @@ const stickyCode = computed(() => `<VfkTable
   row-key="id"
 />`)
 
+const enhancedCode = computed(() => `<VfkTable
+  v-model:sort="enhancedSort"
+  clearable-sort
+  default-sort-direction="descending"
+  sticky-header
+  max-height="280px"
+  :columns="enhancedColumns"
+  :items="enhancedMembers"
+  row-key="id"
+  :selected-keys="enhancedSelected"
+  selected-appearance="brand"
+  @row-click="handleEnhancedRowClick"
+  @cell-dblclick="handleEnhancedCellDblclick"
+>
+  <template #footer>
+    <tr>
+      <th scope="row" class="vfk-table__cell--sticky">${messages.value.controls.table.footerSummary}</th>
+      <td></td>
+      <td style="text-align: end">{{ enhancedSummary.avgScore }}</td>
+      <td style="text-align: end">{{ enhancedSummary.totalTasks }}</td>
+      <td style="text-align: end">{{ enhancedSummary.avgAttendance }}</td>
+      <td style="text-align: end">{{ enhancedFooterRowsLabel }}</td>
+    </tr>
+  </template>
+</VfkTable>`)
+
 const propRows = computed<ApiRow[]>(() => [
   {
     name: 'columns',
@@ -234,7 +373,7 @@ const propRows = computed<ApiRow[]>(() => [
   },
   {
     name: 'sort',
-    type: 'TableSort',
+    type: 'TableSort | undefined',
     defaultValue: 'undefined',
     description: messages.value.controls.table.apiSort,
   },
@@ -243,6 +382,18 @@ const propRows = computed<ApiRow[]>(() => [
     type: 'TableSort',
     defaultValue: 'undefined',
     description: messages.value.controls.table.apiDefaultSort,
+  },
+  {
+    name: 'clearableSort',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: messages.value.controls.table.apiClearableSort,
+  },
+  {
+    name: 'defaultSortDirection',
+    type: "'ascending' | 'descending'",
+    defaultValue: "'ascending'",
+    description: messages.value.controls.table.apiDefaultSortDirection,
   },
   {
     name: 'manualSort',
@@ -298,18 +449,90 @@ const propRows = computed<ApiRow[]>(() => [
     defaultValue: 'undefined',
     description: messages.value.controls.table.apiCaption,
   },
+  {
+    name: 'rowClass',
+    type: 'TableClassValue | ((context) => TableClassValue)',
+    defaultValue: 'undefined',
+    description: messages.value.controls.table.apiRowClass,
+  },
+  {
+    name: 'rowAttrs',
+    type: 'TableAttrs | ((context) => TableAttrs | undefined)',
+    defaultValue: 'undefined',
+    description: messages.value.controls.table.apiRowAttrs,
+  },
+])
+
+const columnRows = computed<ApiRow[]>(() => [
+  {
+    name: 'sticky',
+    type: "boolean | 'start'",
+    defaultValue: 'undefined',
+    description: messages.value.controls.table.apiColSticky,
+  },
+  {
+    name: 'rowHeader',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: messages.value.controls.table.apiColRowHeader,
+  },
+  {
+    name: 'headerClass',
+    type: 'TableClassValue | ((column) => TableClassValue)',
+    defaultValue: 'undefined',
+    description: messages.value.controls.table.apiColHeaderClass,
+  },
+  {
+    name: 'headerTitle',
+    type: 'string | ((column) => string | undefined)',
+    defaultValue: 'undefined',
+    description: messages.value.controls.table.apiColHeaderTitle,
+  },
+  {
+    name: 'cellClass',
+    type: 'TableClassValue | ((context) => TableClassValue)',
+    defaultValue: 'undefined',
+    description: messages.value.controls.table.apiColCellClass,
+  },
+  {
+    name: 'cellTitle',
+    type: 'string | ((context) => string | undefined)',
+    defaultValue: 'undefined',
+    description: messages.value.controls.table.apiColCellTitle,
+  },
+  {
+    name: 'cellAttrs',
+    type: 'TableAttrs | ((context) => TableAttrs | undefined)',
+    defaultValue: 'undefined',
+    description: messages.value.controls.table.apiColCellAttrs,
+  },
 ])
 
 const eventSlotRows = computed<ApiRow[]>(() => [
   {
     name: '@update:sort',
-    type: '(sort: TableSort) => void',
+    type: '(sort: TableSort | undefined) => void',
     description: messages.value.controls.table.apiUpdateSort,
   },
   {
     name: '@sort-change',
-    type: '(sort: TableSort, event: Event) => void',
+    type: '(sort: TableSort | undefined, event: Event) => void',
     description: messages.value.controls.table.apiSortChange,
+  },
+  {
+    name: '@row-click',
+    type: '(payload: TableRowEventPayload<T>) => void',
+    description: messages.value.controls.table.apiRowClick,
+  },
+  {
+    name: '@cell-click',
+    type: '(payload: TableCellEventPayload<T>) => void',
+    description: messages.value.controls.table.apiCellClick,
+  },
+  {
+    name: '@cell-dblclick',
+    type: '(payload: TableCellEventPayload<T>) => void',
+    description: messages.value.controls.table.apiCellDblclick,
   },
   {
     name: '#cell-<key>',
@@ -325,6 +548,11 @@ const eventSlotRows = computed<ApiRow[]>(() => [
     name: '#empty',
     type: '{ columns }',
     description: messages.value.controls.table.apiEmptySlot,
+  },
+  {
+    name: '#footer',
+    type: '{ columns }',
+    description: messages.value.controls.table.apiFooterSlot,
   },
 ])
 </script>
@@ -538,6 +766,61 @@ const eventSlotRows = computed<ApiRow[]>(() => [
         </div>
       </section>
 
+      <section id="table-enhanced" class="demo-section">
+        <div class="demo-section__head">
+          <h2 class="demo-section__title">{{ messages.controls.table.secEnhanced }}</h2>
+        </div>
+
+        <DemoCard
+          :title="messages.controls.table.cardEnhancedTitle"
+          :description="messages.controls.table.cardEnhancedDesc"
+          :code="enhancedCode"
+          full
+        >
+          <div class="demo-table-stage">
+            <div class="demo-row">
+              <span class="demo-table-readout">
+                {{ messages.controls.table.sortLabel }}
+                <code class="demo-inline-code">{{ enhancedSortValue }}</code>
+              </span>
+              <span class="demo-table-readout">
+                {{ messages.controls.table.dblclickLabel }}
+                <code class="demo-inline-code">{{ enhancedDblclickValue }}</code>
+              </span>
+            </div>
+            <VfkTable
+              v-model:sort="enhancedSort"
+              class="demo-table-enhanced"
+              clearable-sort
+              default-sort-direction="descending"
+              sticky-header
+              max-height="280px"
+              :columns="enhancedColumns"
+              :items="enhancedMembers"
+              row-key="id"
+              :selected-keys="enhancedSelected"
+              selected-appearance="brand"
+              @row-click="handleEnhancedRowClick"
+              @cell-dblclick="handleEnhancedCellDblclick"
+            >
+              <template #footer>
+                <tr>
+                  <th scope="row" class="vfk-table__cell--sticky">
+                    {{ messages.controls.table.footerSummary }}
+                  </th>
+                  <td></td>
+                  <td style="text-align: end">{{ enhancedSummary.avgScore }}</td>
+                  <td style="text-align: end">{{ enhancedSummary.totalTasks }}</td>
+                  <td style="text-align: end">{{ enhancedSummary.avgAttendance }}</td>
+                  <td style="text-align: end">{{ enhancedFooterRowsLabel }}</td>
+                </tr>
+              </template>
+            </VfkTable>
+            <p class="demo-table-hint">{{ messages.controls.table.enhancedHint }}</p>
+          </div>
+        </DemoCard>
+      </section>
+
       <section id="table-api" class="demo-section">
         <div class="demo-section__head">
           <h2 class="demo-section__title">API</h2>
@@ -545,6 +828,10 @@ const eventSlotRows = computed<ApiRow[]>(() => [
 
         <div class="demo-stack">
           <DemoApiTable title="Props" :rows="propRows" />
+          <DemoApiTable
+            :title="messages.controls.table.columnFieldsTitle"
+            :rows="columnRows"
+          />
           <DemoApiTable
             :title="messages.controls.eventsSlots"
             :kind-label="messages.controls.eventsSlots"
