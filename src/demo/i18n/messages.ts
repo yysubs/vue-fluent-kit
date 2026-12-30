@@ -267,6 +267,20 @@ export interface DemoMessages {
     radiusCompareSampleInput: string
     radiusCompareSampleCheck: string
     radiusCompareSampleButton: string
+    neutralTitle: string
+    neutralSub: string
+    neutralGroupAriaLabel: string
+    neutralResetLabel: string
+    neutralPresets: {
+      default: string
+      slate: string
+      highContrast: string
+    }
+    neutralCompareDefaultTitle: string
+    neutralCompareScopedTitle: string
+    neutralCompareSampleInput: string
+    neutralCompareSampleButton: string
+    neutralCompareSampleSubtle: string
   }
 }
 
@@ -812,6 +826,20 @@ const zhCN: DemoMessages = {
     radiusCompareSampleInput: '输入示例文本',
     radiusCompareSampleCheck: '记住选择',
     radiusCompareSampleButton: '确定',
+    neutralTitle: '中性表面与描边色板（Neutral Surface & Stroke）',
+    neutralSub: '切换全局中性色板预设，或通过 VfkThemeProvider 的 :neutral 属性在局部作用域覆盖表面与描边变量',
+    neutralGroupAriaLabel: '选择全局中性色板预设',
+    neutralResetLabel: '重置默认',
+    neutralPresets: {
+      default: '默认 Fluent',
+      slate: '深炭面板',
+      highContrast: '高对比描边',
+    },
+    neutralCompareDefaultTitle: '当前全局样式',
+    neutralCompareScopedTitle: '局部 :neutral 作用域',
+    neutralCompareSampleInput: '对比中性描边与输入背景',
+    neutralCompareSampleButton: '主要操作',
+    neutralCompareSampleSubtle: '次要操作',
   },
 }
 
@@ -1357,6 +1385,20 @@ const zhTW: DemoMessages = {
     radiusCompareSampleInput: '輸入範例文字',
     radiusCompareSampleCheck: '記住選擇',
     radiusCompareSampleButton: '確定',
+    neutralTitle: '中性表面與描邊色板（Neutral Surface & Stroke）',
+    neutralSub: '切換全域中性色板預設，或透過 VfkThemeProvider 的 :neutral 屬性在局部作用域覆寫表面與描邊變數',
+    neutralGroupAriaLabel: '選擇全域中性色板預設',
+    neutralResetLabel: '重設預設',
+    neutralPresets: {
+      default: '預設 Fluent',
+      slate: '深炭面板',
+      highContrast: '高對比描邊',
+    },
+    neutralCompareDefaultTitle: '目前全域樣式',
+    neutralCompareScopedTitle: '局部 :neutral 作用域',
+    neutralCompareSampleInput: '對比中性描邊與輸入背景',
+    neutralCompareSampleButton: '主要操作',
+    neutralCompareSampleSubtle: '次要操作',
   },
 }
 
@@ -1902,6 +1944,20 @@ const enUS: DemoMessages = {
     radiusCompareSampleInput: 'Sample input',
     radiusCompareSampleCheck: 'Remember choice',
     radiusCompareSampleButton: 'Confirm',
+    neutralTitle: 'Neutral Surface & Stroke',
+    neutralSub: 'Switch global neutral presets or apply scoped overrides via VfkThemeProvider :neutral',
+    neutralGroupAriaLabel: 'Select global neutral palette preset',
+    neutralResetLabel: 'Reset default',
+    neutralPresets: {
+      default: 'Default Fluent',
+      slate: 'Slate panels',
+      highContrast: 'High-contrast stroke',
+    },
+    neutralCompareDefaultTitle: 'Current global style',
+    neutralCompareScopedTitle: 'Scoped :neutral container',
+    neutralCompareSampleInput: 'Compare neutral border and fill',
+    neutralCompareSampleButton: 'Primary action',
+    neutralCompareSampleSubtle: 'Secondary',
   },
 }
 

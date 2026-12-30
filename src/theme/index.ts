@@ -1,6 +1,7 @@
 import {
   createDarkTheme,
   createLightTheme,
+  webLightTheme,
   type BrandVariants,
   type Theme,
 } from '@fluentui/tokens'
@@ -13,6 +14,35 @@ export type ThemeMode = 'light' | 'dark' | 'system'
 
 /** 解析后的实际明暗主题 */
 export type ResolvedTheme = 'light' | 'dark'
+
+/** Fluent 2 中性色 Token 名称，排除含 `Brand` 的品牌联动键 */
+export type NeutralColorToken = Exclude<
+  Extract<
+    keyof Theme,
+    | `colorNeutral${string}`
+    | `colorSubtle${string}`
+    | `colorTransparent${string}`
+    | 'colorBackgroundOverlay'
+    | 'colorScrollbarOverlay'
+    | 'colorStrokeFocus1'
+    | 'colorStrokeFocus2'
+  >,
+  `${string}Brand${string}`
+>
+
+/** 按单个中性 Token 覆盖的配置映射 */
+export type NeutralTokenOverrides = Partial<Record<NeutralColorToken, string>>
+
+/** 分别配置浅色与深色主题的中性 Token 覆盖映射 */
+export type NeutralThemeOverrides = {
+  /** 浅色主题覆盖映射 */
+  light?: NeutralTokenOverrides
+  /** 深色主题覆盖映射 */
+  dark?: NeutralTokenOverrides
+}
+
+/** 全站或局部中性色板配置：扁平单表或分明暗双表 */
+export type NeutralTokensConfig = NeutralTokenOverrides | NeutralThemeOverrides
 
 /** Fluent 2 官方 11 档圆角 Token 名称 */
 export type BorderRadiusToken =
@@ -38,6 +68,10 @@ export type RadiusOverrides = Partial<Record<BorderRadiusToken, string | number>
 export type RadiusConfig = RadiusPreset | number | string | RadiusOverrides
 
 const THEME_ATTR = 'data-vfk-theme'
+const NEUTRAL_STYLE_ATTR = 'data-vfk-neutral-tokens'
+const NEUTRAL_SCOPE_ATTR = 'data-vfk-neutral-scope'
+const GLOBAL_NEUTRAL_STYLE_SELECTOR = `style[${NEUTRAL_STYLE_ATTR}="global"]`
+const SCOPED_NEUTRAL_STYLE_SELECTOR = `style[${NEUTRAL_STYLE_ATTR}="scoped"]`
 const BRAND_STYLE_ATTR = 'data-vfk-brand-tokens'
 const BRAND_SCOPE_ATTR = 'data-vfk-brand-scope'
 const GLOBAL_STYLE_SELECTOR = `style[${BRAND_STYLE_ATTR}="global"]`
@@ -47,7 +81,31 @@ const RADIUS_SCOPE_ATTR = 'data-vfk-radius-scope'
 const GLOBAL_RADIUS_STYLE_SELECTOR = `style[${RADIUS_STYLE_ATTR}="global"]`
 const SCOPED_RADIUS_STYLE_SELECTOR = `style[${RADIUS_STYLE_ATTR}="scoped"]`
 const LAYER_DECLARATION =
-  '@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope;'
+  '@layer vfk-tokens, vfk-neutral, vfk-brand, vfk-radius, vfk-neutral-scope, vfk-brand-scope, vfk-radius-scope;'
+
+const EXTRA_NEUTRAL_KEYS: ReadonlySet<string> = new Set([
+  'colorBackgroundOverlay',
+  'colorScrollbarOverlay',
+  'colorStrokeFocus1',
+  'colorStrokeFocus2',
+])
+
+function isNeutralTokenKey(key: string): key is NeutralColorToken {
+  if (key.includes('Brand')) {
+    return false
+  }
+  return (
+    key.startsWith('colorNeutral') ||
+    key.startsWith('colorSubtle') ||
+    key.startsWith('colorTransparent') ||
+    EXTRA_NEUTRAL_KEYS.has(key)
+  )
+}
+
+/** 运行时可覆写的中性 Token 键集合，与 `NeutralColorToken` 保持单一来源 */
+const NEUTRAL_TOKEN_KEYS: ReadonlySet<string> = new Set(
+  Object.keys(webLightTheme).filter(isNeutralTokenKey),
+)
 
 const DEFAULT_RADIUS_BASE_PX = 4
 
@@ -89,6 +147,10 @@ const SCALED_RADIUS_RATIOS: ReadonlyArray<readonly [BorderRadiusToken, number]> 
 const PX_LENGTH_RE = /^(\d+(?:\.\d+)?)\s*(?:px)?$/i
 const ZERO_CSS_LENGTH_RE = /^0+(?:\.0+)?(?:[a-z%]+)?$/i
 
+const scopedNeutralHostIds = new WeakMap<HTMLElement, string>()
+const scopedNeutralRules = new Map<string, string>()
+let nextNeutralScopeId = 0
+
 const scopedHostIds = new WeakMap<HTMLElement, string>()
 const scopedBrandRules = new Map<string, string>()
 let nextScopeId = 0
@@ -106,6 +168,7 @@ function readSystemDark(): boolean {
 
 const mode = ref<ThemeMode>('system')
 const systemDark = ref<boolean>(readSystemDark())
+const activeNeutral = shallowRef<NeutralTokensConfig | null>(null)
 const activeBrand = shallowRef<BrandVariants | null>(null)
 const activeRadius = shallowRef<RadiusConfig | null>(null)
 
@@ -133,6 +196,217 @@ const resolvedTheme = computed<ResolvedTheme>(() => {
 
 function sanitizeCssValue(raw: string): string {
   return raw.replace(/[\r\n{};<>]/g, '')
+}
+
+function isNeutralThemeOverrides(config: NeutralTokensConfig): config is NeutralThemeOverrides {
+  return 'light' in config || 'dark' in config
+}
+
+/**
+ * 解析中性色板配置在指定明暗主题下的有效变量映射，过滤非法键名、品牌联动键与空白值
+ *
+ * @param config 中性色板配置，支持扁平单表或分明暗双表。
+ * @param resolved 用于分明暗双表的目标主题，默认跟随当前解析后的主题。
+ * @returns 仅包含有效中性 Token 的取值对象，不修改 DOM。
+ */
+export function resolveNeutralTokens(
+  config: NeutralTokensConfig,
+  resolved: ResolvedTheme = resolvedTheme.value,
+): NeutralTokenOverrides {
+  const source = isNeutralThemeOverrides(config) ? config[resolved] : config
+  if (!source || typeof source !== 'object') {
+    return {}
+  }
+
+  const result: NeutralTokenOverrides = {}
+  for (const [key, raw] of Object.entries(source)) {
+    if (!NEUTRAL_TOKEN_KEYS.has(key) || typeof raw !== 'string') {
+      continue
+    }
+    const cleaned = sanitizeCssValue(raw).trim()
+    if (cleaned) {
+      result[key as NeutralColorToken] = cleaned
+    }
+  }
+  return result
+}
+
+function buildNeutralDeclarations(tokens: NeutralTokenOverrides): string {
+  const lines: string[] = []
+  for (const [key, value] of Object.entries(tokens)) {
+    if (value) {
+      lines.push(`    --${key}: ${sanitizeCssValue(value)};`)
+    }
+  }
+  return lines.join('\n')
+}
+
+function buildGlobalNeutralCss(config: NeutralTokensConfig, resolved: ResolvedTheme): string | null {
+  const blocks: string[] = []
+
+  if (isNeutralThemeOverrides(config)) {
+    const lightTokens = resolveNeutralTokens(config, 'light')
+    const darkTokens = resolveNeutralTokens(config, 'dark')
+    const rootTokens = resolved === 'dark' ? darkTokens : lightTokens
+    const rootDecls = buildNeutralDeclarations(rootTokens)
+    const lightDecls = buildNeutralDeclarations(lightTokens)
+    const darkDecls = buildNeutralDeclarations(darkTokens)
+
+    if (rootDecls) {
+      blocks.push(`  :root {\n${rootDecls}\n  }`)
+    }
+    if (lightDecls) {
+      blocks.push(`  [${THEME_ATTR}='light'] {\n${lightDecls}\n  }`)
+    }
+    if (darkDecls) {
+      blocks.push(`  [${THEME_ATTR}='dark'] {\n${darkDecls}\n  }`)
+    }
+  } else {
+    const decls = buildNeutralDeclarations(resolveNeutralTokens(config, resolved))
+    if (decls) {
+      blocks.push(`  :root,\n  [${THEME_ATTR}='light'],\n  [${THEME_ATTR}='dark'] {\n${decls}\n  }`)
+    }
+  }
+
+  if (blocks.length === 0) {
+    return null
+  }
+  return [LAYER_DECLARATION, '@layer vfk-neutral {', ...blocks, '}'].join('\n')
+}
+
+function syncGlobalNeutralStyle(config: NeutralTokensConfig, resolved: ResolvedTheme): boolean {
+  const cssText = buildGlobalNeutralCss(config, resolved)
+  if (typeof document === 'undefined' || !document.head) {
+    return cssText !== null
+  }
+
+  const existing = document.head.querySelector<HTMLStyleElement>(GLOBAL_NEUTRAL_STYLE_SELECTOR)
+  if (!cssText) {
+    existing?.remove()
+    return false
+  }
+
+  const scopedStyle = document.head.querySelector<HTMLStyleElement>(SCOPED_NEUTRAL_STYLE_SELECTOR)
+  let globalStyle = existing
+  if (!globalStyle) {
+    globalStyle = document.createElement('style')
+    globalStyle.setAttribute(NEUTRAL_STYLE_ATTR, 'global')
+    if (scopedStyle) {
+      document.head.insertBefore(globalStyle, scopedStyle)
+    } else {
+      document.head.appendChild(globalStyle)
+    }
+  } else if (
+    scopedStyle &&
+    Boolean(globalStyle.compareDocumentPosition(scopedStyle) & Node.DOCUMENT_POSITION_PRECEDING)
+  ) {
+    document.head.insertBefore(globalStyle, scopedStyle)
+  }
+
+  if (globalStyle.textContent !== cssText) {
+    globalStyle.textContent = cssText
+  }
+  return true
+}
+
+function syncScopedNeutralStyle(): void {
+  if (typeof document === 'undefined' || !document.head) {
+    return
+  }
+
+  const existing = document.head.querySelector<HTMLStyleElement>(SCOPED_NEUTRAL_STYLE_SELECTOR)
+  if (scopedNeutralRules.size === 0) {
+    existing?.remove()
+    return
+  }
+
+  const rules: string[] = []
+  for (const [scopeId, decls] of scopedNeutralRules.entries()) {
+    rules.push(`  [${NEUTRAL_SCOPE_ATTR}='${scopeId}'] {\n${decls}\n  }`)
+  }
+
+  const cssText = [LAYER_DECLARATION, '@layer vfk-neutral-scope {', ...rules, '}'].join('\n')
+
+  let scopedStyle = existing
+  if (!scopedStyle) {
+    scopedStyle = document.createElement('style')
+    scopedStyle.setAttribute(NEUTRAL_STYLE_ATTR, 'scoped')
+    document.head.appendChild(scopedStyle)
+  }
+
+  if (scopedStyle.textContent !== cssText) {
+    scopedStyle.textContent = cssText
+  }
+}
+
+/**
+ * 通过独立 `<style>` 节点与 CSS `@layer` 级联层应用自定义中性色板变量
+ *
+ * @param tokens 中性色板配置，支持扁平单表或分明暗双表。
+ * @param resolved 用于 `:root` 或局部作用域的明暗主题，默认跟随当前解析后的主题。
+ * @param target 作用目标元素；省略或传入 `document.documentElement` 时写入全局中性色样式节点。
+ */
+export function applyNeutralTokens(
+  tokens: NeutralTokensConfig,
+  resolved: ResolvedTheme = resolvedTheme.value,
+  target?: HTMLElement,
+): void {
+  if (!target || target === document.documentElement) {
+    const hasRules = syncGlobalNeutralStyle(tokens, resolved)
+    if (!target) {
+      activeNeutral.value = hasRules ? tokens : null
+    }
+    return
+  }
+
+  const decls = buildNeutralDeclarations(resolveNeutralTokens(tokens, resolved))
+  if (!decls) {
+    resetNeutralTokens(target)
+    return
+  }
+
+  if (typeof document === 'undefined' || !document.head) {
+    return
+  }
+
+  let scopeId = scopedNeutralHostIds.get(target)
+  if (!scopeId) {
+    nextNeutralScopeId += 1
+    scopeId = String(nextNeutralScopeId)
+    scopedNeutralHostIds.set(target, scopeId)
+  }
+  target.setAttribute(NEUTRAL_SCOPE_ATTR, scopeId)
+
+  scopedNeutralRules.set(scopeId, decls)
+  syncScopedNeutralStyle()
+}
+
+/**
+ * 清除通过 `applyNeutralTokens` 注入的中性色板样式规则
+ *
+ * @param target 作用目标元素；省略或传入 `document.documentElement` 时移除全局中性色样式节点。
+ */
+export function resetNeutralTokens(target?: HTMLElement): void {
+  if (!target) {
+    activeNeutral.value = null
+  }
+  if (typeof document === 'undefined') {
+    return
+  }
+
+  if (!target || target === document.documentElement) {
+    document.head?.querySelector<HTMLStyleElement>(GLOBAL_NEUTRAL_STYLE_SELECTOR)?.remove()
+    return
+  }
+
+  target.removeAttribute(NEUTRAL_SCOPE_ATTR)
+  const scopeId = scopedNeutralHostIds.get(target)
+  if (!scopeId) {
+    return
+  }
+  scopedNeutralHostIds.delete(target)
+  scopedNeutralRules.delete(scopeId)
+  syncScopedNeutralStyle()
 }
 
 function buildBrandDeclarations(theme: Theme): string {
@@ -488,10 +762,10 @@ export function resetRadiusTokens(target?: HTMLElement): void {
 }
 
 /**
- * 将浅色或深色主题属性写入指定节点或全局根节点；全局切换且存在激活品牌色时同步刷新全局品牌样式。
+ * 将浅色或深色主题属性写入指定节点或全局根节点；全局切换且存在激活中性色或品牌色时同步刷新对应全局样式
  *
- * @param next 目标主题模式（`'light'`、`'dark'` 或 `'system'`）
- * @param target 可选的目标容器元素；省略时同步全局主题与 `document.documentElement`
+ * @param next 目标主题模式（`'light'`、`'dark'` 或 `'system'`）。
+ * @param target 可选的目标容器元素；省略时同步全局主题与 `document.documentElement`。
  */
 export function setVfkTheme(next: ThemeMode, target?: HTMLElement): void {
   if (target) {
@@ -504,6 +778,9 @@ export function setVfkTheme(next: ThemeMode, target?: HTMLElement): void {
   mode.value = next
   if (typeof document !== 'undefined') {
     document.documentElement.setAttribute(THEME_ATTR, resolvedTheme.value)
+    if (activeNeutral.value) {
+      syncGlobalNeutralStyle(activeNeutral.value, resolvedTheme.value)
+    }
     if (activeBrand.value) {
       syncGlobalBrandStyle(activeBrand.value, resolvedTheme.value)
     }
@@ -511,9 +788,9 @@ export function setVfkTheme(next: ThemeMode, target?: HTMLElement): void {
 }
 
 /**
- * 全局响应式主题控制器，首次调用时自动监听系统主题并同步到文档根节点。
+ * 提供全局响应式主题控制器，首次调用时自动监听系统主题并同步到文档根节点
  *
- * @returns 包含当前模式、解析主题、全局品牌色、全局圆角及主题/品牌/圆角操作方法的控制器对象
+ * @returns 包含当前模式、解析主题、全局中性色、全局品牌色、全局圆角及操作方法的控制器对象。
  */
 export function useTheme() {
   bindSystemThemeListener()
@@ -523,6 +800,9 @@ export function useTheme() {
     watchEffect(() => {
       const current = resolvedTheme.value
       document.documentElement.setAttribute(THEME_ATTR, current)
+      if (activeNeutral.value) {
+        syncGlobalNeutralStyle(activeNeutral.value, current)
+      }
       if (activeBrand.value) {
         syncGlobalBrandStyle(activeBrand.value, current)
       }
@@ -534,6 +814,8 @@ export function useTheme() {
     mode,
     /** 解析后的实际明暗主题（light / dark） */
     resolvedTheme,
+    /** 当前全局生效的自定义中性色板配置，null 表示使用默认中性色 */
+    activeNeutral,
     /** 当前全局生效的自定义品牌色阶，null 表示使用默认主题色 */
     activeBrand,
     /** 当前全局生效的自定义圆角配置，null 表示使用默认圆角 */
@@ -542,6 +824,8 @@ export function useTheme() {
     toggleTheme: () => {
       setVfkTheme(resolvedTheme.value === 'dark' ? 'light' : 'dark')
     },
+    applyNeutralTokens,
+    resetNeutralTokens,
     applyBrandTokens,
     resetBrandTokens,
     applyRadiusTokens,

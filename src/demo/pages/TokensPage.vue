@@ -9,6 +9,7 @@ import {
   VfkThemeProvider,
   resolveRadiusTokens,
   useTheme,
+  type NeutralTokensConfig,
   type RadiusPreset,
 } from '../../index'
 import DemoIcons from '../components/DemoIcons.vue'
@@ -22,14 +23,78 @@ import {
 } from '../radius-presets'
 
 type TokenTab = 'colors' | 'surfaces' | 'typography' | 'elevation' | 'spacing'
+type NeutralPresetId = 'default' | 'slate' | 'highContrast'
 
 const { messages } = useDemoI18n()
-const { activeRadius, applyRadiusTokens, resetRadiusTokens } = useTheme()
+const {
+  activeNeutral,
+  activeRadius,
+  applyNeutralTokens,
+  applyRadiusTokens,
+  resetNeutralTokens,
+  resetRadiusTokens,
+} = useTheme()
 
 const activeTab = ref<TokenTab>('colors')
 const keyword = ref('')
 const copiedToken = ref('')
 let copyTimer: ReturnType<typeof setTimeout> | null = null
+
+const neutralSlatePreset: NeutralTokensConfig = {
+  light: {
+    colorNeutralBackground1: '#f4f6f9',
+    colorNeutralBackground2: '#e9edf3',
+    colorNeutralBackground3: '#dfe5ee',
+    colorNeutralStroke1: '#94a3b8',
+    colorNeutralStroke2: '#cbd5e1',
+  },
+  dark: {
+    colorNeutralBackground1: '#1c2128',
+    colorNeutralBackground2: '#161b22',
+    colorNeutralBackground3: '#0d1117',
+    colorNeutralStroke1: '#545d68',
+    colorNeutralStroke2: '#373e47',
+  },
+}
+
+const neutralHighContrastPreset: NeutralTokensConfig = {
+  light: {
+    colorNeutralStroke1: '#595959',
+    colorNeutralStroke2: '#8a8a8a',
+    colorNeutralStrokeAccessible: '#3b3b3b',
+    colorStrokeFocus2: '#000000',
+  },
+  dark: {
+    colorNeutralStroke1: '#a6a6a6',
+    colorNeutralStroke2: '#7a7a7a',
+    colorNeutralStrokeAccessible: '#d6d6d6',
+    colorStrokeFocus2: '#ffffff',
+  },
+}
+
+const neutralPresets: Array<{ id: NeutralPresetId; tokens: NeutralTokensConfig | null }> = [
+  { id: 'default', tokens: null },
+  { id: 'slate', tokens: neutralSlatePreset },
+  { id: 'highContrast', tokens: neutralHighContrastPreset },
+]
+
+const activeNeutralPresetId = computed<NeutralPresetId | null>(() => {
+  if (activeNeutral.value === null) {
+    return 'default'
+  }
+  return neutralPresets.find((item) => item.tokens === activeNeutral.value)?.id ?? null
+})
+
+const neutralCompareInput = ref('')
+
+function selectNeutralPreset(presetId: NeutralPresetId) {
+  const target = neutralPresets.find((item) => item.id === presetId)
+  if (!target || target.tokens === null) {
+    resetNeutralTokens()
+    return
+  }
+  applyNeutralTokens(target.tokens)
+}
 
 const activeRadiusPresetId = computed<RadiusPreset | null>(() =>
   resolveActiveRadiusPresetId(activeRadius.value),
@@ -315,6 +380,95 @@ async function copyToken(token: string) {
       <p v-if="filteredColorGroups.length === 0" class="demo-section__sub">
         {{ messages.tokens.emptyFilterPrefix }}{{ keyword }}{{ messages.tokens.emptyFilterSuffix }}
       </p>
+
+      <section class="demo-section">
+        <div class="demo-section__head">
+          <div>
+            <h2 class="demo-section__title">{{ messages.tokens.neutralTitle }}</h2>
+            <p class="demo-section__sub">{{ messages.tokens.neutralSub }}</p>
+          </div>
+        </div>
+
+        <div class="demo-composite-card" style="margin-bottom: var(--spacingVerticalL)">
+          <div class="demo-radius-controls">
+            <div
+              class="demo-brand-pills"
+              role="group"
+              :aria-label="messages.tokens.neutralGroupAriaLabel"
+            >
+              <button
+                v-for="preset in neutralPresets"
+                :key="preset.id"
+                type="button"
+                class="demo-brand-pill"
+                :class="{ 'demo-brand-pill--active': activeNeutralPresetId === preset.id }"
+                :aria-pressed="activeNeutralPresetId === preset.id"
+                @click="selectNeutralPreset(preset.id)"
+              >
+                <span>{{ messages.tokens.neutralPresets[preset.id] }}</span>
+              </button>
+            </div>
+
+            <VfkButton
+              appearance="subtle"
+              size="small"
+              :disabled="activeNeutral === null"
+              @click="resetNeutralTokens()"
+            >
+              {{ messages.tokens.neutralResetLabel }}
+            </VfkButton>
+          </div>
+        </div>
+
+        <div class="demo-cards-grid">
+          <div class="demo-radius-compare-pane">
+            <div class="demo-radius-compare-pane__head">
+              <h3 class="demo-radius-compare-pane__title">{{ messages.tokens.neutralCompareDefaultTitle }}</h3>
+              <code class="demo-tag">global</code>
+            </div>
+            <div class="demo-radius-compare-pane__sample">
+              <VfkInput
+                v-model="neutralCompareInput"
+                size="small"
+                :placeholder="messages.tokens.neutralCompareSampleInput"
+              />
+              <div class="demo-row" style="align-items: center">
+                <VfkButton appearance="primary" size="small">
+                  {{ messages.tokens.neutralCompareSampleButton }}
+                </VfkButton>
+                <VfkButton appearance="secondary" size="small">
+                  {{ messages.tokens.neutralCompareSampleSubtle }}
+                </VfkButton>
+              </div>
+            </div>
+          </div>
+
+          <VfkThemeProvider
+            :neutral="neutralSlatePreset"
+            class="demo-radius-compare-pane"
+          >
+            <div class="demo-radius-compare-pane__head">
+              <h3 class="demo-radius-compare-pane__title">{{ messages.tokens.neutralCompareScopedTitle }}</h3>
+              <code class="demo-tag demo-tag--brand">:neutral="slate"</code>
+            </div>
+            <div class="demo-radius-compare-pane__sample">
+              <VfkInput
+                v-model="neutralCompareInput"
+                size="small"
+                :placeholder="messages.tokens.neutralCompareSampleInput"
+              />
+              <div class="demo-row" style="align-items: center">
+                <VfkButton appearance="primary" size="small">
+                  {{ messages.tokens.neutralCompareSampleButton }}
+                </VfkButton>
+                <VfkButton appearance="secondary" size="small">
+                  {{ messages.tokens.neutralCompareSampleSubtle }}
+                </VfkButton>
+              </div>
+            </div>
+          </VfkThemeProvider>
+        </div>
+      </section>
     </template>
 
     <!-- 材质表面（Acrylic / Mica） -->

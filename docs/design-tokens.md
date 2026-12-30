@@ -31,10 +31,10 @@ Design Tokens 按职责分为四类：
 
 ## 主题切换与运行时控制
 
-`src/styles/tokens.css` 声明级联层顺序 `@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope;`，并将静态生成的浅色与深色两套主题变量及层级变量整体包裹在 `@layer vfk-tokens` 中，通过 `data-vfk-theme` 属性切换：
+`src/styles/tokens.css` 声明级联层顺序 `@layer vfk-tokens, vfk-neutral, vfk-brand, vfk-radius, vfk-neutral-scope, vfk-brand-scope, vfk-radius-scope;`，并将静态生成的浅色与深色两套主题变量及层级变量整体包裹在 `@layer vfk-tokens` 中，通过 `data-vfk-theme` 属性切换：
 
 ```css
-@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope;
+@layer vfk-tokens, vfk-neutral, vfk-brand, vfk-radius, vfk-neutral-scope, vfk-brand-scope, vfk-radius-scope;
 
 @layer vfk-tokens {
   :root,
@@ -52,21 +52,52 @@ Design Tokens 按职责分为四类：
 
 纯样式引入时默认为浅色主题。在 `html` 或任意容器节点设置 `data-vfk-theme="dark"` 即可切换为深色；该属性支持向下继承与局部嵌套（深色区域内再设置 `data-vfk-theme="light"` 可切回浅色）。
 
-运行时主题、品牌色与圆角控制由 `src/theme/` 提供（支持从 `@yysubs/vue-fluent-kit` 或 `@yysubs/vue-fluent-kit/theme` 导入）：
+运行时主题、中性色板、品牌色与圆角控制由 `src/theme/` 提供（支持从 `@yysubs/vue-fluent-kit` 或 `@yysubs/vue-fluent-kit/theme` 导入）：
 
-- `useTheme()`：全局响应式主题控制器，默认模式为 `'system'`（跟随系统配色），支持 `'light' | 'dark' | 'system'` 切换，自动监听系统配色变化并同步到 `document.documentElement`；同时返回 `activeBrand`、`applyBrandTokens`、`resetBrandTokens` 以及 `activeRadius`、`applyRadiusTokens`、`resetRadiusTokens`。
+- `useTheme()`：全局响应式主题控制器，默认模式为 `'system'`（跟随系统配色），支持 `'light' | 'dark' | 'system'` 切换，自动监听系统配色变化并同步到 `document.documentElement`；同时返回 `activeNeutral`、`applyNeutralTokens`、`resetNeutralTokens`、`activeBrand`、`applyBrandTokens`、`resetBrandTokens` 以及 `activeRadius`、`applyRadiusTokens`、`resetRadiusTokens`。
 - `setVfkTheme(next, target?)`：将浅色或深色主题属性写入全局根节点或指定 DOM 节点。
-- `VfkThemeProvider`：局部主题、品牌色与圆角容器组件，支持 `theme`（`'light' | 'dark'`）、`brand`（`BrandVariants`）、`radius`（`RadiusConfig`）与 `as`（默认 `'div'`）；未传入 `brand` 时不创建局部品牌作用域，通过容器上的 `data-vfk-theme` 属性自动匹配并沿用全局品牌色层（`@layer vfk-brand`）；传入 `brand` 时通过 `data-vfk-brand-scope` 属性在局部作用域层（`@layer vfk-brand-scope`）按容器明暗覆盖对应品牌色阶；未传入 `radius` 时沿用全局圆角层（`@layer vfk-radius`）；传入 `radius`（含 `0`）时通过 `data-vfk-radius-scope` 属性在局部圆角层（`@layer vfk-radius-scope`）覆写 11 档圆角变量。品牌与圆角各自独立管理，组件卸载或移除对应 prop 时完整清理。
-- `applyBrandTokens(brand, resolved?, target?)` / `resetBrandTokens(target?)`：调用 `@fluentui/tokens` 的 `createLightTheme(brand)` / `createDarkTheme(brand)` 生成整套名称含 `Brand` 的品牌色变量，通过向 `document.head` 注入或更新 `<style>` 节点及 CSS 级联层 `@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope` 生效，不向目标节点或 `document.documentElement` 写入行内样式：
-  - 全局路径（未传 `target` 或 `target === document.documentElement`）：维护 `<style data-vfk-brand-tokens="global">` 节点（始终插入在局部作用域样式节点之前），在 `@layer vfk-brand` 中输出 `:root`、`[data-vfk-theme='light']` 与 `[data-vfk-theme='dark']` 三套规则（其中 `:root` 随 `resolved` 或当前 `resolvedTheme` 同步）。由于级联顺序为 `@layer vfk-tokens < @layer vfk-brand < @layer vfk-radius < @layer vfk-brand-scope < @layer vfk-radius-scope < 消费方未分层 CSS`，消费方未分层样式（含 `[data-vfk-theme='dark']`）可直接覆写品牌与圆角变量；调用 `resetBrandTokens()` 时移除该 `<style>` 节点，恢复默认 Fluent 2 蓝主题色。
+- `VfkThemeProvider`：局部主题、中性色板、品牌色与圆角容器组件，支持 `theme`（`'light' | 'dark'`）、`neutral`（`NeutralTokensConfig`）、`brand`（`BrandVariants`）、`radius`（`RadiusConfig`）与 `as`（默认 `'div'`）；未传入 `neutral` 时不创建局部中性作用域，通过容器上的 `data-vfk-theme` 属性自动匹配并沿用全局中性色层（`@layer vfk-neutral`）；传入 `neutral` 时通过 `data-vfk-neutral-scope` 属性在局部作用域层（`@layer vfk-neutral-scope`）按容器明暗覆盖有效的中性变量；未传入 `brand` 时不创建局部品牌作用域，通过容器上的 `data-vfk-theme` 属性自动匹配并沿用全局品牌色层（`@layer vfk-brand`）；传入 `brand` 时通过 `data-vfk-brand-scope` 属性在局部作用域层（`@layer vfk-brand-scope`）按容器明暗覆盖对应品牌色阶；未传入 `radius` 时沿用全局圆角层（`@layer vfk-radius`）；传入 `radius`（含 `0`）时通过 `data-vfk-radius-scope` 属性在局部圆角层（`@layer vfk-radius-scope`）覆写 11 档圆角变量。中性色板、品牌与圆角各自独立管理，组件卸载或移除对应 prop 时完整清理。
+- `resolveNeutralTokens(config, resolved?)` / `applyNeutralTokens(tokens, resolved?, target?)` / `resetNeutralTokens(target?)`：面向 Fluent 2 中性表面、前景、描边、弱背景、透明背景、遮罩与焦点环变量（`colorNeutral*`、`colorSubtle*`、`colorTransparent*`、`colorBackgroundOverlay`、`colorScrollbarOverlay`、`colorStrokeFocus1`、`colorStrokeFocus2`，排除名称含 `Brand` 的品牌联动键，确保与 `applyBrandTokens` 严格互斥），支持扁平单表（`NeutralTokenOverrides`）或分明暗双表（`NeutralThemeOverrides`），通过独立 `<style>` 节点与 `@layer vfk-neutral` / `@layer vfk-neutral-scope` 生效，不写入行内样式，与 `brand` 和 `radius` 互不干扰：
+  - `resolveNeutralTokens(config, resolved?)`：按目标主题解析并过滤非法键名、含 `Brand` 键与空白值，不修改 DOM。
+  - 全局路径（未传 `target` 或 `target === document.documentElement`）：维护 `<style data-vfk-neutral-tokens="global">` 节点（始终插入在 `style[data-vfk-neutral-tokens="scoped"]` 之前），在 `@layer vfk-neutral` 中按需输出 `:root`、`[data-vfk-theme='light']` 与 `[data-vfk-theme='dark']` 规则；仅省略 `target` 时记录 `activeNeutral`；若解析结果全为空，则移除全局 `<style>` 节点并（仅省略 `target` 时）清空 `activeNeutral`；调用 `resetNeutralTokens()` 时移除该节点并清空 `activeNeutral`。
+  - 局部路径（传入非根 `target`）：按 `resolved` 解析有效条目；结果为空时调用 `resetNeutralTokens(target)` 清理残留；非空时为目标元素分配 `data-vfk-neutral-scope` 属性，并在单例 `<style data-vfk-neutral-tokens="scoped">` 的 `@layer vfk-neutral-scope` 中输出对应规则；调用 `resetNeutralTokens(target)` 时移除该属性与对应条目，无残留局部作用域时移除 `<style>` 节点。
+  - 优先级与差异化定制：整体级联顺序为 `@layer vfk-tokens < @layer vfk-neutral < @layer vfk-brand < @layer vfk-radius < @layer vfk-neutral-scope < @layer vfk-brand-scope < @layer vfk-radius-scope < 消费方未分层 CSS`，消费方未分层 CSS 可直接覆写。若个别控件对同一中性 Token 需要差异化取值，由消费方通过局部 CSS 或 `<VfkThemeProvider :neutral="...">` 作用域承担，库内不按 `<fluent-*>` 标签名硬编码分流。
+- `applyBrandTokens(brand, resolved?, target?)` / `resetBrandTokens(target?)`：调用 `@fluentui/tokens` 的 `createLightTheme(brand)` / `createDarkTheme(brand)` 生成整套名称含 `Brand` 的品牌色变量，通过向 `document.head` 注入或更新 `<style>` 节点及 CSS 级联层 `@layer vfk-tokens, vfk-neutral, vfk-brand, vfk-radius, vfk-neutral-scope, vfk-brand-scope, vfk-radius-scope` 生效，不向目标节点或 `document.documentElement` 写入行内样式：
+  - 全局路径（未传 `target` 或 `target === document.documentElement`）：维护 `<style data-vfk-brand-tokens="global">` 节点（始终插入在局部作用域样式节点之前），在 `@layer vfk-brand` 中输出 `:root`、`[data-vfk-theme='light']` 与 `[data-vfk-theme='dark']` 三套规则（其中 `:root` 随 `resolved` 或当前 `resolvedTheme` 同步）。由于级联顺序为 `@layer vfk-tokens < @layer vfk-neutral < @layer vfk-brand < @layer vfk-radius < @layer vfk-neutral-scope < @layer vfk-brand-scope < @layer vfk-radius-scope < 消费方未分层 CSS`，消费方未分层样式（含 `[data-vfk-theme='dark']`）可直接覆写中性色、品牌色与圆角变量；调用 `resetBrandTokens()` 时移除该 `<style>` 节点，恢复默认 Fluent 2 蓝主题色。
   - 局部路径（传入非根 `target`）：为目标元素设置 `data-vfk-brand-scope` 属性，并在单例 `<style data-vfk-brand-tokens="scoped">` 的 `@layer vfk-brand-scope` 中输出对应规则；调用 `resetBrandTokens(target)` 时移除该属性与对应规则条目，无残留局部作用域时移除 `<style>` 节点。
-- `resolveRadiusTokens(config)` / `applyRadiusTokens(radius, target?)` / `resetRadiusTokens(target?)`：按 Fluent 2 基准比例将预设名、像素数值、CSS 长度字符串或逐档覆写对象解析为完整的 11 档 `--borderRadius*` 变量，通过独立 `<style>` 节点与 `@layer vfk-radius` / `@layer vfk-radius-scope` 生效，不写入行内样式，与品牌色样式节点互不干扰：
+- `resolveRadiusTokens(config)` / `applyRadiusTokens(radius, target?)` / `resetRadiusTokens(target?)`：按 Fluent 2 基准比例将预设名、像素数值、CSS 长度字符串或逐档覆写对象解析为完整的 11 档 `--borderRadius*` 变量，通过独立 `<style>` 节点与 `@layer vfk-radius` / `@layer vfk-radius-scope` 生效，不写入行内样式，与中性色板和品牌色样式节点互不干扰：
   - 全局路径（未传 `target` 或 `target === document.documentElement`）：维护 `<style data-vfk-radius-tokens="global">` 节点（始终位于 `style[data-vfk-radius-tokens="scoped"]` 之前），在 `@layer vfk-radius` 中输出 `:root` 规则；仅省略 `target` 时记录 `activeRadius`；调用 `resetRadiusTokens()` 时移除该节点并清空 `activeRadius`。
   - 局部路径（传入非根 `target`）：为目标元素分配 `data-vfk-radius-scope` 属性，并在单例 `<style data-vfk-radius-tokens="scoped">` 的 `@layer vfk-radius-scope` 中输出对应规则；调用 `resetRadiusTokens(target)` 时移除该属性与对应条目，无残留局部作用域时移除 `<style>` 节点。
+
+```ts
+import {
+  applyNeutralTokens,
+  resetNeutralTokens,
+  resolveNeutralTokens,
+  useTheme,
+} from '@yysubs/vue-fluent-kit/theme'
+
+// 解析当前主题下的有效中性变量，不修改 DOM
+const resolved = resolveNeutralTokens({
+  light: { colorNeutralBackground1: '#fcfcfd', colorNeutralStroke1: '#9aa4b2' },
+  dark: { colorNeutralBackground1: '#181a1f', colorNeutralStroke1: '#6e7681' },
+})
+
+// 全站应用分明暗的中性色板覆写
+applyNeutralTokens({
+  light: { colorNeutralBackground1: '#fcfcfd', colorNeutralBackground2: '#f3f5f8' },
+  dark: { colorNeutralBackground1: '#181a1f', colorNeutralBackground2: '#111318' },
+})
+
+// 读取当前全局中性色配置或重置恢复默认
+const { activeNeutral } = useTheme()
+resetNeutralTokens()
+```
 
 覆盖建议：
 
 - 单个 Token 可在任意作用域通过 CSS 覆写，例如仅调整某个面板的底色。
+- 成组调整中性表面、前景或描边时优先使用 `applyNeutralTokens(tokens)` 或 `<VfkThemeProvider :neutral="...">`；个别控件需要差异化取值时，通过消费方局部 CSS 或嵌套 `VfkThemeProvider` 处理。
 - 替换品牌色时应使用 `applyBrandTokens(brand)` 或 `VfkThemeProvider` 按 16 级 `BrandVariants` 成套生成并覆盖，避免只修改 `colorBrandBackground` 导致悬停、按下、前景与描边对比度失调。
 - 调整全站或局部圆角时优先使用 `applyRadiusTokens(radius)` 或 `<VfkThemeProvider :radius="...">` 按比例联动，避免只改单个档位造成嵌套组件与对话框圆角层次失调。
 - 高对比度模式依赖系统 `@media (forced-colors: active)`，不额外维护独立高对比度主题表。
@@ -345,8 +376,9 @@ resetRadiusTokens()
 
 - **主题容器**：不使用 React 侧的 `FluentProvider`，而是通过 `data-vfk-theme` 属性、CSS 自定义属性公开接口以及轻量容器 `<VfkThemeProvider>` 实现全局与局部主题控制。
 - **内置主题范围**：静态内置 Web 浅色与深色两套主题，不预置 Teams 主题；高对比度依赖系统 `@media (forced-colors: active)`。
-- **动态品牌色**：支持通过 `applyBrandTokens` / `resetBrandTokens` 或 `<VfkThemeProvider :brand="...">` 在运行时按 16 级 `BrandVariants` 生成品牌色变量，并通过 `<style>` 注入配合 `@layer vfk-tokens, vfk-brand, vfk-radius, vfk-brand-scope, vfk-radius-scope` 级联机制覆写，不写入 `document.documentElement` 行内样式，消费方 CSS（含 `[data-vfk-theme='dark']`）可直接覆写。
-- **动态圆角**：支持通过 `resolveRadiusTokens` / `applyRadiusTokens` / `resetRadiusTokens` 或 `<VfkThemeProvider :radius="...">` 在运行时按预设档位、基准像素、CSS 长度或逐档覆写生成 11 档圆角变量，通过独立 `<style>` 节点注入到 `vfk-radius` / `vfk-radius-scope` 级联层，与品牌色互不干扰且不写入行内样式。
+- **动态中性色板**：支持通过 `resolveNeutralTokens` / `applyNeutralTokens` / `resetNeutralTokens` 或 `<VfkThemeProvider :neutral="...">` 在运行时按扁平单表或分明暗双表覆写不含 `Brand` 的中性色变量，通过独立 `<style>` 节点注入到 `vfk-neutral` / `vfk-neutral-scope` 级联层，与品牌色、圆角互不干扰且不写入行内样式。
+- **动态品牌色**：支持通过 `applyBrandTokens` / `resetBrandTokens` 或 `<VfkThemeProvider :brand="...">` 在运行时按 16 级 `BrandVariants` 生成品牌色变量，并通过 `<style>` 注入配合 `@layer vfk-tokens, vfk-neutral, vfk-brand, vfk-radius, vfk-neutral-scope, vfk-brand-scope, vfk-radius-scope` 级联机制覆写，不写入 `document.documentElement` 行内样式，消费方 CSS（含 `[data-vfk-theme='dark']`）可直接覆写。
+- **动态圆角**：支持通过 `resolveRadiusTokens` / `applyRadiusTokens` / `resetRadiusTokens` 或 `<VfkThemeProvider :radius="...">` 在运行时按预设档位、基准像素、CSS 长度或逐档覆写生成 11 档圆角变量，通过独立 `<style>` 节点注入到 `vfk-radius` / `vfk-radius-scope` 级联层，与中性色板和品牌色互不干扰且不写入行内样式。
 
 ## 附录 A：颜色 Token 完整取值
 
