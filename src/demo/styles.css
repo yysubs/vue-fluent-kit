@@ -2260,8 +2260,10 @@ body {
 
 .demo-table-readout {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacingHorizontalXS);
+  row-gap: var(--spacingVerticalXXS);
   color: var(--colorNeutralForeground2);
   font-size: var(--fontSizeBase300);
 }

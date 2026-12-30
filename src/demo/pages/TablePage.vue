@@ -336,7 +336,8 @@ const enhancedCode = computed(() => `<VfkTable
 >
   <template #footer>
     <tr>
-      <th scope="row" colspan="2" class="vfk-table__cell--sticky">${messages.value.controls.table.footerSummary}</th>
+      <th scope="row" class="vfk-table__cell--sticky">${messages.value.controls.table.footerSummary}</th>
+      <td></td>
       <td style="text-align: end">{{ enhancedSummary.avgScore }}</td>
       <td style="text-align: end">{{ enhancedSummary.totalTasks }}</td>
       <td style="text-align: end">{{ enhancedSummary.avgAttendance }}</td>
@@ -804,9 +805,10 @@ const eventSlotRows = computed<ApiRow[]>(() => [
             >
               <template #footer>
                 <tr>
-                  <th scope="row" colspan="2" class="vfk-table__cell--sticky">
+                  <th scope="row" class="vfk-table__cell--sticky">
                     {{ messages.controls.table.footerSummary }}
                   </th>
+                  <td></td>
                   <td style="text-align: end">{{ enhancedSummary.avgScore }}</td>
                   <td style="text-align: end">{{ enhancedSummary.totalTasks }}</td>
                   <td style="text-align: end">{{ enhancedSummary.avgAttendance }}</td>

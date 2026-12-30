@@ -1,6 +1,6 @@
 # VfkTable（表格）
 
-参照 Fluent 2 Table 的视觉规范，在 `@fluentui/web-components` v3 未提供表格自定义元素的前提下，使用原生 `<table>` 语义与库内 Design Tokens 自研。当前版本为配置式基础表格：列定义驱动表头与单元格，支持三档尺寸、三态循环排序、冻结列、行头、底部汇总区、行悬停与选中外观，以及行/单元格属性与事件转发；多选控件与键盘网格导航后续补充。通用约定见 [components.md](../../../docs/components.md)，变量契约见 [design-tokens.md](../../../docs/design-tokens.md)。
+参照 Fluent 2 Table 的视觉规范，在 `@fluentui/web-components` v3 未提供表格自定义元素的前提下，使用原生 `<table>` 语义与库内 Design Tokens 自研。当前版本为配置式基础表格：列定义驱动表头与单元格，支持三档尺寸、三态循环排序、冻结列、行头、底部汇总区、行悬停与选中外观，以及行/单元格属性与事件转发；多选控件与键盘网格导航后续补充。通用约定见 [components.md](../../../docs/components.md)，变量规范见 [design-tokens.md](../../../docs/design-tokens.md)。
 
 - **实现方式**：Light DOM 自研，`VfkTable` 根据 `columns` 与 `items` 渲染原生表格结构
 - **导出入口**：根入口 `@yysubs/vue-fluent-kit` / 子路径 `@yysubs/vue-fluent-kit/table`
@@ -14,7 +14,7 @@
 - **表头**：底色 `colorNeutralBackground1`，文字 `colorNeutralForeground1`、`fontWeightSemibold`；底部描边 `1px solid colorNeutralStroke2`，与表体行一致。
 - **单元格与行头**：左右内边距 `spacingHorizontalS`（`8px`），垂直居中，底部 `1px solid colorNeutralStroke2`；默认文字色 `colorNeutralForeground1`。开启 `column.rowHeader` 的列在 `<tbody>` 中渲染为 `<th scope="row">`，字号、行高、常规字重与水平对齐方式和普通 `<td>` 一致。
 - **冻结列（`column.sticky`）**：设为 `true` 或 `'start'` 时，表头与表体对应单元格附加 `.vfk-table__cell--sticky`（`position: sticky; inset-inline-start: 0`），使用不透明底色 `colorNeutralBackground1` 与右侧分隔线 `1px solid colorNeutralStroke2`。表体行悬停、按下或选中时，冻结列通过 `background-image: linear-gradient(...)` 在不透明底色上叠加对应行状态色，避免横向滚动时下方内容透出。
-  - **层级顺序（基于 `--zIndexContent`，默认 `1`）**：表体冻结列（`1`） → 吸顶表头（`2`） → 汇总行冻结列（`3`） → 吸顶表头与冻结列交叉格（`4`）。
+  - **层级顺序（基于 `--zIndexContent`，默认 `1`）**：表体冻结列（`1`） → 汇总行冻结列（`2`） → 吸顶表头（`3`） → 吸顶表头与冻结列交叉格（`4`）。
   - **选中指示条兼容**：`.vfk-selection-indicator` 通过 `:where()` 声明零权重 `position: relative`，与 `.vfk-table__cell--sticky` 组合时不会覆盖 `position: sticky`。
 - **底部汇总区（`#footer`）**：传入 `#footer` 插槽时在 `</tbody>` 后渲染原生 `<tfoot>`，内部 `th` / `td` 使用 `colorNeutralBackground2` 底色、`fontWeightSemibold` 字重与顶部描边 `1px solid colorNeutralStroke1`；汇总行首列可自行附加 `.vfk-table__cell--sticky` 与冻结列对齐。
 - **行状态**：悬停底色 `colorSubtleBackgroundHover`，按下 `colorSubtleBackgroundPressed`；选中行按 `selectedAppearance` 使用 `colorSubtleBackgroundSelected`（`neutral`，默认）或 `colorBrandBackground2`（`brand`，悬停时 `colorBrandBackground2Hover`），同时输出 `data-selected="true"`。

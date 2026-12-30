@@ -2751,6 +2751,7 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
   font-size: var(--fontSizeBase300);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase300);
+  text-align: start;
   border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
 }
 
@@ -2795,6 +2796,17 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
   z-index: var(--zIndexContent, 1);
   background-color: var(--colorNeutralBackground1);
   border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+.vfk-table .vfk-table__cell.vfk-selection-indicator:not(
+  .vfk-selection-indicator--right,
+  .vfk-selection-indicator--top,
+  .vfk-selection-indicator--bottom
+) {
+  padding-inline-start: calc(
+    var(--vfk-indicator-offset, 4px) + var(--vfk-indicator-thickness, 3px) +
+      var(--spacingHorizontalS)
+  );
 }
 
 .vfk-table tbody tr.vfk-table__row:hover .vfk-table__cell--sticky {
@@ -2881,15 +2893,15 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
   color: var(--colorNeutralForeground2);
 }
 
-/* 层级顺序：表体冻结列 (1) < 吸顶表头 (2) < 汇总行冻结列 (3) < 交叉表头格 (4) */
+/* 层级顺序：表体冻结列 (1) < 汇总行冻结列 (2) < 吸顶表头 (3) < 交叉表头格 (4) */
 .vfk-table--sticky thead th {
   position: sticky;
   top: 0;
-  z-index: calc(var(--zIndexContent, 1) + 1);
+  z-index: calc(var(--zIndexContent, 1) + 2);
 }
 
 .vfk-table tfoot .vfk-table__cell--sticky {
-  z-index: calc(var(--zIndexContent, 1) + 2);
+  z-index: calc(var(--zIndexContent, 1) + 1);
   background-color: var(--colorNeutralBackground2);
 }
 

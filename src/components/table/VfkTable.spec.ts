@@ -552,6 +552,32 @@ describe('VfkTable', () => {
     expect(controlled.findAll('thead th')[1].attributes('aria-sort')).toBe('ascending')
   })
 
+  it('受控模式下显式传入 sort: undefined 时点击表头仅派发事件，不写入内部排序状态', async () => {
+    const controlledUndefined = mount(VfkTable, {
+      props: {
+        columns,
+        items,
+        rowKey: 'id',
+        clearableSort: true,
+        sort: undefined,
+      },
+    })
+    const scoreHeader = controlledUndefined.findAll('thead th')[1]
+    const btn = scoreHeader.find('button')
+
+    await btn.trigger('click')
+    expect(controlledUndefined.emitted('update:sort')?.[0]).toEqual([
+      { column: 'score', direction: 'ascending' },
+    ])
+    expect(controlledUndefined.emitted('sort-change')?.[0]?.[0]).toEqual({
+      column: 'score',
+      direction: 'ascending',
+    })
+    expect(scoreHeader.attributes('aria-sort')).toBe('none')
+    expect(scoreHeader.find('.vfk-table__sort-icon').exists()).toBe(false)
+    expect(cellText(controlledUndefined, 1)).toEqual(['92', '98', '88'])
+  })
+
   it('表头、单元格与行属性支持静态与回调合并，并保护内部关键属性', async () => {
     const pointerCalls: string[] = []
     const customColumns: TableColumn<User>[] = [

@@ -1,5 +1,13 @@
 <script setup lang="ts" generic="T extends object">
-import { computed, normalizeClass, normalizeStyle, ref, watch, type StyleValue } from 'vue'
+import {
+  computed,
+  getCurrentInstance,
+  normalizeClass,
+  normalizeStyle,
+  ref,
+  watch,
+  type StyleValue,
+} from 'vue'
 import type {
   TableAttrs,
   TableCellContext,
@@ -81,12 +89,24 @@ interface RenderedRow {
   cells: RenderedCell[]
 }
 
+const instance = getCurrentInstance()
 const el = ref<HTMLDivElement | null>(null)
 const tableEl = ref<HTMLTableElement | null>(null)
 const internalSort = ref<TableSort | undefined>(props.defaultSort)
 
+function isSortControlled(): boolean {
+  if (props.sort !== undefined) {
+    return true
+  }
+  const vnodeProps = instance?.vnode.props
+  return vnodeProps != null && 'sort' in vnodeProps
+}
+
 /** 传入 sort 时以父级为准，否则使用内部记录的排序状态 */
-const currentSort = computed(() => props.sort ?? internalSort.value)
+const currentSort = computed(() => {
+  const controlledSort = props.sort
+  return isSortControlled() ? controlledSort : internalSort.value
+})
 
 const columnByKey = computed(
   () => new Map(props.columns.map((column) => [column.key, column])),
@@ -249,7 +269,7 @@ function toggleSort(column: TableColumn<T>, event: MouseEvent) {
   } else {
     next = props.clearableSort ? undefined : { column: column.key, direction: firstDir }
   }
-  if (props.sort === undefined) {
+  if (!isSortControlled()) {
     internalSort.value = next
   }
   emit('update:sort', next)
