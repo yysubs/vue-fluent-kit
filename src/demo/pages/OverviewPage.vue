@@ -231,6 +231,11 @@ function handleRadiusBaseChange(next: number | null) {
   }
 }
 
+function resetThemeOverrides() {
+  resetBrandTokens()
+  resetRadiusTokens()
+}
+
 function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
@@ -1390,8 +1395,8 @@ function scrollToSection(id: string) {
                 <VfkButton
                   appearance="subtle"
                   size="small"
-                  :disabled="activeRadius === null"
-                  @click="resetRadiusTokens()"
+                  :disabled="activeBrand === null && activeRadius === null"
+                  @click="resetThemeOverrides()"
                 >
                   {{ messages.overview.radiusResetLabel }}
                 </VfkButton>

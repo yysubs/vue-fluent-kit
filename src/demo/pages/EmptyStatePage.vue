@@ -41,11 +41,19 @@ const showActions = ref(true)
 
 const playgroundCode = computed(() => {
   const attrs: string[] = []
-  if (showTitle.value) attrs.push(`title="${t.value.sampleTitle}"`)
+  if (showTitle.value) {
+    attrs.push(`title="${t.value.sampleTitle}"`)
+  }
   attrs.push(`description="${t.value.sampleDesc}"`)
-  if (appearance.value !== 'dashed') attrs.push(`appearance="${appearance.value}"`)
-  if (size.value !== 'medium') attrs.push(`size="${size.value}"`)
-  if (align.value !== 'center') attrs.push(`align="${align.value}"`)
+  if (appearance.value !== 'dashed') {
+    attrs.push(`appearance="${appearance.value}"`)
+  }
+  if (size.value !== 'medium') {
+    attrs.push(`size="${size.value}"`)
+  }
+  if (align.value !== 'center') {
+    attrs.push(`align="${align.value}"`)
+  }
 
   const slots: string[] = []
   if (showIcon.value) {

@@ -351,7 +351,7 @@ export function applyNeutralTokens(
   resolved: ResolvedTheme = resolvedTheme.value,
   target?: HTMLElement,
 ): void {
-  if (!target || target === document.documentElement) {
+  if (!target || (typeof document !== 'undefined' && target === document.documentElement)) {
     const hasRules = syncGlobalNeutralStyle(tokens, resolved)
     if (!target) {
       activeNeutral.value = hasRules ? tokens : null

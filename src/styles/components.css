@@ -3621,12 +3621,10 @@ fluent-dropdown > fluent-listbox {
 
 .vfk-empty-state--dashed {
   border: var(--strokeWidthThin) dashed var(--colorNeutralStroke1);
-  background-color: var(--vfk-empty-state-bg, transparent);
 }
 
 .vfk-empty-state--plain {
   border: none;
-  background-color: var(--vfk-empty-state-bg, transparent);
 }
 
 .vfk-empty-state--small {
