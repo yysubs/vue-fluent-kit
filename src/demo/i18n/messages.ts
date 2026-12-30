@@ -1494,7 +1494,7 @@ const enUS: DemoMessages = {
   },
   shell: {
     navAriaLabel: 'Component navigation',
-    searchPlaceholder: 'Search components, tokens…',
+    searchPlaceholder: 'Search components…',
     searchAriaLabel: 'Search components or tokens',
     clearSearchAriaLabel: 'Clear search',
     emptySearchPrefix: 'No results matching "',
