@@ -10,7 +10,7 @@
 - **桌面端**：指针悬停触发器时展开下拉菜单，移出触发器与菜单后延迟关闭（默认 `160ms`）；当触发器为 `<a>` 或 `<RouterLink>` 时，点击触发直达链接并收起面板。
 - **触屏端（`touchFirstTapOpens`，默认 `true`）**：当触发器为可跳转链接且菜单未打开时，首次触摸点击会阻止跳转并展开菜单；菜单已展开时再次点击放行跳转并收起面板。设为 `false` 时首次点击直接跳转。
 - **纯按钮触发**：未传 `href` 且未使用自定义链接插槽时，渲染 `<button type="button">`，点击切换菜单展开收起。
-- **同级互斥**：通过底层 `VfkPopover` 复用 `overlay-mutex`，展开任意一个 `VfkNavDropdown` 会自动关闭其它已打开的浮层。
+- **同级互斥**：通过底层 `VfkPopover` 复用 `overlay-mutex`，展开任意一个 `VfkNavDropdown` 会自动关闭其他已打开的浮层。
 - **键盘导航**：触发器上按 `ArrowDown` 打开菜单并聚焦首个可用项；菜单内支持 `ArrowDown` / `ArrowUp` / `Home` / `End` 循环移动焦点并跳过禁用项；按 `Escape` 关闭并归还焦点至触发器。
 
 ## Vue 接口
@@ -39,7 +39,7 @@
   - `open-change: [open: boolean, event?: Event]`
   - `trigger-click: [event: MouseEvent]`（触发器放行点击时派发；触屏首次展开被拦截时不派发）
 - **Slots**：
-  - `trigger`：自定义触发元素（作用域 `{ open, toggle, close }`，适合直接放置 `<RouterLink>` 或原生 `<a>`；不额外包裹层以便无障碍属性直接注入触发节点）
+  - `trigger`：自定义触发元素（作用域 `{ open, close }`，适合直接放置 `<RouterLink>` 或原生 `<a>`；组件会自动接管点击切换与触屏首点展开，不额外包裹层以便无障碍属性直接注入触发节点）
   - `start`：默认触发器前置图标
   - `default`：下拉菜单内容（作用域 `{ close }`，推荐放置 `VfkNavDropdownItem` 或原生 `<a>`）
 - **Expose**：`{ el, open, close, toggle, updatePosition, focus }`

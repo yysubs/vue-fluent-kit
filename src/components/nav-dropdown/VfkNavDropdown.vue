@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import VfkPopover from '../popover/VfkPopover.vue'
 import type { PopoverSurfaceClass } from '../popover/types'
 import type { VfkNavDropdownProps } from './types'
@@ -13,6 +13,8 @@ interface VfkPopoverExpose {
 
 const MENU_ITEM_SELECTOR =
   '.vfk-nav-dropdown__item:not(:disabled):not([aria-disabled="true"]), a[href]:not([aria-disabled="true"]), button:not(:disabled):not([aria-disabled="true"])'
+/** 悬停展开后忽略紧随点击反向关闭的时间窗口（ms） */
+const HOVER_CLICK_GUARD_MS = 300
 
 const props = withDefaults(defineProps<VfkNavDropdownProps>(), {
   modelValue: undefined,
@@ -41,7 +43,7 @@ const emit = defineEmits<{
 
 defineSlots<{
   /** 自定义触发元素（如 RouterLink 或原生 <a>） */
-  trigger?: (props: { open: boolean; toggle: () => void; close: () => void }) => unknown
+  trigger?: (props: { open: boolean; close: () => void }) => unknown
   /** 默认触发器前置图标 */
   start?: () => unknown
   /** 下拉面板内容（推荐放置 VfkNavDropdownItem 或原生 <a>） */
@@ -53,6 +55,8 @@ const menuRef = ref<HTMLDivElement | null>(null)
 const uncontrolledOpen = ref(false)
 let lastPointerType = ''
 let openedBeforeTouch = false
+let focusRequestId = 0
+let hoverOpenedAt = 0
 
 const el = computed(() => popoverRef.value?.el ?? null)
 const currentOpen = computed(() =>
@@ -78,6 +82,10 @@ function setOpen(next: boolean, event?: Event) {
   }
   if (next === currentOpen.value) {
     return
+  }
+  if (!next) {
+    hoverOpenedAt = 0
+    focusRequestId += 1
   }
   if (props.modelValue === undefined) {
     uncontrolledOpen.value = next
@@ -108,6 +116,11 @@ watch(
 )
 
 function handlePopoverOpenChange(next: boolean, event?: Event) {
+  if (next && !currentOpen.value && event === undefined) {
+    hoverOpenedAt = Date.now()
+  } else if (!next) {
+    hoverOpenedAt = 0
+  }
   setOpen(next, event)
 }
 
@@ -124,6 +137,20 @@ function focusMenuItem(index: number) {
     return
   }
   items[(index + items.length) % items.length].focus()
+}
+
+async function focusFirstMenuItem() {
+  const requestId = ++focusRequestId
+  await nextTick()
+  if (requestId !== focusRequestId || !currentOpen.value) {
+    return
+  }
+  popoverRef.value?.updatePosition()
+  await nextTick()
+  if (requestId !== focusRequestId || !currentOpen.value) {
+    return
+  }
+  focusMenuItem(0)
 }
 
 function focusTrigger() {
@@ -161,17 +188,20 @@ function handleRootClickCapture(event: MouseEvent) {
   const target = event.target as HTMLElement | null
   const triggerLink = target?.closest<HTMLAnchorElement>('a[href]') ?? null
   const isTriggerLink = Boolean(triggerLink && triggerEl.contains(triggerLink))
+  const isTouchPointer = lastPointerType === 'touch'
   const isTouch =
-    lastPointerType === 'touch' ||
+    isTouchPointer ||
     (lastPointerType === '' &&
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(hover: none)').matches &&
       event.detail > 0)
+  const wasOpenBeforeTap = isTouchPointer ? openedBeforeTouch : currentOpen.value
   lastPointerType = ''
+  openedBeforeTouch = false
 
   if (isTriggerLink) {
-    if (isTouch && props.touchFirstTapOpens && !openedBeforeTouch) {
+    if (isTouch && props.touchFirstTapOpens && !wasOpenBeforeTap) {
       event.preventDefault()
       event.stopPropagation()
       setOpen(true, event)
@@ -182,7 +212,19 @@ function handleRootClickCapture(event: MouseEvent) {
     return
   }
 
-  const nextOpen = isTouch ? !openedBeforeTouch : !currentOpen.value
+  if (
+    !isTouch &&
+    currentOpen.value &&
+    hoverOpenedAt > 0 &&
+    Date.now() - hoverOpenedAt < HOVER_CLICK_GUARD_MS
+  ) {
+    hoverOpenedAt = 0
+    emit('trigger-click', event)
+    return
+  }
+  hoverOpenedAt = 0
+
+  const nextOpen = isTouch ? !wasOpenBeforeTap : !currentOpen.value
   emit('trigger-click', event)
   setOpen(nextOpen, event)
 }
@@ -199,11 +241,15 @@ function handleRootKeydown(event: KeyboardEvent) {
   event.preventDefault()
   if (!currentOpen.value) {
     setOpen(true, event)
-    void nextTick(() => focusMenuItem(0))
+    void focusFirstMenuItem()
   } else {
     focusMenuItem(0)
   }
 }
+
+onBeforeUnmount(() => {
+  focusRequestId += 1
+})
 
 function handleMenuKeydown(event: KeyboardEvent) {
   const items = getMenuItems()
@@ -283,7 +329,7 @@ defineExpose({
     @keydown="handleRootKeydown"
   >
     <template v-if="$slots.trigger">
-      <slot name="trigger" :open="currentOpen" :toggle="toggle" :close="close" />
+      <slot name="trigger" :open="currentOpen" :close="close" />
     </template>
     <a
       v-else-if="href && !disabled"

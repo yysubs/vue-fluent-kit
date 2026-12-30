@@ -305,9 +305,12 @@ describe('VfkNavDropdown', () => {
     await trigger.trigger('keydown', { key: 'ArrowDown' })
     await nextTick()
     await nextTick()
+    await nextTick()
 
+    const surface = wrapper.find('.vfk-nav-dropdown__surface').element as HTMLElement
     const item1 = wrapper.find('.item-1').element as HTMLElement
     const item3 = wrapper.find('.item-3').element as HTMLElement
+    expect(surface.style.visibility).toBe('visible')
     expect(document.activeElement).toBe(item1)
 
     await wrapper.find('.item-1').trigger('keydown', { key: 'ArrowDown' })
@@ -327,6 +330,156 @@ describe('VfkNavDropdown', () => {
     await nextTick()
     expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(false)
     expect(document.activeElement).toBe(trigger.element)
+  })
+
+  it('受控模式下键盘 ArrowDown 打开后等待可见性更新并聚焦首项', async () => {
+    const open = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDropdown, VfkNavDropdownItem },
+        setup: () => ({ open }),
+        template: `
+          <VfkNavDropdown v-model="open" label="导航">
+            <VfkNavDropdownItem class="item-1">项 1</VfkNavDropdownItem>
+            <VfkNavDropdownItem class="item-2">项 2</VfkNavDropdownItem>
+          </VfkNavDropdown>
+        `,
+      }),
+    )
+
+    await wrapper.find('button.vfk-nav-dropdown__trigger').trigger('keydown', { key: 'ArrowDown' })
+    await nextTick()
+    await nextTick()
+    await nextTick()
+
+    const surface = wrapper.find('.vfk-nav-dropdown__surface').element as HTMLElement
+    const item1 = wrapper.find('.item-1').element as HTMLElement
+    expect(open.value).toBe(true)
+    expect(surface.style.visibility).toBe('visible')
+    expect(document.activeElement).toBe(item1)
+  })
+
+  it('纯按钮触发器在悬停刚展开后立即点击保持展开，再次点击或超过窗口后点击收起', async () => {
+    vi.useFakeTimers()
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDropdown, VfkNavDropdownItem },
+        template: `
+          <VfkNavDropdown label="操作">
+            <VfkNavDropdownItem>项 1</VfkNavDropdownItem>
+          </VfkNavDropdown>
+        `,
+      }),
+    )
+
+    const triggerWrap = wrapper.find('.vfk-popover__trigger')
+    const button = wrapper.find('button.vfk-nav-dropdown__trigger')
+
+    await triggerWrap.trigger('mouseenter')
+    await nextTick()
+    expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(true)
+
+    vi.advanceTimersByTime(100)
+    await button.trigger('click')
+    await nextTick()
+    expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(true)
+
+    await button.trigger('click')
+    await nextTick()
+    expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(false)
+
+    await triggerWrap.trigger('mouseenter')
+    await nextTick()
+    expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(true)
+
+    vi.advanceTimersByTime(350)
+    await button.trigger('click')
+    await nextTick()
+    expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(false)
+  })
+
+  it('自定义 #trigger 放置原生 <button> 时点击正常展开与收起', async () => {
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDropdown, VfkNavDropdownItem },
+        template: `
+          <VfkNavDropdown label="操作">
+            <template #trigger>
+              <button type="button" class="custom-trigger-btn">自定义按钮</button>
+            </template>
+            <VfkNavDropdownItem>项 1</VfkNavDropdownItem>
+          </VfkNavDropdown>
+        `,
+      }),
+    )
+
+    const trigger = wrapper.find('.custom-trigger-btn')
+    await trigger.trigger('click')
+    await nextTick()
+    expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(true)
+
+    await trigger.trigger('click')
+    await nextTick()
+    expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(false)
+  })
+
+  it('matchMedia(hover: none) 回退路径且无 pointerdown 时首次点击拦截展开，再次点击放行并收起', async () => {
+    const originalMatchMedia = window.matchMedia
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      writable: true,
+      value: vi.fn().mockImplementation((query: string) => ({
+        matches: query === '(hover: none)',
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    })
+
+    try {
+      const triggerClicks: MouseEvent[] = []
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkNavDropdown, VfkNavDropdownItem },
+          setup: () => ({ onTriggerClick: (event: MouseEvent) => triggerClicks.push(event) }),
+          template: `
+            <VfkNavDropdown label="资产" href="/assets" @trigger-click="onTriggerClick">
+              <VfkNavDropdownItem href="/assets/stats">统计</VfkNavDropdownItem>
+            </VfkNavDropdown>
+          `,
+        }),
+      )
+
+      const link = wrapper.find('a.vfk-nav-dropdown__trigger').element as HTMLAnchorElement
+      const firstClick = dispatchClick(link, 1)
+      await nextTick()
+
+      expect(firstClick.defaultPrevented).toBe(true)
+      expect(triggerClicks).toHaveLength(0)
+      expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(true)
+
+      let preventedOnSecondTap = false
+      link.addEventListener('click', (event) => {
+        preventedOnSecondTap = event.defaultPrevented
+        event.preventDefault()
+      })
+      dispatchClick(link, 1)
+      await nextTick()
+
+      expect(preventedOnSecondTap).toBe(false)
+      expect(triggerClicks).toHaveLength(1)
+      expect(wrapper.find('.vfk-nav-dropdown__surface').exists()).toBe(false)
+    } finally {
+      Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        writable: true,
+        value: originalMatchMedia,
+      })
+    }
   })
 
   it('disabled 属性阻止展开，且打开期间转为 disabled 会自动收起', async () => {

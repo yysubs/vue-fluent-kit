@@ -2410,6 +2410,11 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
   line-height: var(--lineHeightBase200);
 }
 
+.vfk-nav-dropdown__item--disabled .vfk-nav-dropdown__item-desc,
+.vfk-nav-dropdown__item:disabled .vfk-nav-dropdown__item-desc {
+  color: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vfk-nav-dropdown__trigger,
   .vfk-nav-dropdown__chevron,

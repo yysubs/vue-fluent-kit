@@ -192,7 +192,7 @@ const eventSlotRows = computed<ApiRow[]>(() => [
   },
   {
     name: '#trigger',
-    type: 'slot ({ open, toggle, close })',
+    type: 'slot ({ open, close })',
     description: t.value.apiSlotTrigger,
   },
   {
