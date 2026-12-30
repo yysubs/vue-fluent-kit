@@ -380,10 +380,15 @@ export {
 export {
   VfkInteractionTag,
   VfkTag,
+  VfkTagGroup,
   type TagAppearance,
+  type TagGroupModelValue,
+  type TagGroupVariant,
+  type TagSelectedStyle,
   type TagShape,
   type TagSize,
   type VfkInteractionTagProps,
+  type VfkTagGroupProps,
   type VfkTagProps,
 } from './components/tag'
 

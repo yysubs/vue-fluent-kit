@@ -61,7 +61,7 @@
 | `VfkSwitch` | `<fluent-switch>` | `@yysubs/vue-fluent-kit/switch` | [src/components/switch/README.md](../src/components/switch/README.md) |
 | `VfkTable` | Light DOM（原生 `<table>` 结构） | `@yysubs/vue-fluent-kit/table` | [src/components/table/README.md](../src/components/table/README.md) |
 | `VfkTabList` / `VfkTab` | `<fluent-tablist>` / `<fluent-tab>` | `@yysubs/vue-fluent-kit/tabs` | [src/components/tabs/README.md](../src/components/tabs/README.md) |
-| `VfkTag` / `VfkInteractionTag` | Light DOM（标签 + 可交互标签） | `@yysubs/vue-fluent-kit/tag` | [src/components/tag/README.md](../src/components/tag/README.md) |
+| `VfkTag` / `VfkInteractionTag` / `VfkTagGroup` | Light DOM（标签 + 可交互标签 + 筛选/分段标签组） | `@yysubs/vue-fluent-kit/tag` | [src/components/tag/README.md](../src/components/tag/README.md) |
 | `VfkTextarea` | `<fluent-textarea>` | `@yysubs/vue-fluent-kit/textarea` | [src/components/textarea/README.md](../src/components/textarea/README.md) |
 | `VfkToaster` / `VfkToast` / `useToaster` | Light DOM（fixed 容器 + 单条消息） | `@yysubs/vue-fluent-kit/toast` | [src/components/toast/README.md](../src/components/toast/README.md) |
 | `VfkToggleButton` | `<fluent-toggle-button>` | `@yysubs/vue-fluent-kit/toggle-button` | [src/components/toggle-button/README.md](../src/components/toggle-button/README.md) |

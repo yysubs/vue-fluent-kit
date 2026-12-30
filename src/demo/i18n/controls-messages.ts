@@ -654,6 +654,7 @@ export interface DemoControlsMessages {
     secSizesShapes: string
     secDismiss: string
     secSelection: string
+    secSegmented: string
     cardAppearanceTitle: string
     cardAppearanceDesc: string
     cardSizesTitle: string
@@ -664,6 +665,13 @@ export interface DemoControlsMessages {
     cardDismissDesc: string
     cardSelectionTitle: string
     cardSelectionDesc: string
+    cardSegmentedTitle: string
+    cardSegmentedDesc: string
+    range7d: string
+    range30d: string
+    range90d: string
+    rangeAll: string
+    activeRange: string
     emptyTags: string
     activeFilters: string
     emptyFilters: string
@@ -671,10 +679,12 @@ export interface DemoControlsMessages {
     reset: string
     removeLabel: string
     catalogDesc: string
+    apiValue: string
     apiAppearance: string
     apiSize: string
     apiShape: string
     apiSelected: string
+    apiSelectedStyle: string
     apiDismissible: string
     apiDismissLabel: string
     apiDisabled: string
@@ -682,6 +692,19 @@ export interface DemoControlsMessages {
     apiSelect: string
     apiDismiss: string
     apiSlotDefault: string
+    apiSlotAside: string
+    apiGroupModelValue: string
+    apiGroupMultiple: string
+    apiGroupAllowDeselect: string
+    apiGroupVariant: string
+    apiGroupAppearance: string
+    apiGroupSelectedStyle: string
+    apiGroupSizeShape: string
+    apiGroupDisabled: string
+    apiGroupAriaLabel: string
+    apiGroupUpdate: string
+    apiGroupChange: string
+    apiGroupSlotDefault: string
   }
   dialog: {
     desc: string
@@ -2129,41 +2152,64 @@ export const controlsZhCN: DemoControlsMessages = {
   },
 
   tag: {
-    desc: '参照 Fluent 2 Tag 规范实现的标签与可交互标签，使用 Light DOM 语义结构，支持三种外观、三档尺寸、两种形状、选中态与独立关闭按钮。',
+    desc: '参照 Fluent 2 Tag 规范实现的标签、可交互标签与标签组，使用 Light DOM 语义结构，支持三种外观、三档尺寸、两种形状、实底/浅底描边选中态、计数插槽、独立关闭按钮与单/多选编排。',
     variantTag: 'Tag（展示 / 可关闭）',
     variantInteraction: 'InteractionTag（可切换选中）',
     secAppearance: '外观与选中态',
     secSizesShapes: '尺寸与形状',
     secDismiss: '可移除标签',
-    secSelection: '筛选标签',
+    secSelection: '多选筛选芯片组（VfkTagGroup）',
+    secSegmented: '单选分段切换器（segmented）',
     cardAppearanceTitle: '三种外观与选中态',
-    cardAppearanceDesc: 'filled 为默认中性底色，outline 带描边，brand 使用品牌浅底；选中后统一切换为品牌实底。',
+    cardAppearanceDesc: 'filled 为默认中性底色，outline 带描边，brand 使用品牌浅底；选中态支持实底（filled）与浅底描边（tint-outline）两种风格。',
     cardSizesTitle: '三档尺寸（extra-small / small / medium）',
     cardSizesDesc: '高度分别为 20px、24px、32px，关闭按钮与图标随尺寸缩放。',
     cardShapesTitle: '两种形状（rounded / circular）',
     cardShapesDesc: 'rounded 使用 4px 圆角，circular 使用全圆角胶囊外观。',
     cardDismissTitle: '带关闭按钮的标签列表',
     cardDismissDesc: '点击关闭按钮只派发 dismiss 事件，由业务侧决定从列表中移除。',
-    cardSelectionTitle: '可点击的筛选标签',
-    cardSelectionDesc: '点击主区域切换选中状态；筛选标签不带关闭按钮，移除条件由业务侧控制。',
+    cardSelectionTitle: '多选 VfkTagGroup 与计数插槽',
+    cardSelectionDesc: '使用 multiple 绑定字符串数组，配合 selectedStyle="tint-outline" 与 #aside 计数槽呈现筛选条件。',
+    cardSegmentedTitle: 'variant="segmented" 单选时间范围切换',
+    cardSegmentedDesc: '单选模式使用 radiogroup / radio 语义与方向键导航，可切换 filled 浮起胶囊或 tint-outline 浅底描边风格。',
+    range7d: '近 7 天',
+    range30d: '近 30 天',
+    range90d: '近 90 天',
+    rangeAll: '全部',
+    activeRange: '当前范围',
     emptyTags: '所有标签已移除，点击重置恢复。',
     activeFilters: '当前筛选',
     emptyFilters: '未选择筛选条件',
     lastAction: '最近事件',
     reset: '重置',
     removeLabel: '移除',
-    catalogDesc: '标签与可交互标签，支持三种外观、三档尺寸、选中态与关闭按钮',
-    apiAppearance: '标签外观（filled / outline / brand）',
-    apiSize: '标签尺寸（extra-small 20px / small 24px / medium 32px）',
-    apiShape: '标签形状（rounded / circular）',
+    catalogDesc: '标签、可交互标签与标签组（筛选芯片 / 分段切换 / 计数槽）',
+    apiValue: '位于 VfkTagGroup 内时用于组级选中标识',
+    apiAppearance: '标签外观（filled / outline / brand）；组内未传时继承组设置',
+    apiSize: '标签尺寸（extra-small 20px / small 24px / medium 32px）；组内未传时继承',
+    apiShape: '标签形状（rounded / circular）；组内未传时继承',
     apiSelected: '选中态；VfkTag 仅展示样式，VfkInteractionTag 用于 v-model:selected',
+    apiSelectedStyle: '选中态风格（filled / tint-outline）；组内未传时继承组设置',
     apiDismissible: '是否显示关闭按钮',
     apiDismissLabel: '关闭按钮的无障碍名称，默认「关闭」',
-    apiDisabled: '禁用标签与关闭按钮',
+    apiDisabled: '禁用标签与关闭按钮；组禁用时一并禁用',
     apiUpdateSelected: '点击主区域切换选中时触发，用于 v-model:selected',
     apiSelect: '点击主区域切换选中时触发，返回新的选中状态与原生事件',
     apiDismiss: '点击关闭按钮时触发，返回原生事件',
     apiSlotDefault: '标签文字',
+    apiSlotAside: '标签右侧计数或附加信息（默认启用等宽数字）',
+    apiGroupModelValue: '组级选中值（单选为 string，多选为 string[]），用于 v-model',
+    apiGroupMultiple: '是否开启多选模式（role="group" + aria-pressed）',
+    apiGroupAllowDeselect: '单选模式下再次点击当前选中项是否清空为空字符串',
+    apiGroupVariant: '布局风格（chips / segmented）',
+    apiGroupAppearance: '统一标签外观，可被子项覆盖',
+    apiGroupSelectedStyle: '统一选中态风格（filled / tint-outline），可被子项覆盖',
+    apiGroupSizeShape: '统一标签 size / shape，可被子项覆盖',
+    apiGroupDisabled: '整组禁用',
+    apiGroupAriaLabel: '标签组无障碍名称',
+    apiGroupUpdate: '组选中值变化时触发，用于 v-model',
+    apiGroupChange: '组选中值变化时触发，返回新值与原生事件',
+    apiGroupSlotDefault: '放置一组带 value 属性的 VfkInteractionTag',
   },
   dialog: {
     catalogDesc: '原生 <dialog> 模态、非模态与警报三种模式，标题自动关联',
@@ -3611,41 +3657,64 @@ export const controlsZhTW: DemoControlsMessages = {
   },
 
   tag: {
-    desc: '參照 Fluent 2 Tag 規範實作的標籤與可互動標籤，使用 Light DOM 語意結構，支援三種外觀、三檔尺寸、兩種形狀、選取態與獨立關閉按鈕。',
+    desc: '參照 Fluent 2 Tag 規範實作的標籤、可互動標籤與標籤組，使用 Light DOM 語意結構，支援三種外觀、三檔尺寸、兩種形狀、實底/淺底描邊選取態、計數插槽、獨立關閉按鈕與單/多選編排。',
     variantTag: 'Tag（展示 / 可關閉）',
     variantInteraction: 'InteractionTag（可切換選取）',
     secAppearance: '外觀與選取態',
     secSizesShapes: '尺寸與形狀',
     secDismiss: '可移除標籤',
-    secSelection: '篩選標籤',
+    secSelection: '多選篩選晶片組（VfkTagGroup）',
+    secSegmented: '單選分段切換器（segmented）',
     cardAppearanceTitle: '三種外觀與選取態',
-    cardAppearanceDesc: 'filled 為預設中性底色，outline 帶描邊，brand 使用品牌淺底；選取後統一切換為品牌實底。',
+    cardAppearanceDesc: 'filled 為預設中性底色，outline 帶描邊，brand 使用品牌淺底；選取態支援實底（filled）與淺底描邊（tint-outline）兩種風格。',
     cardSizesTitle: '三檔尺寸（extra-small / small / medium）',
     cardSizesDesc: '高度分別為 20px、24px、32px，關閉按鈕與圖示隨尺寸縮放。',
     cardShapesTitle: '兩種形狀（rounded / circular）',
     cardShapesDesc: 'rounded 使用 4px 圓角，circular 使用全圓角膠囊外觀。',
     cardDismissTitle: '帶關閉按鈕的標籤列表',
     cardDismissDesc: '點擊關閉按鈕只派發 dismiss 事件，由業務端決定從列表中移除。',
-    cardSelectionTitle: '可點擊的篩選標籤',
-    cardSelectionDesc: '點擊主區域切換選取狀態；篩選標籤不帶關閉按鈕，移除條件由業務端控制。',
+    cardSelectionTitle: '多選 VfkTagGroup 與計數插槽',
+    cardSelectionDesc: '使用 multiple 綁定字串陣列，搭配 selectedStyle="tint-outline" 與 #aside 計數槽呈現篩選條件。',
+    cardSegmentedTitle: 'variant="segmented" 單選時間範圍切換',
+    cardSegmentedDesc: '單選模式使用 radiogroup / radio 語意與方向鍵導覽，可切換 filled 浮起膠囊或 tint-outline 淺底描邊風格。',
+    range7d: '近 7 天',
+    range30d: '近 30 天',
+    range90d: '近 90 天',
+    rangeAll: '全部',
+    activeRange: '目前範圍',
     emptyTags: '所有標籤已移除，點擊重設恢復。',
     activeFilters: '目前篩選',
     emptyFilters: '未選擇篩選條件',
     lastAction: '最近事件',
     reset: '重設',
     removeLabel: '移除',
-    catalogDesc: '標籤與可互動標籤，支援三種外觀、三檔尺寸、選取態與關閉按鈕',
-    apiAppearance: '標籤外觀（filled / outline / brand）',
-    apiSize: '標籤尺寸（extra-small 20px / small 24px / medium 32px）',
-    apiShape: '標籤形狀（rounded / circular）',
+    catalogDesc: '標籤、可互動標籤與標籤組（篩選晶片 / 分段切換 / 計數槽）',
+    apiValue: '位於 VfkTagGroup 內時用於組級選取識別',
+    apiAppearance: '標籤外觀（filled / outline / brand）；組內未傳時繼承組設定',
+    apiSize: '標籤尺寸（extra-small 20px / small 24px / medium 32px）；組內未傳時繼承',
+    apiShape: '標籤形狀（rounded / circular）；組內未傳時繼承',
     apiSelected: '選取態；VfkTag 僅展示樣式，VfkInteractionTag 用於 v-model:selected',
+    apiSelectedStyle: '選取態風格（filled / tint-outline）；組內未傳時繼承組設定',
     apiDismissible: '是否顯示關閉按鈕',
     apiDismissLabel: '關閉按鈕的無障礙名稱，預設「關閉」',
-    apiDisabled: '停用標籤與關閉按鈕',
+    apiDisabled: '停用標籤與關閉按鈕；組停用時一併停用',
     apiUpdateSelected: '點擊主區域切換選取時觸發，用於 v-model:selected',
     apiSelect: '點擊主區域切換選取時觸發，回傳新的選取狀態與原生事件',
     apiDismiss: '點擊關閉按鈕時觸發，回傳原生事件',
     apiSlotDefault: '標籤文字',
+    apiSlotAside: '標籤右側計數或附加資訊（預設啟用等寬數字）',
+    apiGroupModelValue: '組級選取值（單選為 string，多選為 string[]），用於 v-model',
+    apiGroupMultiple: '是否開啟多選模式（role="group" + aria-pressed）',
+    apiGroupAllowDeselect: '單選模式下再次點擊目前選取項是否清空為空字串',
+    apiGroupVariant: '版面風格（chips / segmented）',
+    apiGroupAppearance: '統一標籤外觀，可被子項覆寫',
+    apiGroupSelectedStyle: '統一選取態風格（filled / tint-outline），可被子項覆寫',
+    apiGroupSizeShape: '統一標籤 size / shape，可被子項覆寫',
+    apiGroupDisabled: '整組停用',
+    apiGroupAriaLabel: '標籤組無障礙名稱',
+    apiGroupUpdate: '組選取值變化時觸發，用於 v-model',
+    apiGroupChange: '組選取值變化時觸發，回傳新值與原生事件',
+    apiGroupSlotDefault: '放置一組帶 value 屬性的 VfkInteractionTag',
   },
   dialog: {
     catalogDesc: '原生 <dialog> 模態、非模態與警報三種模式，標題自動關聯',
@@ -5093,41 +5162,64 @@ export const controlsEnUS: DemoControlsMessages = {
   },
 
   tag: {
-    desc: 'Fluent 2 tags built with Light DOM semantics: static or dismissible tags, clickable selection tags, three appearances, three sizes, two shapes, and independent dismiss buttons.',
+    desc: 'Fluent 2 tags built with Light DOM semantics: static or dismissible tags, clickable selection tags, and VfkTagGroup for single/multi selection, segmented rails, tint-outline selected styles, and trailing counts.',
     variantTag: 'Tag (display / dismissible)',
     variantInteraction: 'InteractionTag (toggle selection)',
     secAppearance: 'Appearances & Selected State',
     secSizesShapes: 'Sizes & Shapes',
     secDismiss: 'Dismissible Tags',
-    secSelection: 'Filter Tags',
+    secSelection: 'Multi-select Filter Chips (VfkTagGroup)',
+    secSegmented: 'Single-select Segmented Control',
     cardAppearanceTitle: 'Three Appearances & Selected State',
-    cardAppearanceDesc: 'filled is the default neutral surface, outline adds a stroke, and brand uses a tinted brand surface; selecting any tag switches it to a solid brand fill.',
+    cardAppearanceDesc: 'filled is the default neutral surface, outline adds a stroke, and brand uses a tinted brand surface; selected state supports filled and tint-outline styles.',
     cardSizesTitle: 'Three Sizes (extra-small / small / medium)',
     cardSizesDesc: 'Heights are 20px, 24px, and 32px; the dismiss button and icon scale with the tag.',
     cardShapesTitle: 'Two Shapes (rounded / circular)',
     cardShapesDesc: 'rounded uses a 4px radius, while circular uses a pill shape.',
     cardDismissTitle: 'Dismissible Tag List',
     cardDismissDesc: 'Dismissing only emits the dismiss event, leaving removal to the parent list.',
-    cardSelectionTitle: 'Clickable Filter Tags',
-    cardSelectionDesc: 'Click the main area to toggle selection; filter tags carry no dismiss button, leaving removal to the parent.',
+    cardSelectionTitle: 'Multi-select VfkTagGroup with #aside counts',
+    cardSelectionDesc: 'Bind a string array with multiple, paired with selectedStyle="tint-outline" and trailing #aside counts.',
+    cardSegmentedTitle: 'variant="segmented" time-range switcher',
+    cardSegmentedDesc: 'Single-select mode uses radiogroup / radio semantics with arrow-key navigation; switch between elevated filled pills and tint-outline.',
+    range7d: '7 days',
+    range30d: '30 days',
+    range90d: '90 days',
+    rangeAll: 'All',
+    activeRange: 'Selected range',
     emptyTags: 'All tags removed. Use reset to restore them.',
     activeFilters: 'Active filters',
     emptyFilters: 'No filters selected',
     lastAction: 'Last event',
     reset: 'Reset',
     removeLabel: 'Remove',
-    catalogDesc: 'Tags and interactive tags with three appearances, three sizes, selection, and dismiss buttons',
-    apiAppearance: 'Tag appearance (filled / outline / brand)',
-    apiSize: 'Tag size (extra-small 20px / small 24px / medium 32px)',
-    apiShape: 'Tag shape (rounded / circular)',
+    catalogDesc: 'Tags, interactive tags, and tag groups (filter chips, segmented, counts)',
+    apiValue: 'Option value used when inside VfkTagGroup',
+    apiAppearance: 'Tag appearance (filled / outline / brand); inherits from group when omitted',
+    apiSize: 'Tag size (extra-small 20px / small 24px / medium 32px); inherits from group',
+    apiShape: 'Tag shape (rounded / circular); inherits from group',
     apiSelected: 'Selected state; visual only on VfkTag, interactive via v-model:selected on VfkInteractionTag',
+    apiSelectedStyle: 'Selected visual style (filled / tint-outline); inherits from group when omitted',
     apiDismissible: 'Shows the dismiss button',
-    apiDismissLabel: 'Accessible name for the dismiss button, defaults to "Close"',
-    apiDisabled: 'Disables the tag and its dismiss button',
+    apiDismissLabel: 'Accessible name for the dismiss button, defaults to 关闭',
+    apiDisabled: 'Disables the tag and its dismiss button; also disabled when group is disabled',
     apiUpdateSelected: 'Emitted when the main area toggles selection, for v-model:selected',
     apiSelect: 'Emitted on selection change with the next state and native event',
     apiDismiss: 'Emitted when the dismiss button is clicked, with the native event',
     apiSlotDefault: 'Tag text',
+    apiSlotAside: 'Trailing count or metadata inside the tag (uses tabular-nums)',
+    apiGroupModelValue: 'Group value (string for single-select, string[] for multi-select), for v-model',
+    apiGroupMultiple: 'Enables multi-select mode (role="group" + aria-pressed)',
+    apiGroupAllowDeselect: 'Allows clicking the active single-select item to clear it to empty string',
+    apiGroupVariant: 'Layout variant (chips / segmented)',
+    apiGroupAppearance: 'Shared appearance for child tags (overridable per item)',
+    apiGroupSelectedStyle: 'Shared selected style (filled / tint-outline, overridable per item)',
+    apiGroupSizeShape: 'Shared size / shape for child tags (overridable per item)',
+    apiGroupDisabled: 'Disables the entire tag group',
+    apiGroupAriaLabel: 'Accessible name for the tag group',
+    apiGroupUpdate: 'Emitted when the group value changes, for v-model',
+    apiGroupChange: 'Emitted on group value change with the next value and native event',
+    apiGroupSlotDefault: 'A set of VfkInteractionTag items with value props',
   },
   dialog: {
     catalogDesc: 'Native <dialog> with modal, non-modal, and alert modes plus automatic title association',

@@ -8,6 +8,7 @@ const props = withDefaults(defineProps<VfkTagProps>(), {
   size: 'medium',
   shape: 'rounded',
   selected: false,
+  selectedStyle: 'filled',
   dismissible: false,
   dismissLabel: '关闭',
   disabled: false,
@@ -20,12 +21,16 @@ const emit = defineEmits<{
 defineSlots<{
   /** 标签文字 */
   default?: () => unknown
+  /** 右侧计数或附加信息 */
+  aside?: () => unknown
 }>()
 
 const el = ref<HTMLSpanElement | null>(null)
 
 function handleDismiss(event: MouseEvent) {
-  if (props.disabled) return
+  if (props.disabled) {
+    return
+  }
   emit('dismiss', event)
 }
 
@@ -42,12 +47,14 @@ defineExpose({ el })
       `vfk-tag--${shape}`,
       {
         'vfk-tag--selected': selected,
+        'vfk-tag--selected-tint-outline': selected && selectedStyle === 'tint-outline',
         'vfk-tag--dismissible': dismissible,
         'vfk-tag--disabled': disabled,
       },
     ]"
   >
     <span class="vfk-tag__content"><slot /></span>
+    <span v-if="$slots.aside" class="vfk-tag__aside"><slot name="aside" /></span>
     <TagDismissButton
       v-if="dismissible"
       :label="dismissLabel"
