@@ -640,9 +640,12 @@ export interface DemoControlsMessages {
     secSorting: string
     secSelection: string
     secStates: string
+    secEnhanced: string
     colName: string
     colRole: string
     colScore: string
+    colTasks: string
+    colAttendance: string
     colJoined: string
     roleDesign: string
     roleEngineering: string
@@ -670,12 +673,24 @@ export interface DemoControlsMessages {
     cardSortingDesc: string
     cardSelectionTitle: string
     cardSelectionDesc: string
+    cardEnhancedTitle: string
+    cardEnhancedDesc: string
+    enhancedHint: string
+    footerSummary: string
+    footerRows: string
+    headerNameTitle: string
+    cellScoreTitle: string
+    dblclickLabel: string
+    dblclickEmpty: string
+    columnFieldsTitle: string
     apiColumns: string
     apiItems: string
     apiRowKey: string
     apiSize: string
     apiSort: string
     apiDefaultSort: string
+    apiClearableSort: string
+    apiDefaultSortDirection: string
     apiManualSort: string
     apiSortComparator: string
     apiSelectedKeys: string
@@ -685,11 +700,24 @@ export interface DemoControlsMessages {
     apiEmptyText: string
     apiAriaLabel: string
     apiCaption: string
+    apiRowClass: string
+    apiRowAttrs: string
+    apiColSticky: string
+    apiColRowHeader: string
+    apiColHeaderClass: string
+    apiColHeaderTitle: string
+    apiColCellClass: string
+    apiColCellTitle: string
+    apiColCellAttrs: string
     apiUpdateSort: string
     apiSortChange: string
+    apiRowClick: string
+    apiCellClick: string
+    apiCellDblclick: string
     apiCellSlot: string
     apiHeaderSlot: string
     apiEmptySlot: string
+    apiFooterSlot: string
   }
 
   tag: {
@@ -2249,15 +2277,18 @@ export const controlsZhCN: DemoControlsMessages = {
     apiTabProps: 'VfkTab 支持 value、label、disabled、id 以及 default / start / end 插槽',
   },
   table: {
-    desc: '基于原生 <table> 与 Fluent 2 Design Tokens 自研的配置式表格，支持三档尺寸、受控与非受控排序、选中行外观、吸顶表头与空状态。',
-    catalogDesc: '配置式基础表格，支持三档尺寸、排序、选中外观与空状态',
+    desc: '基于原生 <table> 与 Fluent 2 Design Tokens 自研的配置式表格，支持三档尺寸、三态循环排序、冻结列、行头、底部汇总区、选中行外观、吸顶表头与空状态。',
+    catalogDesc: '配置式表格，支持冻结列、行头、汇总行、三态排序与属性事件转发',
     secSizes: '三档尺寸',
     secSorting: '受控排序与重置',
     secSelection: '选中行外观',
     secStates: '空状态与吸顶表头',
+    secEnhanced: '冻结列、行头、汇总行与三态排序',
     colName: '姓名',
     colRole: '角色',
     colScore: '得分',
+    colTasks: '完成任务',
+    colAttendance: '出勤率',
     colJoined: '加入时间',
     roleDesign: '设计',
     roleEngineering: '工程',
@@ -2285,12 +2316,24 @@ export const controlsZhCN: DemoControlsMessages = {
     cardSortingDesc: '未传 sort 时由组件内部维护排序状态；传入 sort 后为受控模式，点击只派发 update:sort 与 sort-change。',
     cardSelectionTitle: 'brand 与 neutral',
     cardSelectionDesc: 'selectedKeys 标记选中行，selectedAppearance 控制背景色；当前版本不提供选择控件。',
-    apiColumns: '列定义数组，包含 key、title、width、minWidth、align、sortable 与 formatter',
+    cardEnhancedTitle: '冻结首列、汇总区与单元格交互',
+    cardEnhancedDesc: '同时启用 sticky 冻结首列、stickyHeader 吸顶表头、rowHeader 行头（配合 .vfk-selection-indicator 选中竖条）、#footer 汇总行，以及 clearableSort + defaultSortDirection="descending" 三态排序。',
+    enhancedHint: '横向与纵向滚动观察冻结列与汇总行层级；点击行切换选中，双击任意单元格查看事件载荷。',
+    footerSummary: '汇总',
+    footerRows: '共 {count} 条',
+    headerNameTitle: '冻结首列并作为表体行头',
+    cellScoreTitle: '得分：{score}（双击查看明细）',
+    dblclickLabel: '最近双击',
+    dblclickEmpty: '未触发',
+    columnFieldsTitle: 'TableColumn<T> 增强字段',
+    apiColumns: '列定义数组，包含基础排版、排序以及冻结列、行头、属性与类名回调',
     apiItems: '行数据数组',
-    apiRowKey: '行唯一键，字段名或取值函数；未传时依次尝试字段 id 与行索引',
+    apiRowKey: '行唯一键，字段名或取值函数；未指定时依次尝试字段 id 与行索引',
     apiSize: '表格尺寸（medium / small / extra-small）',
-    apiSort: '受控排序状态，配合 v-model:sort 使用',
+    apiSort: '受控排序状态，配合 v-model:sort 使用（支持 undefined 表示未排序）',
     apiDefaultSort: '非受控模式的初始排序状态',
+    apiClearableSort: '开启后点击可排序列可在升序、降序与未排序态（undefined）间循环',
+    apiDefaultSortDirection: '点击未排序列时的首个排序方向（ascending / descending）',
     apiManualSort: '开启后只派发排序事件，不自动排序 items',
     apiSortComparator: '自定义比较函数，接收两行数据与列定义',
     apiSelectedKeys: '以选中态展示的行键集合；当前版本不提供选择控件',
@@ -2300,11 +2343,24 @@ export const controlsZhCN: DemoControlsMessages = {
     apiEmptyText: '空数据文案，默认「暂无数据」',
     apiAriaLabel: '表格无障碍名称，输出到 table 的 aria-label',
     apiCaption: '表格标题，输出为可见的 caption',
-    apiUpdateSort: '排序状态变化时触发，用于 v-model:sort',
-    apiSortChange: '点击可排序表头时触发，返回排序状态与原生事件',
+    apiRowClass: '表体行附加类名，支持静态值或回调',
+    apiRowAttrs: '表体行附加属性；class / style 自动合并，data-selected 由内部保护',
+    apiColSticky: '设为 true 或 \'start\' 时冻结左侧列并附加 .vfk-table__cell--sticky',
+    apiColRowHeader: '设为 true 时表体中以 <th scope="row"> 渲染该列',
+    apiColHeaderClass: '表头单元格附加类名，支持静态值或回调',
+    apiColHeaderTitle: '表头原生 title 属性，支持静态值或回调',
+    apiColCellClass: '表体单元格附加类名，支持静态值或回调',
+    apiColCellTitle: '表体单元格原生 title 属性，支持静态值或回调',
+    apiColCellAttrs: '表体单元格附加属性；class / style / title 自动合并，scope 由内部保护',
+    apiUpdateSort: '排序状态变化时触发，用于 v-model:sort（开启 clearableSort 时可为 undefined）',
+    apiSortChange: '点击可排序表头时触发，返回排序状态（可为 undefined）与原生事件',
+    apiRowClick: '点击表体行时触发，返回 { item, index, key, selected, event }',
+    apiCellClick: '点击单元格时触发，返回 { item, index, column, value, event }',
+    apiCellDblclick: '双击单元格时触发，返回 { item, index, column, value, event }',
     apiCellSlot: '自定义单元格内容，插槽名 cell-<key>，参数为 item、index、column、value',
     apiHeaderSlot: '自定义表头内容，插槽名 header-<key>，参数为 column',
     apiEmptySlot: '自定义空状态内容，参数为 columns',
+    apiFooterSlot: '自定义底部汇总区内容，渲染在 <tfoot> 内，参数为 columns',
   },
 
   tag: {
@@ -3864,15 +3920,18 @@ export const controlsZhTW: DemoControlsMessages = {
     apiTabProps: 'VfkTab 支援 value、label、disabled、id 以及 default / start / end 插槽',
   },
   table: {
-    desc: '基於原生 <table> 與 Fluent 2 Design Tokens 自研的設定式表格，支援三種尺寸、受控與非受控排序、選取列外觀、吸頂表頭與空狀態。',
-    catalogDesc: '設定式基礎表格，支援三種尺寸、排序、選取外觀與空狀態',
+    desc: '基於原生 <table> 與 Fluent 2 Design Tokens 自研的設定式表格，支援三種尺寸、三態循環排序、凍結欄、列頭、底部彙總區、選取列外觀、吸頂表頭與空狀態。',
+    catalogDesc: '設定式表格，支援凍結欄、列頭、彙總列、三態排序與屬性事件轉發',
     secSizes: '三種尺寸',
     secSorting: '受控排序與重設',
     secSelection: '選取列外觀',
     secStates: '空狀態與吸頂表頭',
+    secEnhanced: '凍結欄、列頭、彙總列與三態排序',
     colName: '姓名',
     colRole: '角色',
     colScore: '得分',
+    colTasks: '完成任務',
+    colAttendance: '出勤率',
     colJoined: '加入時間',
     roleDesign: '設計',
     roleEngineering: '工程',
@@ -3900,12 +3959,24 @@ export const controlsZhTW: DemoControlsMessages = {
     cardSortingDesc: '未傳 sort 時由元件內部維護排序狀態；傳入 sort 後為受控模式，點擊只派發 update:sort 與 sort-change。',
     cardSelectionTitle: 'brand 與 neutral',
     cardSelectionDesc: 'selectedKeys 標記選取列，selectedAppearance 控制背景色；目前版本不提供選取控制項。',
-    apiColumns: '欄位定義陣列，包含 key、title、width、minWidth、align、sortable 與 formatter',
+    cardEnhancedTitle: '凍結首欄、彙總區與儲存格互動',
+    cardEnhancedDesc: '同時啟用 sticky 凍結首欄、stickyHeader 吸頂表頭、rowHeader 列頭（搭配 .vfk-selection-indicator 選取豎條）、#footer 彙總列，以及 clearableSort + defaultSortDirection="descending" 三態排序。',
+    enhancedHint: '橫向與縱向捲動觀察凍結欄與彙總列層級；點擊列切換選取，雙擊任意儲存格檢視事件載荷。',
+    footerSummary: '彙總',
+    footerRows: '共 {count} 筆',
+    headerNameTitle: '凍結首欄並作為表體列頭',
+    cellScoreTitle: '得分：{score}（雙擊檢視明細）',
+    dblclickLabel: '最近雙擊',
+    dblclickEmpty: '未觸發',
+    columnFieldsTitle: 'TableColumn<T> 增強欄位',
+    apiColumns: '欄位定義陣列，包含基礎排版、排序以及凍結欄、列頭、屬性與類別名稱回呼',
     apiItems: '列資料陣列',
-    apiRowKey: '列唯一鍵，欄位名稱或取值函式；未傳時依序嘗試欄位 id 與列索引',
+    apiRowKey: '列唯一鍵，欄位名稱或取值函式；未指定時依序嘗試欄位 id 與列索引',
     apiSize: '表格尺寸（medium / small / extra-small）',
-    apiSort: '受控排序狀態，搭配 v-model:sort 使用',
+    apiSort: '受控排序狀態，搭配 v-model:sort 使用（支援 undefined 表示未排序）',
     apiDefaultSort: '非受控模式的初始排序狀態',
+    apiClearableSort: '開啟後點擊可排序欄可在遞增、遞減與未排序態（undefined）間循環',
+    apiDefaultSortDirection: '點擊未排序欄時的首個排序方向（ascending / descending）',
     apiManualSort: '開啟後只派發排序事件，不自動排序 items',
     apiSortComparator: '自訂比較函式，接收兩列資料與欄位定義',
     apiSelectedKeys: '以選取態展示的列鍵集合；目前版本不提供選取控制項',
@@ -3915,11 +3986,24 @@ export const controlsZhTW: DemoControlsMessages = {
     apiEmptyText: '空資料文案，預設「暫無資料」',
     apiAriaLabel: '表格無障礙名稱，輸出到 table 的 aria-label',
     apiCaption: '表格標題，輸出為可見的 caption',
-    apiUpdateSort: '排序狀態變化時觸發，用於 v-model:sort',
-    apiSortChange: '點擊可排序表頭時觸發，回傳排序狀態與原生事件',
+    apiRowClass: '表體列附加類別名稱，支援靜態值或回呼',
+    apiRowAttrs: '表體列附加屬性；class / style 自動合併，data-selected 由內部保護',
+    apiColSticky: '設為 true 或 \'start\' 時凍結左側欄並附加 .vfk-table__cell--sticky',
+    apiColRowHeader: '設為 true 時表體中以 <th scope="row"> 繪製該欄',
+    apiColHeaderClass: '表頭儲存格附加類別名稱，支援靜態值或回呼',
+    apiColHeaderTitle: '表頭原生 title 屬性，支援靜態值或回呼',
+    apiColCellClass: '表體儲存格附加類別名稱，支援靜態值或回呼',
+    apiColCellTitle: '表體儲存格原生 title 屬性，支援靜態值或回呼',
+    apiColCellAttrs: '表體儲存格附加屬性；class / style / title 自動合併，scope 由內部保護',
+    apiUpdateSort: '排序狀態變化時觸發，用於 v-model:sort（開啟 clearableSort 時可為 undefined）',
+    apiSortChange: '點擊可排序表頭時觸發，回傳排序狀態（可為 undefined）與原生事件',
+    apiRowClick: '點擊表體列時觸發，回傳 { item, index, key, selected, event }',
+    apiCellClick: '點擊儲存格時觸發，回傳 { item, index, column, value, event }',
+    apiCellDblclick: '雙擊儲存格時觸發，回傳 { item, index, column, value, event }',
     apiCellSlot: '自訂儲存格內容，插槽名 cell-<key>，參數為 item、index、column、value',
     apiHeaderSlot: '自訂表頭內容，插槽名 header-<key>，參數為 column',
     apiEmptySlot: '自訂空狀態內容，參數為 columns',
+    apiFooterSlot: '自訂底部彙總區內容，繪製於 <tfoot> 內，參數為 columns',
   },
 
   tag: {
@@ -5479,15 +5563,18 @@ export const controlsEnUS: DemoControlsMessages = {
     apiTabProps: 'VfkTab supports value, label, disabled, id and default / start / end slots',
   },
   table: {
-    desc: 'A configuration-driven table built on native <table> and Fluent 2 design tokens, with three sizes, controlled or uncontrolled sorting, selected row styles, a sticky header and an empty state.',
-    catalogDesc: 'Configuration-driven table with three sizes, sorting, selected rows and an empty state',
+    desc: 'A configuration-driven table built on native <table> and Fluent 2 design tokens, with three sizes, three-state sorting, sticky columns, row headers, footer summaries, selected row styles, a sticky header, and row/cell attrs and events.',
+    catalogDesc: 'Configuration-driven table with sticky columns, row headers, footer summaries, and three-state sorting',
     secSizes: 'Sizes',
     secSorting: 'Controlled sorting and reset',
     secSelection: 'Selected row appearance',
     secStates: 'Empty state and sticky header',
+    secEnhanced: 'Sticky column, row header, footer summary and three-state sort',
     colName: 'Name',
     colRole: 'Role',
     colScore: 'Score',
+    colTasks: 'Tasks',
+    colAttendance: 'Attendance',
     colJoined: 'Joined',
     roleDesign: 'Design',
     roleEngineering: 'Engineering',
@@ -5515,12 +5602,24 @@ export const controlsEnUS: DemoControlsMessages = {
     cardSortingDesc: 'Without sort, the table keeps sorting state internally; with sort, it is controlled and only emits update:sort and sort-change.',
     cardSelectionTitle: 'brand and neutral',
     cardSelectionDesc: 'selectedKeys marks selected rows and selectedAppearance controls the background; this version has no selection controls.',
-    apiColumns: 'Column definitions with key, title, width, minWidth, align, sortable and formatter',
+    cardEnhancedTitle: 'Sticky first column, footer summary and cell interactions',
+    cardEnhancedDesc: 'Combines sticky first column, stickyHeader, rowHeader (with .vfk-selection-indicator bar), #footer summary row, and clearableSort with defaultSortDirection="descending".',
+    enhancedHint: 'Scroll horizontally and vertically to verify stacking order; click a row to toggle selection, or double-click any cell to inspect the event payload.',
+    footerSummary: 'Summary',
+    footerRows: '{count} rows',
+    headerNameTitle: 'Pinned first column rendered as row header',
+    cellScoreTitle: 'Score: {score} (double-click for details)',
+    dblclickLabel: 'Last dblclick',
+    dblclickEmpty: 'None yet',
+    columnFieldsTitle: 'TableColumn<T> enhanced fields',
+    apiColumns: 'Column definitions with layout, sorting, sticky, rowHeader, class, title and attrs callbacks',
     apiItems: 'Row data array',
     apiRowKey: 'Row key as a field name or getter; falls back to id and then the row index',
     apiSize: 'Table size (medium / small / extra-small)',
-    apiSort: 'Controlled sort state used with v-model:sort',
+    apiSort: 'Controlled sort state used with v-model:sort (supports undefined for unsorted)',
     apiDefaultSort: 'Initial sort state in uncontrolled mode',
+    apiClearableSort: 'When enabled, cycling a sortable header can return to undefined (unsorted)',
+    apiDefaultSortDirection: 'First sort direction when clicking an unsorted column (ascending / descending)',
     apiManualSort: 'Only emits sort events without sorting items',
     apiSortComparator: 'Custom comparator receiving two rows and the column definition',
     apiSelectedKeys: 'Row keys rendered as selected; this version has no selection controls',
@@ -5530,11 +5629,24 @@ export const controlsEnUS: DemoControlsMessages = {
     apiEmptyText: 'Empty state text, defaults to 暂无数据',
     apiAriaLabel: 'Accessible name passed to the table aria-label',
     apiCaption: 'Table caption rendered as a visible <caption>',
-    apiUpdateSort: 'Emitted when sort state changes, for v-model:sort',
-    apiSortChange: 'Emitted when a sortable header is clicked, with sort state and the native event',
+    apiRowClass: 'Extra class value or callback for body rows',
+    apiRowAttrs: 'Extra attributes for body rows; class / style merge cleanly and data-selected stays internal',
+    apiColSticky: 'Pins the column to the inline start with .vfk-table__cell--sticky when true or \'start\'',
+    apiColRowHeader: 'Renders body cells in this column as <th scope="row">',
+    apiColHeaderClass: 'Extra class value or callback for the header cell',
+    apiColHeaderTitle: 'Native title attribute or callback for the header cell',
+    apiColCellClass: 'Extra class value or callback for body cells',
+    apiColCellTitle: 'Native title attribute or callback for body cells',
+    apiColCellAttrs: 'Extra attributes for body cells; class / style / title merge cleanly and scope stays internal',
+    apiUpdateSort: 'Emitted when sort state changes, for v-model:sort (may be undefined with clearableSort)',
+    apiSortChange: 'Emitted when a sortable header is clicked, with sort state (or undefined) and the native event',
+    apiRowClick: 'Emitted on row click with { item, index, key, selected, event }',
+    apiCellClick: 'Emitted on cell click with { item, index, column, value, event }',
+    apiCellDblclick: 'Emitted on cell double-click with { item, index, column, value, event }',
     apiCellSlot: 'Custom cell content via cell-<key> with item, index, column and value',
     apiHeaderSlot: 'Custom header content via header-<key> with column',
     apiEmptySlot: 'Custom empty state content with columns',
+    apiFooterSlot: 'Custom footer summary content rendered inside <tfoot> with columns',
   },
 
   tag: {

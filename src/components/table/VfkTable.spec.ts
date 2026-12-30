@@ -2,7 +2,7 @@ import { mount, type VueWrapper } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
 import { VfkTable } from './index'
-import type { TableColumn } from './types'
+import type { TableColumn, TableRowContext } from './types'
 
 interface User {
   id: number
@@ -362,5 +362,328 @@ describe('VfkTable', () => {
 
     expect(vm.el).toBe(wrapper.element)
     expect(vm.table).toBe(wrapper.find('table').element)
+  })
+
+  it('冻结列为表头与表体附加粘性类，并可与 stickyHeader 及选中指示条共存', () => {
+    const stickyColumns: TableColumn<User>[] = [
+      {
+        key: 'name',
+        title: '姓名',
+        sticky: true,
+        cellClass: ({ item }) => ({
+          'vfk-selection-indicator': true,
+          'vfk-is-selected': item.id === 2,
+        }),
+      },
+      { key: 'score', title: '得分', sticky: 'start' },
+    ]
+    const wrapper = mount(VfkTable, {
+      props: {
+        columns: stickyColumns,
+        items,
+        rowKey: 'id',
+        stickyHeader: true,
+        maxHeight: '240px',
+        selectedKeys: [2],
+      },
+    })
+
+    expect(wrapper.find('table').classes()).toContain('vfk-table--sticky')
+    const headers = wrapper.findAll('thead th')
+    expect(headers[0].classes()).toContain('vfk-table__cell--sticky')
+    expect(headers[1].classes()).toContain('vfk-table__cell--sticky')
+
+    const rows = wrapper.findAll('tbody tr')
+    const secondRowFirstCell = rows[1].find('td')
+    expect(secondRowFirstCell.classes()).toEqual(
+      expect.arrayContaining([
+        'vfk-table__cell',
+        'vfk-table__cell--sticky',
+        'vfk-selection-indicator',
+        'vfk-is-selected',
+      ]),
+    )
+    expect(rows[1].findAll('td')[1].classes()).toContain('vfk-table__cell--sticky')
+  })
+
+  it('rowHeader 列在表体中渲染为 th[scope="row"]，且支持插槽与 formatter', () => {
+    const headerColumns: TableColumn<User>[] = [
+      {
+        key: 'name',
+        title: '姓名',
+        rowHeader: true,
+        formatter: (value) => `成员：${String(value)}`,
+      },
+      { key: 'score', title: '得分', align: 'end' },
+    ]
+    const wrapper = mount(VfkTable, {
+      props: { columns: headerColumns, items, rowKey: 'id' },
+    })
+
+    const firstRow = wrapper.findAll('tbody tr')[0]
+    const rowHeader = firstRow.find('th')
+    expect(rowHeader.exists()).toBe(true)
+    expect(rowHeader.attributes('scope')).toBe('row')
+    expect(rowHeader.classes()).toEqual(
+      expect.arrayContaining(['vfk-table__cell', 'vfk-table__cell--row-header']),
+    )
+    expect(rowHeader.text()).toBe('成员：Ada')
+    expect(firstRow.findAll('td')).toHaveLength(1)
+    expect(firstRow.find('td').text()).toBe('92')
+
+    const SlottedHost = defineComponent({
+      components: { VfkTable },
+      setup() {
+        return { columns: headerColumns, items }
+      },
+      template: `
+        <VfkTable :columns="columns" :items="items" row-key="id">
+          <template #cell-name="{ item }">
+            <strong class="row-head-slot">{{ item.name }}</strong>
+          </template>
+        </VfkTable>
+      `,
+    })
+    const slottedWrapper = mount(SlottedHost)
+    expect(slottedWrapper.find('tbody th[scope="row"] .row-head-slot').text()).toBe('Ada')
+  })
+
+  it('仅在传入 #footer 插槽时渲染 tfoot，并传递 columns 参数', () => {
+    const withoutFooter = mount(VfkTable, {
+      props: { columns, items, rowKey: 'id' },
+    })
+    expect(withoutFooter.find('tfoot').exists()).toBe(false)
+
+    let receivedColumns: TableColumn<User>[] = []
+    const FooterHost = defineComponent({
+      components: { VfkTable },
+      setup() {
+        function captureColumns(cols: TableColumn<User>[]) {
+          receivedColumns = cols
+          return undefined
+        }
+        return { columns, items, captureColumns }
+      },
+      template: `
+        <VfkTable :columns="columns" :items="items" row-key="id">
+          <template #footer="{ columns: cols }">
+            <tr :data-cols="captureColumns(cols)">
+              <th scope="row" class="vfk-table__cell--sticky">汇总</th>
+              <td style="text-align: end">278</td>
+            </tr>
+          </template>
+        </VfkTable>
+      `,
+    })
+    const withFooter = mount(FooterHost)
+
+    const footer = withFooter.find('tfoot.vfk-table__footer')
+    expect(footer.exists()).toBe(true)
+    expect(footer.find('th').text()).toBe('汇总')
+    expect(footer.find('td').text()).toBe('278')
+    expect(receivedColumns.map((column) => column.key)).toEqual(['name', 'score'])
+  })
+
+  it('clearableSort 开启后支持三态循环排序并恢复原始顺序（非受控）', async () => {
+    const wrapper = mount(VfkTable, {
+      props: { columns, items, rowKey: 'id', clearableSort: true },
+    })
+    const scoreHeader = wrapper.findAll('thead th')[1]
+    const btn = scoreHeader.find('button')
+
+    await btn.trigger('click')
+    expect(scoreHeader.attributes('aria-sort')).toBe('ascending')
+    expect(cellText(wrapper, 1)).toEqual(['88', '92', '98'])
+
+    await btn.trigger('click')
+    expect(scoreHeader.attributes('aria-sort')).toBe('descending')
+    expect(cellText(wrapper, 1)).toEqual(['98', '92', '88'])
+
+    await btn.trigger('click')
+    expect(scoreHeader.attributes('aria-sort')).toBe('none')
+    expect(scoreHeader.find('.vfk-table__sort-icon').exists()).toBe(false)
+    expect(cellText(wrapper, 1)).toEqual(['92', '98', '88'])
+    expect(wrapper.emitted('update:sort')).toEqual([
+      [{ column: 'score', direction: 'ascending' }],
+      [{ column: 'score', direction: 'descending' }],
+      [undefined],
+    ])
+    expect(wrapper.emitted('sort-change')?.[2]?.[0]).toBeUndefined()
+  })
+
+  it('clearableSort 与 defaultSortDirection="descending" 支持降序起跳的三态循环（非受控与受控）', async () => {
+    const uncontrolled = mount(VfkTable, {
+      props: {
+        columns,
+        items,
+        rowKey: 'id',
+        clearableSort: true,
+        defaultSortDirection: 'descending',
+      },
+    })
+    const scoreHeader = uncontrolled.findAll('thead th')[1]
+    const btn = scoreHeader.find('button')
+
+    await btn.trigger('click')
+    expect(scoreHeader.attributes('aria-sort')).toBe('descending')
+    expect(cellText(uncontrolled, 1)).toEqual(['98', '92', '88'])
+
+    await btn.trigger('click')
+    expect(scoreHeader.attributes('aria-sort')).toBe('ascending')
+    expect(cellText(uncontrolled, 1)).toEqual(['88', '92', '98'])
+
+    await btn.trigger('click')
+    expect(scoreHeader.attributes('aria-sort')).toBe('none')
+    expect(cellText(uncontrolled, 1)).toEqual(['92', '98', '88'])
+
+    const controlled = mount(VfkTable, {
+      props: {
+        columns,
+        items,
+        rowKey: 'id',
+        clearableSort: true,
+        defaultSortDirection: 'descending',
+        sort: { column: 'score', direction: 'ascending' },
+      },
+    })
+    const controlledBtn = controlled.findAll('thead th')[1].find('button')
+    await controlledBtn.trigger('click')
+    expect(controlled.emitted('update:sort')?.[0]).toEqual([undefined])
+    expect(controlled.findAll('thead th')[1].attributes('aria-sort')).toBe('ascending')
+  })
+
+  it('表头、单元格与行属性支持静态与回调合并，并保护内部关键属性', async () => {
+    const pointerCalls: string[] = []
+    const customColumns: TableColumn<User>[] = [
+      {
+        key: 'name',
+        title: '姓名',
+        rowHeader: true,
+        headerClass: (col) => `hdr-${col.key}`,
+        headerTitle: (col) => `列：${col.title}`,
+        cellClass: 'static-name-cell',
+        cellTitle: ({ item }) => `姓名：${item.name}`,
+        cellAttrs: ({ item, index }) => ({
+          class: { 'is-high': item.score >= 95 },
+          style: { fontStyle: 'italic' },
+          title: '应被 cellTitle 覆盖',
+          scope: 'col',
+          'data-row-index': String(index),
+          onPointerdown: () => {
+            pointerCalls.push(item.name)
+          },
+        }),
+      },
+      {
+        key: 'score',
+        title: '得分',
+        headerClass: ['hdr-score', { 'hdr-active': true }],
+        headerTitle: '成员得分',
+        cellClass: ({ value }) => ({ 'score-top': Number(value) >= 95 }),
+        cellAttrs: {
+          title: '来自 cellAttrs 的提示',
+          'data-kind': 'score',
+        },
+      },
+    ]
+
+    const wrapper = mount(VfkTable, {
+      props: {
+        columns: customColumns,
+        items,
+        rowKey: 'id',
+        selectedKeys: [1],
+        rowClass: ({ selected }) => (selected ? 'custom-selected-row' : 'custom-normal-row'),
+        rowAttrs: ({ item }: TableRowContext<User>) => ({
+          class: `row-id-${item.id}`,
+          style: { letterSpacing: '0.02em' },
+          'data-selected': 'false',
+          'data-member': item.name,
+        }),
+      },
+    })
+
+    const headers = wrapper.findAll('thead th')
+    expect(headers[0].classes()).toContain('hdr-name')
+    expect(headers[0].attributes('title')).toBe('列：姓名')
+    expect(headers[1].classes()).toEqual(expect.arrayContaining(['hdr-score', 'hdr-active']))
+    expect(headers[1].attributes('title')).toBe('成员得分')
+
+    const rows = wrapper.findAll('tbody tr')
+    expect(rows[0].classes()).toEqual(
+      expect.arrayContaining(['vfk-table__row--selected', 'custom-selected-row', 'row-id-1']),
+    )
+    expect(rows[0].attributes('style')).toContain('letter-spacing: 0.02em')
+    expect(rows[0].attributes('data-selected')).toBe('true')
+    expect(rows[0].attributes('data-member')).toBe('Ada')
+    expect(rows[1].attributes('data-selected')).toBeUndefined()
+    expect(rows[1].classes()).toContain('custom-normal-row')
+
+    const graceNameCell = rows[1].find('th')
+    expect(graceNameCell.attributes('scope')).toBe('row')
+    expect(graceNameCell.attributes('title')).toBe('姓名：Grace')
+    expect(graceNameCell.attributes('data-row-index')).toBe('1')
+    expect(graceNameCell.attributes('style')).toContain('font-style: italic')
+    expect(graceNameCell.classes()).toEqual(
+      expect.arrayContaining(['static-name-cell', 'is-high']),
+    )
+
+    const graceScoreCell = rows[1].find('td')
+    expect(graceScoreCell.classes()).toContain('score-top')
+    expect(graceScoreCell.attributes('title')).toBe('来自 cellAttrs 的提示')
+    expect(graceScoreCell.attributes('data-kind')).toBe('score')
+
+    await graceNameCell.trigger('pointerdown')
+    expect(pointerCalls).toEqual(['Grace'])
+  })
+
+  it('派发 row-click、cell-click 与 cell-dblclick 事件并携带完整载荷', async () => {
+    const wrapper = mount(VfkTable, {
+      props: { columns, items, rowKey: 'id', selectedKeys: [2] },
+    })
+
+    const secondRow = wrapper.findAll('tbody tr')[1]
+    const scoreCell = secondRow.findAll('td')[1]
+
+    await scoreCell.trigger('click')
+    const cellClickPayload = wrapper.emitted('cell-click')?.[0]?.[0] as {
+      item: User
+      index: number
+      column: TableColumn<User>
+      value: unknown
+      event: MouseEvent
+    }
+    expect(cellClickPayload.item).toEqual(items[1])
+    expect(cellClickPayload.index).toBe(1)
+    expect(cellClickPayload.column.key).toBe('score')
+    expect(cellClickPayload.value).toBe(98)
+    expect(cellClickPayload.event).toBeInstanceOf(MouseEvent)
+
+    const rowClickPayload = wrapper.emitted('row-click')?.[0]?.[0] as {
+      item: User
+      index: number
+      key: string | number
+      selected: boolean
+      event: MouseEvent
+    }
+    expect(rowClickPayload.item).toEqual(items[1])
+    expect(rowClickPayload.index).toBe(1)
+    expect(rowClickPayload.key).toBe(2)
+    expect(rowClickPayload.selected).toBe(true)
+    expect(rowClickPayload.event).toBeInstanceOf(MouseEvent)
+
+    await scoreCell.trigger('dblclick')
+    const dblclickPayload = wrapper.emitted('cell-dblclick')?.[0]?.[0] as {
+      item: User
+      index: number
+      column: TableColumn<User>
+      value: unknown
+      event: MouseEvent
+    }
+    expect(dblclickPayload.item).toEqual(items[1])
+    expect(dblclickPayload.index).toBe(1)
+    expect(dblclickPayload.column.key).toBe('score')
+    expect(dblclickPayload.value).toBe(98)
+    expect(dblclickPayload.event).toBeInstanceOf(MouseEvent)
   })
 })

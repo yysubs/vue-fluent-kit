@@ -2266,6 +2266,16 @@ body {
   font-size: var(--fontSizeBase300);
 }
 
+.demo-table-cell--highlight {
+  color: var(--colorBrandForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.demo-table-enhanced {
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
+  border-radius: var(--borderRadiusXLarge);
+}
+
 /* 全站圆角实时定制与局部对比 */
 .demo-radius-controls {
   display: flex;
