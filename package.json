@@ -142,6 +142,10 @@
       "types": "./dist/components/nav-drawer/index.d.ts",
       "import": "./dist/nav-drawer.js"
     },
+    "./nav-dropdown": {
+      "types": "./dist/components/nav-dropdown/index.d.ts",
+      "import": "./dist/nav-dropdown.js"
+    },
     "./popover": {
       "types": "./dist/components/popover/index.d.ts",
       "import": "./dist/popover.js"
@@ -255,6 +259,7 @@
     "./dist/message-bar*.js",
     "./dist/message-bubble*.js",
     "./dist/nav-drawer*.js",
+    "./dist/nav-dropdown*.js",
     "./dist/popover*.js",
     "./dist/progress-bar*.js",
     "./dist/radio*.js",

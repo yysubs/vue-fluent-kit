@@ -255,6 +255,13 @@ export {
 } from './components/nav-drawer'
 
 export {
+  VfkNavDropdown,
+  VfkNavDropdownItem,
+  type VfkNavDropdownItemProps,
+  type VfkNavDropdownProps,
+} from './components/nav-dropdown'
+
+export {
   VfkPopover,
   type PopoverAppearance,
   type PopoverPlacement,

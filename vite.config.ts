@@ -51,6 +51,7 @@ export default defineConfig({
         'message-bar': fileURLToPath(new URL('./src/components/message-bar/index.ts', import.meta.url)),
         'message-bubble': fileURLToPath(new URL('./src/components/message-bubble/index.ts', import.meta.url)),
         'nav-drawer': fileURLToPath(new URL('./src/components/nav-drawer/index.ts', import.meta.url)),
+        'nav-dropdown': fileURLToPath(new URL('./src/components/nav-dropdown/index.ts', import.meta.url)),
         popover: fileURLToPath(new URL('./src/components/popover/index.ts', import.meta.url)),
         'progress-bar': fileURLToPath(new URL('./src/components/progress-bar/index.ts', import.meta.url)),
         radio: fileURLToPath(new URL('./src/components/radio/index.ts', import.meta.url)),

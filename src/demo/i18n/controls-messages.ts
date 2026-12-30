@@ -870,6 +870,65 @@ export interface DemoControlsMessages {
     apiItemSlots: string
     apiItemSelect: string
   }
+  navDropdown: {
+    desc: string
+    catalogDesc: string
+    secNavbar: string
+    secButton: string
+    cardNavbarTitle: string
+    cardNavbarDesc: string
+    cardButtonTitle: string
+    cardButtonDesc: string
+    navbarAria: string
+    navProducts: string
+    navSolutions: string
+    navResources: string
+    itemOverview: string
+    itemOverviewDesc: string
+    itemAnalytics: string
+    itemAnalyticsDesc: string
+    itemEnterprise: string
+    itemEnterpriseDesc: string
+    itemTeams: string
+    itemTeamsDesc: string
+    itemDocs: string
+    itemRoadmap: string
+    badgeCurrent: string
+    btnActions: string
+    actionCreate: string
+    actionExport: string
+    actionArchive: string
+    stateLabel: string
+    stateOpen: string
+    stateClosed: string
+    lastActionLabel: string
+    lastActionNone: string
+    apiModelValue: string
+    apiLabel: string
+    apiHref: string
+    apiActive: string
+    apiDisabled: string
+    apiPlacement: string
+    apiOffset: string
+    apiHoverCloseDelay: string
+    apiTouchFirstTapOpens: string
+    apiCloseOnSelect: string
+    apiTeleport: string
+    apiSurface: string
+    apiAriaLabel: string
+    apiUpdate: string
+    apiOpenChange: string
+    apiTriggerClick: string
+    apiSlotTrigger: string
+    apiSlotStart: string
+    apiSlotDefault: string
+    apiItemHref: string
+    apiItemActive: string
+    apiItemDisabled: string
+    apiItemDescription: string
+    apiItemClick: string
+    apiItemSlots: string
+  }
   badge: {
     desc: string
     catalogDesc: string
@@ -2374,6 +2433,65 @@ export const controlsZhCN: DemoControlsMessages = {
     apiItemExpanded: '是否展开子级导航项，支持 v-model:expanded',
     apiItemSlots: 'start、end、aside、items 与 chevron 插槽；items 放置子级导航项',
     apiItemSelect: '导航项选中状态变化时触发，附带原生事件对象',
+  },
+  navDropdown: {
+    desc: '基于 VfkPopover 的顶栏导航下拉组件，支持桌面端悬停展开与点击直达、触屏端首次轻触展开、再次轻触跳转及原生链接插槽。',
+    catalogDesc: '顶栏悬停下拉，支持触屏首次展开与原生链接',
+    secNavbar: '顶栏导航示例',
+    secButton: '纯按钮触发',
+    cardNavbarTitle: '多组并排互斥与自定义触发器',
+    cardNavbarDesc: '悬停任意一组时自动关闭其他已展开的菜单；「资源」项通过 #trigger 传入自定义原生链接。',
+    cardButtonTitle: '不传 href 时渲染为按钮',
+    cardButtonDesc: '适合仅执行动作、不跳转路由的导航分组，支持禁用项与点击后自动收起。',
+    navbarAria: '示例顶栏导航',
+    navProducts: '产品',
+    navSolutions: '方案',
+    navResources: '资源',
+    itemOverview: '总览',
+    itemOverviewDesc: '查看核心指标与项目动态',
+    itemAnalytics: '分析',
+    itemAnalyticsDesc: '访问路径与使用分布报告',
+    itemEnterprise: '企业版',
+    itemEnterpriseDesc: '单点登录与审计日志支持',
+    itemTeams: '团队协作',
+    itemTeamsDesc: '共享工作空间与权限管理',
+    itemDocs: '开发文档',
+    itemRoadmap: '路线图（筹备中）',
+    badgeCurrent: '当前',
+    btnActions: '更多操作',
+    actionCreate: '新建项目',
+    actionExport: '导出配置',
+    actionArchive: '归档（已禁用）',
+    stateLabel: '展开状态',
+    stateOpen: '已展开',
+    stateClosed: '已收起',
+    lastActionLabel: '最近触发',
+    lastActionNone: '暂无',
+    apiModelValue: '打开状态，用于 v-model 双向绑定；不传时为非受控',
+    apiLabel: '默认触发器文案',
+    apiHref: '传入 href 后渲染为原生 <a> 链接；target="_blank" 且未传 rel 时默认 noopener noreferrer',
+    apiActive: '是否标记为当前激活路由（设置 aria-current="page"）',
+    apiDisabled: '是否禁用；展开期间转为禁用会自动收起',
+    apiPlacement: '下拉面板方位',
+    apiOffset: '面板与触发器的间距（px）',
+    apiHoverCloseDelay: '悬停移出后延迟关闭时间（ms）',
+    apiTouchFirstTapOpens: '触屏端首次点击可跳转链接是否先展开菜单而非直接跳转',
+    apiCloseOnSelect: '点击菜单内可用项后是否自动收起面板',
+    apiTeleport: '是否将下拉面板挂载至 body',
+    apiSurface: '附加到下拉面板表面的类名或内联样式',
+    apiAriaLabel: '下拉区域的无障碍名称，未传时使用 label',
+    apiUpdate: '展开状态变化时触发，用于 v-model 双向绑定',
+    apiOpenChange: '展开或收起状态变化时触发，附带原生事件对象',
+    apiTriggerClick: '触发器允许跳转或切换时触发（触屏首次拦停仅展开时不触发）',
+    apiSlotTrigger: '自定义触发元素（如 RouterLink 或原生 <a>）',
+    apiSlotStart: '默认触发器前置图标',
+    apiSlotDefault: '下拉面板内容（推荐放置 VfkNavDropdownItem 或原生 <a>）',
+    apiItemHref: '传入 href 后渲染为原生 <a> 链接；target="_blank" 且未传 rel 时默认 noopener noreferrer',
+    apiItemActive: '是否标记为当前激活路由（设置 aria-current="page"）',
+    apiItemDisabled: '是否禁用；带 href 且禁用时渲染为 aria-disabled 的 span',
+    apiItemDescription: '主文案下方的简短说明',
+    apiItemClick: '可用项被点击时触发；禁用态不触发',
+    apiItemSlots: 'start（前置图标）、default（主文案）、description（说明，优先于属性）、end（后置辅助内容）',
   },
   badge: {
     desc: '薄封装官方 <fluent-badge>，支持 filled / tint / outline / ghost 四种外观、八种语义颜色、六档尺寸（tiny 与 extra-small 为纯圆点）与三种形状。',
@@ -3880,6 +3998,65 @@ export const controlsZhTW: DemoControlsMessages = {
     apiItemSlots: 'start、end、aside、items 與 chevron 插槽；items 放置子層導覽項',
     apiItemSelect: '導覽項選取狀態變化時觸發，附帶原生事件物件',
   },
+  navDropdown: {
+    desc: '基於 VfkPopover 的頂欄導覽下拉元件，支援桌面端懸停展開與點擊直達、觸控螢幕首次輕觸展開、再次輕觸跳轉及原生連結插槽。',
+    catalogDesc: '頂欄懸停下拉，支援觸控首次展開與原生連結',
+    secNavbar: '頂欄導覽範例',
+    secButton: '純按鈕觸發',
+    cardNavbarTitle: '多組並排互斥與自訂觸發器',
+    cardNavbarDesc: '懸停任意一組時自動關閉其他已展開的選單；「資源」項透過 #trigger 傳入自訂原生連結。',
+    cardButtonTitle: '不傳 href 時渲染為按鈕',
+    cardButtonDesc: '適合僅執行動作、不跳轉路由的導覽分組，支援停用項與點擊後自動收合。',
+    navbarAria: '範例頂欄導覽',
+    navProducts: '產品',
+    navSolutions: '方案',
+    navResources: '資源',
+    itemOverview: '總覽',
+    itemOverviewDesc: '檢視核心指標與專案動態',
+    itemAnalytics: '分析',
+    itemAnalyticsDesc: '造訪路徑與使用分布報告',
+    itemEnterprise: '企業版',
+    itemEnterpriseDesc: '單一登入與稽核日誌支援',
+    itemTeams: '團隊協作',
+    itemTeamsDesc: '共用工作空間與權限管理',
+    itemDocs: '開發文件',
+    itemRoadmap: '路線圖（籌備中）',
+    badgeCurrent: '目前',
+    btnActions: '更多操作',
+    actionCreate: '新增專案',
+    actionExport: '匯出設定',
+    actionArchive: '封存（已停用）',
+    stateLabel: '展開狀態',
+    stateOpen: '已展開',
+    stateClosed: '已收合',
+    lastActionLabel: '最近觸發',
+    lastActionNone: '暫無',
+    apiModelValue: '開啟狀態，用於 v-model 雙向繫結；不傳時為非受控',
+    apiLabel: '預設觸發器文案',
+    apiHref: '傳入 href 後渲染為原生 <a> 連結；target="_blank" 且未傳 rel 時預設 noopener noreferrer',
+    apiActive: '是否標記為目前啟用路由（設定 aria-current="page"）',
+    apiDisabled: '是否停用；展開期間轉為停用會自動收合',
+    apiPlacement: '下拉面板方位',
+    apiOffset: '面板與觸發器的間距（px）',
+    apiHoverCloseDelay: '懸停移出後延遲關閉時間（ms）',
+    apiTouchFirstTapOpens: '觸控端首次點擊可跳轉連結是否先展開選單而非直接跳轉',
+    apiCloseOnSelect: '點擊選單內可用項後是否自動收合面板',
+    apiTeleport: '是否將下拉面板掛載至 body',
+    apiSurface: '附加到下拉面板表面的類別名稱或行內樣式',
+    apiAriaLabel: '下拉區域的無障礙名稱，未傳時使用 label',
+    apiUpdate: '展開狀態變化時觸發，用於 v-model 雙向繫結',
+    apiOpenChange: '展開或收合狀態變化時觸發，附帶原生事件物件',
+    apiTriggerClick: '觸發器允許跳轉或切換時觸發（觸控首次攔停僅展開時不觸發）',
+    apiSlotTrigger: '自訂觸發元素（如 RouterLink 或原生 <a>）',
+    apiSlotStart: '預設觸發器前置圖示',
+    apiSlotDefault: '下拉面板內容（推薦放置 VfkNavDropdownItem 或原生 <a>）',
+    apiItemHref: '傳入 href 後渲染為原生 <a> 連結；target="_blank" 且未傳 rel 時預設 noopener noreferrer',
+    apiItemActive: '是否標記為目前啟用路由（設定 aria-current="page"）',
+    apiItemDisabled: '是否停用；帶 href 且停用時渲染為 aria-disabled 的 span',
+    apiItemDescription: '主文案下方的簡短說明',
+    apiItemClick: '可用項被點擊時觸發；停用態不觸發',
+    apiItemSlots: 'start（前置圖示）、default（主文案）、description（說明，優先於屬性）、end（後置輔助內容）',
+  },
   badge: {
     desc: '薄封裝官方 <fluent-badge>，支援 filled / tint / outline / ghost 四種外觀、八種語意顏色、六段尺寸（tiny 與 extra-small 為純圓點）與三種形狀。',
     catalogDesc: '四種外觀 × 八種顏色，六段尺寸與三種形狀',
@@ -5384,6 +5561,65 @@ export const controlsEnUS: DemoControlsMessages = {
     apiItemExpanded: 'Whether child nav items are expanded; supports v-model:expanded',
     apiItemSlots: 'start, end, aside, items, and chevron slots; put child nav items in items',
     apiItemSelect: 'Fires when the nav item selection changes, with the native event',
+  },
+  navDropdown: {
+    desc: 'Top navbar dropdown built on VfkPopover with desktop hover-open and direct link click-through, touch first-tap-open and second-tap-navigate, and native link trigger slots.',
+    catalogDesc: 'Hover navbar dropdown with touch first-tap open and native links',
+    secNavbar: 'Top Navbar Example',
+    secButton: 'Button-only Trigger',
+    cardNavbarTitle: 'Sibling mutual exclusion and custom trigger',
+    cardNavbarDesc: 'Hovering any group closes other open menus automatically; the Resources group supplies a custom native link through #trigger.',
+    cardButtonTitle: 'Renders as a button without href',
+    cardButtonDesc: 'Suitable for action-only navigation menus without route navigation, supporting disabled items and auto-close on select.',
+    navbarAria: 'Sample top navigation bar',
+    navProducts: 'Products',
+    navSolutions: 'Solutions',
+    navResources: 'Resources',
+    itemOverview: 'Overview',
+    itemOverviewDesc: 'Key metrics and project activity',
+    itemAnalytics: 'Analytics',
+    itemAnalyticsDesc: 'Traffic paths and usage distribution',
+    itemEnterprise: 'Enterprise',
+    itemEnterpriseDesc: 'SSO and audit logging support',
+    itemTeams: 'Teams',
+    itemTeamsDesc: 'Shared workspaces and permissions',
+    itemDocs: 'Documentation',
+    itemRoadmap: 'Roadmap (coming soon)',
+    badgeCurrent: 'Current',
+    btnActions: 'More actions',
+    actionCreate: 'New project',
+    actionExport: 'Export config',
+    actionArchive: 'Archive (disabled)',
+    stateLabel: 'Open state',
+    stateOpen: 'Open',
+    stateClosed: 'Closed',
+    lastActionLabel: 'Last trigger',
+    lastActionNone: 'None',
+    apiModelValue: 'Controlled open state for v-model; uncontrolled when omitted',
+    apiLabel: 'Default trigger text',
+    apiHref: 'Renders a native <a> link when provided; defaults rel to noopener noreferrer for target="_blank"',
+    apiActive: 'Marks the current active route (sets aria-current="page")',
+    apiDisabled: 'Disables the dropdown; closes automatically if disabled while open',
+    apiPlacement: 'Dropdown panel placement',
+    apiOffset: 'Gap between panel and trigger in px',
+    apiHoverCloseDelay: 'Delay before closing after pointer leaves (ms)',
+    apiTouchFirstTapOpens: 'Whether the first touch tap on a link opens the menu instead of navigating immediately',
+    apiCloseOnSelect: 'Whether clicking an enabled item closes the panel automatically',
+    apiTeleport: 'Whether to teleport the dropdown panel to body',
+    apiSurface: 'Extra class name or inline style applied to the panel surface',
+    apiAriaLabel: 'Accessible name for the dropdown region; falls back to label',
+    apiUpdate: 'Fires when the open state changes for v-model',
+    apiOpenChange: 'Fires when open state changes, with the native event',
+    apiTriggerClick: 'Fires when the trigger navigates or toggles (skipped on touch first-tap intercept)',
+    apiSlotTrigger: 'Custom trigger element such as RouterLink or native <a>',
+    apiSlotStart: 'Leading icon inside the default trigger',
+    apiSlotDefault: 'Dropdown menu items (recommended: VfkNavDropdownItem or native <a>)',
+    apiItemHref: 'Renders a native <a> link when provided; defaults rel to noopener noreferrer for target="_blank"',
+    apiItemActive: 'Marks the current active route (sets aria-current="page")',
+    apiItemDisabled: 'Disables the item; renders an aria-disabled span when combined with href',
+    apiItemDescription: 'Short description shown below the primary label',
+    apiItemClick: 'Fires when an enabled item is clicked; suppressed while disabled',
+    apiItemSlots: 'start (leading icon), default (label), description (overrides description prop), end (trailing content)',
   },
   badge: {
     desc: 'Thin Vue wrapper over official <fluent-badge> supporting filled / tint / outline / ghost appearances, eight semantic colors, six sizes (tiny and extra-small render as dots), and three shapes.',
