@@ -7,6 +7,154 @@
 }
 
 /*
+ * 通用选中指示条：使用 0 权重定位以兼容 position: sticky 冻结列；
+ * 仅在非 --slot 模式下设置 content，避免占用业务方双伪元素。
+ */
+:where(.vfk-selection-indicator) {
+  position: relative;
+}
+
+.vfk-selection-indicator:not(.vfk-selection-indicator--slot)::before {
+  content: '';
+}
+
+.vfk-selection-indicator:not(.vfk-selection-indicator--slot)::before,
+.vfk-selection-indicator--slot > .vfk-selection-indicator__bar {
+  position: absolute;
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--vfk-indicator-color, var(--colorCompoundBrandForeground1));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--durationFaster) var(--curveEasyEase),
+    background-color var(--durationFaster) var(--curveEasyEase);
+}
+
+:is(
+  .vfk-selection-indicator.vfk-is-selected,
+  .vfk-selection-indicator.is-active,
+  .vfk-selection-indicator[aria-current]:not([aria-current='false']),
+  .vfk-selection-indicator[aria-selected='true'],
+  .vfk-selection-indicator[data-selected='true'],
+  .vfk-selection-indicator[selected]
+):not(.vfk-selection-indicator--slot)::before,
+:is(
+  .vfk-selection-indicator--slot.vfk-is-selected,
+  .vfk-selection-indicator--slot.is-active,
+  .vfk-selection-indicator--slot[aria-current]:not([aria-current='false']),
+  .vfk-selection-indicator--slot[aria-selected='true'],
+  .vfk-selection-indicator--slot[data-selected='true'],
+  .vfk-selection-indicator--slot[selected]
+) > .vfk-selection-indicator__bar {
+  opacity: 1;
+}
+
+/* 竖条模式（默认及 --left / --right），长度按行高与内边距自适应并保底 16px */
+.vfk-selection-indicator:not(
+  .vfk-selection-indicator--top,
+  .vfk-selection-indicator--bottom,
+  .vfk-selection-indicator--slot
+)::before,
+.vfk-selection-indicator--slot:not(
+  .vfk-selection-indicator--top,
+  .vfk-selection-indicator--bottom
+) > .vfk-selection-indicator__bar {
+  --_vfk-ind-start: var(
+    --vfk-indicator-inset-start,
+    calc(var(--vfk-indicator-padding-block, 8px) + var(--vfk-indicator-line-half, 0.5lh))
+  );
+  --_vfk-ind-end: var(
+    --vfk-indicator-inset-end,
+    calc(var(--vfk-indicator-padding-block, 8px) + var(--vfk-indicator-line-half, 0.5lh))
+  );
+  inset-block-start: max(
+    var(--vfk-indicator-edge-gap, 6px),
+    min(var(--_vfk-ind-start), calc(50% - var(--vfk-indicator-min-length, 16px) / 2))
+  );
+  inset-block-end: max(
+    var(--vfk-indicator-edge-gap, 6px),
+    min(var(--_vfk-ind-end), calc(50% - var(--vfk-indicator-min-length, 16px) / 2))
+  );
+  width: var(--vfk-indicator-thickness, 3px);
+}
+
+.vfk-selection-indicator:not(
+  .vfk-selection-indicator--top,
+  .vfk-selection-indicator--bottom,
+  .vfk-selection-indicator--right,
+  .vfk-selection-indicator--slot
+)::before,
+.vfk-selection-indicator--slot:not(
+  .vfk-selection-indicator--top,
+  .vfk-selection-indicator--bottom,
+  .vfk-selection-indicator--right
+) > .vfk-selection-indicator__bar {
+  inset-inline-start: var(--vfk-indicator-offset, 4px);
+}
+
+.vfk-selection-indicator.vfk-selection-indicator--right:not(.vfk-selection-indicator--slot)::before,
+.vfk-selection-indicator--slot.vfk-selection-indicator--right > .vfk-selection-indicator__bar {
+  inset-inline-start: auto;
+  inset-inline-end: var(--vfk-indicator-offset, 4px);
+}
+
+/* 横条模式（--top / --bottom），默认与水平内边距对齐并保底 16px */
+.vfk-selection-indicator:is(.vfk-selection-indicator--top, .vfk-selection-indicator--bottom):not(
+  .vfk-selection-indicator--slot
+)::before,
+.vfk-selection-indicator--slot:is(.vfk-selection-indicator--top, .vfk-selection-indicator--bottom)
+  > .vfk-selection-indicator__bar {
+  --_vfk-ind-inline-start: var(
+    --vfk-indicator-inset-start,
+    var(--vfk-indicator-padding-inline, 0px)
+  );
+  --_vfk-ind-inline-end: var(
+    --vfk-indicator-inset-end,
+    var(--vfk-indicator-padding-inline, 0px)
+  );
+  inset-block-start: auto;
+  inset-block-end: auto;
+  inset-inline-start: max(
+    var(--vfk-indicator-edge-gap, 0px),
+    min(var(--_vfk-ind-inline-start), calc(50% - var(--vfk-indicator-min-length, 16px) / 2))
+  );
+  inset-inline-end: max(
+    var(--vfk-indicator-edge-gap, 0px),
+    min(var(--_vfk-ind-inline-end), calc(50% - var(--vfk-indicator-min-length, 16px) / 2))
+  );
+  width: auto;
+  height: var(--vfk-indicator-thickness, 3px);
+}
+
+.vfk-selection-indicator.vfk-selection-indicator--top:not(.vfk-selection-indicator--slot)::before,
+.vfk-selection-indicator--slot.vfk-selection-indicator--top > .vfk-selection-indicator__bar {
+  inset-block-start: var(--vfk-indicator-offset, 0px);
+  inset-block-end: auto;
+}
+
+.vfk-selection-indicator.vfk-selection-indicator--bottom:not(
+  .vfk-selection-indicator--slot
+)::before,
+.vfk-selection-indicator--slot.vfk-selection-indicator--bottom > .vfk-selection-indicator__bar {
+  inset-block-start: auto;
+  inset-block-end: var(--vfk-indicator-offset, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfk-selection-indicator:not(.vfk-selection-indicator--slot)::before,
+  .vfk-selection-indicator--slot > .vfk-selection-indicator__bar {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .vfk-selection-indicator:not(.vfk-selection-indicator--slot)::before,
+  .vfk-selection-indicator--slot > .vfk-selection-indicator__bar {
+    background-color: Highlight;
+  }
+}
+
+/*
  * 按钮家族的仅图标模式：官方 ::slotted(svg) 只匹配直接放在插槽上的 svg，并且给 start 插槽元素留了右侧间距。
  * 图标外包了一层 .vfk-slot-inline，这里去掉间距并补回官方的图标尺寸，避免图标偏左、偏小
  */
@@ -2014,6 +2162,11 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
   background-color: var(--colorNeutralBackground1Selected);
 }
 
+.vfk-card.vfk-selection-indicator {
+  --vfk-indicator-padding-block: var(--vfk-card-padding);
+  --vfk-indicator-padding-inline: var(--vfk-card-padding);
+}
+
 .vfk-card--interactive {
   cursor: pointer;
 }
@@ -2437,6 +2590,7 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
 }
 
 .vfk-nav-item {
+  --vfk-indicator-padding-block: var(--spacingVerticalMNudge);
   position: relative;
   margin-block: 1px;
 }
@@ -2479,16 +2633,11 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
   font-weight: var(--fontWeightSemibold);
 }
 
-.vfk-nav-item[selected]::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  top: var(--spacingVerticalMNudge);
-  width: 4px;
-  height: 20px;
-  border-radius: var(--borderRadiusCircular);
-  background-color: var(--colorCompoundBrandForeground1);
-  pointer-events: none;
+/* 已展开且含子树的父项将竖条收紧在首行高度内，避免拉穿子列表 */
+.vfk-nav-item[expanded]:not([empty])::before {
+  inset-block-start: calc((40px - var(--vfk-indicator-min-length, 16px)) / 2);
+  inset-block-end: auto;
+  height: var(--vfk-indicator-min-length, 16px);
 }
 
 .vfk-nav-item[selected] > [slot='start'],
@@ -2516,10 +2665,6 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
 }
 
 @media (forced-colors: active) {
-  .vfk-nav-item[selected]::before {
-    background-color: Highlight;
-  }
-
   .vfk-nav-item[selected]::part(positioning-region) {
     outline: var(--strokeWidthThin) solid Highlight;
   }

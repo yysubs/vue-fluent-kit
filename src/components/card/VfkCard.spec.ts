@@ -41,6 +41,35 @@ describe('VfkCard', () => {
         'vfk-card--disabled',
       ]),
     )
+    expect(root.attributes('data-selected')).toBe('true')
+    expect(root.attributes('aria-selected')).toBeUndefined()
+  })
+
+  it('selectionIndicator 映射指示条类名与方向，关闭时不附加相关类名', async () => {
+    const wrapper = mount(VfkCard, {
+      props: {
+        selected: false,
+        selectionIndicator: false,
+      },
+    })
+
+    const root = wrapper.find('.vfk-card')
+    expect(root.classes()).not.toContain('vfk-selection-indicator')
+    expect(root.attributes('data-selected')).toBeUndefined()
+
+    await wrapper.setProps({ selectionIndicator: true, selected: true })
+    expect(root.classes()).toEqual(
+      expect.arrayContaining(['vfk-selection-indicator', 'vfk-selection-indicator--left']),
+    )
+    expect(root.attributes('data-selected')).toBe('true')
+
+    await wrapper.setProps({ selectionIndicator: 'right' })
+    expect(root.classes()).toContain('vfk-selection-indicator--right')
+    expect(root.classes()).not.toContain('vfk-selection-indicator--left')
+
+    await wrapper.setProps({ selectionIndicator: 'bottom' })
+    expect(root.classes()).toContain('vfk-selection-indicator--bottom')
+    expect(root.classes()).not.toContain('vfk-selection-indicator--right')
   })
 
   it('可交互卡片暴露 button 角色与 Tab 焦点，禁用时移出 Tab 顺序', async () => {

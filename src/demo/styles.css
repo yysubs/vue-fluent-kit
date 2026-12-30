@@ -2393,3 +2393,96 @@ body {
     border-color: CanvasText;
   }
 }
+
+.demo-indicator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacingHorizontalL);
+}
+
+.demo-indicator-item {
+  padding: var(--spacingVerticalS) var(--spacingHorizontalL);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  cursor: pointer;
+}
+
+.demo-indicator-item--tall {
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+}
+
+.demo-indicator-item--slot {
+  --vfk-indicator-color: var(--colorStatusWarningBorderActive);
+  padding-inline-end: var(--spacingHorizontalXXL);
+}
+
+.demo-indicator-item--slot::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--borderRadiusCircular);
+  background: var(--colorStatusDangerBackground3);
+}
+
+.demo-indicator-item--slot::after {
+  content: '2';
+  position: absolute;
+  inset-block-end: 6px;
+  inset-inline-end: 6px;
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase100);
+  line-height: 1;
+}
+
+.demo-indicator-sticky-wrap {
+  overflow-x: auto;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground1);
+}
+
+.demo-indicator-sticky-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.demo-indicator-sticky-table th,
+.demo-indicator-sticky-table td {
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.demo-indicator-sticky-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.demo-indicator-sticky-cell {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--colorNeutralBackground1);
+  border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .demo-indicator-item,
+  .demo-indicator-sticky-wrap,
+  .demo-indicator-sticky-cell {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}

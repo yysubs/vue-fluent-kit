@@ -130,6 +130,73 @@ resetNeutralTokens()
 - `.vfk-surface-mica`：应用云母低饱和品牌染色画布背景。
 - `.vfk-surface-mica-card`：应用云母卡片背景与边框；在 `prefers-reduced-transparency: reduce` 下自动回退为 `--colorNeutralBackground1`。
 
+## 通用选中指示条（`.vfk-selection-indicator`）
+
+面向列表行、导航项、卡片与自定义容器提供统一的选中状态指示条（定义于 `src/styles/components.css` 顶部通用区），不修改宿主 `padding`，避免选中切换引起内容位移。
+
+### 宿主类名与方向修饰类
+
+- `.vfk-selection-indicator`：宿主类名，默认展示左侧竖条；使用 `:where(.vfk-selection-indicator) { position: relative; }`（0 权重），不会覆写冻结列等场景已有的 `position: sticky` 或其他定位声明。
+- `.vfk-selection-indicator--left`：左侧竖条（默认方向，与无修饰类一致）。
+- `.vfk-selection-indicator--right`：右侧竖条。
+- `.vfk-selection-indicator--top`：顶部横条。
+- `.vfk-selection-indicator--bottom`：底部横条。
+
+### 激活状态选择器
+
+指示条默认 `opacity: 0`、`pointer-events: none`，满足以下任一选择器时切换为 `opacity: 1`：
+
+- `.vfk-is-selected`
+- `.is-active`
+- `[aria-current]:not([aria-current='false'])`
+- `[aria-selected='true']`
+- `[data-selected='true']`
+- `[selected]`
+
+### 插槽模式（双伪元素占用时）
+
+默认通过 `::before` 渲染（`content: ''`）。当宿主的 `::before` 与 `::after` 均已被业务样式占用时，在宿主上附加 `.vfk-selection-indicator--slot`，并在宿主内部放置直接子元素：
+
+```html
+<div class="vfk-selection-indicator vfk-selection-indicator--slot" data-selected="true">
+  <span class="vfk-selection-indicator__bar" aria-hidden="true"></span>
+  …
+</div>
+```
+
+样式层仅对 `:not(.vfk-selection-indicator--slot)::before` 设置 `content: ''`，并使用直接子元素选择器 `.vfk-selection-indicator--slot > .vfk-selection-indicator__bar` 控制显隐与定位，避免嵌套容器误命中，并将宿主的 `::before` 与 `::after` 完全留给业务方。
+
+### CSS 变量契约
+
+| CSS 变量 | 默认值 | 适用方向 | 说明 |
+| --- | --- | --- | --- |
+| `--vfk-indicator-color` | `var(--colorCompoundBrandForeground1)` | 全部 | 指示条填充色 |
+| `--vfk-indicator-thickness` | `3px` | 全部 | 竖条宽度或横条高度 |
+| `--vfk-indicator-offset` | 竖条 `4px` / 横条 `0px` | 全部 | 距宿主对应边缘的内偏移量 |
+| `--vfk-indicator-padding-block` | `8px` | 竖条 | 宿主上下内边距参考值，用于计算首尾缩进 |
+| `--vfk-indicator-padding-inline` | `0px` | 横条 | 宿主左右内边距参考值，用于计算首尾缩进 |
+| `--vfk-indicator-line-half` | `0.5lh` | 竖条 | 首尾行半行高参考值，使竖条两端贴近文字视觉中心 |
+| `--vfk-indicator-inset-start` | 竖条 `calc(padding-block + line-half)` / 横条 `padding-inline` | 全部 | 显式覆写起始端（上 / 左）缩进 |
+| `--vfk-indicator-inset-end` | 竖条 `calc(padding-block + line-half)` / 横条 `padding-inline` | 全部 | 显式覆写结束端（下 / 右）缩进 |
+| `--vfk-indicator-min-length` | `16px` | 全部 | 指示条最小可见长度 |
+| `--vfk-indicator-edge-gap` | 竖条 `6px` / 横条 `0px` | 全部 | 指示条距宿主首尾边缘的最小留白 |
+
+### 长度自适应公式
+
+- **竖条模式（默认 / `--left` / `--right`）**：
+  - `inset-block-start: max(var(--vfk-indicator-edge-gap, 6px), min(var(--_vfk-ind-start), calc(50% - var(--vfk-indicator-min-length, 16px) / 2)));`
+  - `inset-block-end: max(var(--vfk-indicator-edge-gap, 6px), min(var(--_vfk-ind-end), calc(50% - var(--vfk-indicator-min-length, 16px) / 2)));`
+  - 单行较矮时自动居中收敛并保底 `16px`（不超过左右边缘 `6px` 留白）；多行较高时按 `padding-block + 0.5lh` 自动拉长并对齐首末行视觉中线。
+- **横条模式（`--top` / `--bottom`）**：
+  - `inset-inline-start: max(var(--vfk-indicator-edge-gap, 0px), min(var(--_vfk-ind-inline-start), calc(50% - var(--vfk-indicator-min-length, 16px) / 2)));`
+  - `inset-inline-end: max(var(--vfk-indicator-edge-gap, 0px), min(var(--_vfk-ind-inline-end), calc(50% - var(--vfk-indicator-min-length, 16px) / 2)));`
+  - 默认与文字内边距对齐，容器过窄时自动收敛并保底 `16px`。
+
+### 无障碍与降级行为
+
+- **动效**：默认使用 `opacity` 与 `background-color` 的 `var(--durationFaster) var(--curveEasyEase)` 过渡；在 `@media (prefers-reduced-motion: reduce)` 下关闭过渡。
+- **高对比度**：在 `@media (forced-colors: active)` 下将指示条 `background-color` 设为系统 `Highlight` 色。
+
 ## 颜色体系
 
 官方颜色 Token 共 366 项，包括 184 项语义色、32 项状态色与 150 项调色板色，完整取值见「附录 A」。

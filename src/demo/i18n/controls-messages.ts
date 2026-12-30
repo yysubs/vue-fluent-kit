@@ -272,6 +272,7 @@ export interface DemoControlsMessages {
     sampleFollow: string
     sampleMore: string
     sampleSelectedDesc: string
+    sampleIndicatorDesc: string
     sampleDisabledDesc: string
     clickCount: string
     selectedState: string
@@ -282,6 +283,7 @@ export interface DemoControlsMessages {
     apiAppearance: string
     apiSize: string
     apiSelected: string
+    apiSelectionIndicator: string
     apiDisabled: string
     apiInteractive: string
     apiClick: string
@@ -1836,6 +1838,7 @@ export const controlsZhCN: DemoControlsMessages = {
     sampleFollow: '关注',
     sampleMore: '更多操作',
     sampleSelectedDesc: 'selected 展示选中底色与描边，不改变交互语义',
+    sampleIndicatorDesc: 'selectionIndicator 可在四边显示自适应选中指示条，随尺寸内边距联动',
     sampleDisabledDesc: 'disabled 降低对比度并阻止整卡点击',
     clickCount: '点击次数',
     selectedState: '选中状态',
@@ -1845,7 +1848,8 @@ export const controlsZhCN: DemoControlsMessages = {
     catalogDesc: 'Light DOM 卡片容器，支持四种外观、三档尺寸与整卡交互',
     apiAppearance: '卡片外观：filled（默认）、filled-alternative、outline、subtle',
     apiSize: '卡片尺寸：small（8px 内边距）、medium（默认，12px）、large（16px）',
-    apiSelected: '选中态，切换底色与描边，仅改变视觉',
+    apiSelected: '选中态，切换底色与描边，并输出 data-selected="true"，仅改变视觉',
+    apiSelectionIndicator: "是否启用通用选中指示条及所在边：false（默认）、true（等价 'left'）、'left' | 'right' | 'top' | 'bottom'",
     apiDisabled: '禁用态，降低对比度并阻止整卡点击',
     apiInteractive: '整张卡片作为点击区域，支持键盘 Enter / Space 触发',
     apiClick: '根节点点击事件，禁用时不派发',
@@ -3400,6 +3404,7 @@ export const controlsZhTW: DemoControlsMessages = {
     sampleFollow: '追蹤',
     sampleMore: '更多操作',
     sampleSelectedDesc: 'selected 展示選中底色與描邊，不改變互動語意',
+    sampleIndicatorDesc: 'selectionIndicator 可在四邊顯示自適應選中指示條，隨尺寸內距聯動',
     sampleDisabledDesc: 'disabled 降低對比度並阻止整卡點擊',
     clickCount: '點擊次數',
     selectedState: '選中狀態',
@@ -3409,7 +3414,8 @@ export const controlsZhTW: DemoControlsMessages = {
     catalogDesc: 'Light DOM 卡片容器，支援四種外觀、三檔尺寸與整卡互動',
     apiAppearance: '卡片外觀：filled（預設）、filled-alternative、outline、subtle',
     apiSize: '卡片尺寸：small（8px 內距）、medium（預設，12px）、large（16px）',
-    apiSelected: '選中態，切換底色與描邊，僅改變視覺',
+    apiSelected: '選中態，切換底色與描邊，並輸出 data-selected="true"，僅改變視覺',
+    apiSelectionIndicator: "是否啟用通用選中指示條及所在邊：false（預設）、true（等價 'left'）、'left' | 'right' | 'top' | 'bottom'",
     apiDisabled: '停用態，降低對比度並阻止整卡點擊',
     apiInteractive: '整張卡片作為點擊區域，支援鍵盤 Enter / Space 觸發',
     apiClick: '根節點點擊事件，停用時不派發',
@@ -4964,6 +4970,7 @@ export const controlsEnUS: DemoControlsMessages = {
     sampleFollow: 'Follow',
     sampleMore: 'More actions',
     sampleSelectedDesc: 'selected adds the selected background and border without changing semantics',
+    sampleIndicatorDesc: 'selectionIndicator renders an adaptive edge indicator synced with card padding',
     sampleDisabledDesc: 'disabled lowers contrast and blocks clicks on the whole card',
     clickCount: 'Clicks',
     selectedState: 'Selected',
@@ -4973,7 +4980,8 @@ export const controlsEnUS: DemoControlsMessages = {
     catalogDesc: 'Light DOM card container with four appearances, three sizes, and whole-card interaction',
     apiAppearance: 'Card appearance: filled (default), filled-alternative, outline, or subtle',
     apiSize: 'Card size: small (8px padding), medium (default, 12px), or large (16px)',
-    apiSelected: 'Selected state that switches background and border, visual only',
+    apiSelected: 'Selected state that switches background and border and sets data-selected="true", visual only',
+    apiSelectionIndicator: "Shared selection indicator edge: false (default), true (same as 'left'), or 'left' | 'right' | 'top' | 'bottom'",
     apiDisabled: 'Disabled state that lowers contrast and blocks clicks on the whole card',
     apiInteractive: 'Makes the whole card a click target with Enter / Space keyboard activation',
     apiClick: 'Root click event, not emitted while disabled',

@@ -178,6 +178,12 @@ const surfaceTokenKeys = [
   '--vfkSurfaceMicaCardBg',
 ]
 
+const indicatorSide = ref<'left' | 'right'>('left')
+const indicatorVerticalSelected = ref<'single' | 'multi'>('multi')
+const indicatorHorizontalSelected = ref<'top' | 'bottom'>('top')
+const indicatorSlotSelected = ref(true)
+const indicatorStickyRow = ref(1)
+
 const filteredColorGroups = computed(() => {
   const q = keyword.value.trim().toLowerCase()
   const groups = colorGroupDefs.map((def) => ({
@@ -527,6 +533,152 @@ async function copyToken(token: string) {
             >
               {{ copiedToken === token ? messages.common.copied : messages.common.copy }}
             </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="demo-section__head">
+          <div>
+            <h2 class="demo-section__title">{{ messages.tokens.indicatorTitle }}</h2>
+            <p class="demo-section__sub">{{ messages.tokens.indicatorSub }}</p>
+          </div>
+        </div>
+
+        <div class="demo-indicator-grid">
+          <div class="demo-composite-card demo-stack">
+            <div class="demo-row" style="justify-content: space-between; align-items: center">
+              <h3 class="demo-card__title" style="margin: 0">
+                {{ messages.tokens.indicatorVerticalTitle }}
+              </h3>
+              <div class="demo-row" style="gap: var(--spacingHorizontalXS)">
+                <VfkButton
+                  :appearance="indicatorSide === 'left' ? 'primary' : 'subtle'"
+                  size="small"
+                  @click="indicatorSide = 'left'"
+                >
+                  {{ messages.tokens.indicatorLeftToggle }}
+                </VfkButton>
+                <VfkButton
+                  :appearance="indicatorSide === 'right' ? 'primary' : 'subtle'"
+                  size="small"
+                  @click="indicatorSide = 'right'"
+                >
+                  {{ messages.tokens.indicatorRightToggle }}
+                </VfkButton>
+              </div>
+            </div>
+
+            <div
+              class="demo-indicator-item vfk-selection-indicator"
+              :class="{
+                'vfk-selection-indicator--right': indicatorSide === 'right',
+                'vfk-is-selected': indicatorVerticalSelected === 'single',
+              }"
+              style="--vfk-indicator-padding-block: 8px"
+              role="button"
+              tabindex="0"
+              @click="indicatorVerticalSelected = 'single'"
+              @keydown.enter.space.prevent="indicatorVerticalSelected = 'single'"
+            >
+              {{ messages.tokens.indicatorSingleLine }}
+            </div>
+
+            <div
+              class="demo-indicator-item demo-indicator-item--tall vfk-selection-indicator"
+              :class="{
+                'vfk-selection-indicator--right': indicatorSide === 'right',
+                'is-active': indicatorVerticalSelected === 'multi',
+              }"
+              style="--vfk-indicator-padding-block: 12px"
+              role="button"
+              tabindex="0"
+              @click="indicatorVerticalSelected = 'multi'"
+              @keydown.enter.space.prevent="indicatorVerticalSelected = 'multi'"
+            >
+              {{ messages.tokens.indicatorMultiLine }}
+            </div>
+          </div>
+
+          <div class="demo-composite-card demo-stack">
+            <h3 class="demo-card__title" style="margin: 0">
+              {{ messages.tokens.indicatorHorizontalTitle }}
+            </h3>
+            <div
+              class="demo-indicator-item vfk-selection-indicator vfk-selection-indicator--top"
+              :data-selected="indicatorHorizontalSelected === 'top' ? 'true' : undefined"
+              style="--vfk-indicator-padding-inline: 16px"
+              role="button"
+              tabindex="0"
+              @click="indicatorHorizontalSelected = 'top'"
+              @keydown.enter.space.prevent="indicatorHorizontalSelected = 'top'"
+            >
+              {{ messages.tokens.indicatorTopLabel }}
+            </div>
+            <div
+              class="demo-indicator-item vfk-selection-indicator vfk-selection-indicator--bottom"
+              :aria-selected="indicatorHorizontalSelected === 'bottom' ? 'true' : undefined"
+              style="--vfk-indicator-padding-inline: 16px"
+              role="button"
+              tabindex="0"
+              @click="indicatorHorizontalSelected = 'bottom'"
+              @keydown.enter.space.prevent="indicatorHorizontalSelected = 'bottom'"
+            >
+              {{ messages.tokens.indicatorBottomLabel }}
+            </div>
+
+            <h3 class="demo-card__title" style="margin: var(--spacingVerticalXS) 0 0">
+              {{ messages.tokens.indicatorSlotTitle }}
+            </h3>
+            <div
+              class="demo-indicator-item demo-indicator-item--slot vfk-selection-indicator vfk-selection-indicator--slot"
+              :aria-current="indicatorSlotSelected ? 'true' : 'false'"
+              style="--vfk-indicator-padding-block: 8px"
+              role="button"
+              tabindex="0"
+              @click="indicatorSlotSelected = !indicatorSlotSelected"
+              @keydown.enter.space.prevent="indicatorSlotSelected = !indicatorSlotSelected"
+            >
+              <span class="vfk-selection-indicator__bar" aria-hidden="true" />
+              <div>{{ messages.tokens.indicatorSlotLabel }}</div>
+              <div class="demo-card__desc" style="margin: 2px 0 0">
+                {{ messages.tokens.indicatorSlotHint }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-composite-card demo-stack" style="margin-top: var(--spacingVerticalL)">
+          <div>
+            <h3 class="demo-card__title" style="margin: 0">
+              {{ messages.tokens.indicatorStickyTitle }}
+            </h3>
+            <p class="demo-card__desc" style="margin: var(--spacingVerticalXXS) 0 0">
+              {{ messages.tokens.indicatorStickyHint }}
+            </p>
+          </div>
+          <div class="demo-indicator-sticky-wrap">
+            <table class="demo-indicator-sticky-table">
+              <thead>
+                <tr>
+                  <th class="demo-indicator-sticky-cell">{{ messages.tokens.indicatorStickyColHead }}</th>
+                  <th v-for="col in 4" :key="col">{{ messages.tokens.indicatorStickyColExtra }} {{ col }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in 2" :key="row">
+                  <td
+                    class="demo-indicator-sticky-cell vfk-selection-indicator"
+                    :selected="indicatorStickyRow === row ? '' : undefined"
+                    style="--vfk-indicator-padding-block: 8px"
+                    @click="indicatorStickyRow = row"
+                  >
+                    Row {{ row }}
+                  </td>
+                  <td v-for="col in 4" :key="col">Value {{ row }}-{{ col }}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

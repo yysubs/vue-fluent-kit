@@ -88,6 +88,7 @@ export {
   VfkCardHeader,
   VfkCardPreview,
   type CardAppearance,
+  type CardSelectionIndicator,
   type CardSize,
   type VfkCardHeaderProps,
   type VfkCardProps,

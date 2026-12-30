@@ -4,6 +4,7 @@ export { default as VfkCardHeader } from './VfkCardHeader.vue'
 export { default as VfkCardPreview } from './VfkCardPreview.vue'
 export type {
   CardAppearance,
+  CardSelectionIndicator,
   CardSize,
   VfkCardHeaderProps,
   VfkCardProps,

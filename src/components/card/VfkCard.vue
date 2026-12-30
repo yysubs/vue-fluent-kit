@@ -6,6 +6,7 @@ const props = withDefaults(defineProps<VfkCardProps>(), {
   appearance: 'filled',
   size: 'medium',
   selected: false,
+  selectionIndicator: false,
   disabled: false,
   interactive: false,
 })
@@ -23,6 +24,15 @@ const el = ref<HTMLDivElement | null>(null)
 
 /** 禁用或非交互卡片不进入 Tab 顺序 */
 const tabIndex = computed(() => (props.interactive && !props.disabled ? 0 : undefined))
+
+/** 将 selectionIndicator 归一化为方向修饰名，false 时返回 null */
+const indicatorSide = computed(() =>
+  props.selectionIndicator === true
+    ? 'left'
+    : typeof props.selectionIndicator === 'string'
+      ? props.selectionIndicator
+      : null,
+)
 
 /** 禁用卡片拦截根节点点击，避免 @click 通过属性透传继续触发业务回调 */
 function handleClick(event: MouseEvent) {
@@ -57,12 +67,14 @@ defineExpose({ el })
     :class="[
       `vfk-card--${appearance}`,
       `vfk-card--${size}`,
+      indicatorSide ? ['vfk-selection-indicator', `vfk-selection-indicator--${indicatorSide}`] : undefined,
       {
         'vfk-card--selected': selected,
         'vfk-card--disabled': disabled,
         'vfk-card--interactive': interactive,
       },
     ]"
+    :data-selected="selected ? 'true' : undefined"
     :role="interactive ? 'button' : undefined"
     :tabindex="tabIndex"
     :aria-disabled="interactive && disabled ? 'true' : undefined"

@@ -4,6 +4,9 @@ export type CardAppearance = 'filled' | 'filled-alternative' | 'outline' | 'subt
 /** 卡片尺寸 */
 export type CardSize = 'small' | 'medium' | 'large'
 
+/** 卡片选中指示条配置 */
+export type CardSelectionIndicator = boolean | 'left' | 'right' | 'top' | 'bottom'
+
 export interface VfkCardProps {
   /** 卡片外观 */
   appearance?: CardAppearance
@@ -11,6 +14,8 @@ export interface VfkCardProps {
   size?: CardSize
   /** 是否展示选中样式（仅视觉状态） */
   selected?: boolean
+  /** 是否启用通用选中指示条及所在边，默认关闭 */
+  selectionIndicator?: CardSelectionIndicator
   /** 是否禁用 */
   disabled?: boolean
   /** 是否让整张卡片成为点击区域 */
