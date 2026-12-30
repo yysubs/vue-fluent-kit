@@ -257,6 +257,23 @@ export interface DemoMessages {
     micaDesc: string
     surfaceListTitle: string
     surfaceNotes: Record<string, string>
+    indicatorTitle: string
+    indicatorSub: string
+    indicatorVerticalTitle: string
+    indicatorHorizontalTitle: string
+    indicatorSlotTitle: string
+    indicatorStickyTitle: string
+    indicatorSingleLine: string
+    indicatorMultiLine: string
+    indicatorTopLabel: string
+    indicatorBottomLabel: string
+    indicatorSlotLabel: string
+    indicatorSlotHint: string
+    indicatorStickyColHead: string
+    indicatorStickyColExtra: string
+    indicatorStickyHint: string
+    indicatorLeftToggle: string
+    indicatorRightToggle: string
     typeSamples: Record<string, string>
     shadowsTitle: string
     shadowNotes: Record<string, string>
@@ -801,6 +818,23 @@ const zhCN: DemoMessages = {
       '--vfkSurfaceMicaBg': '云母画布柔和渐变底色',
       '--vfkSurfaceMicaCardBg': '云母次级卡片表面色',
     },
+    indicatorTitle: '通用选中指示条（.vfk-selection-indicator）',
+    indicatorSub: '不修改宿主内边距，支持四边方向、6 种激活状态、--slot 插槽模式与 sticky 冻结列兼容；点击下方条目切换选中态。',
+    indicatorVerticalTitle: '竖条模式（左 / 右自适应长度）',
+    indicatorHorizontalTitle: '横条模式（顶 / 底对齐内边距）',
+    indicatorSlotTitle: '插槽模式（双伪元素被占用）',
+    indicatorStickyTitle: '冻结列兼容（:where 0 权重定位）',
+    indicatorSingleLine: '单行条目：高度较低时自动居中并保底 16px。',
+    indicatorMultiLine: '多行条目：指示条随上下内边距与首末行中线自动拉长，始终贴合正文视觉高度。',
+    indicatorTopLabel: '顶部横条（--top）与文字内边距对齐',
+    indicatorBottomLabel: '底部横条（--bottom）与文字内边距对齐',
+    indicatorSlotLabel: '已使用 ::before 红点与 ::after 计数',
+    indicatorSlotHint: '附加 .vfk-selection-indicator--slot 与直接子元素 __bar，并自定义橙色变量。',
+    indicatorStickyColHead: '冻结列（sticky）',
+    indicatorStickyColExtra: '滚动字段',
+    indicatorStickyHint: '横向滚动表格，确认指示条宿主未破坏 sticky 吸左效果。',
+    indicatorLeftToggle: '左侧',
+    indicatorRightToggle: '右侧',
     typeSamples: {
       caption1: '辅助说明、表单提示与标注文本',
       body1: '默认正文与表单控件内容排版',
@@ -1360,6 +1394,23 @@ const zhTW: DemoMessages = {
       '--vfkSurfaceMicaBg': '雲母畫布柔和漸層底色',
       '--vfkSurfaceMicaCardBg': '雲母次級卡片表面色',
     },
+    indicatorTitle: '通用選中指示條（.vfk-selection-indicator）',
+    indicatorSub: '不修改宿主內距，支援四邊方向、6 種啟用狀態、--slot 插槽模式與 sticky 凍結欄相容；點擊下方項目切換選中態。',
+    indicatorVerticalTitle: '豎條模式（左 / 右自適應長度）',
+    indicatorHorizontalTitle: '橫條模式（頂 / 底對齊內距）',
+    indicatorSlotTitle: '插槽模式（雙偽元素被佔用）',
+    indicatorStickyTitle: '凍結欄相容（:where 0 權重定位）',
+    indicatorSingleLine: '單行項目：高度較低時自動置中並保底 16px。',
+    indicatorMultiLine: '多行項目：指示條隨上下內距與首末行中線自動拉長，始終貼合正文視覺高度。',
+    indicatorTopLabel: '頂部橫條（--top）與文字內距對齊',
+    indicatorBottomLabel: '底部橫條（--bottom）與文字內距對齊',
+    indicatorSlotLabel: '已使用 ::before 紅點與 ::after 計數',
+    indicatorSlotHint: '附加 .vfk-selection-indicator--slot 與直接子元素 __bar，並自訂橘色變數。',
+    indicatorStickyColHead: '凍結欄（sticky）',
+    indicatorStickyColExtra: '捲動欄位',
+    indicatorStickyHint: '橫向捲動表格，確認指示條宿主未破壞 sticky 吸左效果。',
+    indicatorLeftToggle: '左側',
+    indicatorRightToggle: '右側',
     typeSamples: {
       caption1: '輔助說明、表單提示與標註文字',
       body1: '預設正文與表單元件內容排版',
@@ -1919,6 +1970,23 @@ const enUS: DemoMessages = {
       '--vfkSurfaceMicaBg': 'Soft gradient mica canvas background',
       '--vfkSurfaceMicaCardBg': 'Translucent card fill over mica canvas',
     },
+    indicatorTitle: 'Shared Selection Indicator (.vfk-selection-indicator)',
+    indicatorSub: 'Leaves host padding untouched, supports four edges, six activation states, --slot mode, and sticky frozen columns. Click items below to toggle selection.',
+    indicatorVerticalTitle: 'Vertical Bars (Left / Right Adaptive Length)',
+    indicatorHorizontalTitle: 'Horizontal Bars (Top / Bottom Padding Aligned)',
+    indicatorSlotTitle: 'Slot Mode (Both Pseudo-elements Occupied)',
+    indicatorStickyTitle: 'Sticky Column Compatibility (:where 0 Specificity)',
+    indicatorSingleLine: 'Single-line item (16px minimum).',
+    indicatorMultiLine: 'Multi-line item: stretches between vertical padding and line midpoints to match the content block.',
+    indicatorTopLabel: 'Top bar (--top) aligned with inline padding',
+    indicatorBottomLabel: 'Bottom bar (--bottom) aligned with inline padding',
+    indicatorSlotLabel: 'Uses ::before dot and ::after counter',
+    indicatorSlotHint: 'Adds .vfk-selection-indicator--slot with direct child __bar and custom warning color.',
+    indicatorStickyColHead: 'Frozen Column (sticky)',
+    indicatorStickyColExtra: 'Scroll Column',
+    indicatorStickyHint: 'Scroll horizontally to confirm sticky positioning stays intact.',
+    indicatorLeftToggle: 'Left',
+    indicatorRightToggle: 'Right',
     typeSamples: {
       caption1: 'Helper copy, form hints, and subtle annotations',
       body1: 'Default body text and form control content',

@@ -16,7 +16,8 @@
   - `small`：内边距 `8px`，圆角 `borderRadiusSmall`（`2px`），分区间距 `8px`。
   - `medium`（默认）：内边距 `12px`，圆角 `borderRadiusMedium`（`4px`），分区间距 `12px`。
   - `large`：内边距 `16px`，圆角 `borderRadiusLarge`（`6px`），分区间距 `16px`。
-- **选中态（`selected`）**：底色切为 `colorNeutralBackground1Selected`，边框 `colorNeutralStroke1Selected`，悬停与按下保持选中底色。仅表达视觉状态，不改变交互语义。
+- **选中态（`selected`）**：底色切为 `colorNeutralBackground1Selected`，边框 `colorNeutralStroke1Selected`，悬停与按下保持选中底色；同时在根节点输出 `data-selected="true"`。仅表达视觉状态，不改变交互语义，也不额外声明 `aria-selected`。
+- **选中指示条（`selectionIndicator`）**：默认 `false`。设为 `true`（等价 `'left'`）或指定 `'left' | 'right' | 'top' | 'bottom'` 时，根节点自动附加 `.vfk-selection-indicator` 与对应方向修饰类，并将 `--vfk-indicator-padding-block` / `--vfk-indicator-padding-inline` 绑定为 `var(--vfk-card-padding)`，随 `small` / `medium` / `large` 三档尺寸自动联动；激活状态由 `data-selected="true"` 驱动。详细规则见 [design-tokens.md](../../../docs/design-tokens.md)。
 - **禁用态（`disabled`）**：底色 `colorNeutralBackgroundDisabled`、文字 `colorNeutralForegroundDisabled`、边框 `colorNeutralStrokeDisabled`，无阴影；可交互卡片同时设置 `aria-disabled="true"` 并移出 Tab 顺序。禁用时根节点的点击会被阻止并停止冒泡，不派发 `click` 事件，内部按钮的点击不会继续传给外层。
 - **可交互（`interactive`）**：整张卡片成为点击区域，鼠标指针为 `pointer`，键盘 `Enter` / `Space` 触发点击；配合 `:focus-visible` 显示 `colorStrokeFocus2` 焦点环。未开启时卡片只是普通容器。
 - **分区布局**：卡片为纵向 `flex` 布局，内边距由 `VfkCard` 统一提供。`VfkCardPreview` 左右延伸到卡片边缘，位于首尾时同时贴齐上下边缘，图片由卡片圆角裁切。
@@ -29,6 +30,7 @@
   - `appearance?: 'filled' | 'filled-alternative' | 'outline' | 'subtle'`（默认 `'filled'`）
   - `size?: 'small' | 'medium' | 'large'`（默认 `'medium'`）
   - `selected?: boolean`（默认 `false`，仅视觉选中态）
+  - `selectionIndicator?: boolean | 'left' | 'right' | 'top' | 'bottom'`（默认 `false`，开启后复用 `.vfk-selection-indicator` 显示选中指示条）
   - `disabled?: boolean`（默认 `false`）
   - `interactive?: boolean`（默认 `false`，开启整卡点击与键盘触发）
 - **Emits**：

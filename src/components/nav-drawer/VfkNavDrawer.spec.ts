@@ -445,4 +445,36 @@ describe('VfkNavItem', () => {
 
     expect(wrapper.find('fluent-tree-item').attributes('data-vfk-selectable')).toBe('false')
   })
+
+  it('携带 vfk-selection-indicator 类并在选中时通过 selected 属性联动指示条', async () => {
+    const selected = ref('overview')
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkNavDrawer, VfkNavItem },
+        setup: () => ({ selected }),
+        template: `
+          <VfkNavDrawer v-model="selected">
+            <VfkNavItem value="overview" label="概览" />
+            <VfkNavItem value="settings" label="设置" />
+          </VfkNavDrawer>
+        `,
+      }),
+    )
+
+    await flushUpdates()
+    const items = wrapper.findAll('fluent-tree-item')
+    expect(items[0].classes()).toEqual(
+      expect.arrayContaining(['vfk-nav-item', 'vfk-selection-indicator']),
+    )
+    expect(items[1].classes()).toEqual(
+      expect.arrayContaining(['vfk-nav-item', 'vfk-selection-indicator']),
+    )
+    expect((items[0].element as HTMLElement & { selected: boolean }).selected).toBe(true)
+    expect(items[0].attributes('selected')).toBeDefined()
+
+    selected.value = 'settings'
+    await flushUpdates()
+    expect(items[0].attributes('selected')).toBeUndefined()
+    expect(items[1].attributes('selected')).toBeDefined()
+  })
 })

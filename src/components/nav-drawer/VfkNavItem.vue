@@ -64,7 +64,7 @@ defineExpose({
 <template>
   <VfkTreeItem
     ref="itemRef"
-    class="vfk-nav-item"
+    class="vfk-nav-item vfk-selection-indicator"
     :value="value"
     :selectable="selectable"
     :expanded="expanded"

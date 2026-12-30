@@ -8,6 +8,7 @@ import {
   VfkCardPreview,
   VfkCheckbox,
   type CardAppearance,
+  type CardSelectionIndicator,
   type CardSize,
 } from '../../index'
 import DemoApiTable, { type ApiRow } from '../components/DemoApiTable.vue'
@@ -32,12 +33,27 @@ const tocItems = computed<TocItem[]>(() => [
 
 const appearances: CardAppearance[] = ['filled', 'filled-alternative', 'outline', 'subtle']
 const sizes: CardSize[] = ['small', 'medium', 'large']
+const indicatorOptions: Array<{ value: string; label: string }> = [
+  { value: 'false', label: 'false' },
+  { value: 'true', label: 'true (left)' },
+  { value: 'left', label: "'left'" },
+  { value: 'right', label: "'right'" },
+  { value: 'top', label: "'top'" },
+  { value: 'bottom', label: "'bottom'" },
+]
 
 const appearance = ref<CardAppearance>('filled')
 const size = ref<CardSize>('medium')
 const selected = ref(false)
+const selectionIndicatorKey = ref('false')
 const interactive = ref(true)
 const showPreview = ref(true)
+
+const selectionIndicator = computed<CardSelectionIndicator>(() => {
+  if (selectionIndicatorKey.value === 'false') return false
+  if (selectionIndicatorKey.value === 'true') return true
+  return selectionIndicatorKey.value as CardSelectionIndicator
+})
 
 const clicks = ref(0)
 const cardSelected = ref(false)
@@ -45,6 +61,11 @@ const cardSelected = ref(false)
 const playgroundCode = computed(() => {
   const attrs = [`appearance="${appearance.value}"`, `size="${size.value}"`]
   if (selected.value) attrs.push('selected')
+  if (selectionIndicator.value === true) {
+    attrs.push('selection-indicator')
+  } else if (typeof selectionIndicator.value === 'string') {
+    attrs.push(`selection-indicator="${selectionIndicator.value}"`)
+  }
   if (interactive.value) attrs.push('interactive', `aria-label="${t.value.sampleTitle}"`)
   const preview = showPreview.value
     ? `\n  <VfkCardPreview>
@@ -102,6 +123,7 @@ const clicks = ref(0)
 <VfkCard
   interactive
   :selected="selected"
+  selection-indicator
   aria-label="选择 Fluent 2 设计规范"
   @click="selected = !selected; clicks++"
 >
@@ -136,6 +158,12 @@ const cardPropRows = computed<ApiRow[]>(() => [
     type: 'boolean',
     defaultValue: 'false',
     description: t.value.apiSelected,
+  },
+  {
+    name: 'selectionIndicator',
+    type: "boolean | 'left' | 'right' | 'top' | 'bottom'",
+    defaultValue: 'false',
+    description: t.value.apiSelectionIndicator,
   },
   {
     name: 'disabled',
@@ -226,6 +254,7 @@ const slotRows = computed<ApiRow[]>(() => [
               :appearance="appearance"
               :size="size"
               :selected="selected"
+              :selection-indicator="selectionIndicator"
               :interactive="interactive"
               :aria-label="interactive ? t.sampleTitle : undefined"
               style="width: 300px"
@@ -263,6 +292,15 @@ const slotRows = computed<ApiRow[]>(() => [
               <label class="demo-control-field__label" for="card-size">size</label>
               <select id="card-size" v-model="size" class="demo-native-select">
                 <option v-for="item in sizes" :key="item" :value="item">{{ item }}</option>
+              </select>
+            </div>
+
+            <div class="demo-control-field">
+              <label class="demo-control-field__label" for="card-indicator">selectionIndicator</label>
+              <select id="card-indicator" v-model="selectionIndicatorKey" class="demo-native-select">
+                <option v-for="item in indicatorOptions" :key="item.value" :value="item.value">
+                  {{ item.label }}
+                </option>
               </select>
             </div>
 
@@ -409,10 +447,11 @@ const slotRows = computed<ApiRow[]>(() => [
               <VfkCard
                 interactive
                 :selected="cardSelected"
+                selection-indicator
                 :aria-label="t.sampleTitle"
                 @click="handleInteractiveClick"
               >
-                <VfkCardHeader :header="t.sampleTitle" :description="t.sampleDesc" />
+                <VfkCardHeader :header="t.sampleTitle" :description="t.sampleIndicatorDesc" />
                 <VfkCardFooter>
                   <span class="demo-field__label">
                     {{ t.clickCount }}: {{ clicks }} ·
@@ -421,7 +460,7 @@ const slotRows = computed<ApiRow[]>(() => [
                 </VfkCardFooter>
               </VfkCard>
 
-              <VfkCard appearance="outline" selected>
+              <VfkCard appearance="outline" selected selection-indicator="right">
                 <VfkCardHeader :header="t.sampleTitle" :description="t.sampleSelectedDesc" />
               </VfkCard>
 

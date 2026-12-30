@@ -11,7 +11,7 @@
 - **导航项**：
   - 圆角 `borderRadiusMedium`，内边距 `spacingVerticalMNudge spacingHorizontalS spacingVerticalMNudge spacingHorizontalMNudge`，最小高度 `40px`，排版 `body1`，默认文字 `colorNeutralForeground2`。
   - 悬停底色 `colorNeutralBackground4Hover`，按下底色 `colorNeutralBackground4Pressed`。
-  - 选中项文字使用 `fontWeightSemibold`，图标为 `colorNeutralForeground2BrandSelected`，左侧显示 `4×20px` 的品牌色竖条（`colorCompoundBrandForeground1`，圆角 `borderRadiusCircular`）。
+  - 选中项文字使用 `fontWeightSemibold`，图标为 `colorNeutralForeground2BrandSelected`，左侧通过通用选中指示条（`.vfk-selection-indicator`）展示选中态，默认粗细 `3px`、内偏移 `4px`、高度随项高自适应（`--vfk-indicator-padding-block: var(--spacingVerticalMNudge)`），使用 `colorCompoundBrandForeground1`、圆角 `borderRadiusCircular` 与 `durationFaster` 过渡；已展开且包含子级的父项收紧竖条高度以防拉穿子列表。
 - **层级**：在 `VfkNavItem` 的 `items` 插槽中嵌套 `VfkNavItem` 形成可展开分组；分组项可用 `:selectable="false"` 只负责展开收起，不参与选中。
 - **焦点环**：沿用 `VfkTreeItem` 的 `colorStrokeFocus2` 内嵌焦点环，方向键在导航项之间移动焦点。
 
