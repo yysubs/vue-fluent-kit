@@ -2450,7 +2450,7 @@ body {
 
 .demo-indicator-sticky-table {
   width: 100%;
-  min-width: 560px;
+  min-width: 1280px;
   border-collapse: separate;
   border-spacing: 0;
   font-size: var(--fontSizeBase300);

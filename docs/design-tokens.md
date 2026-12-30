@@ -166,7 +166,7 @@ resetNeutralTokens()
 
 样式层仅对 `:not(.vfk-selection-indicator--slot)::before` 设置 `content: ''`，并使用直接子元素选择器 `.vfk-selection-indicator--slot > .vfk-selection-indicator__bar` 控制显隐与定位，避免嵌套容器误命中，并将宿主的 `::before` 与 `::after` 完全留给业务方。
 
-### CSS 变量契约
+### CSS 变量接口
 
 | CSS 变量 | 默认值 | 适用方向 | 说明 |
 | --- | --- | --- | --- |

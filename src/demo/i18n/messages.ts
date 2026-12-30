@@ -1976,7 +1976,7 @@ const enUS: DemoMessages = {
     indicatorHorizontalTitle: 'Horizontal Bars (Top / Bottom Padding Aligned)',
     indicatorSlotTitle: 'Slot Mode (Both Pseudo-elements Occupied)',
     indicatorStickyTitle: 'Sticky Column Compatibility (:where 0 Specificity)',
-    indicatorSingleLine: 'Single-line item: centers automatically with a 16px minimum.',
+    indicatorSingleLine: 'Single-line item (16px minimum).',
     indicatorMultiLine: 'Multi-line item: stretches between vertical padding and line midpoints to match the content block.',
     indicatorTopLabel: 'Top bar (--top) aligned with inline padding',
     indicatorBottomLabel: 'Bottom bar (--bottom) aligned with inline padding',

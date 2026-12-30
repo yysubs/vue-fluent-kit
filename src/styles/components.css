@@ -2163,8 +2163,13 @@ fluent-drawer[position='top'] fluent-drawer-body::part(content) {
 }
 
 .vfk-card.vfk-selection-indicator {
+  isolation: isolate;
   --vfk-indicator-padding-block: var(--vfk-card-padding);
   --vfk-indicator-padding-inline: var(--vfk-card-padding);
+}
+
+.vfk-card.vfk-selection-indicator::before {
+  z-index: 1;
 }
 
 .vfk-card--interactive {

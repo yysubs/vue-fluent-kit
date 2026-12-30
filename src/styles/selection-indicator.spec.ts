@@ -88,6 +88,11 @@ describe('通用选中指示条（.vfk-selection-indicator）', () => {
 
   it('VfkCard 与 VfkNavItem 接入通用指示条并移除旧的 nav-item 硬编码竖条', () => {
     expect(componentsCss).toContain('.vfk-card.vfk-selection-indicator')
+    const cardIdx = componentsCss.indexOf('.vfk-card.vfk-selection-indicator')
+    expect(extractBlockBody(componentsCss, cardIdx)).toContain('isolation: isolate;')
+    const cardBeforeIdx = componentsCss.indexOf('.vfk-card.vfk-selection-indicator::before')
+    expect(cardBeforeIdx).toBeGreaterThanOrEqual(0)
+    expect(extractBlockBody(componentsCss, cardBeforeIdx)).toContain('z-index: 1;')
     expect(componentsCss).toContain('--vfk-indicator-padding-block: var(--vfk-card-padding);')
     expect(componentsCss).toContain('--vfk-indicator-padding-inline: var(--vfk-card-padding);')
     expect(componentsCss).toContain('--vfk-indicator-padding-block: var(--spacingVerticalMNudge);')
