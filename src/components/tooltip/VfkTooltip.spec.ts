@@ -179,4 +179,240 @@ describe('VfkTooltip', () => {
       document.removeEventListener('keydown', outerSpy)
     }
   })
+
+  it('不支持 CSS Anchor Positioning 且无 polyfill 时安全降级定位且不注入 style 或陷入微任务死循环', async () => {
+    vi.useFakeTimers()
+    const origSupports = globalThis.CSS?.supports
+    const origWindowPolyfill = (window as Window & { CSS_ANCHOR_POLYFILL?: unknown }).CSS_ANCHOR_POLYFILL
+    const originalStyleCount = document.head.querySelectorAll('style').length
+
+    if (!globalThis.CSS) {
+      Object.defineProperty(globalThis, 'CSS', {
+        configurable: true,
+        writable: true,
+        value: { supports: () => false },
+      })
+    } else {
+      Object.defineProperty(globalThis.CSS, 'supports', {
+        configurable: true,
+        writable: true,
+        value: () => false,
+      })
+    }
+    delete (window as Window & { CSS_ANCHOR_POLYFILL?: unknown }).CSS_ANCHOR_POLYFILL
+
+    const addListenerSpy = vi.spyOn(window, 'addEventListener')
+    const removeListenerSpy = vi.spyOn(window, 'removeEventListener')
+    try {
+      const positioning = ref<'above' | 'below-end' | 'before-top' | 'after-bottom'>('above')
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkTooltip },
+          setup: () => ({ positioning }),
+          template: `
+            <VfkTooltip text="降级提示" :positioning="positioning" :delay="100">
+              <button class="fb-trigger" type="button">触发</button>
+            </VfkTooltip>
+          `,
+        }),
+      )
+      await nextTick()
+
+      const trigger = wrapper.find('.fb-trigger').element as HTMLButtonElement
+      trigger.getBoundingClientRect = () =>
+        ({
+          left: 200,
+          top: 200,
+          width: 80,
+          height: 32,
+          right: 280,
+          bottom: 232,
+          x: 200,
+          y: 200,
+          toJSON: () => ({}),
+        }) as DOMRect
+
+      const tooltipEl = wrapper.find('fluent-tooltip').element as HTMLElement & {
+        anchorPositioningReady?: boolean
+        showPopover?: () => void
+        hidePopover?: () => void
+      }
+      Object.defineProperty(tooltipEl, 'offsetWidth', { configurable: true, get: () => 100 })
+      Object.defineProperty(tooltipEl, 'offsetHeight', { configurable: true, get: () => 30 })
+      tooltipEl.getBoundingClientRect = () =>
+        ({
+          left: 0,
+          top: 0,
+          width: 100,
+          height: 30,
+          right: 100,
+          bottom: 30,
+          x: 0,
+          y: 0,
+          toJSON: () => ({}),
+        }) as DOMRect
+      let popoverOpen = false
+      const origMatches = tooltipEl.matches.bind(tooltipEl)
+      const showPopover = vi.fn(() => {
+        popoverOpen = true
+      })
+      const hidePopover = vi.fn(() => {
+        popoverOpen = false
+      })
+      tooltipEl.showPopover = showPopover
+      tooltipEl.hidePopover = hidePopover
+      tooltipEl.matches = (selector: string) => {
+        if (selector === ':popover-open') {
+          return popoverOpen
+        }
+        return origMatches(selector)
+      }
+
+      // 悬停不应触发无限微任务循环，等待延迟后正确显示并设置 fixed 坐标
+      trigger.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      await Promise.resolve()
+      await Promise.resolve()
+      expect(tooltipEl.anchorPositioningReady).toBe(true)
+      expect(document.head.querySelectorAll('style').length).toBe(originalStyleCount)
+
+      vi.advanceTimersByTime(100)
+      await nextTick()
+      expect(showPopover).toHaveBeenCalledTimes(1)
+      expect(tooltipEl.style.position).toBe('fixed')
+      expect(tooltipEl.style.top).toBe('166px')
+      expect(tooltipEl.style.left).toBe('190px')
+      expect(addListenerSpy.mock.calls.some(([name]) => name === 'scroll')).toBe(true)
+      expect(addListenerSpy.mock.calls.some(([name]) => name === 'resize')).toBe(true)
+
+      // 切换方位实时重算坐标（覆盖 below-end / before-top / after-bottom）
+      positioning.value = 'below-end'
+      await nextTick()
+      expect(tooltipEl.style.top).toBe('236px')
+      expect(tooltipEl.style.left).toBe('180px')
+
+      positioning.value = 'before-top'
+      await nextTick()
+      expect(tooltipEl.style.top).toBe('200px')
+      expect(tooltipEl.style.left).toBe('96px')
+
+      positioning.value = 'after-bottom'
+      await nextTick()
+      expect(tooltipEl.style.top).toBe('202px')
+      expect(tooltipEl.style.left).toBe('284px')
+
+      // blur 关闭后移除监听
+      trigger.dispatchEvent(new FocusEvent('blur', { bubbles: true }))
+      expect(hidePopover).toHaveBeenCalledTimes(1)
+      expect(removeListenerSpy.mock.calls.some(([name]) => name === 'scroll')).toBe(true)
+      expect(removeListenerSpy.mock.calls.some(([name]) => name === 'resize')).toBe(true)
+
+      // focus 立即显示（delay=0）
+      showPopover.mockClear()
+      trigger.dispatchEvent(new FocusEvent('focus', { bubbles: true }))
+      expect(showPopover).toHaveBeenCalledTimes(1)
+
+      wrapper.unmount()
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+      addListenerSpy.mockRestore()
+      removeListenerSpy.mockRestore()
+      if (origSupports !== undefined) {
+        Object.defineProperty(globalThis.CSS, 'supports', {
+          configurable: true,
+          writable: true,
+          value: origSupports,
+        })
+      }
+      if (origWindowPolyfill !== undefined) {
+        (window as Window & { CSS_ANCHOR_POLYFILL?: unknown }).CSS_ANCHOR_POLYFILL = origWindowPolyfill
+      }
+    }
+  })
+
+  it('快速移入移出取消待执行定时器，Escape 关闭后不再重复调用 hidePopover，且卸载清理定时器', async () => {
+    vi.useFakeTimers()
+    try {
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkTooltip },
+          template: `
+            <VfkTooltip text="提示" :delay="200">
+              <button class="tm-trigger" type="button">触发</button>
+            </VfkTooltip>
+          `,
+        }),
+      )
+      await nextTick()
+
+      const trigger = wrapper.find('.tm-trigger').element as HTMLButtonElement
+      const tooltipEl = wrapper.find('fluent-tooltip').element as HTMLElement & {
+        showPopover?: () => void
+        hidePopover?: () => void
+      }
+      let popoverOpen = false
+      const origMatches = tooltipEl.matches.bind(tooltipEl)
+      const showPopover = vi.fn(() => {
+        popoverOpen = true
+      })
+      const hidePopover = vi.fn(() => {
+        popoverOpen = false
+      })
+      tooltipEl.showPopover = showPopover
+      tooltipEl.hidePopover = hidePopover
+      tooltipEl.matches = (selector: string) => {
+        if (selector === ':popover-open') {
+          return popoverOpen
+        }
+        return origMatches(selector)
+      }
+
+      // 1. 未满延迟移出，取消显示定时器且不调用 hidePopover
+      trigger.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      vi.advanceTimersByTime(100)
+      trigger.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+      vi.advanceTimersByTime(300)
+      expect(showPopover).not.toHaveBeenCalled()
+      expect(hidePopover).not.toHaveBeenCalled()
+
+      // 2. 显示后移出再快速移入，取消隐藏定时器并保持显示
+      trigger.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      vi.advanceTimersByTime(200)
+      expect(showPopover).toHaveBeenCalledTimes(1)
+
+      trigger.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+      vi.advanceTimersByTime(100)
+      trigger.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      vi.advanceTimersByTime(300)
+      expect(hidePopover).not.toHaveBeenCalled()
+
+      // 3. Escape 关闭后再触发 mouseleave 不重复调用 hidePopover
+      const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      trigger.dispatchEvent(esc)
+      expect(hidePopover).toHaveBeenCalledTimes(1)
+      expect(esc.defaultPrevented).toBe(true)
+
+      trigger.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+      vi.advanceTimersByTime(300)
+      expect(hidePopover).toHaveBeenCalledTimes(1)
+
+      // 4. 卸载清理未执行的定时器
+      trigger.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      expect(vi.getTimerCount()).toBe(1)
+      wrapper.unmount()
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('暴露 default 与 content 插槽类型声明', () => {
+    type TooltipSlots = InstanceType<typeof VfkTooltip>['$slots']
+    const checkSlots = (slots: TooltipSlots) => {
+      const hasDefault: boolean = typeof slots.default === 'function' || slots.default === undefined
+      const hasContent: boolean = typeof slots.content === 'function' || slots.content === undefined
+      return hasDefault && hasContent
+    }
+    expect(checkSlots({})).toBe(true)
+  })
 })

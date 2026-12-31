@@ -45,6 +45,8 @@ export interface VfkMessageBubbleProps {
   closeOnEscape?: boolean
   /** 是否挂载到 body，默认 true */
   teleport?: boolean
+  /** 自定义挂载目标选择器或元素，未指定或目标不可用时默认挂载到 body；仅在 teleport 为 true 时生效 */
+  teleportTo?: string | HTMLElement | null
   /** 无障碍角色；未指定时 warning / error 为 alert，其余为 status */
   role?: MessageBubbleRole
   /** 附加到气泡表面元素的类名 */
@@ -77,6 +79,8 @@ export interface MessageBubbleShowOptions {
   closeOnEscape?: boolean
   /** 是否挂载到 body */
   teleport?: boolean
+  /** 自定义挂载目标选择器或元素，未指定或目标不可用时默认挂载到 body；仅在 teleport 为 true 时生效 */
+  teleportTo?: string | HTMLElement | null
   /** 无障碍角色 */
   role?: MessageBubbleRole
   /** 附加类名 */
@@ -114,6 +118,8 @@ export interface MessageBubbleState {
   closeOnEscape: boolean
   /** 是否挂载到 body */
   teleport: boolean
+  /** 自定义挂载目标选择器或元素，未指定或目标不可用时默认挂载到 body；仅在 teleport 为 true 时生效 */
+  teleportTo?: string | HTMLElement | null
   /** 无障碍角色 */
   role?: MessageBubbleRole
   /** 附加类名 */

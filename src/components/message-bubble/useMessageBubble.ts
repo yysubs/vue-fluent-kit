@@ -28,6 +28,7 @@ export function useMessageBubble(): UseMessageBubbleReturn {
     closeOnInteract: true,
     closeOnEscape: true,
     teleport: true,
+    teleportTo: undefined,
     role: undefined,
     surfaceClass: undefined,
     surfaceStyle: undefined,
@@ -46,6 +47,7 @@ export function useMessageBubble(): UseMessageBubbleReturn {
     state.closeOnInteract = options.closeOnInteract ?? true
     state.closeOnEscape = options.closeOnEscape ?? true
     state.teleport = options.teleport ?? true
+    state.teleportTo = options.teleportTo
     state.role = options.role
     state.surfaceClass = options.surfaceClass
     state.surfaceStyle = options.surfaceStyle
@@ -76,6 +78,7 @@ export function useMessageBubble(): UseMessageBubbleReturn {
     closeOnInteract: state.closeOnInteract,
     closeOnEscape: state.closeOnEscape,
     teleport: state.teleport,
+    teleportTo: state.teleportTo,
     role: state.role,
     surfaceClass: state.surfaceClass,
     surfaceStyle: state.surfaceStyle,

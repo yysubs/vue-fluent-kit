@@ -1109,6 +1109,9 @@ fluent-dialog[data-vfk-tone='danger'] .vfk-dialog-body__title {
   --vfk-bubble-border: var(--colorNeutralStroke1);
   position: fixed;
   z-index: var(--zIndexMessages, 3000);
+  inset: auto;
+  margin: 0;
+  overflow: visible;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;

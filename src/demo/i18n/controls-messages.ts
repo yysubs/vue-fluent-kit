@@ -1183,12 +1183,15 @@ export interface DemoControlsMessages {
     secIntents: string
     secAnchors: string
     secImperative: string
+    secModal: string
     cardIntentsTitle: string
     cardIntentsDesc: string
     cardAnchorsTitle: string
     cardAnchorsDesc: string
     cardImperativeTitle: string
     cardImperativeDesc: string
+    cardModalTitle: string
+    cardModalDesc: string
     sampleNeutral: string
     sampleInfo: string
     sampleSuccess: string
@@ -1198,6 +1201,12 @@ export interface DemoControlsMessages {
     btnPointHint: string
     btnSticky: string
     btnHide: string
+    btnOpenModal: string
+    modalTitle: string
+    modalBody: string
+    btnTriggerInModal: string
+    modalSampleTip: string
+    btnModalClose: string
     apiModelValue: string
     apiAnchor: string
     apiMessage: string
@@ -1209,6 +1218,7 @@ export interface DemoControlsMessages {
     apiCloseOnInteract: string
     apiCloseOnEscape: string
     apiTeleport: string
+    apiTeleportTo: string
     apiRole: string
     apiSurface: string
     apiUpdate: string
@@ -2829,12 +2839,15 @@ export const controlsZhCN: DemoControlsMessages = {
     secIntents: '五档语义色',
     secAnchors: 'DOM 与坐标锚定',
     secImperative: '命令式调用（useMessageBubble）',
+    secModal: '模态弹窗上方展示',
     cardIntentsTitle: 'neutral / info / success / warning / error',
     cardIntentsDesc: 'neutral 默认无图标，其余四档内置语义图标；warning 与 error 默认使用 role="alert"。',
     cardAnchorsTitle: '外部元素与点击坐标锚点',
     cardAnchorsDesc: '点击按钮锚定到按钮本身，或在虚线区域任意位置点击锚定到视口坐标 { x, y }。',
     cardImperativeTitle: 'useMessageBubble 快捷方法',
     cardImperativeDesc: '通过 bubbleProps 一次绑定到 VfkMessageBubble，调用 success / error 等快捷方法直接触发。',
+    cardModalTitle: '在模态 VfkDialog 上方弹出气泡',
+    cardModalDesc: '气泡启用原生 popover="manual" 进入浏览器 Top Layer，可直接覆盖在模态弹窗与遮罩上方；首次按 Escape 仅关闭气泡。',
     sampleNeutral: '已更新状态',
     sampleInfo: '正在同步配置',
     sampleSuccess: '已复制',
@@ -2844,6 +2857,12 @@ export const controlsZhCN: DemoControlsMessages = {
     btnPointHint: '点击此处任意位置弹出坐标气泡',
     btnSticky: '常驻气泡（duration=0）',
     btnHide: '手动收起',
+    btnOpenModal: '打开模态弹窗',
+    modalTitle: '弹窗内提示验证',
+    modalBody: '点击下方按钮将在弹窗与遮罩上方弹出气泡。',
+    btnTriggerInModal: '触发提示气泡',
+    modalSampleTip: '气泡已显示在模态弹窗上方',
+    btnModalClose: '关闭',
     apiModelValue: '打开状态，用于 v-model 双向绑定',
     apiAnchor: '外部锚点（Element、AnchorRect 或 { x, y }）',
     apiMessage: '气泡提示文案，未传默认插槽时生效',
@@ -2854,7 +2873,8 @@ export const controlsZhCN: DemoControlsMessages = {
     apiDuration: '自动关闭毫秒数（默认 1800，设为 0 表示不自动关闭）',
     apiCloseOnInteract: '外部点击、滚动、按键或窗口失焦时是否自动收起（默认 true）',
     apiCloseOnEscape: '按 Escape 时是否关闭（默认 true）',
-    apiTeleport: '是否挂载到 body（默认 true）',
+    apiTeleport: '是否挂载到目标容器（默认 true）；支持 Popover API 时气泡默认进入 Top Layer',
+    apiTeleportTo: '自定义挂载目标选择器或 DOM 元素；未指定或目标不可用时回落至 body（仅 teleport 为 true 时生效）',
     apiRole: '无障碍角色（默认随 intent 自动取 status 或 alert）',
     apiSurface: 'surfaceClass 与 surfaceStyle，用于定制浮层表面外观',
     apiUpdate: '打开状态变化时同步 v-model',
@@ -4475,12 +4495,15 @@ export const controlsZhTW: DemoControlsMessages = {
     secIntents: '五檔語意色',
     secAnchors: 'DOM 與座標錨定',
     secImperative: '命令式呼叫（useMessageBubble）',
+    secModal: '模態彈窗上方顯示',
     cardIntentsTitle: 'neutral / info / success / warning / error',
     cardIntentsDesc: 'neutral 預設無圖示，其餘四檔內建語意圖示；warning 與 error 預設使用 role="alert"。',
     cardAnchorsTitle: '外部元素與點擊座標錨點',
     cardAnchorsDesc: '點擊按鈕錨定到按鈕本身，或在虛線區域任意位置點擊錨定到視窗座標 { x, y }。',
     cardImperativeTitle: 'useMessageBubble 快捷方法',
     cardImperativeDesc: '透過 bubbleProps 一次綁定到 VfkMessageBubble，呼叫 success / error 等快捷方法直接觸發。',
+    cardModalTitle: '在模態 VfkDialog 上方彈出氣泡',
+    cardModalDesc: '氣泡啟用原生 popover="manual" 進入瀏覽器 Top Layer，可直接覆蓋在模態彈窗與遮罩上方；首次按 Escape 僅關閉氣泡。',
     sampleNeutral: '已更新狀態',
     sampleInfo: '正在同步設定',
     sampleSuccess: '已複製',
@@ -4490,6 +4513,12 @@ export const controlsZhTW: DemoControlsMessages = {
     btnPointHint: '點擊此處任意位置彈出座標氣泡',
     btnSticky: '常駐氣泡（duration=0）',
     btnHide: '手動收合',
+    btnOpenModal: '開啟模態彈窗',
+    modalTitle: '彈窗內提示驗證',
+    modalBody: '點擊下方按鈕將在彈窗與遮罩上方彈出氣泡。',
+    btnTriggerInModal: '觸發提示氣泡',
+    modalSampleTip: '氣泡已顯示在模態彈窗上方',
+    btnModalClose: '關閉',
     apiModelValue: '開啟狀態，用於 v-model 雙向綁定',
     apiAnchor: '外部錨點（Element、AnchorRect 或 { x, y }）',
     apiMessage: '氣泡提示文案，未傳預設插槽時生效',
@@ -4500,7 +4529,8 @@ export const controlsZhTW: DemoControlsMessages = {
     apiDuration: '自動關閉毫秒數（預設 1800，設為 0 表示不自動關閉）',
     apiCloseOnInteract: '外部點擊、捲動、按鍵或視窗失焦時是否自動收合（預設 true）',
     apiCloseOnEscape: '按 Escape 時是否關閉（預設 true）',
-    apiTeleport: '是否掛載到 body（預設 true）',
+    apiTeleport: '是否掛載到目標容器（預設 true）；支援 Popover API 時氣泡預設進入 Top Layer',
+    apiTeleportTo: '自訂掛載目標選擇器或 DOM 元素；未指定或目標不可用時回落至 body（僅 teleport 為 true 時生效）',
     apiRole: '無障礙角色（預設隨 intent 自動取 status 或 alert）',
     apiSurface: 'surfaceClass 與 surfaceStyle，用於自訂浮層表面外觀',
     apiUpdate: '開啟狀態變化時同步 v-model',
@@ -6121,12 +6151,15 @@ export const controlsEnUS: DemoControlsMessages = {
     secIntents: 'Five Semantic Intents',
     secAnchors: 'DOM & Point Anchoring',
     secImperative: 'Imperative Helper (useMessageBubble)',
+    secModal: 'Above Modal Dialog',
     cardIntentsTitle: 'neutral / info / success / warning / error',
     cardIntentsDesc: 'neutral omits the default icon while the others include semantic icons; warning and error default to role="alert".',
     cardAnchorsTitle: 'External element and click-point anchors',
     cardAnchorsDesc: 'Click the button to anchor directly to it, or click anywhere inside the dashed area to anchor to viewport coordinates { x, y }.',
     cardImperativeTitle: 'useMessageBubble shortcuts',
     cardImperativeDesc: 'Bind bubbleProps once onto VfkMessageBubble and trigger feedback via success / error shortcuts.',
+    cardModalTitle: 'Show bubble above a modal VfkDialog',
+    cardModalDesc: 'Uses native popover="manual" to enter the browser Top Layer above modal dialogs and backdrops; the first Escape closes only the bubble.',
     sampleNeutral: 'Status updated',
     sampleInfo: 'Syncing settings',
     sampleSuccess: 'Copied',
@@ -6136,6 +6169,12 @@ export const controlsEnUS: DemoControlsMessages = {
     btnPointHint: 'Click anywhere here to open a point bubble',
     btnSticky: 'Sticky bubble (duration=0)',
     btnHide: 'Dismiss now',
+    btnOpenModal: 'Open modal dialog',
+    modalTitle: 'In-dialog bubble check',
+    modalBody: 'Click the button below to show a bubble above the dialog and backdrop.',
+    btnTriggerInModal: 'Show tip bubble',
+    modalSampleTip: 'Bubble displayed above modal dialog',
+    btnModalClose: 'Close',
     apiModelValue: 'Open state for v-model two-way binding',
     apiAnchor: 'External anchor (Element, AnchorRect, or { x, y })',
     apiMessage: 'Message text when the default slot is omitted',
@@ -6146,7 +6185,8 @@ export const controlsEnUS: DemoControlsMessages = {
     apiDuration: 'Auto-dismiss timeout in ms (default 1800; 0 disables auto-dismiss)',
     apiCloseOnInteract: 'Close on outside click, scroll, keydown, or window blur (default true)',
     apiCloseOnEscape: 'Close on Escape (default true)',
-    apiTeleport: 'Mount the surface to body (default true)',
+    apiTeleport: 'Mount the surface to the target container (default true); enters the Top Layer via Popover API when supported',
+    apiTeleportTo: 'Custom target selector or DOM element; falls back to body when omitted or unavailable (effective only when teleport is true)',
     apiRole: 'ARIA role (defaults to status or alert based on intent)',
     apiSurface: 'surfaceClass and surfaceStyle for customizing the surface appearance',
     apiUpdate: 'Emitted when open state changes for v-model',

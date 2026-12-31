@@ -329,4 +329,248 @@ describe('VfkMessageBubble / useMessageBubble', () => {
     await flushTicks()
     expect(document.body.querySelector('.vfk-message-bubble')).toBeNull()
   })
+
+  it('支持 Popover API Top Layer，打开时先showPopover再显式可见，triggerKey变化重新置顶，关闭与卸载调用hidePopover', async () => {
+    const callOrder: string[] = []
+    let popoverOpen = false
+    const origShow = HTMLElement.prototype.showPopover
+    const origHide = HTMLElement.prototype.hidePopover
+    const origMatches = HTMLElement.prototype.matches
+
+    Object.defineProperty(HTMLElement.prototype, 'showPopover', {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement) {
+        if (this.classList.contains('vfk-message-bubble')) {
+          callOrder.push(`show:${this.style.visibility}`)
+          popoverOpen = true
+        }
+      },
+    })
+    Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement) {
+        if (this.classList.contains('vfk-message-bubble')) {
+          callOrder.push('hide')
+          popoverOpen = false
+        }
+      },
+    })
+    Object.defineProperty(HTMLElement.prototype, 'matches', {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement, selector: string) {
+        if (selector === ':popover-open' && this.classList.contains('vfk-message-bubble')) {
+          return popoverOpen
+        }
+        return origMatches ? origMatches.call(this, selector) : false
+      },
+    })
+
+    try {
+      const open = ref(true)
+      const triggerKey = ref(1)
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkMessageBubble },
+          setup: () => ({ open, triggerKey, point: { x: 100, y: 120 } }),
+          template: `<VfkMessageBubble v-model="open" :anchor="point" :trigger-key="triggerKey" :duration="0" message="顶层气泡" />`,
+        }),
+      )
+      await flushTicks()
+      const bubble = document.body.querySelector('.vfk-message-bubble') as HTMLElement
+      expect(bubble.getAttribute('popover')).toBe('manual')
+      expect(callOrder[0]).toBe('show:hidden')
+      expect(bubble.style.visibility).toBe('visible')
+
+      callOrder.length = 0
+      triggerKey.value = 2
+      await flushTicks()
+      expect(callOrder).toEqual(['hide', 'show:visible'])
+
+      callOrder.length = 0
+      open.value = false
+      await flushTicks()
+      expect(callOrder).toEqual(['hide'])
+
+      // 再次打开后直接卸载，也应调用 hidePopover
+      open.value = true
+      await flushTicks()
+      callOrder.length = 0
+      wrapper.unmount()
+      expect(callOrder).toEqual(['hide'])
+    } finally {
+      if (origShow === undefined) {
+        delete (HTMLElement.prototype as { showPopover?: unknown }).showPopover
+      } else {
+        Object.defineProperty(HTMLElement.prototype, 'showPopover', {
+          configurable: true,
+          writable: true,
+          value: origShow,
+        })
+      }
+      if (origHide === undefined) {
+        delete (HTMLElement.prototype as { hidePopover?: unknown }).hidePopover
+      } else {
+        Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+          configurable: true,
+          writable: true,
+          value: origHide,
+        })
+      }
+      Object.defineProperty(HTMLElement.prototype, 'matches', {
+        configurable: true,
+        writable: true,
+        value: origMatches,
+      })
+    }
+  })
+
+  it('支持 teleportTo 选择器、HTMLElement 与无效目标回落 body，且支持 useMessageBubble 传入', async () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const container = document.createElement('div')
+      container.id = 'custom-bubble-target'
+      document.body.appendChild(container)
+
+      // 1. 选择器字符串
+      const selectorWrapper = mountAttached(
+        defineComponent({
+          components: { VfkMessageBubble },
+          setup: () => ({ open: ref(true), point: { x: 80, y: 80 } }),
+          template: `<VfkMessageBubble v-model="open" :anchor="point" teleport-to="#custom-bubble-target" :duration="0" message="选择器目标" />`,
+        }),
+      )
+      await flushTicks()
+      expect(container.querySelector('.vfk-message-bubble')?.textContent?.trim()).toBe('选择器目标')
+      selectorWrapper.unmount()
+
+      // 2. HTMLElement 实例
+      const bubbleApi = useMessageBubble()
+      const apiWrapper = mountAttached(
+        defineComponent({
+          components: { VfkMessageBubble },
+          setup: () => ({ bubbleProps: bubbleApi.bubbleProps }),
+          template: `<VfkMessageBubble v-bind="bubbleProps" />`,
+        }),
+      )
+      bubbleApi.info('元素目标', { anchor: { x: 80, y: 80 }, teleportTo: container, duration: 0 })
+      await flushTicks()
+      expect(container.querySelector('.vfk-message-bubble')?.textContent?.trim()).toBe('元素目标')
+
+      // 3. null 或断连元素或不存在的选择器均回落至 body，且不触发 Vue warn
+      bubbleApi.info('空目标回落', { anchor: { x: 80, y: 80 }, teleportTo: null, duration: 0 })
+      await flushTicks()
+      expect(document.body.querySelector(':scope > .vfk-message-bubble')?.textContent?.trim()).toBe('空目标回落')
+
+      const detached = document.createElement('div')
+      bubbleApi.info('断连目标回落', { anchor: { x: 80, y: 80 }, teleportTo: detached, duration: 0 })
+      await flushTicks()
+      expect(document.body.querySelector(':scope > .vfk-message-bubble')?.textContent?.trim()).toBe('断连目标回落')
+
+      bubbleApi.info('无效选择器回落', { anchor: { x: 80, y: 80 }, teleportTo: '#not-exist-target', duration: 0 })
+      await flushTicks()
+      expect(document.body.querySelector(':scope > .vfk-message-bubble')?.textContent?.trim()).toBe('无效选择器回落')
+
+      // 关闭态传入未挂载选择器不触发 Teleport 告警
+      bubbleApi.hide()
+      await flushTicks()
+      const closedWrapper = mountAttached(
+        defineComponent({
+          components: { VfkMessageBubble },
+          setup: () => ({ open: ref(false), point: { x: 80, y: 80 } }),
+          template: `<VfkMessageBubble v-model="open" :anchor="point" teleport-to="#missing-closed-target" message="关闭态" />`,
+        }),
+      )
+      await flushTicks()
+      expect(warnSpy).not.toHaveBeenCalled()
+      closedWrapper.unmount()
+      apiWrapper.unmount()
+    } finally {
+      warnSpy.mockRestore()
+    }
+  })
+
+  it('与模态 VfkDialog 协同时进入 Top Layer，首次 Escape 仅关闭气泡而弹窗保持打开', async () => {
+    const { VfkDialog, VfkDialogBody } = await import('../dialog')
+    const dialogOpen = ref(true)
+    const bubbleOpen = ref(false)
+    const showPopoverSpy = vi.fn()
+    const origShow = HTMLElement.prototype.showPopover
+    const origHide = HTMLElement.prototype.hidePopover
+
+    Object.defineProperty(HTMLElement.prototype, 'showPopover', {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement) {
+        if (this.classList.contains('vfk-message-bubble')) {
+          showPopoverSpy()
+        }
+      },
+    })
+    Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+      configurable: true,
+      writable: true,
+      value() {
+        // noop
+      },
+    })
+
+    try {
+      const wrapper = mountAttached(
+        defineComponent({
+          components: { VfkDialog, VfkDialogBody, VfkMessageBubble },
+          setup: () => ({ dialogOpen, bubbleOpen, point: { x: 180, y: 180 } }),
+          template: `
+            <div>
+              <VfkDialog v-model="dialogOpen" type="modal">
+                <VfkDialogBody title="编辑">
+                  <button class="inner-btn" type="button">触发</button>
+                </VfkDialogBody>
+              </VfkDialog>
+              <VfkMessageBubble v-model="bubbleOpen" :anchor="point" intent="error" :duration="0" message="弹窗提示" />
+            </div>
+          `,
+        }),
+      )
+      await flushTicks()
+
+      bubbleOpen.value = true
+      await flushTicks()
+      expect(showPopoverSpy).toHaveBeenCalledTimes(1)
+
+      const firstEsc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      document.dispatchEvent(firstEsc)
+      await flushTicks()
+      expect(bubbleOpen.value).toBe(false)
+      expect(dialogOpen.value).toBe(true)
+
+      const dialogEl = wrapper.find('fluent-dialog').element as HTMLElement & { hide?: () => void }
+      const secondEsc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+      dialogEl.dispatchEvent(secondEsc)
+      await flushTicks()
+      expect(secondEsc.defaultPrevented).toBe(false)
+      wrapper.unmount()
+    } finally {
+      if (origShow === undefined) {
+        delete (HTMLElement.prototype as { showPopover?: unknown }).showPopover
+      } else {
+        Object.defineProperty(HTMLElement.prototype, 'showPopover', {
+          configurable: true,
+          writable: true,
+          value: origShow,
+        })
+      }
+      if (origHide === undefined) {
+        delete (HTMLElement.prototype as { hidePopover?: unknown }).hidePopover
+      } else {
+        Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+          configurable: true,
+          writable: true,
+          value: origHide,
+        })
+      }
+    }
+  })
 })
