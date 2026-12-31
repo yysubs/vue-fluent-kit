@@ -538,4 +538,303 @@ describe('VfkSelect / VfkOption', () => {
     expect(switchOpts.map((o) => o.selected)).toEqual([false, true])
     switchWrapper.unmount()
   })
+
+  function setupSelectEnterHarness(options: {
+    multiple?: boolean
+    disabled?: boolean
+    modelValue?: SelectModelValue
+  } = {}) {
+    const wrapper = mount(VfkSelect, {
+      props: {
+        multiple: options.multiple ?? false,
+        disabled: options.disabled ?? false,
+        modelValue: options.modelValue ?? (options.multiple ? ['a'] : 'a'),
+      },
+      slots: {
+        default: () => [
+          h(VfkOption, { value: 'a' }, () => 'Alpha'),
+          h(VfkOption, { value: 'b' }, () => 'Beta'),
+        ],
+      },
+      attachTo: document.body,
+    })
+
+    const dropdown = wrapper.find('fluent-dropdown').element as HTMLElement & {
+      open?: boolean
+      value: string | null
+      control?: HTMLElement | null
+      listbox?: HTMLElement & {
+        showPopover?: () => void
+        hidePopover?: () => void
+        togglePopover?: (options?: boolean) => boolean
+      }
+      selectOption?: (index?: number, shouldEmit?: boolean) => void
+    }
+    const listbox = wrapper.find('fluent-listbox').element as HTMLElement & {
+      showPopover?: () => void
+      hidePopover?: () => void
+      togglePopover?: (options?: boolean) => boolean
+    }
+    const control = document.createElement('button')
+    control.setAttribute('type', 'button')
+    control.setAttribute('slot', 'control')
+    control.setAttribute('aria-expanded', 'false')
+    dropdown.querySelectorAll('button[slot="control"]').forEach((node) => node.remove())
+    dropdown.appendChild(control)
+
+    let openState = false
+    let currentValue = options.multiple ? 'a' : 'a'
+    const emitBeforeToggle = (newState: 'open' | 'closed') => {
+      listbox.dispatchEvent(Object.assign(new Event('beforetoggle'), { newState }))
+    }
+    const emitToggle = (newState: 'open' | 'closed') => {
+      listbox.dispatchEvent(Object.assign(new Event('toggle'), { newState }))
+    }
+    const showPopover = vi.fn(() => {
+      openState = true
+      emitBeforeToggle('open')
+      emitToggle('open')
+    })
+    const hidePopover = vi.fn(() => {
+      openState = false
+      emitBeforeToggle('closed')
+      emitToggle('closed')
+    })
+    const togglePopover = vi.fn(() => {
+      if (openState) {
+        hidePopover()
+      } else {
+        showPopover()
+      }
+      return openState
+    })
+    const hostClickSpy = vi.fn(() => {
+      if (options.disabled) {
+        return
+      }
+      togglePopover()
+    })
+
+    listbox.showPopover = showPopover
+    listbox.hidePopover = hidePopover
+    listbox.togglePopover = togglePopover
+    Object.defineProperty(dropdown, 'control', { configurable: true, writable: true, value: control })
+    Object.defineProperty(dropdown, 'listbox', { configurable: true, get: () => listbox })
+    Object.defineProperty(dropdown, 'value', { configurable: true, get: () => currentValue })
+    Object.defineProperty(dropdown, 'open', {
+      configurable: true,
+      get: () => openState,
+      set: (val: boolean) => {
+        openState = val
+      },
+    })
+    dropdown.selectOption = vi.fn(() => {
+      currentValue = 'b'
+    })
+    dropdown.addEventListener('click', hostClickSpy)
+
+    return {
+      wrapper,
+      dropdown,
+      listbox,
+      control,
+      showPopover,
+      hidePopover,
+      togglePopover,
+      hostClickSpy,
+      getOpen: () => openState,
+      setOpen: (val: boolean) => {
+        openState = val
+        control.setAttribute('aria-expanded', val ? 'true' : 'false')
+      },
+    }
+  }
+
+  it('收起态按 Enter 阻止原生合成 click 并保持展开与 aria-expanded="true"', async () => {
+    const h = setupSelectEnterHarness()
+    try {
+      h.dropdown.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !h.getOpen()) {
+          h.showPopover()
+        }
+      })
+
+      const keydown = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+      h.control.dispatchEvent(keydown)
+      expect(keydown.defaultPrevented).toBe(true)
+      expect(h.showPopover).toHaveBeenCalledTimes(1)
+      expect(h.getOpen()).toBe(true)
+      expect(h.control.getAttribute('aria-expanded')).toBe('true')
+
+      const keypress = new KeyboardEvent('keypress', { key: 'Enter', bubbles: true, cancelable: true })
+      h.control.dispatchEvent(keypress)
+      expect(keypress.defaultPrevented).toBe(true)
+
+      const syntheticClick = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 })
+      h.control.dispatchEvent(syntheticClick)
+      expect(syntheticClick.defaultPrevented).toBe(true)
+      expect(h.hostClickSpy).not.toHaveBeenCalled()
+      expect(h.togglePopover).not.toHaveBeenCalled()
+      expect(h.getOpen()).toBe(true)
+      expect(h.control.getAttribute('aria-expanded')).toBe('true')
+    } finally {
+      h.wrapper.unmount()
+    }
+  })
+
+  it('展开态单选按 Enter 确认选值后同步更新 aria-expanded="false" 并阻止合成 click 重开', async () => {
+    const outerKeydownAriaStates: Array<string | null> = []
+    const onOuterKeydown = () => {
+      outerKeydownAriaStates.push(h.control.getAttribute('aria-expanded'))
+    }
+    const h = setupSelectEnterHarness()
+    document.addEventListener('keydown', onOuterKeydown)
+    try {
+      h.setOpen(true)
+      h.dropdown.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && h.getOpen()) {
+          h.dropdown.selectOption?.(1, true)
+          h.hidePopover()
+        }
+      })
+
+      const keydown = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+      h.control.dispatchEvent(keydown)
+      expect(keydown.defaultPrevented).toBe(true)
+      expect(h.hidePopover).toHaveBeenCalledTimes(1)
+      expect(h.getOpen()).toBe(false)
+      expect(outerKeydownAriaStates).toEqual(['false'])
+
+      const keypress = new KeyboardEvent('keypress', { key: 'Enter', bubbles: true, cancelable: true })
+      h.control.dispatchEvent(keypress)
+      expect(keypress.defaultPrevented).toBe(true)
+
+      const syntheticClick = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 })
+      h.control.dispatchEvent(syntheticClick)
+      expect(syntheticClick.defaultPrevented).toBe(true)
+      expect(h.hostClickSpy).not.toHaveBeenCalled()
+      expect(h.togglePopover).not.toHaveBeenCalled()
+      expect(h.getOpen()).toBe(false)
+      expect(h.control.getAttribute('aria-expanded')).toBe('false')
+    } finally {
+      document.removeEventListener('keydown', onOuterKeydown)
+      h.wrapper.unmount()
+    }
+  })
+
+  it('展开态多选按 Enter 切换选项后拦截合成 click 以保持展开', async () => {
+    const h = setupSelectEnterHarness({ multiple: true, modelValue: ['a'] })
+    try {
+      h.setOpen(true)
+      h.dropdown.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && h.getOpen()) {
+          h.dropdown.selectOption?.(1, true)
+        }
+      })
+
+      const keydown = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+      h.control.dispatchEvent(keydown)
+      expect(keydown.defaultPrevented).toBe(true)
+
+      const syntheticClick = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 })
+      h.control.dispatchEvent(syntheticClick)
+      expect(syntheticClick.defaultPrevented).toBe(true)
+      expect(h.hostClickSpy).not.toHaveBeenCalled()
+      expect(h.togglePopover).not.toHaveBeenCalled()
+      expect(h.getOpen()).toBe(true)
+      expect(h.control.getAttribute('aria-expanded')).toBe('true')
+    } finally {
+      h.wrapper.unmount()
+    }
+  })
+
+  it('正常放行鼠标点击、选项点击、keyup 与宏任务后的程序化点击、禁用态及 IME 组合态 Enter', async () => {
+    vi.useFakeTimers()
+    const h = setupSelectEnterHarness()
+    try {
+      // 1. Enter 后紧跟鼠标点击（detail: 1）正常放行
+      h.control.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+      const mouseClick = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 })
+      h.control.dispatchEvent(mouseClick)
+      expect(mouseClick.defaultPrevented).toBe(false)
+      expect(h.hostClickSpy).toHaveBeenCalledTimes(1)
+
+      // 2. Enter 后先出现 mousedown 再点击，正常放行
+      h.hostClickSpy.mockClear()
+      h.control.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+      h.control.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))
+      const clickAfterMousedown = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 })
+      h.control.dispatchEvent(clickAfterMousedown)
+      expect(clickAfterMousedown.defaultPrevented).toBe(false)
+      expect(h.hostClickSpy).toHaveBeenCalledTimes(1)
+
+      // 3. Enter 后点击选项节点正常放行
+      h.hostClickSpy.mockClear()
+      const optionEl = h.wrapper.find('fluent-option').element
+      h.control.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+      const optionClick = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 })
+      optionEl.dispatchEvent(optionClick)
+      expect(optionClick.defaultPrevented).toBe(false)
+      expect(h.hostClickSpy).toHaveBeenCalledTimes(1)
+
+      // 4. keyup(Enter) 之后的程序化 click(detail: 0) 正常放行
+      h.hostClickSpy.mockClear()
+      h.control.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+      h.control.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', bubbles: true, cancelable: true }))
+      const clickAfterKeyup = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 })
+      h.control.dispatchEvent(clickAfterKeyup)
+      expect(clickAfterKeyup.defaultPrevented).toBe(false)
+      expect(h.hostClickSpy).toHaveBeenCalledTimes(1)
+
+      // 5. 下一宏任务后的程序化 click(detail: 0) 正常放行
+      h.hostClickSpy.mockClear()
+      h.control.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+      vi.runAllTimers()
+      const clickNextTask = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 })
+      h.control.dispatchEvent(clickNextTask)
+      expect(clickNextTask.defaultPrevented).toBe(false)
+      expect(h.hostClickSpy).toHaveBeenCalledTimes(1)
+
+      // 6. IME 组合态（isComposing / keyCode: 229）不阻止默认行为且不触发合成 click 拦截
+      h.setOpen(false)
+      h.hostClickSpy.mockClear()
+      const composingEnter = new KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+        isComposing: true,
+      })
+      h.control.dispatchEvent(composingEnter)
+      expect(composingEnter.defaultPrevented).toBe(false)
+
+      h.setOpen(false)
+      const keyCodeEnter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+      Object.defineProperty(keyCodeEnter, 'keyCode', { value: 229 })
+      h.control.dispatchEvent(keyCodeEnter)
+      expect(keyCodeEnter.defaultPrevented).toBe(false)
+      const afterImeClick = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 })
+      h.control.dispatchEvent(afterImeClick)
+      expect(afterImeClick.defaultPrevented).toBe(false)
+      expect(h.hostClickSpy).toHaveBeenCalledTimes(1)
+
+      // 7. 卸载时清理挂起的定时器
+      h.control.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+      expect(vi.getTimerCount()).toBe(1)
+      h.wrapper.unmount()
+      expect(vi.getTimerCount()).toBe(0)
+
+      // 8. 禁用态 Enter 正常放行
+      const disabledHarness = setupSelectEnterHarness({ disabled: true })
+      try {
+        const disabledEnter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+        disabledHarness.control.dispatchEvent(disabledEnter)
+        expect(disabledEnter.defaultPrevented).toBe(false)
+      } finally {
+        disabledHarness.wrapper.unmount()
+      }
+    } finally {
+      vi.useRealTimers()
+      h.wrapper.unmount()
+    }
+  })
 })

@@ -16,6 +16,7 @@ type OptionEl = HTMLElement & {
 type DropdownEl = HTMLElement & {
   value: string | null
   open?: boolean
+  control?: HTMLInputElement | null
   listbox?: HTMLElement
   enabledOptions?: OptionEl[]
   selectOption?: (index?: number, shouldEmit?: boolean) => void
@@ -30,6 +31,11 @@ function replaceControlInput(dropdown: HTMLElement) {
   const input = document.createElement('input')
   input.setAttribute('slot', 'control')
   dropdown.appendChild(input)
+  Object.defineProperty(dropdown, 'control', {
+    configurable: true,
+    writable: true,
+    value: input,
+  })
   return input
 }
 
@@ -854,5 +860,154 @@ describe('VfkCombobox', () => {
 
     innerListbox.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'closed' }))
     nestedWrapper.unmount()
+  })
+
+  it('freeform 挂载时 listbox 已就绪但 control 未就绪，不调用 selectOption 且保留观察器直至 control 就绪', async () => {
+    for (const initialValue of ['', '自定义文本']) {
+      const wrapper = mount(VfkCombobox, {
+        props: {
+          freeform: true,
+          filter: false,
+          modelValue: initialValue,
+        },
+        slots: {
+          default: () => [h(VfkOption, { value: 'p1', text: 'Preset 1' }, () => 'Preset 1')],
+        },
+        attachTo: document.body,
+      })
+
+      const dropdown = wrapper.find('fluent-dropdown').element as DropdownEl
+      const listbox = wrapper.find('fluent-listbox').element
+      const options = wrapper.findAll('fluent-option').map((o) => o.element as OptionEl)
+      const freeformOption = options[0]
+      freeformOption.freeform = true
+      const selectOption = vi.fn(function (this: DropdownEl) {
+        // 复现底层 updateFreeformOption 默认读取 this.control.value
+        void this.control!.value
+      })
+      Object.defineProperty(dropdown, 'listbox', {
+        configurable: true,
+        writable: true,
+        value: listbox,
+      })
+      Object.defineProperty(dropdown, 'enabledOptions', {
+        configurable: true,
+        get: () => options,
+      })
+      Object.defineProperty(dropdown, 'selectOption', {
+        configurable: true,
+        value: selectOption,
+      })
+      Object.defineProperty(dropdown, 'control', {
+        configurable: true,
+        writable: true,
+        value: undefined,
+      })
+
+      // whenDefined 触发 checkHostReady 时 control 仍未就绪，不应抛出异常也不应调用 selectOption
+      await customElements.whenDefined('fluent-dropdown')
+      await nextTick()
+      await Promise.resolve()
+      expect(selectOption).not.toHaveBeenCalled()
+      if (initialValue === '自定义文本') {
+        expect(freeformOption.value).toBe('自定义文本')
+        expect(freeformOption.selected).toBe(true)
+      }
+
+      // 随后挂接 control 并触发 MutationObserver，安全调用 selectOption 后断开观察器
+      const input = replaceControlInput(dropdown)
+      await nextTick()
+      await Promise.resolve()
+      expect(selectOption).toHaveBeenCalledTimes(1)
+      if (initialValue === '自定义文本') {
+        expect(input.value).toBe('自定义文本')
+      }
+
+      // 观察器已断开，后续新增子节点不再重复触发 selectOption
+      const marker = document.createElement('span')
+      dropdown.appendChild(marker)
+      await nextTick()
+      await Promise.resolve()
+      expect(selectOption).toHaveBeenCalledTimes(1)
+
+      wrapper.unmount()
+    }
+  })
+
+  it('freeform + :filter="false" 真实挂载到 document.body 全程无未捕获异常', async () => {
+    const val = ref('')
+    const wrapper = mount(
+      defineComponent({
+        components: { VfkCombobox, VfkOption },
+        setup: () => ({ val }),
+        template: `
+          <VfkCombobox v-model="val" freeform :filter="false">
+            <VfkOption value="p1" text="Preset 1">Preset 1</VfkOption>
+          </VfkCombobox>
+        `,
+      }),
+      { attachTo: document.body },
+    )
+
+    await customElements.whenDefined('fluent-dropdown')
+    await nextTick()
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(wrapper.find('fluent-dropdown').exists()).toBe(true)
+    expect(wrapper.find('fluent-option[freeform]').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('空输入按 Enter 清空值时，control 未就绪不调用 selectOption 并直接清除选项选中态', async () => {
+    const wrapper = mount(VfkCombobox, {
+      props: {
+        modelValue: 'vue',
+        'onUpdate:modelValue': (val: string) => {
+          void wrapper.setProps({ modelValue: val })
+        },
+      },
+      slots: {
+        default: () => [
+          h(VfkOption, { value: 'vue' }, () => 'Vue'),
+          h(VfkOption, { value: 'react' }, () => 'React'),
+        ],
+      },
+    })
+
+    const dropdown = wrapper.find('fluent-dropdown').element as DropdownEl
+    const listbox = wrapper.find('fluent-listbox').element
+    const options = wrapper.findAll('fluent-option').map((o) => o.element as OptionEl)
+    const selectOption = vi.fn(function (this: DropdownEl) {
+      void this.control!.value
+    })
+    Object.defineProperty(dropdown, 'listbox', {
+      configurable: true,
+      writable: true,
+      value: listbox,
+    })
+    Object.defineProperty(dropdown, 'enabledOptions', { configurable: true, get: () => options })
+    Object.defineProperty(dropdown, 'selectOption', { configurable: true, value: selectOption })
+
+    const input = replaceControlInput(dropdown)
+    await nextTick()
+    await Promise.resolve()
+    // 清理 setup 阶段 control 就绪时产生的调用计数，聚焦验证后续 control 未就绪时的 Enter 分支
+    selectOption.mockClear()
+
+    // 模拟绑定监听后底层 control 引用尚未写入或已被置空
+    Object.defineProperty(dropdown, 'control', {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    })
+    options[0].selected = true
+    input.value = ''
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await nextTick()
+
+    expect(selectOption).not.toHaveBeenCalled()
+    expect(options.every((opt) => !opt.selected)).toBe(true)
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([''])
+    expect(wrapper.emitted('change')?.[0]?.[0]).toBe('')
   })
 })

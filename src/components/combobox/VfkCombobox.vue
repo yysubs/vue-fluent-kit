@@ -27,6 +27,7 @@ interface FluentOptionElement extends HTMLElement {
 interface FluentDropdownElement extends HTMLElement {
   value: string | null
   open?: boolean
+  control?: HTMLInputElement | null
   listbox?: HTMLElement & { hidePopover?: () => void }
   enabledOptions?: FluentOptionElement[]
   selectOption: (index?: number, shouldEmit?: boolean) => void
@@ -156,7 +157,7 @@ function syncSelectedValue() {
   if (value === undefined || !el.value) {
     return
   }
-  if (el.value.listbox) {
+  if (el.value.listbox && el.value.control) {
     const enabled = el.value.enabledOptions ?? []
     let idx = enabled.findIndex((option) => !isFreeformOption(option) && option.value === value)
     let matchedFreeform = false
@@ -170,7 +171,7 @@ function syncSelectedValue() {
     }
     el.value.selectOption(idx, false)
     if (matchedFreeform) {
-      const control = getControl()
+      const control = getControl() ?? el.value.control
       if (control && control.value !== value) {
         control.value = value
       }
@@ -232,8 +233,12 @@ function handleControlKeydown(event: KeyboardEvent) {
     event.stopPropagation()
     if (currentValue.value && !props.disabled) {
       uncontrolledValue.value = ''
-      if (el.value?.listbox) {
+      if (el.value?.listbox && el.value.control) {
         el.value.selectOption(-1, false)
+      } else {
+        for (const option of getOptions()) {
+          option.selected = false
+        }
       }
       emit('update:modelValue', '')
       emit('change', '', event)
@@ -278,13 +283,17 @@ function disconnectHostObserver() {
   hostObserver = null
 }
 
+function isHostReady() {
+  return Boolean(el.value?.listbox && el.value.control && boundControl)
+}
+
 function checkHostReady() {
   if (isUnmounted || !el.value) {
     return
   }
   bindControlListeners()
   syncSelectedValue()
-  if (el.value.listbox && boundControl) {
+  if (isHostReady()) {
     disconnectHostObserver()
   }
 }
@@ -292,7 +301,7 @@ function checkHostReady() {
 onMounted(() => {
   bindControlListeners()
   syncSelectedValue()
-  if (el.value && !(el.value.listbox && boundControl)) {
+  if (el.value && !isHostReady()) {
     if (typeof MutationObserver !== 'undefined') {
       hostObserver = new MutationObserver(checkHostReady)
       hostObserver.observe(el.value, { childList: true })

@@ -194,14 +194,14 @@ export interface DemoControlsMessages {
     cardRichTitle: string
     cardRichDesc: string
     cardDisabledTitle: string
-    optProd: string
-    optProdDesc: string
-    optStaging: string
-    optStagingDesc: string
-    optDev: string
-    optDevDesc: string
-    optLegacy: string
-    optLegacyDesc: string
+    optOverview: string
+    optOverviewDesc: string
+    optComponents: string
+    optComponentsDesc: string
+    optTokens: string
+    optTokensDesc: string
+    optArchive: string
+    optArchiveDesc: string
     catalogDesc: string
     apiModelValue: string
     apiMultiple: string
@@ -1823,8 +1823,8 @@ export const controlsZhCN: DemoControlsMessages = {
     secSizes: '尺寸规格',
     secMultiple: '原生多选',
     secRichDisabled: '图标描述与禁用态',
-    placeholder: '请选择部署环境…',
-    multiPlaceholder: '可同时选择多个环境…',
+    placeholder: '请选择浏览分区…',
+    multiPlaceholder: '可同时选择多个分区…',
     clearSelection: '清空选择',
     currentValue: '当前选中值',
     emptyValue: '（未选择）',
@@ -1836,14 +1836,14 @@ export const controlsZhCN: DemoControlsMessages = {
     cardRichTitle: '带图标、副标题描述与禁用选项',
     cardRichDesc: '选项包含描述时可通过 text 属性指定触发器展示的简短文案。',
     cardDisabledTitle: '整体禁用态',
-    optProd: '生产环境',
-    optProdDesc: '面向正式流量，自动启用高可用副本',
-    optStaging: '预发布环境',
-    optStagingDesc: '与生产配置一致，供上线前验收',
-    optDev: '开发环境',
-    optDevDesc: '跟随分支自动构建预览',
-    optLegacy: '旧版集群（已停用）',
-    optLegacyDesc: '仅保留历史归档，不可选择',
+    optOverview: '设计总览',
+    optOverviewDesc: '汇总色彩、圆角与层级规范',
+    optComponents: '组件目录',
+    optComponentsDesc: '按分组浏览全部交互控件',
+    optTokens: '设计令牌',
+    optTokensDesc: '查看浅色与深色语义变量对照',
+    optArchive: '归档草稿（不可选）',
+    optArchiveDesc: '仅用于演示禁用选项',
     catalogDesc: '基于 fluent-dropdown 的受控单选/多选选择器与选项插槽',
     apiModelValue: '受控选中值：单选为 string，multiple 为 true 时为 string[]',
     apiMultiple: '开启原生多选模式，v-model 与 change 事件改为 string[]',
@@ -3466,8 +3466,8 @@ export const controlsZhTW: DemoControlsMessages = {
     secSizes: '尺寸規格',
     secMultiple: '原生多選',
     secRichDisabled: '圖示描述與停用態',
-    placeholder: '請選擇部署環境…',
-    multiPlaceholder: '可同時選擇多個環境…',
+    placeholder: '請選擇瀏覽分區…',
+    multiPlaceholder: '可同時選擇多個分區…',
     clearSelection: '清空選擇',
     currentValue: '目前選取值',
     emptyValue: '（未選擇）',
@@ -3479,14 +3479,14 @@ export const controlsZhTW: DemoControlsMessages = {
     cardRichTitle: '帶圖示、副標題描述與停用選項',
     cardRichDesc: '選項包含描述時可透過 text 屬性指定觸發器顯示的簡短文案。',
     cardDisabledTitle: '整體停用態',
-    optProd: '正式環境',
-    optProdDesc: '面向正式流量，自動啟用高可用副本',
-    optStaging: '預發佈環境',
-    optStagingDesc: '與正式設定一致，供上線前驗收',
-    optDev: '開發環境',
-    optDevDesc: '跟隨分支自動建置預覽',
-    optLegacy: '舊版叢集（已停用）',
-    optLegacyDesc: '僅保留歷史封存，不可選擇',
+    optOverview: '設計總覽',
+    optOverviewDesc: '彙整色彩、圓角與層級規範',
+    optComponents: '元件目錄',
+    optComponentsDesc: '依分組瀏覽全部互動元件',
+    optTokens: '設計令牌',
+    optTokensDesc: '檢視淺色與深色語意變數對照',
+    optArchive: '封存草稿（不可選）',
+    optArchiveDesc: '僅用於示範停用選項',
     catalogDesc: '基於 fluent-dropdown 的受控單選/多選選擇器與選項插槽',
     apiModelValue: '受控選取值：單選為 string，multiple 為 true 時為 string[]',
     apiMultiple: '開啟原生多選模式，v-model 與 change 事件改為 string[]',
@@ -5109,8 +5109,8 @@ export const controlsEnUS: DemoControlsMessages = {
     secSizes: 'Sizes',
     secMultiple: 'Multiple Selection',
     secRichDisabled: 'Icons, Descriptions & Disabled',
-    placeholder: 'Select environment…',
-    multiPlaceholder: 'Select multiple environments…',
+    placeholder: 'Select section…',
+    multiPlaceholder: 'Select multiple sections…',
     clearSelection: 'Clear selection',
     currentValue: 'Selected value',
     emptyValue: '(none)',
@@ -5122,14 +5122,14 @@ export const controlsEnUS: DemoControlsMessages = {
     cardRichTitle: 'Options with Icons, Descriptions & Disabled Item',
     cardRichDesc: 'Use the text prop on VfkOption to show a concise label in the trigger when descriptions are present.',
     cardDisabledTitle: 'Disabled Select',
-    optProd: 'Production',
-    optProdDesc: 'Live traffic with automated failover replicas',
-    optStaging: 'Staging',
-    optStagingDesc: 'Mirrors production for pre-release verification',
-    optDev: 'Development',
-    optDevDesc: 'Automatic branch preview deployments',
-    optLegacy: 'Legacy cluster (deprecated)',
-    optLegacyDesc: 'Read-only archive, unavailable for selection',
+    optOverview: 'Design Overview',
+    optOverviewDesc: 'Color, corner radius, and elevation guidelines',
+    optComponents: 'Component Catalog',
+    optComponentsDesc: 'Browse all interactive controls by category',
+    optTokens: 'Design Tokens',
+    optTokensDesc: 'Inspect light and dark semantic token values',
+    optArchive: 'Archived Draft (disabled)',
+    optArchiveDesc: 'Shown disabled for demo purposes',
     catalogDesc: 'Controlled single/multi-select dropdown built on fluent-dropdown',
     apiModelValue: 'Controlled value: string in single mode, string[] when multiple is true',
     apiMultiple: 'Enables native multi-select mode; v-model and change emit string[]',

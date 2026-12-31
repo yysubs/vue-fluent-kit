@@ -16,7 +16,7 @@ interface FluentOptionElement extends HTMLElement {
 interface FluentDropdownElement extends HTMLElement {
   value: string | null
   open?: boolean
-  control?: { value?: string } | null
+  control?: (HTMLElement & { value?: string }) | { value?: string } | null
   listbox?: HTMLElement & { hidePopover?: () => void }
   options?: FluentOptionElement[]
   selectedOptions?: FluentOptionElement[]
@@ -145,6 +145,50 @@ function unregisterMutex() {
   mutexHandle = null
 }
 
+function getControlElement(): HTMLElement | null {
+  const dropdown = el.value
+  if (!dropdown) {
+    return null
+  }
+  if (dropdown.control instanceof HTMLElement) {
+    return dropdown.control
+  }
+  return dropdown.querySelector<HTMLElement>('button[slot="control"]')
+}
+
+function syncControlAriaExpanded(expanded: boolean) {
+  const control = getControlElement()
+  if (control) {
+    control.setAttribute('aria-expanded', expanded ? 'true' : 'false')
+  }
+}
+
+function isControlClickTarget(target: EventTarget | null): boolean {
+  const dropdown = el.value
+  if (!dropdown || !(target instanceof Node)) {
+    return false
+  }
+  const control = getControlElement()
+  return target === dropdown || (control !== null && (target === control || control.contains(target)))
+}
+
+let suppressEnterClick = false
+let enterClickTimer: ReturnType<typeof setTimeout> | null = null
+
+function clearEnterClickSuppress() {
+  suppressEnterClick = false
+  if (enterClickTimer !== null) {
+    clearTimeout(enterClickTimer)
+    enterClickTimer = null
+  }
+}
+
+function armEnterClickSuppress() {
+  clearEnterClickSuppress()
+  suppressEnterClick = true
+  enterClickTimer = setTimeout(clearEnterClickSuppress, 0)
+}
+
 function closeDropdown() {
   const dropdown = el.value
   if (!dropdown) {
@@ -161,11 +205,24 @@ function closeDropdown() {
   if (dropdown.open) {
     dropdown.open = false
   }
+  syncControlAriaExpanded(false)
+}
+
+function handleBeforeToggle(event: Event) {
+  const state = (event as ToggleEvent).newState
+  if (state === 'open') {
+    syncControlAriaExpanded(!props.disabled)
+    return
+  }
+  if (state === 'closed') {
+    syncControlAriaExpanded(false)
+  }
 }
 
 function handleToggle(event: Event) {
   const state = (event as ToggleEvent).newState
   if (state === 'open') {
+    syncControlAriaExpanded(!props.disabled)
     unregisterMutex()
     mutexHandle = registerOpenOverlay({
       getAnchor: () => el.value,
@@ -175,6 +232,7 @@ function handleToggle(event: Event) {
     return
   }
   if (state === 'closed') {
+    syncControlAriaExpanded(false)
     unregisterMutex()
   }
 }
@@ -182,6 +240,7 @@ function handleToggle(event: Event) {
 onMounted(() => scheduleSyncSelectedValue(false))
 onBeforeUnmount(() => {
   isUnmounted = true
+  clearEnterClickSuppress()
   unregisterMutex()
 })
 watch(() => props.modelValue, () => scheduleSyncSelectedValue(false), {
@@ -195,14 +254,53 @@ watch(isMultiple, () => scheduleSyncSelectedValue(true), {
 let escapeOpenEvent: KeyboardEvent | null = null
 
 function handleKeydownCapture(event: KeyboardEvent) {
+  if (props.disabled || isComposingKeyEvent(event)) {
+    return
+  }
+  if (event.key === 'Escape' && Boolean(el.value?.open)) {
+    escapeOpenEvent = event
+    return
+  }
+  // 阻止原生 button 在 Enter 后合成 click，避免刚展开或刚关闭的列表被 togglePopover 反转
+  if (event.key === 'Enter' && isControlClickTarget(event.target)) {
+    event.preventDefault()
+    armEnterClickSuppress()
+  }
+}
+
+function handleKeypressCapture(event: KeyboardEvent) {
   if (
-    event.key === 'Escape' &&
+    event.key === 'Enter' &&
     !props.disabled &&
     !isComposingKeyEvent(event) &&
-    Boolean(el.value?.open)
+    isControlClickTarget(event.target)
   ) {
-    escapeOpenEvent = event
+    event.preventDefault()
+    armEnterClickSuppress()
   }
+}
+
+function handleKeyupCapture(event: KeyboardEvent) {
+  if (event.key === 'Enter') {
+    clearEnterClickSuppress()
+  }
+}
+
+function handleMousedownCapture() {
+  clearEnterClickSuppress()
+}
+
+function handleClickCapture(event: MouseEvent) {
+  if (!suppressEnterClick) {
+    return
+  }
+  if (event.detail === 0 && isControlClickTarget(event.target)) {
+    clearEnterClickSuppress()
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    return
+  }
+  clearEnterClickSuppress()
 }
 
 function handleKeydown(event: KeyboardEvent) {
@@ -263,10 +361,14 @@ defineExpose({
     :required.attr="required ? '' : undefined"
     :name.attr="name"
     @keydown.capture="handleKeydownCapture"
+    @keypress.capture="handleKeypressCapture"
+    @keyup.capture="handleKeyupCapture"
+    @mousedown.capture="handleMousedownCapture"
+    @click.capture="handleClickCapture"
     @keydown="handleKeydown"
     @change="handleChange"
   >
-    <fluent-listbox @toggle="handleToggle">
+    <fluent-listbox @beforetoggle="handleBeforeToggle" @toggle="handleToggle">
       <slot />
     </fluent-listbox>
     <span v-if="$slots.indicator" slot="indicator" class="vfk-slot-inline">
