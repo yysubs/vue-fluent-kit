@@ -502,6 +502,9 @@ export interface DemoControlsMessages {
     formNamePlaceholder: string
     formNameHint: string
     formEnvLabel: string
+    formEnvProd: string
+    formEnvStaging: string
+    formEnvDev: string
     formStrategyLabel: string
     formAutoDeployLabel: string
     catalogDesc: string
@@ -2145,6 +2148,9 @@ export const controlsZhCN: DemoControlsMessages = {
     formNamePlaceholder: '输入项目名称',
     formNameHint: '将作为分支预览域名的前缀',
     formEnvLabel: '部署环境',
+    formEnvProd: '生产环境',
+    formEnvStaging: '预发布环境',
+    formEnvDev: '开发环境',
     formStrategyLabel: '构建策略',
     formAutoDeployLabel: '自动部署',
     catalogDesc: '组合标签、校验状态图标/消息、提示文案与水平/垂直布局',
@@ -3788,6 +3794,9 @@ export const controlsZhTW: DemoControlsMessages = {
     formNamePlaceholder: '輸入專案名稱',
     formNameHint: '將作為分支預覽網域的前綴',
     formEnvLabel: '部署環境',
+    formEnvProd: '正式環境',
+    formEnvStaging: '預發佈環境',
+    formEnvDev: '開發環境',
     formStrategyLabel: '建置策略',
     formAutoDeployLabel: '自動部署',
     catalogDesc: '組合標籤、校驗狀態圖示/訊息、提示文案與水平/垂直版面',
@@ -5431,6 +5440,9 @@ export const controlsEnUS: DemoControlsMessages = {
     formNamePlaceholder: 'Enter project name',
     formNameHint: 'Used as the branch preview subdomain prefix',
     formEnvLabel: 'Environment',
+    formEnvProd: 'Production',
+    formEnvStaging: 'Staging',
+    formEnvDev: 'Development',
     formStrategyLabel: 'Build strategy',
     formAutoDeployLabel: 'Auto deploy',
     catalogDesc: 'Combines label, validation icons/messages, hint & vertical/horizontal layout',

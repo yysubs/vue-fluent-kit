@@ -37,7 +37,7 @@ const disabled = ref(false)
 const showHint = ref(true)
 
 const formName = ref('vfk-preview')
-const formEnv = ref('overview')
+const formEnv = ref('prod')
 const formStrategy = ref('standard')
 const formAutoDeploy = ref(true)
 
@@ -291,9 +291,9 @@ const slotRows = computed<ApiRow[]>(() => [
 
             <VfkField :label="messages.controls.field.formEnvLabel" orientation="horizontal">
               <VfkSelect v-model="formEnv" style="width: 100%">
-                <VfkOption value="overview">{{ messages.controls.select.optOverview }}</VfkOption>
-                <VfkOption value="components">{{ messages.controls.select.optComponents }}</VfkOption>
-                <VfkOption value="tokens">{{ messages.controls.select.optTokens }}</VfkOption>
+                <VfkOption value="prod">{{ messages.controls.field.formEnvProd }}</VfkOption>
+                <VfkOption value="staging">{{ messages.controls.field.formEnvStaging }}</VfkOption>
+                <VfkOption value="dev">{{ messages.controls.field.formEnvDev }}</VfkOption>
               </VfkSelect>
             </VfkField>
 

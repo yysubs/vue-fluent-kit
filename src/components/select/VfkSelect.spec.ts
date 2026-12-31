@@ -583,7 +583,7 @@ describe('VfkSelect / VfkOption', () => {
     dropdown.appendChild(control)
 
     let openState = false
-    let currentValue = options.multiple ? 'a' : 'a'
+    let currentValue = 'a'
     const emitBeforeToggle = (newState: 'open' | 'closed') => {
       listbox.dispatchEvent(Object.assign(new Event('beforetoggle'), { newState }))
     }
