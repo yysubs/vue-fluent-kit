@@ -26,8 +26,8 @@ const tocItems = computed<TocItem[]>(() => [
   { id: 'select-api', label: 'API' },
 ])
 
-const selected = ref('prod')
-const multiSelected = ref<string[]>(['prod', 'staging'])
+const selected = ref('overview')
+const multiSelected = ref<string[]>(['overview', 'components'])
 const appearance = ref<SelectAppearance>('outline')
 const size = ref<SelectSize>('medium')
 const disabled = ref(false)
@@ -37,12 +37,12 @@ const appearances: SelectAppearance[] = ['outline', 'transparent', 'filled-darke
 const sizes: SelectSize[] = ['small', 'medium', 'large']
 
 const appearanceValues = ref<Record<SelectAppearance, string>>({
-  outline: 'prod',
-  transparent: 'staging',
-  'filled-darker': 'dev',
-  'filled-lighter': 'prod',
+  outline: 'overview',
+  transparent: 'components',
+  'filled-darker': 'tokens',
+  'filled-lighter': 'overview',
 })
-const richValue = ref('prod')
+const richValue = ref('overview')
 
 const playgroundCode = computed(() => {
   const attrs: string[] = ['v-model="selected"']
@@ -52,9 +52,9 @@ const playgroundCode = computed(() => {
   if (disabled.value) attrs.push('disabled')
   if (required.value) attrs.push('required')
   return `<VfkSelect ${attrs.join(' ')}>
-  <VfkOption value="prod">${messages.value.controls.select.optProd}</VfkOption>
-  <VfkOption value="staging">${messages.value.controls.select.optStaging}</VfkOption>
-  <VfkOption value="dev">${messages.value.controls.select.optDev}</VfkOption>
+  <VfkOption value="overview">${messages.value.controls.select.optOverview}</VfkOption>
+  <VfkOption value="components">${messages.value.controls.select.optComponents}</VfkOption>
+  <VfkOption value="tokens">${messages.value.controls.select.optTokens}</VfkOption>
 </VfkSelect>`
 })
 
@@ -67,24 +67,24 @@ const sizesCode = `<VfkSelect size="small" placeholder="Small">...</VfkSelect>
 <VfkSelect size="medium" placeholder="Medium">...</VfkSelect>
 <VfkSelect size="large" placeholder="Large">...</VfkSelect>`
 
-const multipleCode = `<VfkSelect v-model="envs" multiple placeholder="Select multiple...">
-  <VfkOption value="prod">Production</VfkOption>
-  <VfkOption value="staging">Staging</VfkOption>
-  <VfkOption value="dev">Development</VfkOption>
-  <VfkOption value="legacy" disabled>Legacy (deprecated)</VfkOption>
+const multipleCode = `<VfkSelect v-model="sections" multiple placeholder="Select multiple...">
+  <VfkOption value="overview">Design Overview</VfkOption>
+  <VfkOption value="components">Component Catalog</VfkOption>
+  <VfkOption value="tokens">Design Tokens</VfkOption>
+  <VfkOption value="archive" disabled>Archived Draft (disabled)</VfkOption>
 </VfkSelect>`
 
-const richCode = `<VfkSelect v-model="env" placeholder="Select environment">
-  <VfkOption value="prod" text="Production">
+const richCode = `<VfkSelect v-model="section" placeholder="Select section">
+  <VfkOption value="overview" text="Design Overview">
     <template #start><SparkleIcon /></template>
-    Production
-    <template #description>Live traffic cluster</template>
+    Design Overview
+    <template #description>Color, corner radius, and elevation guidelines</template>
   </VfkOption>
-  <VfkOption value="legacy" disabled>Legacy (deprecated)</VfkOption>
+  <VfkOption value="archive" disabled>Archived Draft (disabled)</VfkOption>
 </VfkSelect>`
 
-const disabledCode = `<VfkSelect model-value="prod" disabled>
-  <VfkOption value="prod">Production</VfkOption>
+const disabledCode = `<VfkSelect model-value="overview" disabled>
+  <VfkOption value="overview">Design Overview</VfkOption>
 </VfkSelect>`
 
 const selectPropRows = computed<ApiRow[]>(() => [
@@ -212,10 +212,10 @@ const optionRows = computed<ApiRow[]>(() => [
               :required="required"
               style="width: 100%; max-width: 280px"
             >
-              <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
-              <VfkOption value="staging">{{ messages.controls.select.optStaging }}</VfkOption>
-              <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
-              <VfkOption value="legacy" disabled>{{ messages.controls.select.optLegacy }}</VfkOption>
+              <VfkOption value="overview">{{ messages.controls.select.optOverview }}</VfkOption>
+              <VfkOption value="components">{{ messages.controls.select.optComponents }}</VfkOption>
+              <VfkOption value="tokens">{{ messages.controls.select.optTokens }}</VfkOption>
+              <VfkOption value="archive" disabled>{{ messages.controls.select.optArchive }}</VfkOption>
             </VfkSelect>
           </template>
 
@@ -274,9 +274,9 @@ const optionRows = computed<ApiRow[]>(() => [
               :appearance="item"
               :placeholder="item"
             >
-              <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
-              <VfkOption value="staging">{{ messages.controls.select.optStaging }}</VfkOption>
-              <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
+              <VfkOption value="overview">{{ messages.controls.select.optOverview }}</VfkOption>
+              <VfkOption value="components">{{ messages.controls.select.optComponents }}</VfkOption>
+              <VfkOption value="tokens">{{ messages.controls.select.optTokens }}</VfkOption>
             </VfkSelect>
           </div>
         </DemoCard>
@@ -290,16 +290,16 @@ const optionRows = computed<ApiRow[]>(() => [
         <DemoCard :title="messages.controls.select.cardSizesTitle" :code="sizesCode">
           <div class="demo-field-grid">
             <VfkSelect size="small" placeholder="Small">
-              <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
-              <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
+              <VfkOption value="overview">{{ messages.controls.select.optOverview }}</VfkOption>
+              <VfkOption value="tokens">{{ messages.controls.select.optTokens }}</VfkOption>
             </VfkSelect>
             <VfkSelect size="medium" placeholder="Medium">
-              <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
-              <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
+              <VfkOption value="overview">{{ messages.controls.select.optOverview }}</VfkOption>
+              <VfkOption value="tokens">{{ messages.controls.select.optTokens }}</VfkOption>
             </VfkSelect>
             <VfkSelect size="large" placeholder="Large">
-              <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
-              <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
+              <VfkOption value="overview">{{ messages.controls.select.optOverview }}</VfkOption>
+              <VfkOption value="tokens">{{ messages.controls.select.optTokens }}</VfkOption>
             </VfkSelect>
           </div>
         </DemoCard>
@@ -322,10 +322,10 @@ const optionRows = computed<ApiRow[]>(() => [
               :placeholder="messages.controls.select.multiPlaceholder"
               style="width: 100%; max-width: 320px"
             >
-              <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
-              <VfkOption value="staging">{{ messages.controls.select.optStaging }}</VfkOption>
-              <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
-              <VfkOption value="legacy" disabled>{{ messages.controls.select.optLegacy }}</VfkOption>
+              <VfkOption value="overview">{{ messages.controls.select.optOverview }}</VfkOption>
+              <VfkOption value="components">{{ messages.controls.select.optComponents }}</VfkOption>
+              <VfkOption value="tokens">{{ messages.controls.select.optTokens }}</VfkOption>
+              <VfkOption value="archive" disabled>{{ messages.controls.select.optArchive }}</VfkOption>
             </VfkSelect>
             <VfkButton appearance="outline" size="small" @click="multiSelected = []">
               {{ messages.controls.select.clearSelection }}
@@ -353,32 +353,32 @@ const optionRows = computed<ApiRow[]>(() => [
               :placeholder="messages.controls.select.placeholder"
               style="width: 100%; max-width: 320px"
             >
-              <VfkOption value="prod" :text="messages.controls.select.optProd">
+              <VfkOption value="overview" :text="messages.controls.select.optOverview">
                 <template #start><DemoIcons name="sparkle" :size="15" /></template>
-                {{ messages.controls.select.optProd }}
-                <template #description>{{ messages.controls.select.optProdDesc }}</template>
+                {{ messages.controls.select.optOverview }}
+                <template #description>{{ messages.controls.select.optOverviewDesc }}</template>
               </VfkOption>
-              <VfkOption value="staging" :text="messages.controls.select.optStaging">
+              <VfkOption value="components" :text="messages.controls.select.optComponents">
                 <template #start><DemoIcons name="layers" :size="15" /></template>
-                {{ messages.controls.select.optStaging }}
-                <template #description>{{ messages.controls.select.optStagingDesc }}</template>
+                {{ messages.controls.select.optComponents }}
+                <template #description>{{ messages.controls.select.optComponentsDesc }}</template>
               </VfkOption>
-              <VfkOption value="dev" :text="messages.controls.select.optDev">
+              <VfkOption value="tokens" :text="messages.controls.select.optTokens">
                 <template #start><DemoIcons name="code" :size="15" /></template>
-                {{ messages.controls.select.optDev }}
-                <template #description>{{ messages.controls.select.optDevDesc }}</template>
+                {{ messages.controls.select.optTokens }}
+                <template #description>{{ messages.controls.select.optTokensDesc }}</template>
               </VfkOption>
-              <VfkOption value="legacy" :text="messages.controls.select.optLegacy" disabled>
-                {{ messages.controls.select.optLegacy }}
-                <template #description>{{ messages.controls.select.optLegacyDesc }}</template>
+              <VfkOption value="archive" :text="messages.controls.select.optArchive" disabled>
+                {{ messages.controls.select.optArchive }}
+                <template #description>{{ messages.controls.select.optArchiveDesc }}</template>
               </VfkOption>
             </VfkSelect>
           </DemoCard>
 
           <DemoCard :title="messages.controls.select.cardDisabledTitle" :code="disabledCode">
-            <VfkSelect model-value="prod" disabled style="width: 100%; max-width: 280px">
-              <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
-              <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
+            <VfkSelect model-value="overview" disabled style="width: 100%; max-width: 280px">
+              <VfkOption value="overview">{{ messages.controls.select.optOverview }}</VfkOption>
+              <VfkOption value="tokens">{{ messages.controls.select.optTokens }}</VfkOption>
             </VfkSelect>
           </DemoCard>
         </div>

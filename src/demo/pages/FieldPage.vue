@@ -291,9 +291,9 @@ const slotRows = computed<ApiRow[]>(() => [
 
             <VfkField :label="messages.controls.field.formEnvLabel" orientation="horizontal">
               <VfkSelect v-model="formEnv" style="width: 100%">
-                <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
-                <VfkOption value="staging">{{ messages.controls.select.optStaging }}</VfkOption>
-                <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
+                <VfkOption value="prod">{{ messages.controls.field.formEnvProd }}</VfkOption>
+                <VfkOption value="staging">{{ messages.controls.field.formEnvStaging }}</VfkOption>
+                <VfkOption value="dev">{{ messages.controls.field.formEnvDev }}</VfkOption>
               </VfkSelect>
             </VfkField>
 

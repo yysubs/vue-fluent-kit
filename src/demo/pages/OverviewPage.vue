@@ -172,7 +172,7 @@ const miniToggle = ref(true)
 const miniInput = ref('')
 const miniCombobox = ref('vue')
 const miniSearch = ref('Fluent 2')
-const miniSelect = ref('prod')
+const miniSelect = ref('overview')
 const miniSwatch = ref('#0f6cbd')
 const miniChecked = ref(true)
 const miniSwitch = ref(true)
@@ -1014,9 +1014,9 @@ function scrollToSection(id: string) {
                 :placeholder="messages.controls.select.placeholder"
                 style="width: 100%; max-width: 240px"
               >
-                <VfkOption value="prod">{{ messages.controls.select.optProd }}</VfkOption>
-                <VfkOption value="staging">{{ messages.controls.select.optStaging }}</VfkOption>
-                <VfkOption value="dev">{{ messages.controls.select.optDev }}</VfkOption>
+                <VfkOption value="overview">{{ messages.controls.select.optOverview }}</VfkOption>
+                <VfkOption value="components">{{ messages.controls.select.optComponents }}</VfkOption>
+                <VfkOption value="tokens">{{ messages.controls.select.optTokens }}</VfkOption>
               </VfkSelect>
             </div>
             <div class="demo-catalog-card__body">
