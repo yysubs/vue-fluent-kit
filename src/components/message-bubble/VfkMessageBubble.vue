@@ -69,7 +69,7 @@ const hasValidAnchor = computed(() => {
   return resolveAnchorRect(props.anchor) !== null
 })
 
-const resolvedTeleportTarget = computed<string | HTMLElement>(() => {
+function resolveTeleportTarget(): string | HTMLElement {
   const target = props.teleportTo
   if (typeof HTMLElement !== 'undefined' && target instanceof HTMLElement) {
     return target.isConnected ? target : 'body'
@@ -85,7 +85,7 @@ const resolvedTeleportTarget = computed<string | HTMLElement>(() => {
     return 'body'
   }
   return 'body'
-})
+}
 
 const resolvedRole = computed<MessageBubbleRole>(() => {
   if (props.role) {
@@ -103,6 +103,7 @@ let resizeObserver: ResizeObserver | undefined
 let escapeHandle: EscapeLayerHandle | null = null
 let interactListenersAttached = false
 let lifecycleToken = 0
+let pendingOpenToken = 0
 
 function supportsPopoverApi(el: HTMLElement): boolean {
   return typeof el.showPopover === 'function' && typeof el.hidePopover === 'function'
@@ -180,6 +181,7 @@ function scheduleAutoClose() {
 }
 
 function close(reason: MessageBubbleCloseReason = 'programmatic') {
+  pendingOpenToken = 0
   clearAutoClose()
   closePopoverLayer()
   detachAllListeners()
@@ -337,22 +339,33 @@ watch(
     let cancelled = false
     onCleanup(() => {
       cancelled = true
+      if (pendingOpenToken === token) {
+        pendingOpenToken = 0
+      }
     })
     if (!open || !valid) {
+      pendingOpenToken = 0
       clearAutoClose()
       closePopoverLayer()
       detachAllListeners()
       positionStyle.value = { top: '0px', left: '0px', visibility: 'hidden' }
       return
     }
+    pendingOpenToken = token
     await nextTick()
     if (cancelled || token !== lifecycleToken || !props.modelValue || !hasValidAnchor.value) {
+      if (pendingOpenToken === token) {
+        pendingOpenToken = 0
+      }
       return
     }
     // 先进入 Top Layer，再读取真实尺寸并展示，避免被模态 dialog 遮挡或测量失准
     openPopoverLayer()
     updatePosition()
     attachPositionListeners()
+    if (pendingOpenToken === token) {
+      pendingOpenToken = 0
+    }
     syncEscapeLayer()
     scheduleAutoClose()
     // 延后一轮微任务再绑定全局交互监听，避免触发气泡的当次点击或按键误关气泡
@@ -379,7 +392,7 @@ watch(
       props.triggerKey,
     ] as const,
   async ([anchor, , , , teleport, teleportTo, , , triggerKey], previous, onCleanup) => {
-    if (!props.modelValue || !hasValidAnchor.value) {
+    if (!props.modelValue || !hasValidAnchor.value || pendingOpenToken === lifecycleToken) {
       return
     }
     const token = lifecycleToken
@@ -395,10 +408,8 @@ watch(
       !previous || teleport !== previous[4] || teleportTo !== previous[5]
     const triggerChanged =
       !previous || anchor !== previous[0] || triggerKey !== previous[8]
-    if (teleportChanged) {
-      openPopoverLayer(false)
-    } else if (triggerChanged) {
-      openPopoverLayer(true)
+    if (teleportChanged || triggerChanged) {
+      openPopoverLayer(triggerChanged)
     }
     updatePosition()
     if (!previous || anchor !== previous[0] || teleportChanged) {
@@ -426,6 +437,7 @@ watch(
 
 onBeforeUnmount(() => {
   lifecycleToken += 1
+  pendingOpenToken = 0
   clearAutoClose()
   closePopoverLayer()
   detachAllListeners()
@@ -439,7 +451,7 @@ defineExpose({
 </script>
 
 <template>
-  <Teleport v-if="hasValidAnchor" :to="resolvedTeleportTarget" :disabled="!teleport">
+  <Teleport v-if="hasValidAnchor" :to="resolveTeleportTarget()" :disabled="!teleport">
     <div
       ref="surfaceEl"
       popover="manual"

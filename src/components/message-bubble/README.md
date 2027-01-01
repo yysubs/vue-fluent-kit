@@ -41,7 +41,7 @@
   - `duration?: number`（自动关闭时长，单位 `ms`，默认 `1800`，`0` 为不自动关闭）
   - `closeOnInteract?: boolean`（默认 `true`）
   - `closeOnEscape?: boolean`（默认 `true`）
-  - `teleport?: boolean`（是否挂载到 `body`，默认 `true`）
+  - `teleport?: boolean`（是否挂载到目标容器，默认 `true`）
   - `teleportTo?: string | HTMLElement | null`（自定义挂载目标选择器或 DOM 元素；未指定或目标不可用时回落至 `'body'`，仅在 `teleport` 为 `true` 时生效）
   - `role?: 'status' | 'alert'`（未传入时 `warning` / `error` 为 `'alert'`，其余为 `'status'`）
   - `surfaceClass?: MessageBubbleSurfaceClass`（附加到气泡表面元素的类名）

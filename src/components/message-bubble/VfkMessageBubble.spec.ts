@@ -573,4 +573,136 @@ describe('VfkMessageBubble / useMessageBubble', () => {
       }
     }
   })
+
+  it('固定 teleportTo 选择器在目标容器动态挂载与卸载时实时解析并安全回落 body', async () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const container = document.createElement('div')
+    container.id = 'dynamic-bubble-target'
+    const open = ref(false)
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkMessageBubble },
+        setup: () => ({ open, point: { x: 80, y: 80 } }),
+        template: `<VfkMessageBubble v-model="open" :anchor="point" teleport-to="#dynamic-bubble-target" :duration="0" message="动态目标" />`,
+      }),
+    )
+
+    try {
+      // 1. 目标尚未挂载时回落到 body
+      open.value = true
+      await flushTicks()
+      expect(document.body.querySelector(':scope > .vfk-message-bubble')?.textContent?.trim()).toBe('动态目标')
+      expect(container.querySelector('.vfk-message-bubble')).toBeNull()
+
+      // 2. 关闭后挂载目标，再次打开应进入目标容器
+      open.value = false
+      await flushTicks()
+      document.body.appendChild(container)
+      open.value = true
+      await flushTicks()
+      expect(container.querySelector('.vfk-message-bubble')?.textContent?.trim()).toBe('动态目标')
+      expect(document.body.querySelector(':scope > .vfk-message-bubble')).toBeNull()
+
+      // 3. 关闭后移除目标，再次打开应安全回落 body 且不触发 Vue warn
+      open.value = false
+      await flushTicks()
+      container.remove()
+      open.value = true
+      await flushTicks()
+      expect(document.body.querySelector(':scope > .vfk-message-bubble')?.textContent?.trim()).toBe('动态目标')
+      expect(warnSpy).not.toHaveBeenCalled()
+    } finally {
+      wrapper.unmount()
+      container.remove()
+      warnSpy.mockRestore()
+    }
+  })
+
+  it('useMessageBubble 首次打开仅调用一次 showPopover，打开态切换无效 teleportTo 并重触发时仍重新置顶', async () => {
+    const callOrder: string[] = []
+    let popoverOpen = false
+    const origShow = HTMLElement.prototype.showPopover
+    const origHide = HTMLElement.prototype.hidePopover
+    const origMatches = HTMLElement.prototype.matches
+
+    Object.defineProperty(HTMLElement.prototype, 'showPopover', {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement) {
+        if (this.classList.contains('vfk-message-bubble')) {
+          callOrder.push(`show:${this.style.visibility}`)
+          popoverOpen = true
+        }
+      },
+    })
+    Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement) {
+        if (this.classList.contains('vfk-message-bubble')) {
+          callOrder.push('hide')
+          popoverOpen = false
+        }
+      },
+    })
+    Object.defineProperty(HTMLElement.prototype, 'matches', {
+      configurable: true,
+      writable: true,
+      value(this: HTMLElement, selector: string) {
+        if (selector === ':popover-open' && this.classList.contains('vfk-message-bubble')) {
+          return popoverOpen
+        }
+        return origMatches ? origMatches.call(this, selector) : false
+      },
+    })
+
+    const bubbleApi = useMessageBubble()
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkMessageBubble },
+        setup: () => ({ bubbleProps: bubbleApi.bubbleProps }),
+        template: `<VfkMessageBubble v-bind="bubbleProps" />`,
+      }),
+    )
+
+    try {
+      await flushTicks()
+
+      // 关闭态首次打开仅触发一次 showPopover
+      bubbleApi.info('首次打开', { anchor: { x: 90, y: 90 }, teleportTo: '#missing-a', duration: 0 })
+      await flushTicks()
+      expect(callOrder).toEqual(['show:hidden'])
+
+      // 打开态在两个均不可用的选择器间切换并重触发（均回落 body，节点未移动），仍需先 hide 再 show 重新置顶
+      callOrder.length = 0
+      bubbleApi.info('再次触发', { anchor: { x: 100, y: 100 }, teleportTo: '#missing-b', duration: 0 })
+      await flushTicks()
+      expect(callOrder).toEqual(['hide', 'show:visible'])
+    } finally {
+      wrapper.unmount()
+      if (origShow === undefined) {
+        delete (HTMLElement.prototype as { showPopover?: unknown }).showPopover
+      } else {
+        Object.defineProperty(HTMLElement.prototype, 'showPopover', {
+          configurable: true,
+          writable: true,
+          value: origShow,
+        })
+      }
+      if (origHide === undefined) {
+        delete (HTMLElement.prototype as { hidePopover?: unknown }).hidePopover
+      } else {
+        Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+          configurable: true,
+          writable: true,
+          value: origHide,
+        })
+      }
+      Object.defineProperty(HTMLElement.prototype, 'matches', {
+        configurable: true,
+        writable: true,
+        value: origMatches,
+      })
+    }
+  })
 })
