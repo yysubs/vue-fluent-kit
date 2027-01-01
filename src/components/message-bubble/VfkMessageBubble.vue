@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, Teleport, watch } from 'vue'
 import {
   isComposingKeyEvent,
+  matchesPopoverOpen,
   registerEscapeLayer,
   type EscapeLayerHandle,
 } from '../../utils/escape-stack'
@@ -33,6 +34,7 @@ const props = withDefaults(defineProps<VfkMessageBubbleProps>(), {
   closeOnInteract: true,
   closeOnEscape: true,
   teleport: true,
+  teleportTo: undefined,
   role: undefined,
   surfaceClass: undefined,
   surfaceStyle: undefined,
@@ -67,6 +69,24 @@ const hasValidAnchor = computed(() => {
   return resolveAnchorRect(props.anchor) !== null
 })
 
+function resolveTeleportTarget(): string | HTMLElement {
+  const target = props.teleportTo
+  if (typeof HTMLElement !== 'undefined' && target instanceof HTMLElement) {
+    return target.isConnected ? target : 'body'
+  }
+  if (typeof target === 'string') {
+    const trimmed = target.trim()
+    if (!trimmed) {
+      return 'body'
+    }
+    if (typeof document === 'undefined' || document.querySelector(trimmed)) {
+      return trimmed
+    }
+    return 'body'
+  }
+  return 'body'
+}
+
 const resolvedRole = computed<MessageBubbleRole>(() => {
   if (props.role) {
     return props.role
@@ -83,6 +103,50 @@ let resizeObserver: ResizeObserver | undefined
 let escapeHandle: EscapeLayerHandle | null = null
 let interactListenersAttached = false
 let lifecycleToken = 0
+let pendingOpenToken = 0
+
+function supportsPopoverApi(el: HTMLElement): boolean {
+  return typeof el.showPopover === 'function' && typeof el.hidePopover === 'function'
+}
+
+function openPopoverLayer(forcePromote = false) {
+  const surface = surfaceEl.value
+  if (!surface || !surface.isConnected || !supportsPopoverApi(surface)) {
+    return
+  }
+  const openState = matchesPopoverOpen(surface)
+  if (openState === true) {
+    if (!forcePromote) {
+      return
+    }
+    // 先隐藏再显示，确保复用的气泡重新进入 Top Layer 最顶层（高于新打开的模态 dialog）
+    try {
+      surface.hidePopover()
+    } catch {
+      // 忽略原生 popover 状态切换瞬间的异常
+    }
+  }
+  try {
+    surface.showPopover()
+  } catch {
+    // 兼容不支持手动 popover 或节点刚断开连接的运行环境
+  }
+}
+
+function closePopoverLayer() {
+  const surface = surfaceEl.value
+  if (!surface || !supportsPopoverApi(surface)) {
+    return
+  }
+  if (matchesPopoverOpen(surface) === false) {
+    return
+  }
+  try {
+    surface.hidePopover()
+  } catch {
+    // 忽略原生 popover 已处于关闭态时抛出的异常
+  }
+}
 
 function resolveDuration(): number {
   const value = props.duration
@@ -117,7 +181,9 @@ function scheduleAutoClose() {
 }
 
 function close(reason: MessageBubbleCloseReason = 'programmatic') {
+  pendingOpenToken = 0
   clearAutoClose()
+  closePopoverLayer()
   detachAllListeners()
   if (!props.modelValue) {
     return
@@ -273,19 +339,33 @@ watch(
     let cancelled = false
     onCleanup(() => {
       cancelled = true
+      if (pendingOpenToken === token) {
+        pendingOpenToken = 0
+      }
     })
     if (!open || !valid) {
+      pendingOpenToken = 0
       clearAutoClose()
+      closePopoverLayer()
       detachAllListeners()
       positionStyle.value = { top: '0px', left: '0px', visibility: 'hidden' }
       return
     }
+    pendingOpenToken = token
     await nextTick()
     if (cancelled || token !== lifecycleToken || !props.modelValue || !hasValidAnchor.value) {
+      if (pendingOpenToken === token) {
+        pendingOpenToken = 0
+      }
       return
     }
+    // 先进入 Top Layer，再读取真实尺寸并展示，避免被模态 dialog 遮挡或测量失准
+    openPopoverLayer()
     updatePosition()
     attachPositionListeners()
+    if (pendingOpenToken === token) {
+      pendingOpenToken = 0
+    }
     syncEscapeLayer()
     scheduleAutoClose()
     // 延后一轮微任务再绑定全局交互监听，避免触发气泡的当次点击或按键误关气泡
@@ -306,12 +386,13 @@ watch(
       props.offset,
       props.withArrow,
       props.teleport,
+      props.teleportTo,
       props.message,
       props.intent,
       props.triggerKey,
     ] as const,
-  async ([anchor, , , , teleport], previous, onCleanup) => {
-    if (!props.modelValue || !hasValidAnchor.value) {
+  async ([anchor, , , , teleport, teleportTo, , , triggerKey], previous, onCleanup) => {
+    if (!props.modelValue || !hasValidAnchor.value || pendingOpenToken === lifecycleToken) {
       return
     }
     const token = lifecycleToken
@@ -323,8 +404,15 @@ watch(
     if (cancelled || token !== lifecycleToken || !props.modelValue || !hasValidAnchor.value) {
       return
     }
+    const teleportChanged =
+      !previous || teleport !== previous[4] || teleportTo !== previous[5]
+    const triggerChanged =
+      !previous || anchor !== previous[0] || triggerKey !== previous[8]
+    if (teleportChanged || triggerChanged) {
+      openPopoverLayer(triggerChanged)
+    }
     updatePosition()
-    if (!previous || anchor !== previous[0] || teleport !== previous[4]) {
+    if (!previous || anchor !== previous[0] || teleportChanged) {
       attachPositionListeners()
     }
   },
@@ -349,7 +437,9 @@ watch(
 
 onBeforeUnmount(() => {
   lifecycleToken += 1
+  pendingOpenToken = 0
   clearAutoClose()
+  closePopoverLayer()
   detachAllListeners()
 })
 
@@ -361,10 +451,10 @@ defineExpose({
 </script>
 
 <template>
-  <Teleport to="body" :disabled="!teleport">
+  <Teleport v-if="hasValidAnchor" :to="resolveTeleportTarget()" :disabled="!teleport">
     <div
-      v-if="hasValidAnchor"
       ref="surfaceEl"
+      popover="manual"
       :role="resolvedRole"
       :aria-live="liveMode"
       :aria-label="ariaLabel"

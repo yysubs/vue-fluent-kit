@@ -18,7 +18,7 @@
   - `default`：触发元素（按钮、图标等），会被自动注入 `id` 作为锚点
   - `content`：富文本提示内容（优先于 `text`）
 - **Expose**：`{ el, anchorId }`
-- **说明**：提示通过原生 Popover 与 CSS Anchor Positioning 定位，同一页面可放多个；组件卸载时会自动移除锚点上的 `aria-describedby` 与事件监听。
+- **说明**：提示通过原生 Popover 与 CSS Anchor Positioning 定位，同一页面可放多个；在不支持 CSS Anchor Positioning 且未加载 `window.CSS_ANCHOR_POLYFILL` 的浏览器中自动降级为基于锚点矩形的视口定位计算，避免死循环。快速移入/移出、失焦或卸载时自动取消待执行定时器，并在关闭前检查弹出层状态；组件卸载时会自动移除锚点上的 `aria-describedby` 与事件监听。
 
 ## 可访问性与手动验证
 

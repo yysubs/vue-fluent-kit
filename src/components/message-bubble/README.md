@@ -14,7 +14,7 @@
   - `warning`：`colorStatusWarningBackground1` 底色、`colorStatusWarningForeground1` 文字、`colorStatusWarningBorder1` 边框，内置警告图标。
   - `error`：`colorStatusDangerBackground1` 底色、`colorStatusDangerForeground1` 文字、`colorStatusDangerBorder1` 边框，内置错误图标。
 - **箭头（`withArrow`）**：默认开启，使用 `8×8px` 旋转方块并跟随当前语义色底色与边框。
-- **层级与尺寸**：层级 `zIndexMessages`，圆角 `borderRadiusMedium`，阴影 `shadow16`（使用 `filter: drop-shadow` 让箭头轮廓与气泡一体投影）。
+- **层级与尺寸**：支持原生 Popover API 的浏览器下气泡启用 `popover="manual"` 并调用 `showPopover()` 进入浏览器 Top Layer，可直接覆盖在模态 `VfkDialog` 及其遮罩上方；不支持 Popover API 的环境保持 `position: fixed` 与 `zIndexMessages` 层级展示。圆角 `borderRadiusMedium`，阴影 `shadow16`（使用 `filter: drop-shadow` 让箭头轮廓与气泡一体投影）。
 
 ## 锚点与交互
 
@@ -41,7 +41,8 @@
   - `duration?: number`（自动关闭时长，单位 `ms`，默认 `1800`，`0` 为不自动关闭）
   - `closeOnInteract?: boolean`（默认 `true`）
   - `closeOnEscape?: boolean`（默认 `true`）
-  - `teleport?: boolean`（是否挂载到 `body`，默认 `true`）
+  - `teleport?: boolean`（是否挂载到目标容器，默认 `true`）
+  - `teleportTo?: string | HTMLElement | null`（自定义挂载目标选择器或 DOM 元素；未指定或目标不可用时回落至 `'body'`，仅在 `teleport` 为 `true` 时生效）
   - `role?: 'status' | 'alert'`（未传入时 `warning` / `error` 为 `'alert'`，其余为 `'status'`）
   - `surfaceClass?: MessageBubbleSurfaceClass`（附加到气泡表面元素的类名）
   - `surfaceStyle?: StyleValue`（附加到气泡表面元素的样式，不覆盖内部定位坐标）
@@ -60,7 +61,7 @@
 维护响应式的气泡状态并生成可直接绑定到 `<VfkMessageBubble>` 的 `bubbleProps`：
 
 - `state`：当前响应式状态对象
-- `bubbleProps`：`ComputedRef<MessageBubbleBindings>`（含 `modelValue`、`anchor`、`onUpdate:modelValue` 等）
+- `bubbleProps`：`ComputedRef<MessageBubbleBindings>`（含 `modelValue`、`anchor`、`teleportTo`、`onUpdate:modelValue` 等）
 - `show(message: string, options?: MessageBubbleShowOptions): void`
 - `neutral(message: string, options?: MessageBubbleShortcutOptions): void`
 - `info(message: string, options?: MessageBubbleShortcutOptions): void`
@@ -89,4 +90,4 @@ function onCopy(event: MouseEvent) {
 ## 可访问性与手动验证
 
 - **可访问性**：`neutral` / `info` / `success` 默认使用 `role="status"`（`aria-live="polite"`），`warning` / `error` 默认使用 `role="alert"`（`aria-live="assertive"`）；支持 `Escape` 收起，适配 `prefers-reduced-motion` 与 `forced-colors`。
-- **手动验证**：预览页覆盖五档语义色、八个方位与箭头、DOM 元素锚点与点击坐标 `{ x, y }` 锚定、自定义自动关闭时长与 `duration="0"`、全局交互收起开关、`useMessageBubble()` 快捷调用以及浅色/深色主题切换。
+- **手动验证**：预览页覆盖五档语义色、八个方位与箭头、DOM 元素锚点与点击坐标 `{ x, y }` 锚定、自定义自动关闭时长与 `duration="0"`、全局交互收起开关、模态 `VfkDialog` 内触发气泡（验证 Top Layer 展示且首次 `Escape` 仅关闭气泡）、`useMessageBubble()` 快捷调用以及浅色/深色主题切换。

@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 import {
   VfkButton,
   VfkCheckbox,
+  VfkDialog,
+  VfkDialogBody,
   VfkMessageBubble,
   useMessageBubble,
   type MessageBubbleIntent,
@@ -20,6 +22,7 @@ const t = computed(() => messages.value.controls.messageBubble)
 const tocItems = computed<TocItem[]>(() => [
   { id: 'bubble-intents', label: t.value.secIntents },
   { id: 'bubble-anchors', label: t.value.secAnchors },
+  { id: 'bubble-modal', label: t.value.secModal },
   { id: 'bubble-imperative', label: t.value.secImperative },
   { id: 'bubble-api', label: 'API' },
 ])
@@ -40,6 +43,7 @@ const placement = ref<MessageBubblePlacement>('top')
 const withArrow = ref(true)
 const closeOnInteract = ref(true)
 const duration = ref(1800)
+const modalOpen = ref(false)
 
 const { bubbleProps, show, neutral, info, success, warning, error, hide } = useMessageBubble()
 
@@ -92,6 +96,16 @@ function triggerSticky(event: MouseEvent) {
   })
 }
 
+function triggerInModal(event: MouseEvent) {
+  error(t.value.modalSampleTip, {
+    anchor: event.currentTarget as HTMLElement,
+    placement: placement.value,
+    withArrow: withArrow.value,
+    closeOnInteract: closeOnInteract.value,
+    duration: 0,
+  })
+}
+
 const intentsCode = `<VfkMessageBubble v-bind="bubbleProps" />
 // 五档快捷方法：neutral / info / success / warning / error
 success('已复制', { anchor: el })
@@ -103,6 +117,16 @@ success('已复制', { anchor: buttonEl })
 
 <!-- 锚定到视口点击坐标 -->
 info('坐标提示', { anchor: { x: event.clientX, y: event.clientY } })`
+
+const modalCode = `<VfkDialog v-model="dialogOpen" type="modal">
+  <VfkDialogBody title="弹窗内提示验证">
+    <VfkButton @click="(e) => error('气泡已显示在模态弹窗上方', { anchor: e.currentTarget })">
+      触发提示气泡
+    </VfkButton>
+  </VfkDialogBody>
+</VfkDialog>
+
+<VfkMessageBubble v-bind="bubbleProps" />`
 
 const imperativeCode = `const { bubbleProps, success, hide } = useMessageBubble()
 
@@ -122,6 +146,7 @@ const propRows = computed<ApiRow[]>(() => [
   { name: 'closeOnInteract', type: 'boolean', defaultValue: 'true', description: t.value.apiCloseOnInteract },
   { name: 'closeOnEscape', type: 'boolean', defaultValue: 'true', description: t.value.apiCloseOnEscape },
   { name: 'teleport', type: 'boolean', defaultValue: 'true', description: t.value.apiTeleport },
+  { name: 'teleportTo', type: 'string | HTMLElement | null', defaultValue: 'undefined', description: t.value.apiTeleportTo },
   { name: 'role', type: "'status' | 'alert'", defaultValue: 'undefined', description: t.value.apiRole },
   { name: 'surfaceClass / surfaceStyle', type: 'MessageBubbleSurfaceClass / StyleValue', defaultValue: 'undefined', description: t.value.apiSurface },
 ])
@@ -233,6 +258,22 @@ const eventRows = computed<ApiRow[]>(() => [
         </DemoCard>
       </section>
 
+      <section id="bubble-modal" class="demo-section">
+        <div class="demo-section__head">
+          <h2 class="demo-section__title">{{ t.secModal }}</h2>
+        </div>
+
+        <DemoCard
+          :title="t.cardModalTitle"
+          :description="t.cardModalDesc"
+          :code="modalCode"
+        >
+          <VfkButton appearance="outline" @click="modalOpen = true">
+            {{ t.btnOpenModal }}
+          </VfkButton>
+        </DemoCard>
+      </section>
+
       <section id="bubble-imperative" class="demo-section">
         <div class="demo-section__head">
           <h2 class="demo-section__title">{{ t.secImperative }}</h2>
@@ -284,6 +325,20 @@ const eventRows = computed<ApiRow[]>(() => [
     </div>
 
     <DemoToc :items="tocItems" />
+
+    <VfkDialog v-model="modalOpen" type="modal">
+      <VfkDialogBody :title="t.modalTitle">
+        <p style="margin: 0 0 16px">{{ t.modalBody }}</p>
+        <VfkButton appearance="primary" @click="triggerInModal">
+          {{ t.btnTriggerInModal }}
+        </VfkButton>
+        <template #actions>
+          <VfkButton appearance="secondary" @click="modalOpen = false">
+            {{ t.btnModalClose }}
+          </VfkButton>
+        </template>
+      </VfkDialogBody>
+    </VfkDialog>
 
     <VfkMessageBubble v-bind="bubbleProps" />
   </div>
