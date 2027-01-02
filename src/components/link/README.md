@@ -27,5 +27,5 @@
 
 ## 可访问性与手动验证
 
-- **可访问性**：底层内部渲染原生 `<a>`（`delegatesFocus`），支持 `Tab` 聚焦、`Enter` 激活与焦点环；仅图标链接需额外提供无障碍名称。
+- **可访问性**：底层内部渲染原生 `<a>`（`delegatesFocus`），支持 `Tab` 聚焦、`Enter` 激活与焦点环；传入 `aria-label`、`aria-current`、`aria-describedby` 等 17 个官方支持的标准 `aria-*` 属性时，组件会自动转发为对应的 `control-aria-*` 属性至内部 `<a>`（显式传入同名 `control-aria-*` 时优先保留显式值），同时保留 `id`、`aria-hidden` 等宿主属性；仅图标链接需额外提供无障碍名称。
 - **手动验证**：预览页覆盖默认与 `subtle` 外观、`inline` 行内模式、`start` / `end` 图标、`target` 与 `rel`、禁用焦点态样式，以及浅色/深色主题与品牌色切换。

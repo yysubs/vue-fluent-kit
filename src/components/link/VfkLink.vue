@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import '@fluentui/web-components/link.js'
-import { ref } from 'vue'
+import { computed, ref, useAttrs } from 'vue'
+import { mapAnchorControlAriaAttrs } from '../../utils/anchor-aria'
 import type { VfkLinkProps } from './types'
 
 withDefaults(defineProps<VfkLinkProps>(), {
@@ -25,7 +26,11 @@ defineSlots<{
   end?: () => unknown
 }>()
 
+defineOptions({ inheritAttrs: false })
+
+const attrs = useAttrs()
 const el = ref<HTMLElement | null>(null)
+const hostAttrs = computed(() => mapAnchorControlAriaAttrs(attrs))
 
 const emit = defineEmits<{
   click: [event: MouseEvent]
@@ -40,6 +45,7 @@ defineExpose({ el })
 
 <template>
   <fluent-link
+    v-bind="hostAttrs"
     ref="el"
     :href.attr="href"
     :target.attr="target"

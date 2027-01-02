@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import '@fluentui/web-components/anchor-button.js'
-import { computed, ref, useSlots } from 'vue'
+import { computed, ref, useAttrs, useSlots } from 'vue'
+import { mapAnchorControlAriaAttrs } from '../../utils/anchor-aria'
 import type { VfkAnchorButtonProps } from './types'
 
 interface FluentAnchorButtonElement extends HTMLElement {
@@ -36,8 +37,12 @@ defineSlots<{
   end?: () => unknown
 }>()
 
+defineOptions({ inheritAttrs: false })
+
+const attrs = useAttrs()
 const slots = useSlots()
 const el = ref<FluentAnchorButtonElement | null>(null)
+const hostAttrs = computed(() => mapAnchorControlAriaAttrs(attrs))
 
 /** 官方 fluent-anchor-button 默认即为 secondary，未传 appearance 属性时呈现次级按钮样式 */
 const nativeAppearance = computed(() =>
@@ -62,6 +67,7 @@ defineExpose({
 
 <template>
   <fluent-anchor-button
+    v-bind="hostAttrs"
     ref="el"
     :appearance="nativeAppearance"
     :shape="shape"

@@ -30,5 +30,5 @@
 
 ## 可访问性与手动验证
 
-- **可访问性**：保留官方 `role="link"`、Enter 键激活与焦点环；仅图标按钮的可访问名称由调用方通过 `aria-label` 提供；`target="_blank"` 时建议同时传入 `rel="noopener noreferrer"`。
+- **可访问性**：底层内部渲染原生 `<a>`（`delegatesFocus`），支持 `Tab` 聚焦、`Enter` 激活与焦点环；传入 `aria-label`、`aria-current`、`aria-describedby` 等 17 个官方支持的标准 `aria-*` 属性时，组件会自动转发为对应的 `control-aria-*` 属性至内部 `<a>`（显式传入同名 `control-aria-*` 时优先保留显式值），同时保留 `id`、`aria-hidden` 等宿主属性；仅图标按钮的可访问名称由调用方通过 `aria-label` 提供；`target="_blank"` 时建议同时传入 `rel="noopener noreferrer"`。
 - **手动验证**：预览页覆盖五种外观、三种尺寸与形状、带前后置图标、仅图标模式、`target="_blank"`，并检查浅色/深色主题、品牌色切换与键盘焦点。
