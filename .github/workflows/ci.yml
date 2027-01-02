@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  schedule:
+    # 每周一 UTC 02:00（北京时间 10:00）验证最新兼容依赖
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  locked:
+    name: Locked dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Print resolved dependency versions
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs"
+            for (const pkg of ["@fluentui/web-components", "@fluentui/tokens", "vue"]) {
+              const { version } = JSON.parse(readFileSync(`./node_modules/${pkg}/package.json`, "utf8"))
+              console.log(`${pkg}: ${version}`)
+            }
+          '
+
+      - name: Test and build
+        run: |
+          pnpm test
+          pnpm build
+          pnpm build:demo
+
+  latest-compat:
+    name: Latest compatible dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install latest compatible runtime and peer dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm update @fluentui/web-components @fluentui/tokens vue --no-save
+
+      - name: Print resolved dependency versions
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs"
+            for (const pkg of ["@fluentui/web-components", "@fluentui/tokens", "vue"]) {
+              const { version } = JSON.parse(readFileSync(`./node_modules/${pkg}/package.json`, "utf8"))
+              console.log(`${pkg}: ${version}`)
+            }
+          '
+
+      - name: Test and build
+        run: |
+          pnpm test
+          pnpm build
+          pnpm build:demo
