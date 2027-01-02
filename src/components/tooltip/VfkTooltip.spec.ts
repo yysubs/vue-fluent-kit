@@ -14,7 +14,7 @@ function mountAttached(component: Parameters<typeof mount>[0]) {
 /** 检查触发元素是否通过 aria-describedby 属性或 ariaDescribedByElements 关联指定提示元素 */
 function isDescribedByTooltip(trigger: Element, tooltip: Element): boolean {
   const describedByAttr = trigger.getAttribute('aria-describedby')
-  if (describedByAttr?.split(/\s+/).includes(tooltip.id)) {
+  if (tooltip.id && describedByAttr?.split(/\s+/).includes(tooltip.id)) {
     return true
   }
   const describedByElements = (
