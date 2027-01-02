@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { VfkButton, VfkTooltip, type TooltipPositioning } from '../../index'
+import { VfkButton, VfkFabGroup, VfkSwitch, VfkTooltip, type TooltipPositioning } from '../../index'
 import DemoApiTable, { type ApiRow } from '../components/DemoApiTable.vue'
 import DemoCard from '../components/DemoCard.vue'
 import DemoIcons from '../components/DemoIcons.vue'
@@ -14,11 +14,35 @@ const tocItems = computed<TocItem[]>(() => [
   { id: 'tooltip-playground', label: messages.value.controls.playground },
   { id: 'tooltip-directions', label: messages.value.controls.tooltip.secDirections },
   { id: 'tooltip-content', label: messages.value.controls.tooltip.secContent },
+  { id: 'tooltip-fixed', label: messages.value.controls.tooltip.secFixed },
   { id: 'tooltip-api', label: 'API' },
 ])
 
 const positioning = ref<TooltipPositioning>('above')
 const delay = ref(250)
+const showFixedFab = ref(true)
+
+function scrollToTop() {
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
+
+const fixedCode = computed(
+  () => `<VfkFabGroup position="bottom-end" direction="column" aria-label="${messages.value.controls.tooltip.fabGroupAria}">
+  <VfkTooltip text="${messages.value.controls.tooltip.fabBackToTop}" positioning="before">
+    <VfkButton
+      appearance="primary"
+      shape="circular"
+      size="large"
+      aria-label="${messages.value.controls.tooltip.fabBackToTop}"
+      @click="scrollToTop"
+    >
+      <template #start><ArrowUpIcon /></template>
+    </VfkButton>
+  </VfkTooltip>
+</VfkFabGroup>`,
+)
 
 const directions: TooltipPositioning[] = [
   'above',
@@ -29,11 +53,11 @@ const directions: TooltipPositioning[] = [
   'below-end',
 ]
 
-const anchors = [
-  { id: 'tooltip-anchor-edit', label: '编辑' },
-  { id: 'tooltip-anchor-share', label: '分享' },
-  { id: 'tooltip-anchor-delete', label: '删除' },
-]
+const anchors = computed(() => [
+  { id: 'tooltip-anchor-edit', label: messages.value.controls.tooltip.anchorEdit },
+  { id: 'tooltip-anchor-share', label: messages.value.controls.tooltip.anchorShare },
+  { id: 'tooltip-anchor-delete', label: messages.value.controls.tooltip.anchorDelete },
+])
 
 const playgroundCode = computed(
   () => `<VfkTooltip text="${messages.value.controls.tooltip.triggerLabel}" positioning="${positioning.value}" :delay="${delay.value}">
@@ -48,18 +72,20 @@ const directionsCode = computed(
 </VfkTooltip>`,
 )
 
-const contentCode = `<VfkTooltip>
-  <VfkButton appearance="outline">发布说明</VfkButton>
+const contentCode = computed(
+  () => `<VfkTooltip>
+  <VfkButton appearance="outline">${messages.value.controls.tooltip.richTextTitle}</VfkButton>
   <template #content>
-    <strong>发布说明</strong>
-    <p>包含破坏性变更，升级前请阅读迁移指引。</p>
+    <strong>${messages.value.controls.tooltip.richTextTitle}</strong>
+    <p>${messages.value.controls.tooltip.richTextBody}</p>
   </template>
-</VfkTooltip>`
+</VfkTooltip>`,
+)
 
 const anchorCode = computed(
-  () => `<VfkButton id="tooltip-anchor-edit">${anchors[0].label}</VfkButton>
-<VfkButton id="tooltip-anchor-share">${anchors[1].label}</VfkButton>
-<VfkButton id="tooltip-anchor-delete">${anchors[2].label}</VfkButton>
+  () => `<VfkButton id="tooltip-anchor-edit">${anchors.value[0].label}</VfkButton>
+<VfkButton id="tooltip-anchor-share">${anchors.value[1].label}</VfkButton>
+<VfkButton id="tooltip-anchor-delete">${anchors.value[2].label}</VfkButton>
 
 <VfkTooltip anchor="tooltip-anchor-edit" text="${messages.value.controls.tooltip.triggerLabel}" />
 <VfkTooltip anchor="tooltip-anchor-share" text="${messages.value.controls.tooltip.shareText}" />
@@ -195,32 +221,61 @@ const slotRows = computed<ApiRow[]>(() => [
           <h2 class="demo-section__title">{{ messages.controls.tooltip.secContent }}</h2>
         </div>
 
+        <div class="demo-cards-grid">
+          <DemoCard
+            :title="messages.controls.tooltip.cardRichTitle"
+            :description="messages.controls.tooltip.cardRichDesc"
+            :code="contentCode"
+          >
+            <div class="demo-row">
+              <VfkTooltip>
+                <VfkButton appearance="outline">
+                  <template #start><DemoIcons name="sparkle" :size="14" /></template>
+                  {{ messages.controls.tooltip.richTextTitle }}
+                </VfkButton>
+                <template #content>
+                  <div style="display: flex; flex-direction: column; gap: 4px; max-width: 220px">
+                    <strong>{{ messages.controls.tooltip.richTextTitle }}</strong>
+                    <span>{{ messages.controls.tooltip.richTextBody }}</span>
+                  </div>
+                </template>
+              </VfkTooltip>
+            </div>
+          </DemoCard>
+
+          <DemoCard
+            :title="messages.controls.tooltip.cardAnchorTitle"
+            :description="messages.controls.tooltip.cardAnchorDesc"
+            :code="anchorCode"
+          >
+            <div class="demo-row">
+              <VfkButton v-for="item in anchors" :id="item.id" :key="item.id" appearance="subtle">
+                {{ item.label }}
+              </VfkButton>
+              <VfkTooltip anchor="tooltip-anchor-edit" :text="messages.controls.tooltip.triggerLabel" />
+              <VfkTooltip anchor="tooltip-anchor-share" :text="messages.controls.tooltip.shareText" />
+              <VfkTooltip anchor="tooltip-anchor-delete" :text="messages.controls.tooltip.deleteText" positioning="below" />
+            </div>
+          </DemoCard>
+        </div>
+      </section>
+
+      <section id="tooltip-fixed" class="demo-section">
+        <div class="demo-section__head">
+          <h2 class="demo-section__title">{{ messages.controls.tooltip.secFixed }}</h2>
+        </div>
+
         <DemoCard
-          :title="messages.controls.tooltip.cardContentTitle"
-          :description="messages.controls.tooltip.cardContentDesc"
-          :code="contentCode"
+          :title="messages.controls.tooltip.cardFixedTitle"
+          :description="messages.controls.tooltip.cardFixedDesc"
+          :code="fixedCode"
           full
         >
           <div class="demo-row">
-            <VfkTooltip>
-              <VfkButton appearance="outline">
-                <template #start><DemoIcons name="sparkle" :size="14" /></template>
-                {{ messages.controls.tooltip.richTextTitle }}
-              </VfkButton>
-              <template #content>
-                <div style="display: flex; flex-direction: column; gap: 4px; max-width: 220px">
-                  <strong>{{ messages.controls.tooltip.richTextTitle }}</strong>
-                  <span>{{ messages.controls.tooltip.richTextBody }}</span>
-                </div>
-              </template>
-            </VfkTooltip>
-
-            <VfkButton v-for="item in anchors" :id="item.id" :key="item.id" appearance="subtle">
-              {{ item.label }}
-            </VfkButton>
-            <VfkTooltip anchor="tooltip-anchor-edit" :text="messages.controls.tooltip.triggerLabel" />
-            <VfkTooltip anchor="tooltip-anchor-share" :text="messages.controls.tooltip.shareText" />
-            <VfkTooltip anchor="tooltip-anchor-delete" :text="messages.controls.tooltip.deleteText" positioning="below" />
+            <VfkSwitch
+              v-model="showFixedFab"
+              :label="messages.controls.tooltip.fabToggleLabel"
+            />
           </div>
         </DemoCard>
       </section>
@@ -238,11 +293,29 @@ const slotRows = computed<ApiRow[]>(() => [
             :rows="slotRows"
             :show-default="false"
           />
-          <DemoCard :title="messages.controls.tooltip.cardContentTitle" :code="anchorCode" />
         </div>
       </section>
     </div>
 
     <DemoToc :items="tocItems" />
+
+    <VfkFabGroup
+      v-if="showFixedFab"
+      position="bottom-end"
+      direction="column"
+      :aria-label="messages.controls.tooltip.fabGroupAria"
+    >
+      <VfkTooltip :text="messages.controls.tooltip.fabBackToTop" positioning="before">
+        <VfkButton
+          appearance="primary"
+          shape="circular"
+          size="large"
+          :aria-label="messages.controls.tooltip.fabBackToTop"
+          @click="scrollToTop"
+        >
+          <template #start><DemoIcons name="arrow-up" :size="18" /></template>
+        </VfkButton>
+      </VfkTooltip>
+    </VfkFabGroup>
   </div>
 </template>
