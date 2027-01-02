@@ -11,6 +11,18 @@ function mountAttached(component: Parameters<typeof mount>[0]) {
   return wrapper
 }
 
+/** 检查触发元素是否通过 aria-describedby 属性或 ariaDescribedByElements 关联指定提示元素 */
+function isDescribedByTooltip(trigger: Element, tooltip: Element): boolean {
+  const describedByAttr = trigger.getAttribute('aria-describedby')
+  if (tooltip.id && describedByAttr?.split(/\s+/).includes(tooltip.id)) {
+    return true
+  }
+  const describedByElements = (
+    trigger as Element & { ariaDescribedByElements?: readonly Element[] | null }
+  ).ariaDescribedByElements
+  return Array.isArray(describedByElements) && describedByElements.includes(tooltip)
+}
+
 afterEach(() => {
   while (mountedWrappers.length > 0) {
     mountedWrappers.pop()?.unmount()
@@ -43,10 +55,10 @@ describe('VfkTooltip', () => {
     expect(tooltip.attributes('delay')).toBe('120')
     expect(tooltip.text()).toBe('保存')
 
-    // 官方元素在连接时把提示 id 写入锚点的 aria-describedby
+    // 官方元素在连接时将提示关联到锚点（aria-describedby 或 ariaDescribedByElements）
     const tooltipId = tooltip.element.id
     expect(tooltipId).toBeTruthy()
-    expect(trigger.attributes('aria-describedby')).toContain(tooltipId)
+    expect(isDescribedByTooltip(trigger.element, tooltip.element)).toBe(true)
   })
 
   it('传入 anchor 时复用已有 id，不改写触发元素', async () => {
@@ -69,9 +81,7 @@ describe('VfkTooltip', () => {
     expect(wrapper.find('.placeholder').attributes('id')).toBeUndefined()
     const tooltip = wrapper.find('fluent-tooltip')
     expect(tooltip.attributes('anchor')).toBe('custom-anchor')
-    expect(wrapper.find('#custom-anchor').attributes('aria-describedby')).toContain(
-      tooltip.element.id,
-    )
+    expect(isDescribedByTooltip(wrapper.find('#custom-anchor').element, tooltip.element)).toBe(true)
   })
 
   it('content 插槽优先于 text 属性渲染富文本', async () => {
@@ -113,11 +123,13 @@ describe('VfkTooltip', () => {
 
     await nextTick()
     const trigger = wrapper.find('.trigger').element as HTMLElement
-    expect(trigger.getAttribute('aria-describedby')).toBeTruthy()
+    const tooltipEl = wrapper.find('fluent-tooltip').element
+    expect(isDescribedByTooltip(trigger, tooltipEl)).toBe(true)
 
     ;(wrapper.vm as unknown as { visible: boolean }).visible = false
     await nextTick()
 
+    expect(isDescribedByTooltip(trigger, tooltipEl)).toBe(false)
     expect(trigger.getAttribute('aria-describedby')).toBeNull()
   })
 

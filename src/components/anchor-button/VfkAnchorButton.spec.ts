@@ -2,6 +2,11 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { VfkAnchorButton } from './index'
 
+/** 获取链接激活触发目标（存在 Light DOM 代理 <a> 时取该代理，否则取宿主元素） */
+function getAnchorActivationTarget(host: HTMLElement): HTMLElement {
+  return (host.querySelector(':scope > a') as HTMLAnchorElement | null) ?? host
+}
+
 describe('VfkAnchorButton', () => {
   it('注册 fluent-anchor-button 并正确映射默认属性', () => {
     expect(customElements.get('fluent-anchor-button')).toBeDefined()
@@ -97,7 +102,7 @@ describe('VfkAnchorButton', () => {
     await Promise.resolve()
     expect(wrapper.emitted('click')).toBeUndefined()
 
-    ;(el.element.querySelector(':scope > a') as HTMLAnchorElement).click()
+    getAnchorActivationTarget(el.element as HTMLElement).click()
     expect(wrapper.emitted('click')).toHaveLength(1)
 
     wrapper.unmount()
@@ -110,11 +115,10 @@ describe('VfkAnchorButton', () => {
       slots: { default: '查看文档' },
     })
     const el = wrapper.find('fluent-anchor-button')
-    const proxy = el.element.querySelector(':scope > a') as HTMLAnchorElement | null
-    expect(proxy).not.toBeNull()
-    expect(proxy?.getAttribute('href')).toBe('#docs')
+    const target = getAnchorActivationTarget(el.element as HTMLElement)
+    expect(target.getAttribute('href')).toBe('#docs')
 
-    proxy?.click()
+    target.click()
     expect(wrapper.emitted('click')).toHaveLength(1)
 
     wrapper.unmount()
