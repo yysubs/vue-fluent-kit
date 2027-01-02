@@ -1,11 +1,28 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { mount, type VueWrapper } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
 import { VfkAnchorButton } from './index'
 
-/** 获取链接激活触发目标（存在 Light DOM 代理 <a> 时取该代理，否则取宿主元素） */
-function getAnchorActivationTarget(host: HTMLElement): HTMLElement {
-  return (host.querySelector(':scope > a') as HTMLAnchorElement | null) ?? host
+const componentsCss = readFileSync(resolve(process.cwd(), 'src/styles/components.css'), 'utf8')
+const mountedWrappers: VueWrapper[] = []
+const injectedStyles: HTMLStyleElement[] = []
+
+function injectComponentsStyle(): void {
+  const style = document.createElement('style')
+  style.textContent = componentsCss
+  document.head.appendChild(style)
+  injectedStyles.push(style)
 }
+
+afterEach(() => {
+  while (mountedWrappers.length > 0) {
+    mountedWrappers.pop()?.unmount()
+  }
+  while (injectedStyles.length > 0) {
+    injectedStyles.pop()?.remove()
+  }
+})
 
 describe('VfkAnchorButton', () => {
   it('注册 fluent-anchor-button 并正确映射默认属性', () => {
@@ -68,7 +85,7 @@ describe('VfkAnchorButton', () => {
     expect(wrapper.find('fluent-anchor-button').attributes('icon-only')).toBe('')
   })
 
-  it('用户点击只派发一次 click，官方代理链接补发的事件不重复派发也不冒泡到父级', async () => {
+  it('用户点击只派发一次 click，正常冒泡到父级，且不生成 Light DOM 代理 <a>', async () => {
     const parentClicks: Event[] = []
     document.body.addEventListener('click', listener)
     function listener(event: Event) {
@@ -81,6 +98,7 @@ describe('VfkAnchorButton', () => {
       slots: { default: '查看文档' },
     })
     const el = wrapper.find('fluent-anchor-button')
+    expect(el.element.querySelector(':scope > a')).toBeNull()
 
     await el.trigger('click')
     expect(wrapper.emitted('click')).toHaveLength(1)
@@ -90,7 +108,7 @@ describe('VfkAnchorButton', () => {
     wrapper.unmount()
   })
 
-  it('内部内容阻止冒泡后，后续 Enter 激活仍能派发 click', async () => {
+  it('内部内容阻止冒泡后，后续宿主激活仍能派发 click', async () => {
     const wrapper = mount(VfkAnchorButton, {
       attachTo: document.body,
       props: { href: '#docs' },
@@ -102,24 +120,32 @@ describe('VfkAnchorButton', () => {
     await Promise.resolve()
     expect(wrapper.emitted('click')).toBeUndefined()
 
-    getAnchorActivationTarget(el.element as HTMLElement).click()
+    ;(el.element as HTMLElement).click()
     expect(wrapper.emitted('click')).toHaveLength(1)
 
     wrapper.unmount()
   })
 
-  it('Enter 激活经由代理链接触发时正常派发 click', async () => {
+  it('宿主 click() 仅派发一次 click，且支持通过 preventDefault 取消', async () => {
+    let defaultPrevented = false
     const wrapper = mount(VfkAnchorButton, {
       attachTo: document.body,
-      props: { href: '#docs' },
+      props: {
+        href: '#docs',
+        onClick: (event: MouseEvent) => {
+          event.preventDefault()
+          defaultPrevented = event.defaultPrevented
+        },
+      },
       slots: { default: '查看文档' },
     })
     const el = wrapper.find('fluent-anchor-button')
-    const target = getAnchorActivationTarget(el.element as HTMLElement)
-    expect(target.getAttribute('href')).toBe('#docs')
+    expect(el.element.querySelector(':scope > a')).toBeNull()
+    expect(el.attributes('href')).toBe('#docs')
 
-    target.click()
+    ;(el.element as HTMLElement).click()
     expect(wrapper.emitted('click')).toHaveLength(1)
+    expect(defaultPrevented).toBe(true)
 
     wrapper.unmount()
   })
@@ -132,5 +158,25 @@ describe('VfkAnchorButton', () => {
     expect(typeof exposed.blur).toBe('function')
 
     wrapper.unmount()
+  })
+
+  it('仅传入 #end 图标插槽时自动标记 icon-only 并清除两侧间距', () => {
+    injectComponentsStyle()
+
+    const wrapper = mount(VfkAnchorButton, {
+      attachTo: document.body,
+      slots: {
+        end: '<svg viewBox="0 0 20 20"><path d="M4 10h12" /></svg>',
+      },
+    })
+    mountedWrappers.push(wrapper)
+
+    const el = wrapper.find('fluent-anchor-button')
+    expect(el.attributes('icon-only')).toBe('')
+
+    const slotWrap = el.find('.vfk-slot-inline').element as HTMLElement
+    const style = getComputedStyle(slotWrap)
+    expect(style.marginInlineStart).toBe('0px')
+    expect(style.marginInlineEnd).toBe('0px')
   })
 })

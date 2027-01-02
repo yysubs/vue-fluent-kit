@@ -24,12 +24,8 @@ function mountAttached(component: Parameters<typeof mount>[0]) {
   return wrapper
 }
 
-/** 检查触发元素是否通过 aria-describedby 属性或 ariaDescribedByElements 关联指定提示元素 */
+/** 检查触发元素是否通过 ariaDescribedByElements 关联指定提示元素 */
 function isDescribedByTooltip(trigger: Element, tooltip: Element): boolean {
-  const describedByAttr = trigger.getAttribute('aria-describedby')
-  if (tooltip.id && describedByAttr?.split(/\s+/).includes(tooltip.id)) {
-    return true
-  }
   const describedByElements = (
     trigger as Element & { ariaDescribedByElements?: readonly Element[] | null }
   ).ariaDescribedByElements
@@ -71,7 +67,7 @@ describe('VfkTooltip', () => {
     expect(tooltip.attributes('delay')).toBe('120')
     expect(tooltip.text()).toBe('保存')
 
-    // 官方元素在连接时将提示关联到锚点（aria-describedby 或 ariaDescribedByElements）
+    // 官方元素在连接时将提示关联到锚点（ariaDescribedByElements）
     const tooltipId = tooltip.element.id
     expect(tooltipId).toBeTruthy()
     expect(isDescribedByTooltip(trigger.element, tooltip.element)).toBe(true)
@@ -120,7 +116,7 @@ describe('VfkTooltip', () => {
     expect(tooltip.text()).not.toContain('纯文本')
   })
 
-  it('提示元素被移除时清理锚点上的 aria-describedby', async () => {
+  it('提示元素被移除时清理锚点上的 ariaDescribedByElements 关联', async () => {
     const wrapper = mountAttached(
       defineComponent({
         components: { VfkTooltip },
@@ -146,7 +142,6 @@ describe('VfkTooltip', () => {
     await nextTick()
 
     expect(isDescribedByTooltip(trigger, tooltipEl)).toBe(false)
-    expect(trigger.getAttribute('aria-describedby')).toBeNull()
   })
 
   it('可见态按 Escape 调用 hidePopover 并阻止穿透外层弹窗，隐藏态正常放行', async () => {

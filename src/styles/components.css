@@ -155,11 +155,12 @@
 }
 
 /*
- * 按钮家族的仅图标模式：官方 ::slotted(svg) 只匹配直接放在插槽上的 svg，并且给 start 插槽元素留了右侧间距。
- * 图标外包了一层 .vfk-slot-inline，这里去掉间距并补回官方的图标尺寸，避免图标偏左、偏小
+ * 按钮家族的仅图标模式：官方 ::slotted(svg) 只匹配直接放在插槽上的 svg，并且给 start / end 插槽元素留了单侧间距。
+ * 图标外包了一层 .vfk-slot-inline，这里清除两侧间距并补回官方的图标尺寸，避免图标偏移、偏小
  */
 :is(fluent-button, fluent-toggle-button, fluent-anchor-button, fluent-compound-button)[icon-only]
   > .vfk-slot-inline {
+  margin-inline-start: 0;
   margin-inline-end: 0;
 }
 
@@ -959,17 +960,6 @@ fluent-dialog[data-vfk-tone='danger'] .vfk-dialog-body__title {
 .vfk-dialog-host__message {
   margin: 0;
   white-space: pre-line;
-}
-
-/* 承载链接内容的原生 <a>：覆写官方 ::slotted(a) 的 absolute 定位，继承宿主的字号、颜色与下划线，
-   同时把中键点击、右键菜单、状态栏地址预览和跨行行内热区交给浏览器原生处理 */
-.vfk-link__anchor {
-  position: static;
-  inset: auto;
-  color: inherit;
-  font: inherit;
-  text-decoration: inherit;
-  border-radius: inherit;
 }
 
 /* 头像右下角角标包装层：贴合角标圆角以配合官方 ::slotted([slot='badge']) 的外圈描边 */

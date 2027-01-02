@@ -313,6 +313,6 @@
   },
   "dependencies": {
     "@fluentui/tokens": "1.0.0-alpha.25",
-    "@fluentui/web-components": "^3.2.5"
+    "@fluentui/web-components": "^3.3.0"
   }
 }
