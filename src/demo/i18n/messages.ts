@@ -577,7 +577,7 @@ const zhCN: DemoMessages = {
       {
         name: 'VfkTooltip',
         tag: '<fluent-tooltip>',
-        desc: '文字提示，基于原生 Popover 与锚点定位，悬停或聚焦触发并自动关联 aria-describedby',
+        desc: '文字提示，基于原生 Popover 与锚点定位，悬停或聚焦触发并自动关联 ariaDescribedByElements',
         status: 'done',
         page: 'tooltip',
       },
@@ -1161,7 +1161,7 @@ const zhTW: DemoMessages = {
       {
         name: 'VfkTooltip',
         tag: '<fluent-tooltip>',
-        desc: '文字提示，基於原生 Popover 與錨點定位，懸停或聚焦觸發並自動關聯 aria-describedby',
+        desc: '文字提示，基於原生 Popover 與錨點定位，懸停或聚焦觸發並自動關聯 ariaDescribedByElements',
         status: 'done',
         page: 'tooltip',
       },

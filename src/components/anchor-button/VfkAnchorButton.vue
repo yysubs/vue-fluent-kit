@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import '@fluentui/web-components/anchor-button.js'
-import { computed, ref, useSlots } from 'vue'
+import { computed, ref, useAttrs, useSlots } from 'vue'
+import { mapAnchorControlAriaAttrs } from '../../utils/anchor-aria'
 import type { VfkAnchorButtonProps } from './types'
 
 interface FluentAnchorButtonElement extends HTMLElement {
@@ -36,8 +37,12 @@ defineSlots<{
   end?: () => unknown
 }>()
 
+defineOptions({ inheritAttrs: false })
+
+const attrs = useAttrs()
 const slots = useSlots()
 const el = ref<FluentAnchorButtonElement | null>(null)
+const hostAttrs = computed(() => mapAnchorControlAriaAttrs(attrs))
 
 /** 官方 fluent-anchor-button 默认即为 secondary，未传 appearance 属性时呈现次级按钮样式 */
 const nativeAppearance = computed(() =>
@@ -49,35 +54,7 @@ const isIconOnly = computed(() => {
   return !slots.default && (Boolean(slots.start) || Boolean(slots.end))
 })
 
-/** 官方元素连接后追加的代理 <a>，点击与 Enter 激活都经由它完成跳转 */
-function proxyAnchor() {
-  return el.value?.querySelector(':scope > a') ?? null
-}
-
-/**
- * 官方处理用户点击时会通过代理 <a> 再派发一次 click 完成跳转。
- * 记下用户事件，代理事件在同一轮派发中到达时不再向上派发，也不再继续冒泡
- */
-let primaryClick: MouseEvent | null = null
-
-function handleClickCapture(event: MouseEvent) {
-  if (event.target === proxyAnchor()) return
-  primaryClick = event
-  const current = event
-  queueMicrotask(() => {
-    if (primaryClick === current) primaryClick = null
-  })
-}
-
 function handleClick(event: MouseEvent) {
-  if (event.target === proxyAnchor()) {
-    if (primaryClick) {
-      event.stopPropagation()
-      return
-    }
-    emit('click', event)
-    return
-  }
   emit('click', event)
 }
 
@@ -90,6 +67,7 @@ defineExpose({
 
 <template>
   <fluent-anchor-button
+    v-bind="hostAttrs"
     ref="el"
     :appearance="nativeAppearance"
     :shape="shape"
@@ -103,7 +81,6 @@ defineExpose({
     :type.attr="type"
     :ping.attr="ping"
     :referrerpolicy.attr="referrerpolicy"
-    @click.capture="handleClickCapture"
     @click="handleClick"
   >
     <span v-if="$slots.start" slot="start" class="vfk-slot-inline"><slot name="start" /></span>

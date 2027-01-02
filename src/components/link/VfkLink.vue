@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import '@fluentui/web-components/link.js'
-import { ref } from 'vue'
+import { computed, ref, useAttrs } from 'vue'
+import { mapAnchorControlAriaAttrs } from '../../utils/anchor-aria'
 import type { VfkLinkProps } from './types'
 
 withDefaults(defineProps<VfkLinkProps>(), {
@@ -25,25 +26,18 @@ defineSlots<{
   end?: () => unknown
 }>()
 
+defineOptions({ inheritAttrs: false })
+
+const attrs = useAttrs()
 const el = ref<HTMLElement | null>(null)
-const anchorRef = ref<HTMLAnchorElement | null>(null)
+const hostAttrs = computed(() => mapAnchorControlAriaAttrs(attrs))
 
 const emit = defineEmits<{
   click: [event: MouseEvent]
 }>()
 
-/** 宿主元素上的点击：鼠标点击与键盘 Enter 转发的点击都从这里单次透出，事件不截断冒泡 */
-function handleHostClick(event: MouseEvent) {
+function handleClick(event: MouseEvent) {
   emit('click', event)
-}
-
-/** 键盘 Enter 激活：转发到原生 <a> 的 click，使外部 @click 与 preventDefault() 一致生效 */
-function handleHostKeydown(event: KeyboardEvent) {
-  if (event.key === 'Enter' && anchorRef.value) {
-    event.preventDefault()
-    event.stopImmediatePropagation()
-    anchorRef.value.click()
-  }
 }
 
 defineExpose({ el })
@@ -51,43 +45,26 @@ defineExpose({ el })
 
 <template>
   <fluent-link
+    v-bind="hostAttrs"
     ref="el"
-    :href.attr="href ? '' : undefined"
+    :href.attr="href"
+    :target.attr="target"
+    :rel.attr="rel"
+    :download.attr="download"
+    :hreflang.attr="hreflang"
+    :type.attr="type"
+    :ping.attr="ping"
+    :referrerpolicy.attr="referrerpolicy"
     :appearance.attr="appearance"
     :inline.attr="inline ? '' : undefined"
-    @click="handleHostClick"
-    @keydown.capture="handleHostKeydown"
+    @click="handleClick"
   >
-    <a
-      v-if="href"
-      ref="anchorRef"
-      class="vfk-link__anchor"
-      :href="href"
-      :target="target"
-      :rel="rel"
-      :download="download"
-      :hreflang="hreflang"
-      :type="type"
-      :ping="ping"
-      :referrerpolicy="referrerpolicy"
-      tabindex="-1"
-    >
-      <span v-if="$slots.start" class="vfk-link__icon vfk-link__icon--start">
-        <slot name="start" />
-      </span>
-      <slot />
-      <span v-if="$slots.end" class="vfk-link__icon vfk-link__icon--end">
-        <slot name="end" />
-      </span>
-    </a>
-    <template v-else>
-      <span v-if="$slots.start" class="vfk-link__icon vfk-link__icon--start">
-        <slot name="start" />
-      </span>
-      <slot />
-      <span v-if="$slots.end" class="vfk-link__icon vfk-link__icon--end">
-        <slot name="end" />
-      </span>
-    </template>
+    <span v-if="$slots.start" class="vfk-link__icon vfk-link__icon--start">
+      <slot name="start" />
+    </span>
+    <slot />
+    <span v-if="$slots.end" class="vfk-link__icon vfk-link__icon--end">
+      <slot name="end" />
+    </span>
   </fluent-link>
 </template>

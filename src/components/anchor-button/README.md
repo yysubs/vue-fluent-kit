@@ -12,13 +12,13 @@
 - **Props**：
   - `href?: string`（链接地址；不传时不跳转，仅作为普通按钮触发 `click`）
   - `target?: '_self' | '_blank' | '_parent' | '_top'`（打开位置）
-  - `rel?: string`、`download?: string`、`hreflang?: string`、`type?: string`、`ping?: string`、`referrerpolicy?: ReferrerPolicy`（与原生 `<a>` 同名属性一致，透传到官方元素内部的代理链接）
+  - `rel?: string`、`download?: string`、`hreflang?: string`、`type?: string`、`ping?: string`、`referrerpolicy?: ReferrerPolicy`（与原生 `<a>` 同名属性一致，转发到官方元素内部的原生 `<a>`）
   - `appearance?: 'secondary' | 'primary' | 'outline' | 'subtle' | 'transparent'`（默认 `'secondary'`，对应官方默认样式）
   - `shape?: 'rounded' | 'circular' | 'square'`（默认 `'rounded'`）
   - `size?: 'small' | 'medium' | 'large'`（默认 `'medium'`）
   - `iconOnly?: boolean`（未传时当无默认插槽且存在 `start` 或 `end` 插槽自动开启）
 - **Emits**：
-  - `click: [event: MouseEvent]`（鼠标点击与键盘 Enter 激活各触发一次；`Ctrl` / `Meta` + 点击由官方改为新窗口打开，同样触发）
+  - `click: [event: MouseEvent]`（鼠标点击与键盘 `Enter` 激活各触发一次，可在回调中调用 `preventDefault()` 取消导航）
 - **Slots**：
   - `default`：按钮正文内容
   - `start`：前置图标或装饰内容（映射到 `slot="start"`）
@@ -26,10 +26,9 @@
 - **Expose**：`{ el, focus, blur }`
 - **说明**：
   - 官方元素未提供 `disabled` 与 `disabledFocusable`，需要禁用态时改用 `VfkButton`。
-  - 官方元素在派发 `click` 之前已执行跳转，`preventDefault()` 无法取消导航；需要拦截跳转时不要传 `href`，改为在 `click` 中自行处理。
-  - 官方元素自带 `role="link"` 与 `tabindex="0"`。
+  - 官方元素内部通过 Shadow DOM 原生 `<a part="control">`（`delegatesFocus`）实现跳转与焦点管理，可在 `@click` 中调用 `preventDefault()` 取消导航。
 
 ## 可访问性与手动验证
 
-- **可访问性**：保留官方 `role="link"`、Enter 键激活与焦点环；仅图标按钮的可访问名称由调用方通过 `aria-label` 提供；`target="_blank"` 时建议同时传入 `rel="noopener noreferrer"`。
+- **可访问性**：底层内部渲染原生 `<a>`（`delegatesFocus`），支持 `Tab` 聚焦、`Enter` 激活与焦点环；传入 `aria-label`、`aria-current`、`aria-describedby` 等 17 个官方支持的标准 `aria-*` 属性时，组件会自动转发为对应的 `control-aria-*` 属性至内部 `<a>`（显式传入同名 `control-aria-*` 时优先保留显式值），同时保留 `id`、`aria-hidden` 等宿主属性；仅图标按钮的可访问名称由调用方通过 `aria-label` 提供；`target="_blank"` 时建议同时传入 `rel="noopener noreferrer"`。
 - **手动验证**：预览页覆盖五种外观、三种尺寸与形状、带前后置图标、仅图标模式、`target="_blank"`，并检查浅色/深色主题、品牌色切换与键盘焦点。
