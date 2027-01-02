@@ -689,6 +689,11 @@ fluent-menu-item {
   anchor-scope: --menu-trigger;
 }
 
+/* 覆盖官方 fluent-tooltip 宿主的 position: absolute，保持 Top Layer 提示以视口为包含块，避免 fixed 容器内锚点随页面滚动偏移 */
+fluent-tooltip {
+  position: fixed;
+}
+
 .vfk-menu-divider {
   grid-column: 1 / -1;
   height: var(--strokeWidthThin);

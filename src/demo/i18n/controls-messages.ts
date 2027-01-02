@@ -1121,6 +1121,11 @@ export interface DemoControlsMessages {
     apiPositioning: string
     apiDelay: string
     apiSlots: string
+    secFixed: string
+    cardFixedTitle: string
+    cardFixedDesc: string
+    fabToggleLabel: string
+    fabBackToTop: string
   }
   counterBadge: {
     desc: string
@@ -2777,6 +2782,11 @@ export const controlsZhCN: DemoControlsMessages = {
     apiPositioning: '方位（above / below / before / after 及 start / end / top / bottom 变体）',
     apiDelay: '悬停显示延迟（毫秒），聚焦时立即显示',
     apiSlots: '默认插槽为触发元素，#content 放富文本提示',
+    secFixed: '固定定位容器',
+    cardFixedTitle: '在 VfkFabGroup 等 fixed 容器中使用',
+    cardFixedDesc: '提示层采用视口固定定位；滚动本页后悬停或聚焦右下角悬浮按钮，气泡仍紧贴按钮显示。',
+    fabToggleLabel: '显示右下角悬浮按钮',
+    fabBackToTop: '回到顶部',
   },
   counterBadge: {
     desc: '薄封装官方 <fluent-counter-badge>，在 VfkBadge 的外观体系上加了计数截断、超量显示与圆点模式，适合未读角标。',
@@ -4433,6 +4443,11 @@ export const controlsZhTW: DemoControlsMessages = {
     apiPositioning: '方位（above / below / before / after 及 start / end / top / bottom 變體）',
     apiDelay: '懸停顯示延遲（毫秒），聚焦時立即顯示',
     apiSlots: '預設插槽為觸發元素，#content 放富文字提示',
+    secFixed: '固定定位容器',
+    cardFixedTitle: '在 VfkFabGroup 等 fixed 容器中使用',
+    cardFixedDesc: '提示層採用視窗固定定位；捲動本頁後懸停或聚焦右下角懸浮按鈕，氣泡仍緊貼按鈕顯示。',
+    fabToggleLabel: '顯示右下角懸浮按鈕',
+    fabBackToTop: '回到頂部',
   },
   counterBadge: {
     desc: '薄封裝官方 <fluent-counter-badge>，在 VfkBadge 的外觀體系上加入計數截斷、超量顯示與圓點模式，適合未讀角標。',
@@ -6089,6 +6104,11 @@ export const controlsEnUS: DemoControlsMessages = {
     apiPositioning: 'Direction (above / below / before / after plus start / end / top / bottom variants)',
     apiDelay: 'Hover delay in milliseconds; focus shows the tooltip immediately',
     apiSlots: 'Default slot is the trigger; #content holds rich tooltip markup',
+    secFixed: 'Fixed Container',
+    cardFixedTitle: 'Inside position: fixed containers such as VfkFabGroup',
+    cardFixedDesc: 'Tooltips use viewport-fixed positioning; scroll this page and hover or focus the bottom-right FAB to verify the tooltip stays aligned.',
+    fabToggleLabel: 'Show bottom-right floating button',
+    fabBackToTop: 'Back to top',
   },
   counterBadge: {
     desc: 'Thin Vue wrapper over official <fluent-counter-badge> adding count truncation, overflow display, and dot mode on top of the VfkBadge appearance system.',

@@ -29,6 +29,7 @@ export type DemoIconName =
   | 'copy'
   | 'check'
   | 'arrow-right'
+  | 'arrow-up'
   | 'plus'
   | 'sparkle'
   | 'eye'
@@ -221,6 +222,9 @@ withDefaults(
     </template>
     <template v-else-if="name === 'arrow-right'">
       <path d="M4.5 10h11M11.25 5.75 15.5 10l-4.25 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </template>
+    <template v-else-if="name === 'arrow-up'">
+      <path d="M10 15.5v-11M5.75 8.75 10 4.5l4.25 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
     </template>
     <template v-else-if="name === 'plus'">
       <path d="M10 4.25v11.5M4.25 10h11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />

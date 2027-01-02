@@ -1,9 +1,22 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
+import { VfkFabGroup } from '../button'
 import { VfkTooltip } from './index'
 
+const componentsCss = readFileSync(resolve(process.cwd(), 'src/styles/components.css'), 'utf8')
+
 const mountedWrappers: VueWrapper[] = []
+const injectedStyles: HTMLStyleElement[] = []
+
+function injectComponentsStyle(): void {
+  const style = document.createElement('style')
+  style.textContent = componentsCss
+  document.head.appendChild(style)
+  injectedStyles.push(style)
+}
 
 function mountAttached(component: Parameters<typeof mount>[0]) {
   const wrapper = mount(component, { attachTo: document.body })
@@ -26,6 +39,9 @@ function isDescribedByTooltip(trigger: Element, tooltip: Element): boolean {
 afterEach(() => {
   while (mountedWrappers.length > 0) {
     mountedWrappers.pop()?.unmount()
+  }
+  while (injectedStyles.length > 0) {
+    injectedStyles.pop()?.remove()
   }
 })
 
@@ -426,5 +442,50 @@ describe('VfkTooltip', () => {
       return hasDefault && hasContent
     }
     expect(checkSlots({})).toBe(true)
+  })
+
+  it('样式层将 fluent-tooltip 设为 position: fixed，且在 VfkFabGroup 与普通文档流内均生效', async () => {
+    expect(componentsCss).toMatch(/fluent-tooltip\s*\{\s*position:\s*fixed;\s*\}/)
+
+    injectComponentsStyle()
+    const wrapper = mountAttached(
+      defineComponent({
+        components: { VfkFabGroup, VfkTooltip },
+        template: `
+          <div>
+            <VfkFabGroup position="bottom-end" direction="column">
+              <VfkTooltip text="回到顶部" positioning="before">
+                <button class="fab-trigger" type="button">↑</button>
+              </VfkTooltip>
+            </VfkFabGroup>
+            <VfkTooltip text="普通提示" positioning="above">
+              <button class="flow-trigger" type="button">详情</button>
+            </VfkTooltip>
+          </div>
+        `,
+      }),
+    )
+
+    await nextTick()
+
+    const tooltips = wrapper.findAll('fluent-tooltip')
+    expect(tooltips).toHaveLength(2)
+
+    const fabTooltip = tooltips[0]
+    const fabTrigger = wrapper.find('.fab-trigger')
+    const fabTriggerId = fabTrigger.attributes('id')
+    expect(fabTriggerId).toBeTruthy()
+    expect(fabTooltip.attributes('anchor')).toBe(fabTriggerId)
+    expect(fabTooltip.attributes('positioning')).toBe('before')
+    expect(fabTrigger.attributes('aria-describedby')).toContain(fabTooltip.element.id)
+    expect(getComputedStyle(fabTooltip.element).position).toBe('fixed')
+
+    const flowTooltip = tooltips[1]
+    const flowTrigger = wrapper.find('.flow-trigger')
+    const flowTriggerId = flowTrigger.attributes('id')
+    expect(flowTriggerId).toBeTruthy()
+    expect(flowTooltip.attributes('anchor')).toBe(flowTriggerId)
+    expect(flowTrigger.attributes('aria-describedby')).toContain(flowTooltip.element.id)
+    expect(getComputedStyle(flowTooltip.element).position).toBe('fixed')
   })
 })

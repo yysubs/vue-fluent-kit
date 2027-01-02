@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { VfkButton, VfkTooltip, type TooltipPositioning } from '../../index'
+import { VfkButton, VfkFabGroup, VfkSwitch, VfkTooltip, type TooltipPositioning } from '../../index'
 import DemoApiTable, { type ApiRow } from '../components/DemoApiTable.vue'
 import DemoCard from '../components/DemoCard.vue'
 import DemoIcons from '../components/DemoIcons.vue'
@@ -14,11 +14,35 @@ const tocItems = computed<TocItem[]>(() => [
   { id: 'tooltip-playground', label: messages.value.controls.playground },
   { id: 'tooltip-directions', label: messages.value.controls.tooltip.secDirections },
   { id: 'tooltip-content', label: messages.value.controls.tooltip.secContent },
+  { id: 'tooltip-fixed', label: messages.value.controls.tooltip.secFixed },
   { id: 'tooltip-api', label: 'API' },
 ])
 
 const positioning = ref<TooltipPositioning>('above')
 const delay = ref(250)
+const showFixedFab = ref(true)
+
+function scrollToTop() {
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
+
+const fixedCode = computed(
+  () => `<VfkFabGroup position="bottom-end" direction="column">
+  <VfkTooltip text="${messages.value.controls.tooltip.fabBackToTop}" positioning="before">
+    <VfkButton
+      appearance="primary"
+      shape="circular"
+      size="large"
+      aria-label="${messages.value.controls.tooltip.fabBackToTop}"
+      @click="scrollToTop"
+    >
+      <template #start><ArrowUpIcon /></template>
+    </VfkButton>
+  </VfkTooltip>
+</VfkFabGroup>`,
+)
 
 const directions: TooltipPositioning[] = [
   'above',
@@ -225,6 +249,26 @@ const slotRows = computed<ApiRow[]>(() => [
         </DemoCard>
       </section>
 
+      <section id="tooltip-fixed" class="demo-section">
+        <div class="demo-section__head">
+          <h2 class="demo-section__title">{{ messages.controls.tooltip.secFixed }}</h2>
+        </div>
+
+        <DemoCard
+          :title="messages.controls.tooltip.cardFixedTitle"
+          :description="messages.controls.tooltip.cardFixedDesc"
+          :code="fixedCode"
+          full
+        >
+          <div class="demo-row">
+            <VfkSwitch
+              v-model="showFixedFab"
+              :label="messages.controls.tooltip.fabToggleLabel"
+            />
+          </div>
+        </DemoCard>
+      </section>
+
       <section id="tooltip-api" class="demo-section">
         <div class="demo-section__head">
           <h2 class="demo-section__title">API</h2>
@@ -244,5 +288,19 @@ const slotRows = computed<ApiRow[]>(() => [
     </div>
 
     <DemoToc :items="tocItems" />
+
+    <VfkFabGroup v-if="showFixedFab" position="bottom-end" direction="column">
+      <VfkTooltip :text="messages.controls.tooltip.fabBackToTop" positioning="before">
+        <VfkButton
+          appearance="primary"
+          shape="circular"
+          size="large"
+          :aria-label="messages.controls.tooltip.fabBackToTop"
+          @click="scrollToTop"
+        >
+          <template #start><DemoIcons name="arrow-up" :size="18" /></template>
+        </VfkButton>
+      </VfkTooltip>
+    </VfkFabGroup>
   </div>
 </template>
