@@ -1114,8 +1114,13 @@ export interface DemoControlsMessages {
     richTextBody: string
     cardDirectionsTitle: string
     cardDirectionsDesc: string
-    cardContentTitle: string
-    cardContentDesc: string
+    cardRichTitle: string
+    cardRichDesc: string
+    cardAnchorTitle: string
+    cardAnchorDesc: string
+    anchorEdit: string
+    anchorShare: string
+    anchorDelete: string
     apiText: string
     apiAnchor: string
     apiPositioning: string
@@ -1126,6 +1131,7 @@ export interface DemoControlsMessages {
     cardFixedDesc: string
     fabToggleLabel: string
     fabBackToTop: string
+    fabGroupAria: string
   }
   counterBadge: {
     desc: string
@@ -2775,8 +2781,13 @@ export const controlsZhCN: DemoControlsMessages = {
     richTextBody: '包含破坏性变更，升级前请阅读迁移指引。',
     cardDirectionsTitle: '四个方向与对齐变体',
     cardDirectionsDesc: 'positioning 支持 above / below / before / after 三个对齐变体，靠近视口边缘会自动翻转。',
-    cardContentTitle: '富文本与自定义锚点',
-    cardContentDesc: '用 #content 插槽放富内容；已有 id 的元素可用 anchor 直接指定。',
+    cardRichTitle: '富文本内容',
+    cardRichDesc: '通过 #content 插槽放置标题与多行说明，优先于 text 属性。',
+    cardAnchorTitle: '自定义锚点',
+    cardAnchorDesc: '已有 id 的触发元素可直接通过 anchor 关联，不包裹默认插槽。',
+    anchorEdit: '编辑',
+    anchorShare: '分享',
+    anchorDelete: '删除',
     apiText: '提示文字，未传 #content 插槽时生效',
     apiAnchor: '触发元素的 id，不传时自动为默认插槽第一个元素生成',
     apiPositioning: '方位（above / below / before / after 及 start / end / top / bottom 变体）',
@@ -2787,6 +2798,7 @@ export const controlsZhCN: DemoControlsMessages = {
     cardFixedDesc: '提示层采用视口固定定位；滚动本页后悬停或聚焦右下角悬浮按钮，气泡仍紧贴按钮显示。',
     fabToggleLabel: '显示右下角悬浮按钮',
     fabBackToTop: '回到顶部',
+    fabGroupAria: '快捷操作',
   },
   counterBadge: {
     desc: '薄封装官方 <fluent-counter-badge>，在 VfkBadge 的外观体系上加了计数截断、超量显示与圆点模式，适合未读角标。',
@@ -4436,8 +4448,13 @@ export const controlsZhTW: DemoControlsMessages = {
     richTextBody: '包含破壞性變更，升級前請閱讀遷移指引。',
     cardDirectionsTitle: '四個方向與對齊變體',
     cardDirectionsDesc: 'positioning 支援 above / below / before / after 三個對齊變體，靠近視窗邊緣會自動翻轉。',
-    cardContentTitle: '富文字與自訂錨點',
-    cardContentDesc: '用 #content 插槽放富內容；已有 id 的元素可用 anchor 直接指定。',
+    cardRichTitle: '富文字內容',
+    cardRichDesc: '透過 #content 插槽放置標題與多行說明，優先於 text 屬性。',
+    cardAnchorTitle: '自訂錨點',
+    cardAnchorDesc: '已有 id 的觸發元素可直接透過 anchor 關聯，不包裹預設插槽。',
+    anchorEdit: '編輯',
+    anchorShare: '分享',
+    anchorDelete: '刪除',
     apiText: '提示文字，未傳 #content 插槽時生效',
     apiAnchor: '觸發元素的 id，未傳時自動為預設插槽第一個元素產生',
     apiPositioning: '方位（above / below / before / after 及 start / end / top / bottom 變體）',
@@ -4448,6 +4465,7 @@ export const controlsZhTW: DemoControlsMessages = {
     cardFixedDesc: '提示層採用視窗固定定位；捲動本頁後懸停或聚焦右下角懸浮按鈕，氣泡仍緊貼按鈕顯示。',
     fabToggleLabel: '顯示右下角懸浮按鈕',
     fabBackToTop: '回到頂部',
+    fabGroupAria: '快捷操作',
   },
   counterBadge: {
     desc: '薄封裝官方 <fluent-counter-badge>，在 VfkBadge 的外觀體系上加入計數截斷、超量顯示與圓點模式，適合未讀角標。',
@@ -6097,8 +6115,13 @@ export const controlsEnUS: DemoControlsMessages = {
     richTextBody: 'Contains breaking changes — read the migration guide before upgrading.',
     cardDirectionsTitle: 'Four directions with alignment variants',
     cardDirectionsDesc: 'positioning accepts above / below / before / after with alignment variants and flips near viewport edges.',
-    cardContentTitle: 'Rich content and custom anchors',
-    cardContentDesc: 'Use the #content slot for rich markup, or point anchor at an element that already has an id.',
+    cardRichTitle: 'Rich content',
+    cardRichDesc: 'Use the #content slot for rich markup, which takes precedence over text.',
+    cardAnchorTitle: 'Custom anchors',
+    cardAnchorDesc: 'Point anchor at any element that already has an id without wrapping it.',
+    anchorEdit: 'Edit',
+    anchorShare: 'Share',
+    anchorDelete: 'Delete',
     apiText: 'Tooltip text used when no #content slot is provided',
     apiAnchor: 'id of the trigger element; generated automatically for the first slotted element',
     apiPositioning: 'Direction (above / below / before / after plus start / end / top / bottom variants)',
@@ -6109,6 +6132,7 @@ export const controlsEnUS: DemoControlsMessages = {
     cardFixedDesc: 'Tooltips use viewport-fixed positioning; scroll this page and hover or focus the bottom-right FAB to verify the tooltip stays aligned.',
     fabToggleLabel: 'Show bottom-right floating button',
     fabBackToTop: 'Back to top',
+    fabGroupAria: 'Quick actions',
   },
   counterBadge: {
     desc: 'Thin Vue wrapper over official <fluent-counter-badge> adding count truncation, overflow display, and dot mode on top of the VfkBadge appearance system.',

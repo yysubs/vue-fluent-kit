@@ -477,7 +477,7 @@ describe('VfkTooltip', () => {
     expect(fabTriggerId).toBeTruthy()
     expect(fabTooltip.attributes('anchor')).toBe(fabTriggerId)
     expect(fabTooltip.attributes('positioning')).toBe('before')
-    expect(fabTrigger.attributes('aria-describedby')).toContain(fabTooltip.element.id)
+    expect(isDescribedByTooltip(fabTrigger.element, fabTooltip.element)).toBe(true)
     expect(getComputedStyle(fabTooltip.element).position).toBe('fixed')
 
     const flowTooltip = tooltips[1]
@@ -485,7 +485,7 @@ describe('VfkTooltip', () => {
     const flowTriggerId = flowTrigger.attributes('id')
     expect(flowTriggerId).toBeTruthy()
     expect(flowTooltip.attributes('anchor')).toBe(flowTriggerId)
-    expect(flowTrigger.attributes('aria-describedby')).toContain(flowTooltip.element.id)
+    expect(isDescribedByTooltip(flowTrigger.element, flowTooltip.element)).toBe(true)
     expect(getComputedStyle(flowTooltip.element).position).toBe('fixed')
   })
 })
